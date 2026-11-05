@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice input on the note step: 10 concepts</title>
+<style>
+:root {
+  --page: #f2f2f7; --card: #fff; --log: #f5f5f5; --text: #000; --text2: #6b6b70; --text3: #a3a3a3;
+  --line: #e5e5ea; --tint: #007aff; --tertiary: #e5e5e5; --mint: #34d399; --danger: #ff3b30;
+  --phone-w: 300px; --phone-h: 650px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); }
+.doc { max-width: 1240px; margin: 0 auto; padding: 32px 24px 96px; }
+h1 { font-size: 30px; letter-spacing: -.02em; margin: 0 0 6px; }
+h2 { font-size: 21px; margin: 44px 0 12px; letter-spacing: -.01em; }
+.doc p, .doc li { font-size: 15px; line-height: 1.5; color: #1c1c1e; }
+.lead { font-size: 17px !important; color: var(--text2) !important; max-width: 780px; }
+.box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+.rec { border-left: 4px solid var(--mint); }
+.box ul, .box ol { margin: 6px 0 0; padding-left: 20px; }
+.controls { position: sticky; top: 0; z-index: 100; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; background: rgba(242,242,247,.92); backdrop-filter: blur(12px); padding: 10px 0; margin: 20px 0 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.controls label { display: flex; gap: 6px; align-items: center; }
+.controls select, .controls button { font: inherit; padding: 5px 10px; border-radius: 8px; border: 1px solid #c7c7cc; background: #fff; }
+.controls small { color: var(--text2); }
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--phone-w), 1fr)); gap: 48px 28px; align-items: start; }
+.slot { display: flex; flex-direction: column; gap: 12px; }
+.cap h3 { font-size: 17px; margin: 0 0 4px; display: flex; gap: 8px; align-items: baseline; }
+.cap h3 .n { color: var(--text3); font-variant-numeric: tabular-nums; }
+.cap p { margin: 4px 0; font-size: 13.5px !important; color: #3a3a3c; }
+.cap .ref { font-size: 12.5px !important; color: var(--text2) !important; }
+.cap ul { margin: 6px 0 0; padding-left: 18px; }
+.cap li { font-size: 13px !important; line-height: 1.45; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: #e8f5ee; color: #047857; }
+.tag.gray { background: #ececf0; color: #6b6b70; }
+.personas { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; font-size: 12.5px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin-top: 8px; }
+.personas b { white-space: nowrap; }
+.ok { color: #047857; } .mid { color: #b45309; } .bad { color: #c0362c; }
+
+/* Phone */
+.phone { position: relative; width: var(--phone-w); height: var(--phone-h); border-radius: 44px; background: #2c2c2e; padding: 7px; box-shadow: 0 18px 40px rgba(0,0,0,.18); flex: none; }
+.screen { position: relative; width: 100%; height: 100%; border-radius: 37px; overflow: hidden; background: var(--log); user-select: none; -webkit-user-select: none; }
+.status { position: absolute; top: 0; left: 0; right: 0; height: 40px; display: flex; justify-content: space-between; align-items: center; padding: 4px 26px 0; font-size: 13px; font-weight: 600; z-index: 50; pointer-events: none; }
+.island { position: absolute; top: 9px; left: 50%; width: 84px; height: 24px; margin-left: -42px; border-radius: 14px; background: #000; z-index: 51; }
+.hdr { position: absolute; top: 44px; left: 10px; right: 10px; height: 40px; display: flex; align-items: center; justify-content: space-between; z-index: 20; }
+.hdr .ib { width: 40px; height: 40px; display: grid; place-items: center; color: #3a3a3c; }
+.stepper { display: flex; gap: 5px; }
+.stepper i { width: 6px; height: 6px; border-radius: 3px; background: #d1d1d6; }
+.stepper i.on { width: 16px; background: #3a3a3c; }
+.note { position: absolute; top: 92px; left: 24px; right: 24px; bottom: 120px; font-size: 18px; line-height: 26px; overflow-y: auto; scrollbar-width: none; white-space: pre-wrap; word-wrap: break-word; cursor: text; }
+.note::-webkit-scrollbar { display: none; }
+.ph { color: #a3a3a3; }
+.partial { color: #8e8e93; }
+.caret { display: inline-block; width: 2px; height: 22px; margin: 0 1px -4px; background: var(--tint); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.footer.up { bottom: 96px; height: 32px; }
+.footer { position: absolute; left: 0; right: 0; bottom: 34px; height: 56px; display: flex; align-items: center; padding-left: 24px; font-size: 15px; color: #6b6b70; z-index: 10; }
+.save { position: absolute; right: 24px; bottom: 34px; width: 56px; height: 56px; border-radius: 28px; background: var(--tint); color: #fff; display: grid; place-items: center; box-shadow: 0 4px 12px rgba(0,122,255,.3); z-index: 30; border: 0; cursor: pointer; transition: transform .25s, opacity .25s; }
+.home { position: absolute; bottom: 8px; left: 50%; width: 110px; margin-left: -55px; height: 4px; border-radius: 2px; background: #000; z-index: 60; }
+button { cursor: pointer; font: inherit; }
+.round { width: 56px; height: 56px; border-radius: 28px; border: 0; display: grid; place-items: center; background: var(--tertiary); color: #171717; flex: none; }
+.round.sm { width: 44px; height: 44px; border-radius: 22px; }
+.round.primary { background: var(--tint); color: #fff; }
+.round.danger { background: var(--danger); color: #fff; }
+.wave { display: flex; align-items: center; gap: 3px; height: 36px; }
+.wave i { width: 3px; height: 36px; border-radius: 2px; background: #171717; transform: scaleY(.11); transition: transform 90ms linear; }
+.lbl { font-size: 13px; color: var(--text2); }
+.hint { position: absolute; left: 24px; right: 24px; text-align: center; font-size: 13px; color: var(--text2); }
+
+/* Keyboard */
+.kb { position: absolute; left: 0; right: 0; bottom: 0; height: 236px; background: #d1d3d9; padding: 8px 3px 30px; display: flex; flex-direction: column; gap: 8px; transition: transform .28s cubic-bezier(.2,.8,.2,1); z-index: 40; }
+.kb.hidden { transform: translateY(100%); }
+.kb .row { display: flex; gap: 5px; justify-content: center; }
+.kb .row i { flex: 1; max-width: 25px; height: 38px; border-radius: 5px; background: #fff; box-shadow: 0 1px 0 #898a8d; font-style: normal; font-size: 16px; display: grid; place-items: center; }
+.kb .row i.w { max-width: 40px; background: #abb0ba; }
+.kb .row i.sp { max-width: none; flex: 5; }
+.kb .row i.mic { max-width: 34px; background: #abb0ba; }
+.acc { position: absolute; left: 0; right: 0; height: 44px; display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding: 0 10px; background: #f6f6f8; border-top: 1px solid #d9d9de; z-index: 41; transition: bottom .28s cubic-bezier(.2,.8,.2,1); }
+
+/* Pill */
+.pill { position: absolute; left: 16px; right: 16px; bottom: 34px; height: 64px; border-radius: 32px; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.12); display: flex; align-items: center; justify-content: space-between; padding: 0 4px; gap: 8px; z-index: 35; animation: grow .28s cubic-bezier(.2,.8,.2,1); transform-origin: right center; }
+@keyframes grow { from { transform: scaleX(.25); opacity: .2; } }
+.pill .round { width: 56px; height: 56px; }
+
+/* Misc */
+.seg { position: absolute; top: 92px; left: 50%; transform: translateX(-50%); display: flex; background: #e3e3e8; border-radius: 9px; padding: 2px; z-index: 22; font-size: 13px; font-weight: 600; }
+.seg button { border: 0; background: transparent; padding: 6px 18px; border-radius: 7px; color: #3a3a3c; }
+.seg button.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.sky { position: absolute; inset: 0; background: linear-gradient(#bfe3ff, #e9f5ff 55%, #f5f5f5); opacity: 0; transition: opacity .4s; }
+.sky.on { opacity: 1; }
+.cloud { position: absolute; width: 120px; height: 40px; border-radius: 40px; background: rgba(255,255,255,.85); filter: blur(2px); }
+.choice { position: absolute; left: 24px; right: 24px; top: 140px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.choice button { height: 120px; border-radius: 16px; border: 0; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-size: 15px; font-weight: 600; color: #171717; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+.choice button.speak { background: #171717; color: #fff; }
+.chip { display: inline-flex; align-items: center; gap: 4px; vertical-align: 1px; height: 26px; padding: 0 10px 0 8px; border-radius: 13px; background: #e8f0ff; color: var(--tint); font-size: 14px; font-weight: 600; line-height: 26px; cursor: pointer; margin-left: 2px; }
+.chip.live { background: var(--tint); color: #fff; }
+.dot { width: 8px; height: 8px; border-radius: 4px; background: currentColor; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+.glow { position: absolute; inset: 0; border-radius: 37px; pointer-events: none; z-index: 45; opacity: 0; transition: opacity .3s; }
+.glow.on { opacity: 1; }
+.glow::before { content: ""; position: absolute; inset: -40%; background: conic-gradient(from var(--a, 0deg), #34d399, #7dd3fc, #a78bfa, #fda4af, #fde68a, #34d399); animation: spin 4s linear infinite; }
+.glow { -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); padding: var(--gw, 4px); overflow: hidden; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.scrim { position: absolute; inset: 0; background: rgba(0,0,0,.28); z-index: 70; animation: fade .2s; }
+@keyframes fade { from { opacity: 0; } }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 330px; background: #fff; border-radius: 22px 22px 37px 37px; z-index: 71; padding: 10px 18px 34px; display: flex; flex-direction: column; gap: 10px; animation: up .3s cubic-bezier(.2,.8,.2,1); }
+@keyframes up { from { transform: translateY(100%); } }
+.sheet .grab { width: 36px; height: 5px; border-radius: 3px; background: #d1d1d6; margin: 0 auto 4px; }
+.sheet .t { font-size: 17px; font-weight: 600; text-align: center; }
+.sheet .tx { flex: 1; overflow-y: auto; font-size: 16px; line-height: 23px; background: var(--log); border-radius: 12px; padding: 10px 12px; }
+.sheet .row2 { display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.btn { white-space: nowrap; height: 50px; border-radius: 25px; border: 0; padding: 0 22px; font-weight: 600; font-size: 16px; background: var(--tint); color: #fff; }
+.btn.sec { background: var(--tertiary); color: #171717; }
+.btn:disabled { opacity: .4; }
+.sent { border-radius: 4px; transition: background 1.2s; cursor: pointer; }
+.sent.fresh { background: #d1fae5; }
+.sent.sel { background: #dbeafe; }
+.pop { position: absolute; z-index: 60; display: flex; background: #1c1c1e; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.pop button { border: 0; background: transparent; color: #fff; font-size: 14px; padding: 9px 14px; }
+.pop button + button { border-left: 1px solid #3a3a3c; }
+.toast { position: absolute; top: 50px; left: 16px; right: 16px; background: #fff; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.14); padding: 10px 14px; font-size: 14px; font-weight: 600; z-index: 80; display: flex; justify-content: space-between; animation: fade .2s; }
+.toast a { color: var(--tint); cursor: pointer; }
+.holdzone { position: absolute; left: 0; right: 0; bottom: 34px; height: 64px; z-index: 35; }
+.holdbar { position: absolute; left: 16px; right: 16px; bottom: 34px; height: 56px; border-radius: 28px; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.12); display: flex; align-items: center; gap: 10px; padding: 0 70px 0 16px; z-index: 34; font-size: 13px; color: var(--text2); }
+.lock { position: absolute; right: 30px; width: 44px; height: 92px; bottom: 100px; border-radius: 22px; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.12); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 12px 0; z-index: 34; color: var(--text2); }
+.big { font-size: 22px !important; line-height: 31px !important; }
+.banner { position: absolute; top: 92px; left: 16px; right: 16px; height: 40px; border-radius: 20px; background: #fff; display: flex; align-items: center; gap: 10px; padding: 0 6px 0 14px; z-index: 22; font-size: 13px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.banner .grow { flex: 1; }
+.banner .wave { height: 20px; gap: 2px; } .banner .wave i { height: 20px; width: 2px; }
+.replay { font-size: 12px; color: var(--tint); background: none; border: 0; padding: 0; font-weight: 600; }
+</style>
+</head>
+<body>
+<main class="doc">
+  <h1>Voice input on the note step</h1>
+  <p class="lead">10 ways to talk into the note field, as working phones. Tap the mic in each phone. Speech is simulated with demo character Klara (swim day). Tick “Real mic” in Chrome to talk for real; nothing leaves the page except Chrome’s own speech service.</p>
+
+  <h2>Recommendation</h2>
+  <div class="box rec">
+    <b>Concept 2 “Mic next to Save”, with concept 5’s labeled empty state and concept 9’s sentence undo.</b>
+    <ol>
+      <li><b>Idle:</b> round mic button left of the floating Save button. Same spot as the calendar (mic left of +), so people know it.</li>
+      <li><b>Empty note:</b> button grows to a labeled “Speak” pill. Text present: plain round mic. Tryouts (Mia) see the option, writers (Jonas) are not nagged.</li>
+      <li><b>Tap:</b> keyboard closes, mic morphs into the voice-mode bottom row: pause, live waveform, check. Same parts as <code>voice-mode.tsx</code>.</li>
+      <li><b>Text:</b> partial words stream in gray at the cursor, final words turn black. Text stays editable after stop: tap text = keyboard back, listening stops.</li>
+      <li><b>Undo:</b> new sentences get a short mint highlight; tap one for Remove / Redo. Fixes misheard words without retyping.</li>
+    </ol>
+    <p style="margin:10px 0 0">Why: one tap to start and stop, no hidden gesture, never covers the text you are adding to, reuses existing voice parts (on-device <code>expo-speech-transcriber</code>, waveform, levels). Hold-to-talk (3) fails for long notes; auto-start (10) and full mode switch (4) slow down typists.</p>
+  </div>
+
+  <h2>Research</h2>
+  <div class="box">
+    <ul>
+      <li><b>Mobbin:</b> not reachable. No logged-in Mobbin session in any local browser profile, so screens there were not reviewed. Log in once in the agent browser (<code>agent-browser --headed --session-name mobbin open https://mobbin.com</code>) and I can add a Mobbin pass.</li>
+      <li><b>Patterns used instead</b> (from apps I know): iOS keyboard dictation (1, 6), ChatGPT / Claude composer: mic morphs into waveform pill with check (2), WhatsApp / Telegram hold-to-record with slide-to-cancel and lock (3), Rosebud / How We Feel voice journaling mode (4), Day One empty entry choices (5), Apple Intelligence Siri edge glow (7), Wispr Flow / Superwhisper review before insert (8), Google Docs voice typing with sentence edits (9), Otter / Voice Memos auto-start (10).</li>
+      <li><b>Voice journaling findings:</b> keep the transcript editable; on-device matters for privacy; long monologues need pause and resume, not hold (<a href="https://help.rosebud.app/tools-for-growth/voice-journaling">Rosebud</a>, <a href="https://help.dayoneapp.com/articles/470767-dictation-in-day-one-for-ios">Day One dictation</a>, <a href="https://medium.com/sketch-app-sources/f082bb165c1">Evernote dictation redesign</a>).</li>
+      <li><b>Pixy today:</b> voice mode already transcribes on device and appends after pause (<code>docs/specs/voice-mode.md</code>). Note step only has keyboard dictation. Every concept reuses that engine; only the UI differs.</li>
+      <li><b>Personas:</b> only people with the Note step see this: B Jonas, E Mia (default steps), F Paul, G Nina. A Lea, C Sara, D Ben have no Note step: no change for them in any concept, unless concept 10 auto-starts after they turn Note on.</li>
+    </ul>
+  </div>
+
+  <div class="controls">
+    <label>Note at start
+      <select id="startText">
+        <option value="empty">Empty (E Mia)</option>
+        <option value="short">Short (F Paul)</option>
+        <option value="long">Long, ~1,700 chars (B Jonas, G Nina)</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="realMic"> Real mic <small id="micSupport"></small></label>
+    <button id="resetAll">Reset all phones</button>
+  </div>
+
+  <h2>Concepts</h2>
+  <div class="board" id="board"></div>
+</main>
+
+<script>
+/* ---------- Icons (Feather) ---------- */
+const P = {
+  mic: '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>',
+  check: '<polyline points="20 6 9 17 4 12"/>',
+  x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  left: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
+  pause: '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>',
+  play: '<polygon points="5 3 19 12 5 21 5 3"/>',
+  keyboard: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+  lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  up: '<polyline points="18 15 12 9 6 15"/>',
+  trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+};
+const ic = (n, s = 22, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+
+/* ---------- Demo text (Klara, swim day) ---------- */
+const SCRIPT = [
+  "Swam with Ada at Kaifu-Bad this morning.",
+  "She jumped off the three meter board for the first time.",
+  "I was so proud of her, and a bit of myself too.",
+  "The afternoon felt slow after the handover talk with Tobi.",
+  "A long walk with Chuky helped.",
+];
+const START = {
+  empty: "",
+  short: "Tired but okay.",
+  long: ("Slept badly again, woke at five and could not fall back asleep. Packed Ada’s swim bag before breakfast. " +
+    "Work was a lot: three patients back to back, then the new knee case. I felt rushed the whole morning and skipped lunch. " +
+    "Jen called at noon, we laughed about her birthday plans and that helped more than the coffee. ").repeat(4).trim(),
+};
+
+/* ---------- Voice engine: simulated or real ---------- */
+const realMicBox = document.getElementById("realMic");
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+document.getElementById("micSupport").textContent = SR ? "(Chrome speech service)" : "(not supported in this browser)";
+if (!SR) realMicBox.disabled = true;
+let activeVoice = null;
+
+function createVoice({ onPartial, onFinal, onLevel, onEnd }) {
+  let timer = null, levelTimer = null, s = 0, w = 0, words = [], running = false, real = null, stream = null, ctx = null;
+  const level = { v: 0, target: 0 };
+  function tickLevel() {
+    level.v += (level.target - level.v) * 0.45;
+    onLevel(Math.max(0, Math.min(1, level.v + (level.target > 0.1 ? (Math.random() - 0.5) * 0.35 : Math.random() * 0.04))));
+  }
+  function simStep() {
+    if (!running) return;
+    if (s >= SCRIPT.length) { level.target = 0; running = false; onEnd && onEnd("end"); return; }
+    if (!words.length) words = SCRIPT[s].split(" ");
+    w++;
+    level.target = 0.45 + Math.random() * 0.5;
+    onPartial(words.slice(0, w).join(" "));
+    if (w >= words.length) {
+      onFinal(SCRIPT[s]); s++; w = 0; words = [];
+      level.target = 0;
+      timer = setTimeout(simStep, 700);
+    } else timer = setTimeout(simStep, 140 + Math.random() * 170);
+  }
+  async function startReal() {
+    real = new SR();
+    real.continuous = true; real.interimResults = true; real.lang = navigator.language || "en-US";
+    real.onresult = (e) => {
+      let interim = "";
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const r = e.results[i];
+        if (r.isFinal) onFinal(r[0].transcript.trim()); else interim += r[0].transcript;
+      }
+      onPartial(interim.trim());
+    };
+    real.onend = () => { if (running) try { real.start(); } catch (_) {} };
+    real.start();
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      ctx = new AudioContext();
+      const an = ctx.createAnalyser(); an.fftSize = 512;
+      ctx.createMediaStreamSource(stream).connect(an);
+      const buf = new Uint8Array(an.fftSize);
+      levelTimer = setInterval(() => {
+        an.getByteTimeDomainData(buf);
+        let sum = 0; for (const b of buf) sum += ((b - 128) / 128) ** 2;
+        onLevel(Math.min(1, Math.sqrt(sum / buf.length) * 6));
+      }, 90);
+    } catch (_) {}
+  }
+  function stopReal() {
+    if (real) { real.onend = null; try { real.stop(); } catch (_) {} real = null; }
+    if (stream) stream.getTracks().forEach(t => t.stop()); stream = null;
+    if (ctx) ctx.close(); ctx = null;
+  }
+  const api = {
+    get running() { return running; },
+    start() {
+      if (activeVoice && activeVoice !== api) activeVoice.interrupt();
+      activeVoice = api; running = true;
+      if (realMicBox.checked && SR) startReal();
+      else { levelTimer = setInterval(tickLevel, 90); simStep(); }
+    },
+    pause() { running = false; clearTimeout(timer); clearInterval(levelTimer); stopReal(); onLevel(0); if (w) { onPartial(""); w = 0; words = []; } },
+    stop() { api.pause(); if (activeVoice === api) activeVoice = null; },
+    reset() { api.stop(); s = 0; },
+    interrupt() { api.stop(); onEnd && onEnd("interrupted"); },
+  };
+  return api;
+}
+
+/* ---------- Phone kit ---------- */
+function joinText(a, b) { if (!a) return b; if (!b) return a; return a + (/\s$/.test(a) ? "" : " ") + b; }
+function wave(n = 28) { return `<div class="wave">${"<i></i>".repeat(n)}</div>`; }
+function pushLevel(el, v) {
+  if (!el) return;
+  const bars = el.querySelectorAll("i");
+  for (let i = 0; i < bars.length - 1; i++) bars[i].style.transform = bars[i + 1].style.transform || "scaleY(.11)";
+  bars[bars.length - 1].style.transform = `scaleY(${0.11 + v * 0.89})`;
+}
+function phoneShell() {
+  return `<div class="phone"><div class="screen">
+    <div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="island"></div>
+    <div class="hdr"><div class="ib">${ic("left", 22)}</div><div class="stepper"><i></i><i></i><i></i><i class="on"></i></div><div class="ib">${ic("x", 22)}</div></div>
+    <div class="stage"></div>
+    <div class="home"></div>
+  </div></div>`;
+}
+const KB = `<div class="kb hidden">
+  <div class="row">${"qwertyuiop".split("").map(c => `<i>${c}</i>`).join("")}</div>
+  <div class="row">${"asdfghjkl".split("").map(c => `<i>${c}</i>`).join("")}</div>
+  <div class="row"><i class="w">⇧</i>${"zxcvbnm".split("").map(c => `<i>${c}</i>`).join("")}<i class="w">⌫</i></div>
+  <div class="row"><i class="w">123</i><i class="mic">${ic("mic", 14)}</i><i class="sp">space</i><i class="w">return</i></div>
+</div>`;
+
+/* Base controller for one phone */
+function makePhone(root, opts = {}) {
+  root.innerHTML = phoneShell();
+  const screen = root.querySelector(".screen");
+  const stage = root.querySelector(".stage");
+  const st = { text: START[document.getElementById("startText").value], partial: "", sentences: [], keyboard: false, listening: false, paused: false };
+  const ph = {
+    root, screen, stage, st,
+    placeholder: "Write about your day…",
+    renderNote(el, { caret = true, sentences = false } = {}) {
+      el = el || screen.querySelector(".note");
+      if (!el) return;
+      const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      let html = "";
+      if (sentences && st.sentences.length) {
+        let base = st.text;
+        for (const x of [...st.sentences].reverse()) base = base.replace(new RegExp("\\s?" + x.t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"), "");
+        html = esc(base);
+        for (const x of st.sentences) html += (html ? " " : "") + `<span class="sent${x.fresh ? " fresh" : ""}" data-id="${x.id}">${esc(x.t)}</span>`;
+      } else html = esc(st.text);
+      if (st.partial) html += (html ? " " : "") + `<span class="partial">${esc(st.partial)}</span>`;
+      const showCaret = caret && (st.keyboard || st.listening);
+      if (!st.text && !st.partial) html = (showCaret ? '<span class="caret"></span>' : "") + `<span class="ph">${ph.placeholder}</span>`;
+      else if (showCaret) html += '<span class="caret"></span>';
+      el.innerHTML = html;
+      if (st.listening || st.partial) el.scrollTop = el.scrollHeight;
+    },
+    voice: null,
+  };
+  ph.voice = createVoice({
+    onPartial: p => { st.partial = p; opts.onChange ? opts.onChange() : ph.renderNote(); },
+    onFinal: f => {
+      st.partial = ""; st.text = joinText(st.text, f);
+      const id = Math.random().toString(36).slice(2);
+      st.sentences.push({ id, t: f, fresh: true });
+      setTimeout(() => { const x = st.sentences.find(s => s.id === id); if (x) { x.fresh = false; opts.onChange ? opts.onChange() : ph.renderNote(); } }, 2500);
+      opts.onChange ? opts.onChange() : ph.renderNote();
+    },
+    onLevel: v => screen.querySelectorAll(".wave").forEach(w => pushLevel(w, v)) || (opts.onLevel && opts.onLevel(v)),
+    onEnd: () => opts.onEnd && opts.onEnd(),
+  });
+  return ph;
+}
+
+/* ---------- Concepts ---------- */
+const CONCEPTS = [
+{
+  title: "Mic in keyboard bar", tag: "Familiar",
+  ref: "Like: iOS dictation key, Bear, Notion mobile toolbar",
+  how: "Tap the note → keyboard opens with a slim bar above it. Mic sits right in the bar. Tap → keyboard drops, bar turns into waveform + Done. Tap text → keyboard back.",
+  pros: ["Zero new chrome while not typing", "Matches where people already look for dictation"],
+  cons: ["Hidden until keyboard opens: Mia never finds it", "Duplicates the system dictation key"],
+  personas: { B: ["mid", "Finds it while typing; quick switch"], E: ["bad", "Never sees it without opening keyboard"], F: ["ok", "Short add-ons fit"], G: ["ok", "Long note keeps full height"] },
+  build(ph) {
+    const { stage, st } = ph;
+    stage.innerHTML = `<div class="note"></div><div class="footer">I don’t write about my day</div>
+      <button class="save">${ic("check", 26, 2.5)}</button>${KB}<div class="acc" style="bottom:-50px"></div>`;
+    const kb = stage.querySelector(".kb"), acc = stage.querySelector(".acc"), save = stage.querySelector(".save"), note = stage.querySelector(".note");
+    function ui() {
+      const showBar = st.keyboard || st.listening;
+      kb.classList.toggle("hidden", !st.keyboard);
+      acc.style.bottom = st.keyboard ? "236px" : (st.listening ? "34px" : "-50px");
+      save.style.bottom = st.keyboard ? "290px" : (st.listening ? "90px" : "34px");
+      note.style.bottom = st.keyboard ? "300px" : "120px";
+      stage.querySelector(".footer").style.display = showBar ? "none" : "flex";
+      acc.innerHTML = st.listening
+        ? `<span class="lbl" style="margin-right:auto">Listening…</span>${wave(18)}<button class="btn" style="height:32px;padding:0 14px;font-size:14px" data-a="done">Done</button>`
+        : `<span class="lbl" style="margin-right:auto">Aa</span><button class="round sm" style="width:34px;height:34px;background:transparent" data-a="mic" aria-label="Speak">${ic("mic", 20)}</button>`;
+      if (st.listening) acc.style.height = "52px"; else acc.style.height = "44px";
+      ph.renderNote();
+    }
+    note.onclick = () => { if (st.listening) { ph.voice.stop(); st.listening = false; } st.keyboard = true; ui(); };
+    acc.onclick = e => {
+      const a = e.target.closest("[data-a]")?.dataset.a;
+      if (a === "mic") { st.keyboard = false; st.listening = true; ui(); ph.voice.start(); }
+      if (a === "done") { ph.voice.stop(); st.listening = false; ui(); }
+    };
+    ph.opts.onEnd = () => { st.listening = false; ui(); };
+    ui();
+  },
+},
+{
+  title: "Mic next to Save", tag: "Recommended",
+  ref: "Like: ChatGPT / Claude composer, Pixy calendar (mic left of +)",
+  how: "Round mic left of the floating Save button. Empty note: labeled “Speak” pill. Tap → morphs into a bottom row: pause, waveform, check. Same parts as voice mode.",
+  pros: ["Always visible, one tap in, one tap out", "Reuses voice-mode row and Pixy’s mic-left-of-primary habit", "Text stays visible above"],
+  cons: ["Two floating buttons in the corner", "Covers footer link while listening"],
+  personas: { B: ["ok", "Plain round mic, no nag; appends at end of long note"], E: ["ok", "Labeled “Speak” on empty note invites first try"], F: ["ok", "Fast add-on next to Save"], G: ["ok", "Row never covers text; note scrolls to newest words"] },
+  build(ph) {
+    const { stage, st } = ph;
+    stage.innerHTML = `<div class="note"></div><div class="footer up">I don’t write about my day</div><div class="ctl"></div>`;
+    const ctl = stage.querySelector(".ctl"), note = stage.querySelector(".note");
+    function ui() {
+      stage.querySelector(".footer").style.display = st.listening || st.paused ? "none" : "flex";
+      if (st.listening || st.paused) {
+        ctl.innerHTML = `<div class="pill">
+          <button class="round" data-a="pause" aria-label="${st.paused ? "Resume" : "Pause"}">${ic(st.paused ? "mic" : "pause", 22)}</button>
+          ${st.paused ? '<span class="lbl" style="flex:1;text-align:center">Paused</span>' : wave(22)}
+          <button class="round primary" data-a="done" aria-label="Done">${ic("check", 26, 2.5)}</button></div>`;
+      } else {
+        const empty = !st.text;
+        ctl.innerHTML = `<button class="save" data-a="save">${ic("check", 26, 2.5)}</button>
+          <button data-a="mic" aria-label="Speak" style="position:absolute;bottom:34px;right:92px;height:56px;${empty ? "padding:0 20px 0 16px;border-radius:28px;width:auto;display:flex;gap:8px;align-items:center;font-weight:600;font-size:16px" : "width:56px;border-radius:28px;display:grid;place-items:center"};border:0;background:var(--tertiary);color:#171717;z-index:30">${ic("mic", 22)}${empty ? "Speak" : ""}</button>`;
+        stage.querySelector(".footer").style.display = empty ? "none" : "flex";
+      }
+      ph.renderNote();
+    }
+    note.onclick = () => { if (st.listening || st.paused) { ph.voice.stop(); st.listening = st.paused = false; } st.keyboard = !st.keyboard; ui(); };
+    ctl.onclick = e => {
+      const a = e.target.closest("[data-a]")?.dataset.a;
+      if (a === "mic") { st.keyboard = false; st.listening = true; ui(); ph.voice.start(); }
+      if (a === "pause") { if (st.paused) { st.paused = false; st.listening = true; ui(); ph.voice.start(); } else { ph.voice.pause(); st.listening = false; st.paused = true; ui(); } }
+      if (a === "done") { ph.voice.stop(); st.listening = st.paused = false; ui(); }
+    };
+    ph.opts.onEnd = () => { st.listening = false; st.paused = true; ui(); };
+    ui();
+  },
+},
+{
+  title: "Hold to talk", tag: "Walkie-talkie",
+  ref: "Like: WhatsApp, Telegram, Signal voice messages",
+  how: "Press and hold the mic. Release inserts text. Slide left to cancel, slide up to lock for hands-free.",
+  pros: ["Fastest for one sentence", "Cancel is built into the gesture"],
+  cons: ["Hidden gesture, needs a button alternative (DESIGN rule)", "Tiring for long notes; lock is hard to find", "Screen readers need extra actions"],
+  personas: { B: ["bad", "Holding for 5 paragraphs is tiring"], E: ["mid", "“Hold” hint needed, first tap does nothing"], F: ["ok", "One line add-on in 2 s"], G: ["bad", "Long dictation only via lock"] },
+  build(ph) {
+    const { stage, st } = ph;
+    stage.innerHTML = `<div class="note"></div><div class="footer">I don’t write about my day</div>
+      <div class="hint" style="bottom:100px">Hold mic to talk</div>
+      <div class="ctl"></div>
+      <button class="save mic-h" style="touch-action:none;background:var(--tertiary);color:#171717;box-shadow:none">${ic("mic", 24)}</button>`;
+    const mic = stage.querySelector(".mic-h"), ctl = stage.querySelector(".ctl"), hint = stage.querySelector(".hint");
+    let sx = 0, sy = 0, locked = false, cancelled = false, startText = "";
+    function ui(dx = 0) {
+      const on = st.listening;
+      stage.querySelector(".footer").style.display = on ? "none" : "flex";
+      hint.style.display = on ? "none" : "block";
+      mic.style.transform = on && !locked ? `translate(${Math.min(0, dx)}px,0) scale(1.35)` : "";
+      mic.style.background = on ? (locked ? "var(--tint)" : "var(--danger)") : "var(--tertiary)";
+      mic.style.color = on ? "#fff" : "#171717";
+      mic.innerHTML = locked ? ic("check", 26, 2.5) : ic("mic", 24);
+      ctl.innerHTML = on ? `<div class="holdbar">${locked ? `<button class="round sm" data-a="cancel" style="width:36px;height:36px">${ic("trash", 18)}</button>` : `<span style="opacity:${1 - Math.min(1, -dx / 90)}">‹ Slide to cancel</span>`}${wave(locked ? 18 : 12)}</div>${locked ? "" : `<div class="lock">${ic("lock", 18)}${ic("up", 18)}</div>`}` : "";
+      ph.renderNote();
+    }
+    mic.onpointerdown = e => {
+      if (locked) { ph.voice.stop(); st.listening = false; locked = false; ui(); return; }
+      mic.setPointerCapture(e.pointerId); sx = e.clientX; sy = e.clientY; cancelled = false; startText = st.text;
+      st.listening = true; ui(); ph.voice.start();
+    };
+    mic.onpointermove = e => {
+      if (!st.listening || locked) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (dx < -90) { cancelled = true; ph.voice.stop(); st.listening = false; st.text = startText; st.partial = ""; ui(); return; }
+      if (dy < -70) { locked = true; ui(); return; }
+      ui(dx);
+    };
+    mic.onpointerup = () => { if (st.listening && !locked) { ph.voice.stop(); st.listening = false; ui(); } };
+    ctl.onclick = e => { if (e.target.closest("[data-a=cancel]")) { ph.voice.stop(); st.listening = false; locked = false; st.text = startText; st.partial = ""; ui(); } };
+    ph.opts.onEnd = () => { st.listening = false; locked = false; ui(); };
+    ui();
+  },
+},
+{
+  title: "Type / Speak switch", tag: "Mode",
+  ref: "Like: Rosebud, How We Feel, Pixy voice mode sky",
+  how: "Segmented control under the header. Speak = keyboard gone, sky background, bigger text, voice-mode bottom row. Type = normal note. Text carries over.",
+  pros: ["Clear mental model: two modes", "Speak mode feels calm and focused", "Big text easy to reread while talking"],
+  cons: ["Extra control on every note step, also for typists", "Two taps to talk (switch, then start) unless Speak auto-starts"],
+  personas: { B: ["mid", "Switch is clutter for a pure typist"], E: ["ok", "Visible choice, calm mode"], F: ["ok", "Clear"], G: ["mid", "Big text = long note scrolls a lot"] },
+  build(ph) {
+    const { stage, st } = ph;
+    stage.innerHTML = `<div class="sky"><div class="cloud" style="top:150px;left:-20px"></div><div class="cloud" style="top:260px;left:170px;width:90px"></div></div>
+      <div class="seg"><button data-m="type" class="on">Type</button><button data-m="speak">Speak</button></div>
+      <div class="note" style="top:136px"></div><div class="footer">I don’t write about my day</div><div class="ctl"></div>`;
+    const sky = stage.querySelector(".sky"), note = stage.querySelector(".note"), ctl = stage.querySelector(".ctl");
+    let mode = "type";
+    function ui() {
+      stage.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.m === mode));
+      sky.classList.toggle("on", mode === "speak");
+      note.classList.toggle("big", mode === "speak");
+      stage.querySelector(".footer").style.display = mode === "speak" ? "none" : "flex";
+      ctl.innerHTML = mode === "speak"
+        ? `<div class="hint" style="bottom:110px;font-weight:600;color:#171717">${st.listening ? "Listening…" : "Paused"}</div>
+           <div style="position:absolute;left:24px;right:24px;bottom:34px;display:flex;align-items:center;justify-content:space-between">
+           <button class="round" data-a="pause" style="background:rgba(255,255,255,.7)">${ic(st.listening ? "pause" : "mic", 22)}</button>${wave(20)}
+           <button class="round primary" data-a="done">${ic("check", 26, 2.5)}</button></div>`
+        : `<button class="save">${ic("check", 26, 2.5)}</button>`;
+      ph.placeholder = mode === "speak" ? "Talk about your day…" : "Write about your day…";
+      ph.renderNote();
+    }
+    stage.querySelector(".seg").onclick = e => {
+      const m = e.target.closest("button")?.dataset.m; if (!m || m === mode) return;
+      mode = m;
+      if (m === "speak") { st.keyboard = false; st.listening = true; ph.voice.start(); } else { ph.voice.stop(); st.listening = false; }
+      ui();
+    };
+    ctl.onclick = e => {
+      const a = e.target.closest("[data-a]")?.dataset.a;
+      if (a === "pause") { if (st.listening) { ph.voice.pause(); st.listening = false; } else { st.listening = true; ph.voice.start(); } ui(); }
+      if (a === "done") { ph.voice.stop(); st.listening = false; mode = "type"; ui(); }
+    };
+    note.onclick = () => { if (mode === "type") { st.keyboard = !st.keyboard; ui(); } };
+    ph.opts.onEnd = () => { st.listening = false; ui(); };
+    ui();
+  },
+},
+{
+  title: "Empty-state choice", tag: "Onboarding",
+  ref: "Like: Day One new entry, Apple Journal suggestions",
+  how: "Empty note shows two big cards: Type and Speak. After first words, cards collapse to a small “Speak” link next to the footer link.",
+  pros: ["Best discovery: first-time users see voice", "No clutter once text exists"],
+  cons: ["Extra tap to type on empty note (keyboard does not auto-open)", "Small link later is easy to miss"],
+  personas: { B: ["mid", "Has to tap Type every new entry"], E: ["ok", "Big obvious choice on her first hard-day entry"], F: ["ok", "Quick pick"], G: ["mid", "Small link only, since note is never empty when editing"] },
+  build(ph) {
+    const { stage, st } = ph;
+    stage.innerHTML = `<div class="note"></div><div class="ctl"></div>`;
+    const ctl = stage.querySelector(".ctl"), note = stage.querySelector(".note");
+    function ui() {
+      const empty = !st.text && !st.partial && !st.listening && !st.keyboard;
+      note.style.display = empty ? "none" : "block";
+      if (empty) {
+        ctl.innerHTML = `<div style="position:absolute;top:104px;left:24px;right:24px;font-size:18px;color:#a3a3a3">Write about your day…</div>
+          <div class="choice"><button data-a="type">${ic("keyboard", 28)}Type</button><button class="speak" data-a="mic">${ic("mic", 28)}Speak</button></div>
+          <div class="footer">I don’t write about my day</div><button class="save">${ic("check", 26, 2.5)}</button>`;
+      } else if (st.listening) {
+        ctl.innerHTML = `<div class="pill"><span class="lbl" style="padding-left:18px">Listening…</span>${wave(16)}<button class="round primary" data-a="done">${ic("check", 26, 2.5)}</button></div>`;
+      } else {
+        ctl.innerHTML = `<div class="footer up" style="gap:18px">I don’t write about my day<a data-a="mic" style="color:var(--tint);display:flex;gap:4px;align-items:center;cursor:pointer">${ic("mic", 16)}Speak</a></div><button class="save">${ic("check", 26, 2.5)}</button>`;
+      }
+      ph.renderNote();
+    }
+    ctl.onclick = e => {
+      const a = e.target.closest("[data-a]")?.dataset.a;
+      if (a === "type") { st.keyboard = true; ui(); }
+      if (a === "mic") { st.keyboard = false; st.listening = true; ui(); ph.voice.start(); }
+      if (a === "done") { ph.voice.stop(); st.listening = false; ui(); }
+    };
+    note.onclick = () => { if (st.listening) { ph.voice.stop(); st.listening = false; } st.keyboard = true; ui(); };
+    ph.opts.onEnd = () => { st.listening = false; ui(); };
+    ui();
+  },
+},
+{
+  title: "Speak chip at the cursor", tag: "Inline",
+  ref: "Like: Gboard voice typing, Google Docs voice typing",
+  how: "A small “Speak” chip sits right after the last word. Tap → chip turns blue with a pulsing dot, words grow in front of it. Tap chip to stop.",
+  pros: ["Shows exactly where words go", "No floating controls at all", "Works in any text length"],
+  cons: ["Chip moves as text grows: harder target", "Hidden under keyboard on long notes until scrolled"],
+  personas: { B: ["ok", "Unobtrusive at end of his text"], E: ["mid", "Small chip on empty note, may be read as decoration"], F: ["ok", "Natural for short add-on"], G: ["mid", "Chip lives at bottom of 1,700 chars: scroll first"] },
+  build(ph) {
+    const { stage, st } = ph;
+    stage.innerHTML = `<div class="note"></div><div class="footer">I don’t write about my day</div><button class="save">${ic("check", 26, 2.5)}</button>`;
+    const note = stage.querySelector(".note");
+    const orig = ph.renderNote;
+    ph.renderNote = () => {
+      orig(null, { caret: false });
+      if (!st.text && !st.partial) note.innerHTML = `<span class="ph">Write or </span>`;
+      note.insertAdjacentHTML("beforeend", st.listening
+        ? `<span class="chip live" data-a="chip"><span class="dot"></span>Listening</span>`
+        : `<span class="chip" data-a="chip">${ic("mic", 14, 2.4)}Speak</span>`);
+      if (st.listening) note.scrollTop = note.scrollHeight;
+    };
+    note.onclick = e => {
+      if (e.target.closest("[data-a=chip]")) {
+        if (st.listening) { ph.voice.stop(); st.listening = false; } else { st.listening = true; ph.voice.start(); }
+        ph.renderNote();
+      }
+    };
+    ph.opts.onEnd = () => { st.listening = false; ph.renderNote(); };
+    ph.renderNote();
+  },
+},
+{
+  title: "Edge glow", tag: "Ambient",
+  ref: "Like: Siri in iOS 18+, Apple Intelligence",
+  how: "Mic next to Save. While listening, the screen edge glows with your voice level. No bars, no row. Tap anywhere to stop.",
+  pros: ["Most minimal, all space for text", "Feels magical and calm"],
+  cons: ["Siri look may suggest Siri, not Pixy", "No pause, stop target is “anywhere” (needs a11y action)", "Reduced motion needs a still fallback"],
+  personas: { B: ["ok", "Full screen for long text"], E: ["mid", "Unclear how to stop"], F: ["ok", "Quick"], G: ["ok", "No overlay on long note"] },
+  build(ph) {
+    const { stage, st, screen } = ph;
+    stage.innerHTML = `<div class="glow"></div><div class="note"></div><div class="footer up">I don’t write about my day</div>
+      <div class="hint" style="bottom:52px;display:none">Tap anywhere to stop</div>
+      <button class="save" style="right:92px;background:var(--tertiary);color:#171717;box-shadow:none" data-a="mic">${ic("mic", 22)}</button>
+      <button class="save">${ic("check", 26, 2.5)}</button>`;
+    const glow = stage.querySelector(".glow"), hint = stage.querySelector(".hint");
+    ph.opts.onLevel = v => glow.style.setProperty("--gw", (3 + v * 9).toFixed(1) + "px");
+    function ui() {
+      glow.classList.toggle("on", st.listening);
+      hint.style.display = st.listening ? "block" : "none";
+      stage.querySelector(".footer").style.display = st.listening ? "none" : "flex";
+      stage.querySelectorAll(".save").forEach(b => b.style.opacity = st.listening ? 0 : 1);
+      ph.renderNote();
+    }
+    stage.onclick = e => {
+      if (st.listening) { ph.voice.stop(); st.listening = false; ui(); return; }
+      if (e.target.closest("[data-a=mic]")) { st.listening = true; ui(); ph.voice.start(); }
+    };
+    ph.opts.onEnd = () => { st.listening = false; ui(); };
+    ui();
+  },
+},
+{
+  title: "Review sheet", tag: "Safe",
+  ref: "Like: Wispr Flow, Superwhisper, Apple Notes audio transcript",
+  how: "Mic next to Save opens a sheet. Words collect in the sheet first. “Add to Note” inserts; Cancel drops everything.",
+  pros: ["Nothing touches the note until you confirm", "Easy cancel; good for long notes"],
+  cons: ["Extra tap to insert", "Sheet hides the note you add to", "Feels heavier than “just talk”"],
+  personas: { B: ["mid", "Safe for his long text, but extra step each time"], E: ["ok", "Clear start and end"], F: ["mid", "Heavy for one line"], G: ["ok", "Long note never jumps while talking"] },
+  build(ph) {
+    const { stage, st, screen } = ph;
+    stage.innerHTML = `<div class="note"></div><div class="footer up">I don’t write about my day</div>
+      <button class="save" style="right:92px;background:var(--tertiary);color:#171717;box-shadow:none" data-a="mic">${ic("mic", 22)}</button>
+      <button class="save">${ic("check", 26, 2.5)}</button><div class="sh"></div>`;
+    const sh = stage.querySelector(".sh");
+    let buf = "", part = "", open = false;
+    const esc = s => s.replace(/</g, "&lt;");
+    function ui() {
+      ph.renderNote();
+      if (!open) { sh.innerHTML = ""; return; }
+      sh.innerHTML = `<div class="scrim" data-a="cancel"></div><div class="sheet"><div class="grab"></div>
+        <div class="t">${st.listening ? "Listening…" : "Paused"}</div>
+        <div class="tx">${buf ? esc(buf) : ""}${part ? ` <span class="partial">${esc(part)}</span>` : ""}${!buf && !part ? '<span class="ph">Start talking…</span>' : ""}</div>
+        <div class="row2"><button class="round sm" data-a="pause">${ic(st.listening ? "pause" : "mic", 20)}</button>${wave(10)}<button class="btn" data-a="add" ${buf ? "" : "disabled"}>Add to Note</button></div></div>`;
+      const tx = sh.querySelector(".tx"); tx.scrollTop = tx.scrollHeight;
+    }
+    ph.opts.onChange = ui;
+    ph.voice = createVoice({
+      onPartial: p => { part = p; ui(); },
+      onFinal: f => { part = ""; buf = joinText(buf, f); ui(); },
+      onLevel: v => sh.querySelectorAll(".wave").forEach(w => pushLevel(w, v)),
+      onEnd: () => { st.listening = false; ui(); },
+    });
+    stage.onclick = e => {
+      const a = e.target.closest("[data-a]")?.dataset.a;
+      if (a === "mic") { open = true; buf = ""; st.listening = true; ui(); ph.voice.start(); }
+      if (a === "pause") { if (st.listening) { ph.voice.pause(); st.listening = false; } else { st.listening = true; ph.voice.start(); } ui(); }
+      if (a === "add") { ph.voice.stop(); st.listening = false; st.text = joinText(st.text, buf); open = false; ui(); }
+      if (a === "cancel") { ph.voice.stop(); st.listening = false; part = ""; open = false; ui(); }
+    };
+    ph.resetVoice = () => ph.voice.reset();
+    ui();
+  },
+},
+{
+  title: "Sentence undo", tag: "Editable",
+  ref: "Like: Google Docs voice typing, Grammarly suggestions",
+  how: "Same mic-next-to-Save row as concept 2. Each new sentence flashes mint. Tap a spoken sentence → Remove or Redo (re-speak just that sentence).",
+  pros: ["Fixes misheard sentences without keyboard", "Pairs with any other concept"],
+  cons: ["Tap on text now has two meanings (edit vs menu)", "Highlight logic adds state per session"],
+  personas: { B: ["ok", "Fix one sentence of a long dictation"], E: ["ok", "Forgiving: mistakes are cheap"], F: ["ok", "Quick"], G: ["ok", "Menu works deep in long text"] },
+  build(ph) {
+    const { stage, st, screen } = ph;
+    stage.innerHTML = `<div class="note"></div><div class="footer up">I don’t write about my day</div><div class="ctl"></div><div class="pp"></div>`;
+    const ctl = stage.querySelector(".ctl"), note = stage.querySelector(".note"), pp = stage.querySelector(".pp");
+    let redoId = null;
+    const render = () => ph.renderNote(null, { sentences: true });
+    ph.opts.onChange = render;
+    function ui() {
+      stage.querySelector(".footer").style.display = st.listening ? "none" : "flex";
+      ctl.innerHTML = st.listening
+        ? `<div class="pill"><button class="round" data-a="stop">${ic("pause", 22)}</button>${wave(22)}<button class="round primary" data-a="stop">${ic("check", 26, 2.5)}</button></div>`
+        : `<button class="save">${ic("check", 26, 2.5)}</button><button class="save" data-a="mic" style="right:92px;background:var(--tertiary);color:#171717;box-shadow:none">${ic("mic", 22)}</button>`;
+      render();
+    }
+    ctl.onclick = e => {
+      const a = e.target.closest("[data-a]")?.dataset.a;
+      if (a === "mic") { pp.innerHTML = ""; st.listening = true; ui(); ph.voice.start(); }
+      if (a === "stop") { ph.voice.stop(); st.listening = false; ui(); }
+    };
+    note.onclick = e => {
+      const s = e.target.closest(".sent"); pp.innerHTML = "";
+      note.querySelectorAll(".sent.sel").forEach(x => x.classList.remove("sel"));
+      if (!s || st.listening) return;
+      s.classList.add("sel");
+      const r = s.getBoundingClientRect(), sr = screen.getBoundingClientRect();
+      pp.innerHTML = `<div class="pop" style="top:${r.top - sr.top - 44}px;left:${Math.max(10, Math.min(170, r.left - sr.left))}px"><button data-p="rm">Remove</button><button data-p="redo">Redo</button></div>`;
+      pp.onclick = ev => {
+        const p = ev.target.closest("[data-p]")?.dataset.p; const id = s.dataset.id;
+        const x = st.sentences.find(q => q.id === id); pp.innerHTML = "";
+        if (!x) return;
+        st.text = st.text.replace(new RegExp("\\s?" + x.t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), "");
+        st.sentences = st.sentences.filter(q => q.id !== id);
+        if (p === "redo") { st.listening = true; ui(); ph.voice.start(); } else ui();
+      };
+    };
+    ph.opts.onEnd = () => { st.listening = false; ui(); };
+    ui();
+  },
+},
+{
+  title: "Auto-listen", tag: "Voice-first",
+  ref: "Like: Otter quick record, Voice Memos, ChatGPT voice",
+  how: "Note step opens already listening (opt-in, e.g. after the user used voice once). Banner shows state. Tap text = stop and type. 3 s of silence after speech = auto-pause.",
+  pros: ["Zero taps for voice-first users", "Silence auto-pause keeps it hands-free"],
+  cons: ["Mic turning on by itself feels invasive in a mood journal", "Wrong default for typists; needs a setting", "Privacy indicator (orange dot) shows on every note step"],
+  personas: { B: ["bad", "Must stop it every time to type"], E: ["bad", "Surprise mic on first entry"], F: ["mid", "Good only if he opted in"], G: ["mid", "Fine if voice-first"] },
+  build(ph) {
+    const { stage, st } = ph;
+    stage.innerHTML = `<div class="banner"></div><div class="hint" style="top:138px;text-align:left">Tap text to type. Stops after 3 s of silence.</div><div class="note" style="top:160px"></div>
+      <div class="footer"><button class="replay" data-a="replay">↻ Reopen step</button></div><button class="save">${ic("check", 26, 2.5)}</button>`;
+    const banner = stage.querySelector(".banner"), note = stage.querySelector(".note");
+    let label = "Listening…";
+    function ui() {
+      banner.innerHTML = st.listening
+        ? `<span style="color:var(--danger)" class="dot"></span><span class="grow">${label}</span>${wave(14)}<button class="round sm" data-a="stop" style="width:30px;height:30px">${ic("x", 16)}</button>`
+        : `<span class="grow" style="color:var(--text2)">${label}</span><button class="round sm" data-a="mic" style="width:30px;height:30px">${ic("mic", 16)}</button>`;
+      ph.renderNote();
+    }
+    function begin() { st.keyboard = false; st.listening = true; label = "Listening…"; ui(); ph.voice.start(); }
+    stage.onclick = e => {
+      const a = e.target.closest("[data-a]")?.dataset.a;
+      if (a === "stop") { ph.voice.stop(); st.listening = false; label = "Stopped"; ui(); }
+      if (a === "mic") begin();
+      if (a === "replay") { ph.voice.reset(); begin(); }
+    };
+    note.onclick = () => { if (st.listening) { ph.voice.stop(); st.listening = false; label = "Typing"; } st.keyboard = true; ui(); };
+    ph.opts.onEnd = () => { setTimeout(() => { if (!st.listening) return; ph.voice.stop(); st.listening = false; label = "Paused after 3 s of silence"; ui(); }, 1500); };
+    ph.autoStart = begin;
+    ui();
+  },
+},
+];
+
+/* ---------- Mount ---------- */
+const board = document.getElementById("board");
+const phones = [];
+const LETTERS = { A: "Lea", B: "Jonas", C: "Sara", D: "Ben", E: "Mia", F: "Paul", G: "Nina" };
+function mount(i) {
+  const c = CONCEPTS[i];
+  const holder = phones[i]?.holder || (() => {
+    const slot = document.createElement("div"); slot.className = "slot";
+    const h = document.createElement("div");
+    const pr = Object.keys(LETTERS).map(k => {
+      const p = c.personas[k] || ["ok", "No Note step: no change"];
+      const glyph = { ok: "✓", mid: "~", bad: "✗" }[p[0]];
+      return `<b class="${p[0]}">${glyph} ${k} ${LETTERS[k]}</b><span>${p[1]}</span>`;
+    }).join("");
+    const cap = document.createElement("div"); cap.className = "cap";
+    cap.innerHTML = `<h3><span class="n">${i + 1}</span>${c.title} <span class="tag ${c.tag === "Recommended" ? "" : "gray"}">${c.tag}</span></h3>
+      <p class="ref">${c.ref}</p><p>${c.how}</p>
+      <ul>${c.pros.map(x => `<li class="ok">+ <span style="color:#1c1c1e">${x}</span></li>`).join("")}${c.cons.map(x => `<li class="bad">− <span style="color:#1c1c1e">${x}</span></li>`).join("")}</ul>
+      <div class="personas">${pr}</div>`;
+    slot.append(h, cap); board.append(slot);
+    return h;
+  })();
+  if (phones[i]) phones[i].ph.voice.stop();
+  const opts = {};
+  const ph = makePhone(holder, opts);
+  ph.opts = opts;
+  c.build(ph);
+  phones[i] = { holder, ph };
+}
+CONCEPTS.forEach((_, i) => mount(i));
+// Concept 10 starts listening when it scrolls into view, like opening the step.
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { phones[9].ph.autoStart(); o.disconnect(); } }), { threshold: .6 }).observe(phones[9].holder);
+const resetAll = () => { if (activeVoice) activeVoice.stop(); CONCEPTS.forEach((_, i) => mount(i)); };
+document.getElementById("resetAll").onclick = resetAll;
+document.getElementById("startText").onchange = resetAll;
+realMicBox.onchange = resetAll;
+</script>
+</body>
+</html>
