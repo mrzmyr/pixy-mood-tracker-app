@@ -4,7 +4,7 @@ import type { Person } from "@/features/people";
 import { t } from "@/lib/translation";
 import { RingedAvatar } from "../components/ringed-avatar";
 import { indexDays } from "../day-index";
-import { MonthGrid, StoryText, useDayColors } from "./parts";
+import { MonthGrid, Pixel, StoryText, useDayColors } from "./parts";
 import type { SlideContext } from "./slides";
 import { getStoryTheme, STORY_PALETTE } from "./theme";
 
@@ -13,8 +13,8 @@ const AVATAR = 44;
 
 /**
  * One person's month from the orbit: the days connected with them in mood
- * color, every other day as empty glass. A tap anywhere goes back to the
- * orbit. Fills the orbit's square, so the slide keeps its layout.
+ * color, every other day as empty glass. A ring marks today, so the user
+ * finds their place in the month. A tap anywhere goes back to the orbit. Fills the orbit's square, so the slide keeps its layout.
  */
 export const OrbitPersonMonth = ({
   person,
@@ -68,6 +68,15 @@ export const OrbitPersonMonth = ({
           empty={palette.glass}
           emptyOutline={palette.glassBorder}
           weekdayColor={palette.muted}
+          render={(date) =>
+            date === ctx.today ? (
+              <Pixel
+                size={cell}
+                color={dayColors.get(date) ?? palette.glass}
+                style={{ borderWidth: 2, borderColor: palette.text }}
+              />
+            ) : null
+          }
         />
       </Animated.View>
     </Pressable>
