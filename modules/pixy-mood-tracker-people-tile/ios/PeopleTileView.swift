@@ -21,7 +21,6 @@ class PeopleTileView: ExpoView, UIContextMenuInteractionDelegate, UIDragInteract
   private static weak var dragSource: PeopleTileView?
 
   var tileId = ""
-  var menuTitle = ""
   var actions: [PeopleTileMenuAction] = []
 
   required init(appContext: AppContext? = nil) {
@@ -102,7 +101,7 @@ class PeopleTileView: ExpoView, UIContextMenuInteractionDelegate, UIDragInteract
           self?.onMenuAction(["id": action.id])
         }
       }
-      return UIMenu(title: self.menuTitle, children: children)
+      return UIMenu(children: children)
     }
   }
 

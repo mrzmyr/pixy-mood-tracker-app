@@ -32,7 +32,6 @@ const showMenu = (
   }
   ActionSheetIOS.showActionSheetWithOptions(
     {
-      title: person.name,
       options: [...actions.map((action) => action.title), t("cancel")],
       destructiveButtonIndex: actions.findIndex((action) => action.destructive),
       cancelButtonIndex: actions.length,

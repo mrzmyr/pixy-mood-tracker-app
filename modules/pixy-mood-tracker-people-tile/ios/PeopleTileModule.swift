@@ -18,10 +18,6 @@ public class PeopleTileModule: Module {
         view.tileId = tileId
       }
 
-      Prop("menuTitle") { (view: PeopleTileView, title: String?) in
-        view.menuTitle = title ?? ""
-      }
-
       Prop("actions") { (view: PeopleTileView, actions: [PeopleTileMenuAction]) in
         view.actions = actions
       }

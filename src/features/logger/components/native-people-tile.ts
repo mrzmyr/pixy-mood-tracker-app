@@ -11,7 +11,6 @@ const MODULE_NAME = "PixyMoodTrackerPeopleTile";
  */
 export interface NativePeopleTileProps {
   tileId: string;
-  menuTitle: string;
   actions: PersonMenuAction[];
   style?: ViewStyle;
   children: ReactNode;
