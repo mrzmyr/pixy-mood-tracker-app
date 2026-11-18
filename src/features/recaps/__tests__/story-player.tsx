@@ -1,8 +1,10 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
+import { use, useState } from "react";
 import { Pressable, Text } from "react-native";
 import { DefaultTheme, ThemeProvider } from "expo-router";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import Colors from "@/constants/colors";
+import { StoryHoldContext } from "../story/hold-context";
 import { StoryPlayer } from "../story/story-player";
 import type { PlayerSlide } from "../story/story-player";
 
@@ -17,7 +19,28 @@ const SLIDES: PlayerSlide[] = ["One", "Two", "Three"].map((label) => ({
   content: <Text>{label}</Text>,
 }));
 
-const renderPlayer = async () => {
+/** Slide with a detail that holds the story while open, like the orbit. */
+const DetailSlide = () => {
+  const hold = use(StoryHoldContext);
+  const [isOpen, setIsOpen] = useState(false);
+  const close = () => {
+    setIsOpen(false);
+    hold(null);
+  };
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={() => {
+        setIsOpen(true);
+        hold(close);
+      }}
+    >
+      <Text>{isOpen ? "detail" : "One"}</Text>
+    </Pressable>
+  );
+};
+
+const renderPlayer = async (slides = SLIDES) => {
   const onClose = jest.fn();
   const onSlideShown = jest.fn();
   await render(
@@ -30,7 +53,7 @@ const renderPlayer = async () => {
     >
       <SafeAreaProvider initialMetrics={METRICS}>
         <StoryPlayer
-          slides={SLIDES}
+          slides={slides}
           onClose={onClose}
           onSlideShown={onSlideShown}
           renderBottom={(index, _theme, controls) => (
@@ -128,5 +151,22 @@ describe("story player", () => {
     await fireEvent.press(screen.getByLabelText("Play"));
 
     expect(screen.getByLabelText("Pause")).toBeTruthy();
+  });
+
+  test("tap beside an open detail closes it and stays on the slide", async () => {
+    const { onSlideShown } = await renderPlayer([
+      { key: "One", theme: "night", content: <DetailSlide /> },
+      ...SLIDES.slice(1),
+    ]);
+
+    await fireEvent.press(screen.getByText("One"));
+    await tap(300);
+
+    expect(screen.getByText("One")).toBeTruthy();
+    expect(onSlideShown).not.toHaveBeenCalled();
+
+    await tap(300);
+
+    expect(screen.getByText("Two")).toBeTruthy();
   });
 });

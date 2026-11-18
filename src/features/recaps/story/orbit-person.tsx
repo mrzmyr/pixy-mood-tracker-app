@@ -1,5 +1,4 @@
 import { Pressable, View } from "react-native";
-import Animated, { FadeIn } from "react-native-reanimated";
 import type { Person } from "@/features/people";
 import { t } from "@/lib/translation";
 import { RingedAvatar } from "../components/ringed-avatar";
@@ -14,7 +13,7 @@ const AVATAR = 44;
 /**
  * One person's month from the orbit: the days connected with them in mood
  * color, every other day as empty glass. A tap anywhere goes back to the
- * orbit. Fills the orbit's square, so the slide keeps its layout.
+ * orbit; the orbit animates the way in and out. Fills the orbit's square, so the slide keeps its layout.
  */
 export const OrbitPersonMonth = ({
   person,
@@ -47,7 +46,7 @@ export const OrbitPersonMonth = ({
       testID="recap-story-orbit-person"
       style={{ width, height: width }}
     >
-      <Animated.View entering={FadeIn.duration(300)} style={{ gap: 20 }}>
+      <View style={{ gap: 20 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
           <RingedAvatar person={person} size={AVATAR} />
           <View style={{ flexShrink: 1, gap: 2 }}>
@@ -69,7 +68,7 @@ export const OrbitPersonMonth = ({
           emptyOutline={palette.glassBorder}
           weekdayColor={palette.muted}
         />
-      </Animated.View>
+      </View>
     </Pressable>
   );
 };

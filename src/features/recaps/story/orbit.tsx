@@ -12,6 +12,8 @@ import Animated, {
 } from "react-native-reanimated";
 import type { SharedValue } from "react-native-reanimated";
 import Svg, { Circle } from "react-native-svg";
+import { scheduleOnRN } from "react-native-worklets";
+import { DURATION, getEasing } from "@/constants/motion";
 import { ProfileAvatar, useProfile } from "@/features/profile";
 import { t } from "@/lib/translation";
 import { RingedAvatar } from "../components/ringed-avatar";
@@ -20,6 +22,7 @@ import { OrbitPersonMonth } from "./orbit-person";
 import { SlideCard, SlideHeader, StoryText } from "./parts";
 import {
   getStoryTheme,
+  STORY_CARD_PADDING,
   STORY_PALETTE,
   STORY_SCREEN_PADDING,
   titleRevealEnd,
@@ -78,6 +81,38 @@ const useOrbitMotion = (delay: number) => {
   return { turn, settle, float };
 };
 
+interface Motion {
+  turn: SharedValue<number>;
+  settle: SharedValue<number>;
+  float: SharedValue<number>;
+}
+
+/** Where `planet` is now, from the middle of the orbit, in points. */
+const planetOffset = (planet: Planet, index: number, motion: Motion) => {
+  "worklet";
+  const angle =
+    planet.angle +
+    motion.turn.get() * 2 * Math.PI -
+    motion.settle.get() * SETTLE;
+  const bob = Math.sin(motion.float.get() * 2 * Math.PI + index) * FLOAT;
+  return {
+    x: Math.cos(angle) * planet.radius,
+    y: Math.sin(angle) * planet.radius + bob,
+  };
+};
+
+/** Grow and shrink of a person's month. Easing loads only on use. */
+const monthTiming = () => ({
+  duration: DURATION.base,
+  easing: getEasing("move"),
+});
+
+/** Person whose month is open, with the index that sets their bob. */
+interface Focus {
+  planet: Planet;
+  index: number;
+}
+
 /**
  * One person on their orbit. The whole system turns as one, so planets
  * keep their spacing; each bobs on its own beat. Avatars stay upright.
@@ -86,9 +121,7 @@ const PlanetView = ({
   planet,
   index,
   center,
-  turn,
-  settle,
-  float,
+  motion,
   theme,
   delay,
   onPress,
@@ -96,24 +129,15 @@ const PlanetView = ({
   planet: Planet;
   index: number;
   center: number;
-  turn: SharedValue<number>;
-  settle: SharedValue<number>;
-  float: SharedValue<number>;
+  motion: Motion;
   theme: StoryTheme;
   /** When people start to swing in, in milliseconds. */
   delay: number;
   onPress: () => void;
 }) => {
   const style = useAnimatedStyle(() => {
-    const angle =
-      planet.angle + turn.get() * 2 * Math.PI - settle.get() * SETTLE;
-    const bob = Math.sin(float.get() * 2 * Math.PI + index) * FLOAT;
-    return {
-      transform: [
-        { translateX: Math.cos(angle) * planet.radius },
-        { translateY: Math.sin(angle) * planet.radius + bob },
-      ],
-    };
+    const { x, y } = planetOffset(planet, index, motion);
+    return { transform: [{ translateX: x }, { translateY: y }] };
   });
   const width = planet.size + NAME_OVERHANG * 2;
   return (
@@ -186,8 +210,9 @@ const OrbitRings = ({
 /**
  * The user's avatar in the middle, the month's people around like planets.
  * Closer and bigger: more days connected. Says nothing about how the days
- * felt. A tap on a person shows their days in the month and holds the
- * story until the user taps again.
+ * felt. A tap on a person grows their days in the month out of them and
+ * holds the story. The next tap anywhere shrinks the month back into the
+ * person, wherever their orbit took them meanwhile.
  */
 export const Orbit = ({
   slide,
@@ -199,42 +224,72 @@ export const Orbit = ({
   const { width: screen } = useWindowDimensions();
   const profile = useProfile();
   const hold = use(StoryHoldContext);
-  const [selected, setSelected] = useState<Planet | null>(null);
-  const select = (planet: Planet | null) => {
-    setSelected(planet);
-    hold(planet !== null);
-  };
+  const isReduced = useReducedMotion();
+  const [focus, setFocus] = useState<Focus | null>(null);
   const title = t("recaps_story_orbit_title");
   // Title first, then you and the rings, then people swing in.
   const ringsAt = titleRevealEnd(title);
   const peopleAt = ringsAt + RINGS_MS;
-  const { turn, settle, float } = useOrbitMotion(peopleAt);
+  const motion = useOrbitMotion(peopleAt);
   const theme = getStoryTheme(ctx.isDark);
   const width = screen - 2 * STORY_SCREEN_PADDING;
   const planets = placePlanets(slide, ctx.people, width);
   const self = Math.round(width * ORBIT_SIZE.self);
+
+  // 0 shows the orbit, 1 the month. `origin` is where the month grows from
+  // and shrinks back to: the person's spot and their size against the month.
+  const open = useSharedValue(0);
+  const origin = useSharedValue({ x: 0, y: 0, scale: 1 });
+  const moveTo = (target: Focus) => {
+    origin.set(
+      isReduced
+        ? { x: 0, y: 0, scale: 1 }
+        : {
+            ...planetOffset(target.planet, target.index, motion),
+            scale: target.planet.size / width,
+          }
+    );
+  };
+  const close = (target: Focus) => {
+    hold(null);
+    moveTo(target);
+    open.set(
+      withTiming(0, monthTiming(), (finished) => {
+        if (finished) {
+          scheduleOnRN(setFocus, null);
+        }
+      })
+    );
+  };
+  const show = (target: Focus) => {
+    setFocus(target);
+    hold(() => close(target));
+    moveTo(target);
+    open.set(withTiming(1, monthTiming()));
+  };
+  const monthStyle = useAnimatedStyle(() => {
+    const progress = open.get();
+    const { x, y, scale } = origin.get();
+    return {
+      opacity: progress,
+      transform: [
+        { translateX: x * (1 - progress) },
+        { translateY: y * (1 - progress) },
+        { scale: scale + (1 - scale) * progress },
+      ],
+    };
+  });
+  const orbitStyle = useAnimatedStyle(() => ({ opacity: 1 - open.get() }));
   return (
     <>
       <SlideHeader theme={theme} title={title} />
       <SlideCard>
-        {selected && (
-          <OrbitPersonMonth
-            person={selected.person}
-            days={selected.days}
-            width={width}
-            ctx={ctx}
-            onClose={() => select(null)}
-          />
-        )}
         {/* Stays mounted under the month, so the spin keeps its place. */}
-        <View
-          style={[
-            { width, height: width },
-            selected && { position: "absolute", opacity: 0 },
-          ]}
-          pointerEvents={selected ? "none" : "box-none"}
-          importantForAccessibility={selected ? "no-hide-descendants" : "auto"}
-          accessibilityElementsHidden={selected !== null}
+        <Animated.View
+          style={[{ width, height: width }, orbitStyle]}
+          pointerEvents={focus ? "none" : "box-none"}
+          importantForAccessibility={focus ? "no-hide-descendants" : "auto"}
+          accessibilityElementsHidden={focus !== null}
         >
           <Animated.View
             entering={FadeIn.delay(ringsAt).duration(RINGS_MS)}
@@ -262,15 +317,33 @@ export const Orbit = ({
               planet={planet}
               index={index}
               center={width / 2}
-              turn={turn}
-              settle={settle}
-              float={float}
+              motion={motion}
               theme={theme}
               delay={peopleAt}
-              onPress={() => select(planet)}
+              onPress={() => show({ planet, index })}
             />
           ))}
-        </View>
+        </Animated.View>
+        {focus && (
+          <Animated.View
+            style={[
+              {
+                position: "absolute",
+                left: STORY_CARD_PADDING,
+                top: STORY_CARD_PADDING,
+              },
+              monthStyle,
+            ]}
+          >
+            <OrbitPersonMonth
+              person={focus.planet.person}
+              days={focus.planet.days}
+              width={width}
+              ctx={ctx}
+              onClose={() => close(focus)}
+            />
+          </Animated.View>
+        )}
       </SlideCard>
     </>
   );

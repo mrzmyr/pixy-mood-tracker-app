@@ -252,7 +252,14 @@ export const StoryPlayer = ({
   // Press and hold pauses only while held; the pause button pauses until tapped again.
   const [isHolding, setIsHolding] = useState(false);
   // Slide content holds the story while a detail is open (`StoryHoldContext`).
-  const [isHeldBySlide, setIsHeldBySlide] = useState(false);
+  // A tap then closes the detail instead of moving on.
+  const [release, setRelease] = useState<(() => void) | null>(null);
+  const isHeldBySlide = release !== null;
+  // A function in state needs the updater form, or React would call it.
+  const holdBySlide = useMemo(
+    () => (next: (() => void) | null) => setRelease(() => next),
+    []
+  );
   const progress = useSharedValue(0);
   const slide = slides[index];
   const theme = slide?.theme ?? "night";
@@ -332,7 +339,7 @@ export const StoryPlayer = ({
     progress.set(slides[target]?.isHeld ? 1 : 0);
     setIndex(target);
     setIsPausedByUser(false);
-    setIsHeldBySlide(false);
+    setRelease(null);
     if (target !== index) {
       onSlideShown(target);
     }
@@ -358,6 +365,10 @@ export const StoryPlayer = ({
   // `pageX`, not `locationX`: `locationX` counts from the touched child,
   // so a tap on the right half over a small tile went back.
   const onPress = (event: GestureResponderEvent) => {
+    if (release) {
+      release();
+      return;
+    }
     const { pageX } = event.nativeEvent;
     goTo(pageX < 120 ? index - 1 : index + 1);
   };
@@ -404,7 +415,7 @@ export const StoryPlayer = ({
               testID={`recap-story-slide-${slide.key}`}
             >
               <StoryPressContext value={{ onPress, setIsHolding, next }}>
-                <StoryHoldContext value={setIsHeldBySlide}>
+                <StoryHoldContext value={holdBySlide}>
                   {slide.content}
                 </StoryHoldContext>
               </StoryPressContext>
