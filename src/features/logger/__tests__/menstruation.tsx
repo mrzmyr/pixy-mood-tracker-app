@@ -188,7 +188,7 @@ test("date changes and overlapping creates cannot overwrite another daily value"
   });
   expect(
     getMenstruationConflict({
-      draft: { ...draft, dateTime: "2026-10-12T12:00:00" },
+      draft: { ...draft, date: "2026-10-12", dateTime: "2026-10-12T12:00:00" },
       items: [stored],
     })
   ).toBeNull();

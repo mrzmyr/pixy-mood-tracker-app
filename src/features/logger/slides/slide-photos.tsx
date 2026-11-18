@@ -17,7 +17,6 @@ import {
 } from "@/features/photos";
 import { PhotoViewerModal } from "@/features/photos/routes";
 import useColors from "@/hooks/use-colors";
-import { toLogDate } from "@/lib/log-dates";
 import { t } from "@/lib/translation";
 import { formatLocalizedDay } from "@/lib/utils";
 import { SlideHeadline } from "../components/slide-headline";
@@ -83,7 +82,7 @@ export const SlidePhotos = ({
   const insets = useSafeAreaInsets();
   const marginTop = useSlideMarginTop();
   const { draft: logDraft, setPhotos } = useLogDraft();
-  const date = toLogDate(logDraft.dateTime);
+  const { date } = logDraft;
   const dayTitle = formatDayLabel({ date, isTitleCase: true });
   const draft = useDraftPhotos({
     date,

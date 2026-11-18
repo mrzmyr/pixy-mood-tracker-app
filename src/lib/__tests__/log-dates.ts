@@ -4,18 +4,29 @@ import { getItemDate, getItemTime } from "@/lib/log-dates";
 import { _generateItem } from "@/testing/log-item";
 
 describe("logDates", () => {
-  it("returns the local day and epoch time of dateTime", () => {
-    for (const dateTime of [
-      "2022-01-01T00:30:00.000Z",
-      "2022-03-27T01:59:59.000Z",
-      "2022-06-15T23:59:59.999Z",
-      "2022-12-31T23:30:00.000Z",
-    ]) {
-      const item = { ..._generateItem({ date: "2022-01-01" }), dateTime };
+  it("keeps entries on the day they were logged in another time zone", () => {
+    // Logged at 01:00 on Jan 3 in Kiribati (UTC+14). Every zone from UTC-11
+    // to UTC+12 puts this instant on Jan 2.
+    const item = _generateItem({
+      date: "2022-01-03",
+      dateTime: "2022-01-02T11:00:00.000Z",
+    });
 
-      expect(getItemDate(item)).toBe(dayjs(dateTime).format(DATE_FORMAT));
-      expect(getItemTime(item)).toBe(dayjs(dateTime).valueOf());
-    }
+    expect(getItemDate(item)).toBe("2022-01-03");
+  });
+
+  it("falls back to the local day of dateTime without a valid date", () => {
+    const dateTime = "2022-06-15T12:00:00.000Z";
+    const item = { ..._generateItem({ dateTime }), date: "" };
+
+    expect(getItemDate(item)).toBe(dayjs(dateTime).format(DATE_FORMAT));
+  });
+
+  it("returns the epoch time of dateTime", () => {
+    const dateTime = "2022-03-27T01:59:59.000Z";
+    const item = _generateItem({ dateTime });
+
+    expect(getItemTime(item)).toBe(dayjs(dateTime).valueOf());
   });
 
   it("caches values per entry object", () => {
@@ -24,10 +35,8 @@ describe("logDates", () => {
 
     expect(getItemDate(item)).toBe(first);
 
-    const edited = { ...item, dateTime: "2022-02-02T12:00:00.000Z" };
-    expect(getItemDate(edited)).toBe(
-      dayjs(edited.dateTime).format(DATE_FORMAT)
-    );
+    const edited = { ...item, date: "2022-02-02" };
+    expect(getItemDate(edited)).toBe("2022-02-02");
     expect(getItemDate(item)).toBe(first);
   });
 });

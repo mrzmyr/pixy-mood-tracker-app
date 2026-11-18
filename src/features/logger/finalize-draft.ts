@@ -1,6 +1,6 @@
 import { createStructuredError } from "@/lib/errors";
 import type { LogItem } from "@/features/logs";
-import { getItemDate, toLogDate } from "@/lib/log-dates";
+import { getItemDate } from "@/lib/log-dates";
 
 /**
  * Entry being created or edited. `rating` and sleep `quality` are `null`
@@ -45,7 +45,7 @@ export const finalizeDraft = (
   if (item.menstruation === undefined) {
     delete item.menstruation;
   }
-  const day = toLogDate(draft.dateTime);
+  const { date: day } = draft;
   const otherItemsOnDay = existingItems.filter(
     (existing) => existing.id !== draft.id && getItemDate(existing) === day
   );
@@ -81,7 +81,7 @@ export const getMenstruationConflict = ({
       (item) =>
         item.id !== draft.id &&
         item.menstruation !== undefined &&
-        getItemDate(item) === toLogDate(draft.dateTime)
+        getItemDate(item) === draft.date
     )
   ) {
     return null;

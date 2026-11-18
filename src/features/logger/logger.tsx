@@ -246,7 +246,7 @@ const getSlideKeys = ({
       return (
         hasStep(key) &&
         (draft.menstruation !== undefined ||
-          !hasMenstruationOnDate(items, toLogDate(draft.dateTime)))
+          !hasMenstruationOnDate(items, draft.date))
       );
     }
     return (
