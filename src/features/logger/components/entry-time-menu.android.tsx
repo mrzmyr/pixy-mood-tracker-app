@@ -25,6 +25,7 @@ import { MATERIAL_SEED_COLOR } from "@/constants/colors";
  */
 export const EntryTimeMenu = ({
   dateTime,
+  date,
   label,
   testID,
   onChange,
@@ -60,7 +61,7 @@ export const EntryTimeMenu = ({
           </RNHostView>
         </DropdownMenu.Trigger>
         <DropdownMenu.Items>
-          {getEntryTimeMenuPresets(dateTime).map((preset) => (
+          {getEntryTimeMenuPresets(dateTime, date).map((preset) => (
             <DropdownMenuItem
               key={preset.id}
               enabled={preset.dateTime !== null}

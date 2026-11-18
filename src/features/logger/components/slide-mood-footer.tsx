@@ -93,6 +93,7 @@ export const SlideMoodFooter = ({
       <EntryTimeMenu
         testID="logger-date"
         dateTime={draft.dateTime ?? fallbackDateTime.toISOString()}
+        date={draft.date}
         label={dateTimeTitle}
         onChange={setDateTime}
         onChoose={() => {

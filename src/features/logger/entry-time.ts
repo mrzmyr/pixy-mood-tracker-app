@@ -17,19 +17,27 @@ export const ENTRY_TIME_PRESETS: readonly (readonly [
 ];
 
 /**
- * Preset `hour` on the local day of `dateTime`, at minute 0. `null` when that
- * time lies after `now`: an entry never moves into the future.
+ * Preset `hour` on the entry's day, at minute 0. `null` when that time lies
+ * after `now`: an entry never moves into the future.
+ *
+ * The day is `date` (`DATE_FORMAT`) when given, else the local day of
+ * `dateTime`. An entry logged in another time zone keeps its `date`, while
+ * its `dateTime` can fall on a neighboring day here.
  */
 export const getPresetDateTime = ({
   dateTime,
+  date,
   hour,
   now = new Date(),
 }: {
   dateTime: string;
+  date?: string;
   hour: number;
   now?: Date;
 }): string | null => {
-  const preset = dayjs(dateTime).hour(hour).startOf("hour");
+  const preset = dayjs(date ?? dateTime)
+    .hour(hour)
+    .startOf("hour");
   return preset.isAfter(now) ? null : preset.toISOString();
 };
 

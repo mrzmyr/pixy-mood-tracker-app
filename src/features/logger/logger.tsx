@@ -754,9 +754,11 @@ export const LoggerEdit = ({
     );
   }
 
+  // Entries from before date sync can hold a stale `date`; the draft starts
+  // on the day the entry is shown on.
   const initialItem = restoredDraft
     ? finalizeDraft(restoredDraft, logState.items).item
-    : storedItem;
+    : { ...storedItem, date: getItemDate(storedItem) };
 
   const avaliableSteps = getAvailableStepsForEdit({
     item: initialItem,
