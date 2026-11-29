@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-off-grid="eye dots sit midway between brows and mouth">
   <circle cx="12" cy="12" r="10"/>
-  <path d="M7 9.5h3M14 9.5h3" data-role="detail"/>
+  <path d="M8.5 7h1.5M14 7h1.5" data-role="detail"/>
+  <path d="M9.25 10.75h.01M14.75 10.75h.01" data-role="detail"/>
   <path d="M8 16.5a5 5 0 0 1 8 0" data-role="detail"/>
   <circle cx="12" cy="12" r="10" data-role="silhouette"/>
 </svg>

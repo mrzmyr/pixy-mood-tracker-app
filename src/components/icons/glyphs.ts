@@ -16,39 +16,6 @@ export const activity: Glyph = {
   ],
   silhouette: [],
 };
-export const alert: Glyph = {
-  outline: [
-    [
-      "path",
-      {
-        d: "M17.164 12.054L18.81 15.098C20.314 17.88 21.066 19.271 20.551 20.136C20.035 21 18.454 21 15.291 21L8.709 21C5.546 21 3.965 21 3.449 20.136C2.934 19.271 3.686 17.88 5.19 15.098L8.481 9.01C10.14 5.941 10.969 4.407 12 4.406C13.031 4.407 13.86 5.941 15.519 9.01Z",
-        strokeWidth: 1.75,
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        key: "o0",
-      },
-    ],
-    [
-      "path",
-      {
-        d: "M12 10.5V13M12 17h.01",
-        strokeWidth: 1.75,
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        key: "o1",
-      },
-    ],
-  ],
-  silhouette: [
-    [
-      "path",
-      {
-        d: "M17.164 12.054L18.81 15.098C20.314 17.88 21.066 19.271 20.551 20.136C20.035 21 18.454 21 15.291 21L8.709 21C5.546 21 3.965 21 3.449 20.136C2.934 19.271 3.686 17.88 5.19 15.098L8.481 9.01C10.14 5.941 10.969 4.407 12 4.406C13.031 4.407 13.86 5.941 15.519 9.01Z",
-        key: "s0",
-      },
-    ],
-  ],
-};
 export const angel: Glyph = {
   outline: [
     [
@@ -992,6 +959,54 @@ export const cactus: Glyph = {
         key: "s0",
       },
     ],
+  ],
+};
+export const cairn: Glyph = {
+  outline: [
+    [
+      "ellipse",
+      {
+        cx: 12,
+        cy: 17.25,
+        rx: 7.5,
+        ry: 2.75,
+        strokeWidth: 1.75,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        key: "o0",
+      },
+    ],
+    [
+      "ellipse",
+      {
+        cx: 12,
+        cy: 12.25,
+        rx: 5,
+        ry: 2.25,
+        strokeWidth: 1.75,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        key: "o1",
+      },
+    ],
+    [
+      "ellipse",
+      {
+        cx: 12,
+        cy: 8,
+        rx: 3,
+        ry: 2,
+        strokeWidth: 1.75,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        key: "o2",
+      },
+    ],
+  ],
+  silhouette: [
+    ["ellipse", { cx: 12, cy: 17.25, rx: 7.5, ry: 2.75, key: "s0" }],
+    ["ellipse", { cx: 12, cy: 12.25, rx: 5, ry: 2.25, key: "s1" }],
+    ["ellipse", { cx: 12, cy: 8, rx: 3, ry: 2, key: "s2" }],
   ],
 };
 export const calendarDays: Glyph = {
@@ -2039,13 +2054,39 @@ export const ear: Glyph = {
 export const ellipsis: Glyph = {
   outline: [
     [
-      "path",
+      "circle",
       {
-        d: "M5 12h.01M12 12h.01M19 12h.01",
+        cx: 5,
+        cy: 12,
+        r: 1,
         strokeWidth: 1.75,
         strokeLinecap: "round",
         strokeLinejoin: "round",
         key: "o0",
+      },
+    ],
+    [
+      "circle",
+      {
+        cx: 12,
+        cy: 12,
+        r: 1,
+        strokeWidth: 1.75,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        key: "o1",
+      },
+    ],
+    [
+      "circle",
+      {
+        cx: 19,
+        cy: 12,
+        r: 1,
+        strokeWidth: 1.75,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        key: "o2",
       },
     ],
   ],
@@ -2054,13 +2095,39 @@ export const ellipsis: Glyph = {
 export const ellipsisVertical: Glyph = {
   outline: [
     [
-      "path",
+      "circle",
       {
-        d: "M12 5h.01M12 12h.01M12 19h.01",
+        cx: 12,
+        cy: 5,
+        r: 1,
         strokeWidth: 1.75,
         strokeLinecap: "round",
         strokeLinejoin: "round",
         key: "o0",
+      },
+    ],
+    [
+      "circle",
+      {
+        cx: 12,
+        cy: 12,
+        r: 1,
+        strokeWidth: 1.75,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        key: "o1",
+      },
+    ],
+    [
+      "circle",
+      {
+        cx: 12,
+        cy: 19,
+        r: 1,
+        strokeWidth: 1.75,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        key: "o2",
       },
     ],
   ],
@@ -2563,7 +2630,7 @@ export const frown: Glyph = {
     [
       "path",
       {
-        d: "M7 9.5h3M14 9.5h3",
+        d: "M8.5 7h1.5M14 7h1.5",
         strokeWidth: 1.75,
         strokeLinecap: "round",
         strokeLinejoin: "round",
@@ -2573,11 +2640,21 @@ export const frown: Glyph = {
     [
       "path",
       {
-        d: "M8 16.5a5 5 0 0 1 8 0",
+        d: "M9.25 10.75h.01M14.75 10.75h.01",
         strokeWidth: 1.75,
         strokeLinecap: "round",
         strokeLinejoin: "round",
         key: "o2",
+      },
+    ],
+    [
+      "path",
+      {
+        d: "M8 16.5a5 5 0 0 1 8 0",
+        strokeWidth: 1.75,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        key: "o3",
       },
     ],
   ],
@@ -2732,13 +2809,75 @@ export const ghost: Glyph = {
 export const gripVertical: Glyph = {
   outline: [
     [
-      "path",
+      "circle",
       {
-        d: "M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01",
+        cx: 9,
+        cy: 5,
+        r: 1,
         strokeWidth: 1.75,
         strokeLinecap: "round",
         strokeLinejoin: "round",
         key: "o0",
+      },
+    ],
+    [
+      "circle",
+      {
+        cx: 9,
+        cy: 12,
+        r: 1,
+        strokeWidth: 1.75,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        key: "o1",
+      },
+    ],
+    [
+      "circle",
+      {
+        cx: 9,
+        cy: 19,
+        r: 1,
+        strokeWidth: 1.75,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        key: "o2",
+      },
+    ],
+    [
+      "circle",
+      {
+        cx: 15,
+        cy: 5,
+        r: 1,
+        strokeWidth: 1.75,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        key: "o3",
+      },
+    ],
+    [
+      "circle",
+      {
+        cx: 15,
+        cy: 12,
+        r: 1,
+        strokeWidth: 1.75,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        key: "o4",
+      },
+    ],
+    [
+      "circle",
+      {
+        cx: 15,
+        cy: 19,
+        r: 1,
+        strokeWidth: 1.75,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        key: "o5",
       },
     ],
   ],
@@ -3452,7 +3591,7 @@ export const hotTube: Glyph = {
     [
       "path",
       {
-        d: "M2.5 12h19",
+        d: "M3 12.5h18",
         strokeWidth: 1.75,
         strokeLinecap: "round",
         strokeLinejoin: "round",
@@ -3462,7 +3601,7 @@ export const hotTube: Glyph = {
     [
       "path",
       {
-        d: "M4 12v3.5a5 5 0 0 0 5 5h6a5 5 0 0 0 5-5V12",
+        d: "M3 12.5v3a5 5 0 0 0 5 5h8a5 5 0 0 0 5-5v-3",
         strokeWidth: 1.75,
         strokeLinecap: "round",
         strokeLinejoin: "round",
@@ -3470,9 +3609,11 @@ export const hotTube: Glyph = {
       },
     ],
     [
-      "path",
+      "circle",
       {
-        d: "M8 16h8",
+        cx: 9.5,
+        cy: 9.5,
+        r: 3,
         strokeWidth: 1.75,
         strokeLinecap: "round",
         strokeLinejoin: "round",
@@ -3480,31 +3621,19 @@ export const hotTube: Glyph = {
       },
     ],
     [
-      "circle",
+      "path",
       {
-        cx: 12,
-        cy: 6.25,
-        r: 2,
+        d: "M16 3.5c-1.25 1.25 1.25 2.75 0 4M20 3.5c-1.25 1.25 1.25 2.75 0 4",
         strokeWidth: 1.75,
         strokeLinecap: "round",
         strokeLinejoin: "round",
         key: "o3",
       },
     ],
-    [
-      "path",
-      {
-        d: "M5.5 3c-1.5 1.5 1.5 3 0 4.5M18.5 3c-1.5 1.5 1.5 3 0 4.5",
-        strokeWidth: 1.75,
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        key: "o4",
-      },
-    ],
   ],
   silhouette: [
-    ["path", { d: "M4 12v3.5a5 5 0 0 0 5 5h6a5 5 0 0 0 5-5V12Z", key: "s0" }],
-    ["circle", { cx: 12, cy: 6.25, r: 2, key: "s1" }],
+    ["path", { d: "M3 12.5v3a5 5 0 0 0 5 5h8a5 5 0 0 0 5-5v-3Z", key: "s0" }],
+    ["circle", { cx: 9.5, cy: 9.5, r: 3, key: "s1" }],
   ],
 };
 export const hourglass: Glyph = {
@@ -4099,6 +4228,73 @@ export const lock: Glyph = {
       {
         d: "M12 10L16 10C17.886 10 18.828 10 19.414 10.586C20 11.172 20 12.114 20 14L20 18C20 19.886 20 20.828 19.414 21.414C18.828 22 17.886 22 16 22L8 22C6.114 22 5.172 22 4.586 21.414C4 20.828 4 19.886 4 18L4 14C4 12.114 4 11.172 4.586 10.586C5.172 10 6.114 10 8 10Z",
         key: "s0",
+      },
+    ],
+  ],
+};
+export const lotus: Glyph = {
+  outline: [
+    [
+      "path",
+      {
+        d: "M12 18A9.786 9.786 0 0 1 12 3A9.786 9.786 0 0 1 12 18Z",
+        strokeWidth: 1.75,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        key: "o0",
+      },
+    ],
+    [
+      "path",
+      {
+        d: "M12 18C6.5 18 3.5 14.5 3.5 9C6 9.5 7.8 10.8 8.706 12.5",
+        strokeWidth: 1.75,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        key: "o1",
+      },
+    ],
+    [
+      "path",
+      {
+        d: "M12 18C17.5 18 20.5 14.5 20.5 9C18 9.5 16.2 10.8 15.294 12.5",
+        strokeWidth: 1.75,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        key: "o2",
+      },
+    ],
+    [
+      "path",
+      {
+        d: "M3 22h18",
+        strokeWidth: 1.75,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        key: "o3",
+      },
+    ],
+  ],
+  silhouette: [
+    [
+      "path",
+      {
+        d: "M12 18A9.786 9.786 0 0 1 12 3A9.786 9.786 0 0 1 12 18Z",
+        key: "s0",
+      },
+    ],
+    [
+      "path",
+      {
+        d: "M12 18C6.5 18 3.5 14.5 3.5 9C6 9.5 7.8 10.8 8.706 12.5Z",
+        key: "s1",
+      },
+    ],
+    [
+      "path",
+      {
+        d: "M12 18C17.5 18 20.5 14.5 20.5 9C18 9.5 16.2 10.8 15.294 12.5Z",
+        key: "s2",
       },
     ],
   ],
@@ -4976,7 +5172,7 @@ export const rollerCoaster: Glyph = {
     [
       "path",
       {
-        d: "M2 15.5h20",
+        d: "M2 20c3 0 4-14 8-14s4.5 8 8 8c1.75 0 3-1 4-2.5",
         strokeWidth: 1.75,
         strokeLinecap: "round",
         strokeLinejoin: "round",
@@ -4984,25 +5180,13 @@ export const rollerCoaster: Glyph = {
       },
     ],
     [
-      "circle",
+      "path",
       {
-        cx: 12,
-        cy: 9.5,
-        r: 6,
+        d: "M10 6v15M18 14v7",
         strokeWidth: 1.75,
         strokeLinecap: "round",
         strokeLinejoin: "round",
         key: "o1",
-      },
-    ],
-    [
-      "path",
-      {
-        d: "M4 15.5v5.5M12 15.5v5.5M20 15.5v5.5",
-        strokeWidth: 1.75,
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        key: "o2",
       },
     ],
   ],
@@ -5132,7 +5316,7 @@ export const sadTear: Glyph = {
     [
       "path",
       {
-        d: "M7 9a1.5 1.5 0 0 0 3 0M14 9a1.5 1.5 0 0 0 3 0",
+        d: "M9 9.5h.01M15 9.5h.01",
         strokeWidth: 1.75,
         strokeLinecap: "round",
         strokeLinejoin: "round",
@@ -5142,7 +5326,7 @@ export const sadTear: Glyph = {
     [
       "path",
       {
-        d: "M7 14.25v.5",
+        d: "M16 13.25c-.6.8-1 1.4-1 2a1 1 0 0 0 2 0c0-.6-.4-1.2-1-2Z",
         strokeWidth: 1.75,
         strokeLinecap: "round",
         strokeLinejoin: "round",
@@ -5152,7 +5336,7 @@ export const sadTear: Glyph = {
     [
       "path",
       {
-        d: "M10 17.5a3 3 0 0 1 4 0",
+        d: "M8.5 17a4 4 0 0 1 4 0",
         strokeWidth: 1.75,
         strokeLinecap: "round",
         strokeLinejoin: "round",
@@ -5783,7 +5967,7 @@ export const snail: Glyph = {
     [
       "path",
       {
-        d: "M21.5 18L4.5 18C3.557 18 3.086 18 2.793 17.707C2.5 17.414 2.5 16.943 2.5 16L2.5 7",
+        d: "M3 19.5L18 19.5C19.414 19.5 20.121 19.5 20.561 19.061C21 18.621 21 17.914 21 16.5L21 10",
         strokeWidth: 1.75,
         strokeLinecap: "round",
         strokeLinejoin: "round",
@@ -5793,7 +5977,7 @@ export const snail: Glyph = {
     [
       "path",
       {
-        d: "M9.9 18A7 7 0 1 1 17.1 18",
+        d: "M21 10V6M21 10l-3-3",
         strokeWidth: 1.75,
         strokeLinecap: "round",
         strokeLinejoin: "round",
@@ -5801,19 +5985,27 @@ export const snail: Glyph = {
       },
     ],
     [
-      "circle",
+      "path",
       {
-        cx: 13.5,
-        cy: 11.5,
-        r: 2,
+        d: "M3 19.5a7 7 0 0 1 14 0",
         strokeWidth: 1.75,
         strokeLinecap: "round",
         strokeLinejoin: "round",
         key: "o2",
       },
     ],
+    [
+      "path",
+      {
+        d: "M7 19.5a3 3 0 0 1 6 0",
+        strokeWidth: 1.75,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        key: "o3",
+      },
+    ],
   ],
-  silhouette: [["path", { d: "M9.9 18A7 7 0 1 1 17.1 18Z", key: "s0" }]],
+  silhouette: [["path", { d: "M3 19.5a7 7 0 0 1 14 0Z", key: "s0" }]],
 };
 export const sofa: Glyph = {
   outline: [
@@ -7244,7 +7436,7 @@ export const vomiting: Glyph = {
     [
       "path",
       {
-        d: "M9 15h6M12 15v3.25",
+        d: "M7.5 16l1.5-1.5 1.5 1.5 1.5-1.5 1.5 1.5 1.5-1.5 1.5 1.5",
         strokeWidth: 1.75,
         strokeLinecap: "round",
         strokeLinejoin: "round",
@@ -7411,123 +7603,6 @@ export const x: Glyph = {
     ],
   ],
   silhouette: [],
-};
-export const yoga: Glyph = {
-  outline: [
-    [
-      "circle",
-      {
-        cx: 12,
-        cy: 5,
-        r: 2.5,
-        strokeWidth: 1.75,
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        key: "o0",
-      },
-    ],
-    [
-      "path",
-      {
-        d: "M5 16.5C5 13 8 11.25 12 11.25C16 11.25 19 13 19 16.5",
-        strokeWidth: 1.75,
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        key: "o1",
-      },
-    ],
-    [
-      "path",
-      {
-        d: "M12 16.5L20 16.5C20.943 16.5 21.414 16.5 21.707 16.793C22 17.086 22 17.557 22 18.5C22 19.443 22 19.914 21.707 20.207C21.414 20.5 20.943 20.5 20 20.5L4 20.5C3.057 20.5 2.586 20.5 2.293 20.207C2 19.914 2 19.443 2 18.5C2 17.557 2 17.086 2.293 16.793C2.586 16.5 3.057 16.5 4 16.5Z",
-        strokeWidth: 1.75,
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        key: "o2",
-      },
-    ],
-  ],
-  silhouette: [
-    ["circle", { cx: 12, cy: 5, r: 2.5, key: "s0" }],
-    [
-      "path",
-      { d: "M5 16.5C5 13 8 11.25 12 11.25C16 11.25 19 13 19 16.5Z", key: "s1" },
-    ],
-    [
-      "path",
-      {
-        d: "M12 16.5L20 16.5C20.943 16.5 21.414 16.5 21.707 16.793C22 17.086 22 17.557 22 18.5C22 19.443 22 19.914 21.707 20.207C21.414 20.5 20.943 20.5 20 20.5L4 20.5C3.057 20.5 2.586 20.5 2.293 20.207C2 19.914 2 19.443 2 18.5C2 17.557 2 17.086 2.293 16.793C2.586 16.5 3.057 16.5 4 16.5Z",
-        key: "s2",
-      },
-    ],
-  ],
-};
-export const yogaPose: Glyph = {
-  outline: [
-    [
-      "path",
-      {
-        d: "M12 18A9.786 9.786 0 0 1 12 3A9.786 9.786 0 0 1 12 18Z",
-        strokeWidth: 1.75,
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        key: "o0",
-      },
-    ],
-    [
-      "path",
-      {
-        d: "M12 18C6.5 18 3.5 14.5 3.5 9C6 9.5 7.8 10.8 8.706 12.5",
-        strokeWidth: 1.75,
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        key: "o1",
-      },
-    ],
-    [
-      "path",
-      {
-        d: "M12 18C17.5 18 20.5 14.5 20.5 9C18 9.5 16.2 10.8 15.294 12.5",
-        strokeWidth: 1.75,
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        key: "o2",
-      },
-    ],
-    [
-      "path",
-      {
-        d: "M3 22h18",
-        strokeWidth: 1.75,
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
-        key: "o3",
-      },
-    ],
-  ],
-  silhouette: [
-    [
-      "path",
-      {
-        d: "M12 18A9.786 9.786 0 0 1 12 3A9.786 9.786 0 0 1 12 18Z",
-        key: "s0",
-      },
-    ],
-    [
-      "path",
-      {
-        d: "M12 18C6.5 18 3.5 14.5 3.5 9C6 9.5 7.8 10.8 8.706 12.5Z",
-        key: "s1",
-      },
-    ],
-    [
-      "path",
-      {
-        d: "M12 18C17.5 18 20.5 14.5 20.5 9C18 9.5 16.2 10.8 15.294 12.5Z",
-        key: "s2",
-      },
-    ],
-  ],
 };
 export const zap: Glyph = {
   outline: [

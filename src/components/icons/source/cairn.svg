@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="serene zen stones balance">
+  <ellipse cx="12" cy="17.25" rx="7.5" ry="2.75"/>
+  <ellipse cx="12" cy="12.25" rx="5" ry="2.25"/>
+  <ellipse cx="12" cy="8" rx="3" ry="2"/>
+  <ellipse cx="12" cy="17.25" rx="7.5" ry="2.75" data-role="silhouette"/>
+  <ellipse cx="12" cy="12.25" rx="5" ry="2.25" data-role="silhouette"/>
+  <ellipse cx="12" cy="8" rx="3" ry="2" data-role="silhouette"/>
+</svg>

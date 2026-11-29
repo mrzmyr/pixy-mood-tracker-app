@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-waive-gap="tear sits on the cheek between eye and mouth; the gap stays open at 16px">
   <circle cx="12" cy="12" r="10"/>
-  <path d="M7 9a1.5 1.5 0 0 0 3 0M14 9a1.5 1.5 0 0 0 3 0" data-role="detail"/>
-  <path d="M7 14.25v.5" data-role="detail"/>
-  <path d="M10 17.5a3 3 0 0 1 4 0" data-role="detail"/>
+  <path d="M9 9.5h.01M15 9.5h.01" data-role="detail"/>
+  <path d="M16 13.25c-.6.8-1 1.4-1 2a1 1 0 0 0 2 0c0-.6-.4-1.2-1-2Z" data-role="detail"/>
+  <path d="M8.5 17a4 4 0 0 1 4 0" data-role="detail"/>
   <circle cx="12" cy="12" r="10" data-role="silhouette"/>
 </svg>

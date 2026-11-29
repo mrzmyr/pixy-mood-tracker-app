@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="unmotivated">
-  <path d="M21.5 18L4.5 18C3.557 18 3.086 18 2.793 17.707C2.5 17.414 2.5 16.943 2.5 16L2.5 7"/>
-  <path d="M9.9 18A7 7 0 1 1 17.1 18"/>
-  <circle cx="13.5" cy="11.5" r="2" data-role="detail"/>
-  <path d="M9.9 18A7 7 0 1 1 17.1 18Z" data-role="silhouette"/>
+  <path d="M3 19.5L18 19.5C19.414 19.5 20.121 19.5 20.561 19.061C21 18.621 21 17.914 21 16.5L21 10"/>
+  <path d="M21 10V6M21 10l-3-3"/>
+  <path d="M3 19.5a7 7 0 0 1 14 0"/>
+  <path d="M7 19.5a3 3 0 0 1 6 0" data-role="detail"/>
+  <path d="M3 19.5a7 7 0 0 1 14 0Z" data-role="silhouette"/>
 </svg>
