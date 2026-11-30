@@ -635,6 +635,22 @@ export const SCREENS: ScreenSpec[] = [
     ],
   },
   {
+    id: "whats-new",
+    title: "What's New",
+    route: "/whats-new",
+    parent: "calendar",
+    userData: false,
+    requires: ["whats-new"],
+    states: [
+      {
+        id: "review",
+        title: "Rating step, opened without a post",
+        fixture: "year",
+        wait: 'id="whats-new-rate"',
+      },
+    ],
+  },
+  {
     id: "orbit",
     title: "Orbit",
     route: "/settings/orbit",

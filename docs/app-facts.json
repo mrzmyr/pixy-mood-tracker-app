@@ -1,6 +1,6 @@
 {
   "$comment": "Single source of truth for Pixy app facts. Store text, README, website, and directories derive from this file. Change facts here only. Verify against source and live stores before editing.",
-  "verifiedOn": "2026-11-24",
+  "verifiedOn": "2026-11-30",
   "identity": {
     "name": "Pixy",
     "storeName": "Pixy Mood Tracker",
@@ -546,6 +546,14 @@
         "src/state/feature-flags/keys.ts",
         "patches/expo-speech-transcriber@0.1.9.patch"
       ]
+    },
+    {
+      "id": "whats-new",
+      "label": "What's New",
+      "status": "flagged",
+      "group": "engagement",
+      "description": "After a new changelog post, Pixy shows the news once on launch, then asks for a store rating with quotes from public reviews. Behind the whats-new feature flag.",
+      "evidence": ["src/features/whats-new/", "src/state/feature-flags/keys.ts"]
     },
     {
       "id": "voice",

@@ -20,6 +20,7 @@ export const FEATURE_FLAGS = [
   "support-pixy",
   "tag-icons",
   "voice-mode",
+  "whats-new",
 ] as const;
 
 /** One key of {@link FEATURE_FLAGS}. */
@@ -106,6 +107,10 @@ export const FEATURE_FLAG_DETAILS: Record<
   "voice-mode": {
     description: "Talk about your day; Pixy prefills a check-in",
     location: "Calendar > Mic button next to +",
+  },
+  "whats-new": {
+    description: "What's New and rating screen after a new changelog post",
+    location: "Calendar, on launch",
   },
 };
 
