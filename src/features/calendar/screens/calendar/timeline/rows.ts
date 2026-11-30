@@ -1,5 +1,5 @@
 import type { LogItem } from "@/features/logs";
-import { getItemDate, getItemTime } from "@/lib/log-dates";
+import { getItemDate, getItemShownTime } from "@/lib/log-dates";
 
 /** One timeline list row: a month title or an entry card. */
 export type TimelineRow =
@@ -11,12 +11,8 @@ export type TimelineRow =
  * the first entry of each month.
  */
 export const getTimelineRows = (items: LogItem[]): TimelineRow[] => {
-  // Day first: an entry logged in another time zone can hold a `dateTime`
-  // outside its day, and month rows need each month in one run.
   const sorted = [...items].sort(
-    (a, b) =>
-      getItemDate(b).localeCompare(getItemDate(a)) ||
-      getItemTime(b) - getItemTime(a)
+    (a, b) => getItemShownTime(b) - getItemShownTime(a)
   );
   const rows: TimelineRow[] = [];
   let month: string | null = null;

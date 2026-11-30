@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 import keyBy from "lodash/keyBy";
 import { memo } from "react";
 import type { ReactElement } from "react";
@@ -11,7 +12,7 @@ import { PersonChip, usePeopleState } from "@/features/people";
 import { PhotoThumbnail } from "@/features/photos";
 import { TagComponent, useTagsState } from "@/features/tags";
 import useColors from "@/hooks/use-colors";
-import { getItemDate, toShownTime } from "@/lib/log-dates";
+import { getItemShownTime } from "@/lib/log-dates";
 import { EmotionItem } from "../../../emotion-item";
 import { RatingDot } from "../../log-list/rating-dot";
 import { ChipRow } from "./chip-row";
@@ -123,9 +124,7 @@ const TimelineEntryComponent = ({
   );
   const open = () => onPress(item);
   const message = item.message.trim();
-  const dateLabel = toShownTime(getItemDate(item), item.dateTime).format(
-    "llll"
-  );
+  const dateLabel = dayjs(getItemShownTime(item)).format("llll");
   const hasChips =
     emotionChips.length > 0 || tagChips.length > 0 || personChips.length > 0;
   const hasBody = message !== "" || hasChips;

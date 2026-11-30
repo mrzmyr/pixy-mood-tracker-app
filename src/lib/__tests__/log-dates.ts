@@ -1,6 +1,11 @@
 import dayjs from "dayjs";
 import { DATE_FORMAT } from "@/constants/config";
-import { getItemDate, getItemTime, toShownTime } from "@/lib/log-dates";
+import {
+  getItemDate,
+  getItemShownTime,
+  getItemTime,
+  toShownTime,
+} from "@/lib/log-dates";
 import { _generateItem } from "@/testing/log-item";
 
 describe("logDates", () => {
@@ -44,6 +49,29 @@ describe("logDates", () => {
     const item = { ..._generateItem({ dateTime }), date: "" };
 
     expect(getItemDate(item)).toBe(dayjs(dateTime).format(DATE_FORMAT));
+  });
+
+  it("ignores a date that is not a calendar day", () => {
+    const item = {
+      ..._generateItem({ dateTime: "2027-03-02T12:00:00" }),
+      date: "2027-02-29",
+    };
+
+    expect(getItemDate(item)).toBe("2027-03-02");
+  });
+
+  it("puts the shown time of an entry on its day", () => {
+    const travelled = _generateItem({
+      date: "2027-01-03",
+      dateTime: "2027-01-02T17:30:00",
+      createdAt: "2027-01-02T17:30:00",
+    });
+    const local = _generateItem({ dateTime: "2027-01-02T17:30:00" });
+
+    expect(getItemShownTime(travelled)).toBe(
+      dayjs("2027-01-03T17:30:00").valueOf()
+    );
+    expect(getItemShownTime(local)).toBe(getItemTime(local));
   });
 
   it("shows the time of day on the entry's day", () => {

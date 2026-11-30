@@ -45,6 +45,13 @@ export const finalizeDraft = (
   if (item.menstruation === undefined) {
     delete item.menstruation;
   }
+  // An edit draft starts on the day the entry is shown on, which is not the
+  // stored `date` of every entry (see `getItemDate`). Only a time change
+  // stores a new day.
+  const stored = existingItems.find((existing) => existing.id === draft.id);
+  if (stored?.dateTime === draft.dateTime) {
+    item.date = stored.date;
+  }
   const { date: day } = draft;
   const otherItemsOnDay = existingItems.filter(
     (existing) => existing.id !== draft.id && getItemDate(existing) === day

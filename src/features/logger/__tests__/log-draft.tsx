@@ -73,6 +73,21 @@ describe("finalizeDraft()", () => {
       "calendar"
     );
   });
+
+  test("an edit stores a new day only with a new time", () => {
+    // Stored day differs from the day the entry is shown on.
+    const stored = _generateItem({
+      date: "2026-10-03",
+      dateTime: `${DAY}T12:00:00`,
+    });
+    const draft = createDraft({ ...stored, date: DAY });
+
+    expect(finalizeDraft(draft, [stored]).item.date).toBe("2026-10-03");
+    expect(
+      finalizeDraft({ ...draft, dateTime: `${DAY}T13:00:00` }, [stored]).item
+        .date
+    ).toBe(DAY);
+  });
 });
 
 const renderDraft = (initialDraft: LogDraft) =>

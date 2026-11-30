@@ -7,6 +7,7 @@ import type { LogItem } from "@/features/logs";
 // cached per entry object never go stale.
 const localDates = new WeakMap<LogItem, string>();
 const times = new WeakMap<LogItem, number>();
+const shownTimes = new WeakMap<LogItem, number>();
 
 /** Local calendar day of an ISO `dateTime` in `DATE_FORMAT`. */
 export const toLogDate = (dateTime: string): string =>
@@ -18,6 +19,18 @@ export const toLogDate = (dateTime: string): string =>
  * hold a stale one.
  */
 const DATE_SYNCED_SINCE = Date.parse("2026-10-06T00:00:00.000Z");
+
+/**
+ * Entry time as shown: the time of day of `dateTime` in the current time
+ * zone, on the entry's day `date` (`DATE_FORMAT`). Equal to `dateTime`
+ * unless the entry was logged in another time zone.
+ */
+export const toShownTime = (date: string, dateTime: string): dayjs.Dayjs => {
+  const time = dayjs(dateTime);
+  // Rounded: a day with a clock change is not 24 hours long.
+  const days = Math.round(dayjs(date).diff(time.startOf("day"), "day", true));
+  return days === 0 ? time : time.add(days, "day");
+};
 
 /**
  * Calendar day of the entry in `DATE_FORMAT`.
@@ -38,26 +51,19 @@ export const getItemDate = (item: LogItem): string => {
   let date = localDates.get(item);
   if (date === undefined) {
     date = toLogDate(item.dateTime);
-    if (
-      item.date !== date &&
-      Date.parse(item.createdAt) >= DATE_SYNCED_SINCE &&
-      Math.abs(dayjs(item.date).diff(date, "day")) === 1
-    ) {
-      ({ date } = item);
+    if (item.date !== date && Date.parse(item.createdAt) >= DATE_SYNCED_SINCE) {
+      const day = dayjs(item.date);
+      if (
+        day.format(DATE_FORMAT) === item.date &&
+        Math.abs(Math.round(day.diff(date, "day", true))) === 1
+      ) {
+        ({ date } = item);
+        shownTimes.set(item, toShownTime(date, item.dateTime).valueOf());
+      }
     }
     localDates.set(item, date);
   }
   return date;
-};
-
-/**
- * Entry time as shown: the time of day of `dateTime` in the current time
- * zone, on the entry's day `date` (`DATE_FORMAT`). Equal to `dateTime`
- * unless the entry was logged in another time zone.
- */
-export const toShownTime = (date: string, dateTime: string): dayjs.Dayjs => {
-  const time = dayjs(dateTime);
-  return time.add(dayjs(date).diff(time.startOf("day"), "day"), "day");
 };
 
 /** The entry's `dateTime` in epoch milliseconds, cached per entry. */
@@ -68,4 +74,14 @@ export const getItemTime = (item: LogItem): number => {
     times.set(item, time);
   }
   return time;
+};
+
+/**
+ * {@link toShownTime} of the entry in epoch milliseconds, cached per entry.
+ * Always on the day of {@link getItemDate}: use it to order entries and to
+ * compare them with day bounds.
+ */
+export const getItemShownTime = (item: LogItem): number => {
+  getItemDate(item);
+  return shownTimes.get(item) ?? getItemTime(item);
 };
