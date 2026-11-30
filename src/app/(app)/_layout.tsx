@@ -368,7 +368,7 @@ const AppLayout = () => {
           />
           <Stack.Screen
             name="settings/data"
-            options={{ ...pageOptions, title: t("data") }}
+            options={{ ...settingsFormOptions, title: t("data") }}
           />
           <Stack.Screen
             name="settings/reminder"
