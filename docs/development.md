@@ -84,9 +84,11 @@ Three variants install side by side, each with its own name, icon, bundle ID, an
 
 ### What's New
 
-- Flag `whats-new`. On Calendar launch, the newest post of the FeatureOS changelog RSS opens What's New once ([`changelog.ts`](../src/features/whats-new/changelog.ts))
-- Only users with an entry before the post day see it, and only for 30 days after publishing. Fresh installs never see it
-- Every published post counts, with or without label `In-app`. Publish a post only for a big release, a few times a year
+- Flag `whats-new`. On Calendar launch, the newest FeatureOS post with label `In-app` opens What's New once ([`changelog.ts`](../src/features/whats-new/changelog.ts)). Label only big releases, a few times a year
+- Label from the announcements endpoint, title, image, and text from the FeatureOS changelog RSS. Matched by post slug
+- Shown → its calendar card is dismissed too. Card dismissed first → What's New skips the post
+- Only users with an entry before the post day see it, and only for 30 days after publishing. Fresh installs never see it; they get the card
+- Dev builds read announcements from the website dev server (port 3000). Without it, What's New never opens on launch
 - A rating step follows the post. Rate Pixy requests the system prompt and starts a 365-day cooldown for the step. Quotes: [`reviews.ts`](../src/features/whats-new/reviews.ts)
 - Open the rating step alone: `pixy-dev://whats-new`. Preview the newest post, any age: `pixy-dev://whats-new?preview=latest`
 

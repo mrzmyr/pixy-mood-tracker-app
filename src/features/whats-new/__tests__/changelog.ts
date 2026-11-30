@@ -1,4 +1,6 @@
 import {
+  InAppIdsSchema,
+  getAnnouncementId,
   getWhatsNewAction,
   isReviewStepDue,
   parseChangelogFeed,
@@ -69,6 +71,28 @@ describe("parseChangelogFeed", () => {
   });
 });
 
+describe("InAppIdsSchema", () => {
+  it("keeps FeatureOS posts only; manual cards have no post to show", () => {
+    expect(
+      InAppIdsSchema.parse([
+        { id: "featureos-emotion-icons", title: { en: "Emotion Icons" } },
+        { id: "spring-survey", title: { en: "Survey" } },
+        { title: { en: "No id" } },
+        null,
+      ])
+    ).toEqual(new Set(["featureos-emotion-icons"]));
+    expect(InAppIdsSchema.safeParse({ error: "down" }).success).toBe(false);
+  });
+
+  it("matches the card id the website builds from the post slug", () => {
+    expect(
+      getAnnouncementId(
+        post({ id: "https://pixy.featureos.app/changelog/emotion-icons" })
+      )
+    ).toBe("featureos-emotion-icons");
+  });
+});
+
 describe("pickWhatsNewPost", () => {
   const now = new Date("2026-10-20T08:00:00.000Z");
   const older = post({ id: "older", publishedAt: "2026-10-01T10:00:00.000Z" });
@@ -78,6 +102,7 @@ describe("pickWhatsNewPost", () => {
   });
   const input = {
     posts: [older, newest],
+    inAppIds: new Set([getAnnouncementId(older), getAnnouncementId(newest)]),
     doneActions: new Set<string>(),
     firstEntryDate: "2026-09-01",
     now,
@@ -92,6 +117,25 @@ describe("pickWhatsNewPost", () => {
       pickWhatsNewPost({
         ...input,
         doneActions: new Set([getWhatsNewAction(newest)]),
+      })
+    ).toBeNull();
+  });
+
+  it("picks the newest post with label In-app, never one without", () => {
+    expect(
+      pickWhatsNewPost({
+        ...input,
+        inAppIds: new Set([getAnnouncementId(older)]),
+      })
+    ).toBe(older);
+    expect(pickWhatsNewPost({ ...input, inAppIds: new Set() })).toBeNull();
+  });
+
+  it("skips a post whose calendar card the user dismissed", () => {
+    expect(
+      pickWhatsNewPost({
+        ...input,
+        doneActions: new Set([getAnnouncementId(newest)]),
       })
     ).toBeNull();
   });

@@ -1,4 +1,9 @@
-/** FeatureOS changelog feed. Every published post can open What's New. */
+import { z } from "zod";
+
+/**
+ * FeatureOS changelog feed: title, image, and text of the posts. Only posts
+ * with label `In-app` open What's New ({@link InAppIdsSchema}).
+ */
 export const CHANGELOG_FEED_URL =
   "https://pixy.featureos.app/rss/changelog.xml";
 
@@ -155,32 +160,69 @@ export const parseChangelogFeed = (xml: string): ChangelogPost[] => {
   return posts;
 };
 
+/** Announcement id prefix of FeatureOS posts with label `In-app`. */
+const IN_APP_ID_PREFIX = "featureos-";
+
+const AnnouncementIdSchema = z.object({ id: z.string() });
+
+/**
+ * Ids of the FeatureOS posts with label `In-app` in the response of
+ * `ANNOUNCEMENTS_URL`, like `featureos-emotion-icons`. Manual announcements
+ * have no post to show and are skipped. A body that is no array fails.
+ */
+export const InAppIdsSchema = z.array(z.unknown()).transform(
+  (items) =>
+    new Set(
+      items.flatMap((item) => {
+        const parsed = AnnouncementIdSchema.safeParse(item);
+        return parsed.success && parsed.data.id.startsWith(IN_APP_ID_PREFIX)
+          ? [parsed.data.id]
+          : [];
+      })
+    )
+);
+
+/**
+ * Id of the calendar card for `post`. The website builds it from the post
+ * slug, the last segment of the post URL.
+ */
+export const getAnnouncementId = (post: ChangelogPost) =>
+  `${IN_APP_ID_PREFIX}${post.id.split("/").findLast(Boolean) ?? ""}`;
+
 /** Done action that marks `post` as shown. */
 export const getWhatsNewAction = (post: ChangelogPost) =>
   `whats_new:${post.id}`;
 
 /**
- * Post for the What's New screen, or `null`. Only the newest post counts:
- * not shown before, published in the last {@link WHATS_NEW_MAX_AGE_DAYS}
- * days, and the user has an entry from before that day. A fresh install has
- * none, so it never sees news from before it existed.
+ * Post for the What's New screen, or `null`. Only the newest post with label
+ * `In-app` counts: not shown before, its calendar card not dismissed,
+ * published in the last {@link WHATS_NEW_MAX_AGE_DAYS} days, and the user
+ * has an entry from before that day. A fresh install has none, so it never
+ * sees news from before it existed.
  */
 export const pickWhatsNewPost = ({
   posts,
+  inAppIds,
   doneActions,
   firstEntryDate,
   now,
 }: {
   posts: ChangelogPost[];
+  /** From {@link InAppIdsSchema}. */
+  inAppIds: Set<string>;
   doneActions: Set<string>;
   /** Local day of the oldest entry, `YYYY-MM-DD`. `null` without entries. */
   firstEntryDate: string | null;
   now: Date;
 }): ChangelogPost | null => {
-  const [newest] = [...posts].sort(
-    (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)
-  );
-  if (!newest || doneActions.has(getWhatsNewAction(newest))) {
+  const [newest] = posts
+    .filter((post) => inAppIds.has(getAnnouncementId(post)))
+    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+  if (
+    !newest ||
+    doneActions.has(getWhatsNewAction(newest)) ||
+    doneActions.has(getAnnouncementId(newest))
+  ) {
     return null;
   }
   const age = now.getTime() - Date.parse(newest.publishedAt);

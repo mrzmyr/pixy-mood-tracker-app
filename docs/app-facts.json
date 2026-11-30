@@ -552,7 +552,7 @@
       "label": "What's New",
       "status": "flagged",
       "group": "engagement",
-      "description": "After a new changelog post, Pixy shows the news once on launch, then asks for a store rating with quotes from public reviews. Behind the whats-new feature flag.",
+      "description": "After a big release (changelog post with label In-app), Pixy shows the news once on launch, then asks for a store rating with quotes from public reviews. Behind the whats-new feature flag.",
       "evidence": ["src/features/whats-new/", "src/state/feature-flags/keys.ts"]
     },
     {
