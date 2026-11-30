@@ -14,13 +14,15 @@ import useColors from "@/hooks/use-colors";
 const HEIGHT = 170;
 /** Radius a blob is drawn at. It scales up with the voice. */
 const BASE_RADIUS = 90;
-const LOUD_RADIUS = 140;
+const LOUD_RADIUS = 120;
 /** Blobs are wider than high, so a low glow still spans the screen. */
 const STRETCH = 1.7;
 /** Blob centers sit this far above the screen bottom. */
 const CENTER_OFFSET = 26;
-/** Time for the glow to follow the voice level. */
-const FOLLOW_MS = 200;
+// Time for the glow to follow the voice level. Slow, so it swells when
+// speech starts and sinks after it ends, never flickers with single words.
+const RISE_MS = 700;
+const FALL_MS = 1100;
 // iOS systemPurple and systemPink (dark variants), next to the tint.
 const PURPLE = "#bf5af2";
 const PINK = "#ff375f";
@@ -47,7 +49,7 @@ const Blob = ({
     const y = HEIGHT - CENTER_OFFSET - 14 * Math.sin(now / 1300 + index);
     const radius = BASE_RADIUS + amount * (LOUD_RADIUS - BASE_RADIUS);
     return {
-      opacity: (0.07 + 0.5 * amount) * strength,
+      opacity: (0.06 + 0.4 * amount) * strength,
       transform: [
         { translateX: x - BASE_RADIUS },
         { translateY: y - BASE_RADIUS },
@@ -74,6 +76,8 @@ const Blob = ({
         <Defs>
           <RadialGradient id={id} cx="50%" cy="50%" r="50%">
             <Stop offset="0" stopColor={color} stopOpacity={1} />
+            <Stop offset="0.45" stopColor={color} stopOpacity={0.4} />
+            <Stop offset="0.75" stopColor={color} stopOpacity={0.1} />
             <Stop offset="1" stopColor={color} stopOpacity={0} />
           </RadialGradient>
         </Defs>
@@ -128,7 +132,8 @@ export const VoiceGlow = ({
       target = 0.25 + 0.15 * Math.sin(time.get() / 260);
     }
     const current = glow.get();
-    glow.set(current + (target - current) * Math.min(1, elapsed / FOLLOW_MS));
+    const follow = target > current ? RISE_MS : FALL_MS;
+    glow.set(current + (target - current) * Math.min(1, elapsed / follow));
   });
 
   const strength = isDark ? 1 : 0.8;
