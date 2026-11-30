@@ -125,6 +125,8 @@ const SearchableTagList = () => {
           <Stack.Toolbar.Button
             icon="plus"
             accessibilityLabel={t("create_tag")}
+            variant="prominent"
+            tintColor={colors.primaryButtonBackground}
             disabled={!canCreate}
             onPress={() => router.push("/tags/create")}
           >
