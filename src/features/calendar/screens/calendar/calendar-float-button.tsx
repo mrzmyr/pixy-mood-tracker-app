@@ -41,6 +41,11 @@ const MORPH_SPRING = { duration: 500, dampingRatio: 0.8 };
 const PRESS_SCALE = 0.97;
 
 const styles = StyleSheet.create({
+  cross: {
+    ...StyleSheet.absoluteFill,
+    justifyContent: "center",
+    alignItems: "center",
+  },
   bar: {
     position: "absolute",
     width: BAR_LENGTH,
@@ -80,11 +85,14 @@ export const CalendarFloatButton = ({
   hasTodayEntry,
   onScrollToBottom,
   onAdd,
+  isDialOpen,
 }: {
   isAtBottom: boolean;
   hasTodayEntry: boolean;
   onScrollToBottom: () => void;
   onAdd: () => void;
+  /** Set when the add button opens the speed dial. Open turns the plus into a close cross. */
+  isDialOpen?: boolean;
 }) => {
   const colors = useColors();
   const insets = useSafeAreaInsets();
@@ -94,6 +102,20 @@ export const CalendarFloatButton = ({
   const morph = useSharedValue(morphTarget);
   const color = useSharedValue(colorTarget);
   const pressed = useSharedValue(0);
+  const dial = useSharedValue(isDialOpen ? 1 : 0);
+
+  useEffect(() => {
+    dial.set(
+      withTiming(isDialOpen ? 1 : 0, {
+        duration: DURATION.base,
+        easing: getEasing("move"),
+      })
+    );
+  }, [isDialOpen, dial]);
+
+  const crossStyle = useAnimatedStyle(() => ({
+    transform: [{ rotate: `${dial.get() * 45}deg` }],
+  }));
 
   // Reduced motion: chevron and plus swap without the spring.
   useEffect(() => {
@@ -157,14 +179,24 @@ export const CalendarFloatButton = ({
     colors.primaryButtonText
   );
 
+  let accessibilityLabel = t("back_to_today");
+  if (isAtBottom && isDialOpen) {
+    accessibilityLabel = t("close");
+  } else if (isAtBottom) {
+    accessibilityLabel = t(
+      hasTodayEntry ? "add_today_another_entry" : "add_today_entry"
+    );
+  }
+
   return (
     <Pressable
       testID={isAtBottom ? "calendar-add-entry" : "scroll-to-bottom"}
       accessibilityRole="button"
-      accessibilityLabel={
-        isAtBottom
-          ? t(hasTodayEntry ? "add_today_another_entry" : "add_today_entry")
-          : t("back_to_today")
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={
+        isAtBottom && isDialOpen !== undefined
+          ? { expanded: isDialOpen }
+          : undefined
       }
       onPress={isAtBottom ? onAdd : onScrollToBottom}
       onPressIn={() => setPressed(1)}
@@ -209,8 +241,10 @@ export const CalendarFloatButton = ({
             style={[StyleSheet.absoluteFill, { borderRadius: RADIUS }]}
           />
         )}
-        <Animated.View style={[styles.bar, firstBar]} />
-        <Animated.View style={[styles.bar, secondBar]} />
+        <Animated.View style={[styles.cross, crossStyle]}>
+          <Animated.View style={[styles.bar, firstBar]} />
+          <Animated.View style={[styles.bar, secondBar]} />
+        </Animated.View>
       </Animated.View>
     </Pressable>
   );
