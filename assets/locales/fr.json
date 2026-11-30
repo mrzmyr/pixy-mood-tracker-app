@@ -994,8 +994,7 @@
     "one": "1 nuit en un coup d’œil",
     "other": "Les {{count}} côte à côte"
   },
-  "recaps_story_rough_ask_hint": "Choisis-en autant que tu veux.",
-  "recaps_story_rough_ask_title": "Qu’est-ce qui était derrière, selon toi ?",
+  "recaps_story_rough_ask_title": "Touche ce qui, selon toi, a causé ces nuits difficiles",
   "recaps_story_rough_back": "Retour au bilan",
   "recaps_story_rough_closing_body": "Tu connais tes journées mieux que personne, et chaque check-in aide.",
   "recaps_story_rough_closing_title": "C’est en regardant en arrière comme ça que les tendances s’éclaircissent.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Rien de noté",
   "recaps_story_rough_people": "En lien avec",
   "recaps_story_rough_people_short": "Personnes",
+  "recaps_story_rough_skip": "Passer",
   "recaps_story_rough_tags": "Mots clés",
   "recaps_story_share": "Partager",
   "recaps_story_share_heading_best": "Mon meilleur jour",

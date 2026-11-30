@@ -340,7 +340,7 @@ export interface AnalyticsEvents {
     rough_nights: number;
   };
   /**
-   * Done on "What do you think was behind them?". Measures whether the
+   * Done on the rough nights question. Measures whether the
    * user's pick matched the item Pixy would suggest. Counts and booleans
    * only: never tag or person names, emotions, notes, or sleep values.
    */

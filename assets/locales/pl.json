@@ -994,8 +994,7 @@
     "one": "1 noc w skrócie",
     "other": "Wszystkie ({{count}}) obok siebie"
   },
-  "recaps_story_rough_ask_hint": "Wybierz, ile chcesz.",
-  "recaps_story_rough_ask_title": "Co według Ciebie za nimi stało?",
+  "recaps_story_rough_ask_title": "Dotknij tego, co według ciebie spowodowało te trudne noce",
   "recaps_story_rough_back": "Wróć do podsumowania",
   "recaps_story_rough_closing_body": "Ty najlepiej znasz swoje dni, a każdy wpis pomaga.",
   "recaps_story_rough_closing_title": "Takie spojrzenie wstecz sprawia, że wzorce stają się wyraźniejsze.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Nic nie zapisano",
   "recaps_story_rough_people": "W kontakcie z",
   "recaps_story_rough_people_short": "Osoby",
+  "recaps_story_rough_skip": "Pomiń",
   "recaps_story_rough_tags": "Tagi",
   "recaps_story_share": "Udostępnij",
   "recaps_story_share_heading_best": "Mój najlepszy dzień",

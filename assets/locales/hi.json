@@ -994,8 +994,7 @@
     "one": "1 रात, साथ-साथ",
     "other": "सभी {{count}}, साथ-साथ"
   },
-  "recaps_story_rough_ask_hint": "जितने चाहें चुनें।",
-  "recaps_story_rough_ask_title": "आपको क्या लगता है, इनके पीछे क्या था?",
+  "recaps_story_rough_ask_title": "उस पर टैप करें जिसे आप इन मुश्किल रातों की वजह मानते हैं",
   "recaps_story_rough_back": "अपने रीकैप पर लौटें",
   "recaps_story_rough_closing_body": "अपने दिनों को आप सबसे अच्छी तरह जानते हैं, और हर चेक-इन मदद करता है।",
   "recaps_story_rough_closing_title": "ऐसे पीछे देखने से पैटर्न साफ़ होते हैं।",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "कुछ दर्ज नहीं",
   "recaps_story_rough_people": "इनसे जुड़े",
   "recaps_story_rough_people_short": "लोग",
+  "recaps_story_rough_skip": "छोड़ें",
   "recaps_story_rough_tags": "टैग",
   "recaps_story_share": "साझा करें",
   "recaps_story_share_heading_best": "मेरा सबसे अच्छा दिन",

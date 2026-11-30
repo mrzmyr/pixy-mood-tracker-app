@@ -994,8 +994,7 @@
     "one": "1 noapte pe scurt",
     "other": "Toate cele {{count}}, una lângă alta"
   },
-  "recaps_story_rough_ask_hint": "Alege câte vrei.",
-  "recaps_story_rough_ask_title": "Ce crezi că a stat în spatele lor?",
+  "recaps_story_rough_ask_title": "Atinge ce crezi că a cauzat aceste nopți grele",
   "recaps_story_rough_back": "Înapoi la retrospectivă",
   "recaps_story_rough_closing_body": "Tu îți cunoști cel mai bine zilele, iar fiecare înregistrare ajută.",
   "recaps_story_rough_closing_title": "Privind înapoi așa, tiparele devin mai clare.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Nimic înregistrat",
   "recaps_story_rough_people": "În legătură cu",
   "recaps_story_rough_people_short": "Persoane",
+  "recaps_story_rough_skip": "Omite",
   "recaps_story_rough_tags": "Etichete",
   "recaps_story_share": "Distribuie",
   "recaps_story_share_heading_best": "Cea mai bună zi a mea",

@@ -994,8 +994,7 @@
     "one": "1 Nacht im Überblick",
     "other": "Alle {{count}} nebeneinander"
   },
-  "recaps_story_rough_ask_hint": "Wähle so viele, wie du magst.",
-  "recaps_story_rough_ask_title": "Was steckte deiner Meinung nach dahinter?",
+  "recaps_story_rough_ask_title": "Tippe an, was deiner Meinung nach diese schweren Nächte verursacht hat",
   "recaps_story_rough_back": "Zurück zum Rückblick",
   "recaps_story_rough_closing_body": "Du kennst deine Tage am besten, und jeder Check-in hilft.",
   "recaps_story_rough_closing_title": "So zurückzuschauen macht Muster klarer.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Nichts eingetragen",
   "recaps_story_rough_people": "In Kontakt mit",
   "recaps_story_rough_people_short": "Personen",
+  "recaps_story_rough_skip": "Überspringen",
   "recaps_story_rough_tags": "Schlagwörter",
   "recaps_story_share": "Teilen",
   "recaps_story_share_heading_best": "Mein bester Tag",

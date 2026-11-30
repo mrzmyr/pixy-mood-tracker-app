@@ -994,8 +994,7 @@
     "one": "1 notte in sintesi",
     "other": "Tutte e {{count}} a confronto"
   },
-  "recaps_story_rough_ask_hint": "Scegline quanti vuoi.",
-  "recaps_story_rough_ask_title": "Secondo te, cosa c’era dietro?",
+  "recaps_story_rough_ask_title": "Tocca ciò che secondo te ha causato queste notti difficili",
   "recaps_story_rough_back": "Torna al riepilogo",
   "recaps_story_rough_closing_body": "Nessuno conosce le tue giornate meglio di te, e ogni check-in aiuta.",
   "recaps_story_rough_closing_title": "Guardare indietro così rende gli schemi più chiari.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Niente registrato",
   "recaps_story_rough_people": "In contatto con",
   "recaps_story_rough_people_short": "Persone",
+  "recaps_story_rough_skip": "Salta",
   "recaps_story_rough_tags": "Tag",
   "recaps_story_share": "Condividi",
   "recaps_story_share_heading_best": "Il mio giorno migliore",

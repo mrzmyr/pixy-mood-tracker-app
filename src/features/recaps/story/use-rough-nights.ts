@@ -111,6 +111,13 @@ export const useRoughNights = (
       })),
     onMissed: () => setIsMissedOpen(true),
     onDone: done,
+    // Tags added via "I missed a tag" are saved to the evenings already.
+    onSkipAsk: () =>
+      setAnswer((current) => ({
+        ...current,
+        picks: new Set(),
+        isNotSure: false,
+      })),
     onBack: noop,
   };
 

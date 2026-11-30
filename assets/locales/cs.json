@@ -994,8 +994,7 @@
     "one": "1 noc v přehledu",
     "other": "Všechny ({{count}}) vedle sebe"
   },
-  "recaps_story_rough_ask_hint": "Vyber, kolik chceš.",
-  "recaps_story_rough_ask_title": "Co podle tebe za nimi stálo?",
+  "recaps_story_rough_ask_title": "Klepni na to, co podle tebe způsobilo tyhle těžké noci",
   "recaps_story_rough_back": "Zpět na ohlédnutí",
   "recaps_story_rough_closing_body": "Své dny znáš nejlíp ty a každý záznam pomáhá.",
   "recaps_story_rough_closing_title": "Takové ohlédnutí pomáhá, aby vzorce byly jasnější.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Nic nezapsáno",
   "recaps_story_rough_people": "V kontaktu s",
   "recaps_story_rough_people_short": "Lidé",
+  "recaps_story_rough_skip": "Přeskočit",
   "recaps_story_rough_tags": "Tagy",
   "recaps_story_share": "Sdílet",
   "recaps_story_share_heading_best": "Můj nejlepší den",

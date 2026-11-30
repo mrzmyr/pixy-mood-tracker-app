@@ -994,8 +994,7 @@
     "one": "1 natt i oversikt",
     "other": "Alle {{count}} side om side"
   },
-  "recaps_story_rough_ask_hint": "Velg så mange du vil.",
-  "recaps_story_rough_ask_title": "Hva tror du lå bak?",
+  "recaps_story_rough_ask_title": "Trykk på det du tror forårsaket de tøffe nettene",
   "recaps_story_rough_back": "Tilbake til tilbakeblikket",
   "recaps_story_rough_closing_body": "Du kjenner dagene dine best, og hver innsjekking hjelper.",
   "recaps_story_rough_closing_title": "Å se tilbake slik gjør mønstre tydeligere.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Ingenting registrert",
   "recaps_story_rough_people": "I kontakt med",
   "recaps_story_rough_people_short": "Personer",
+  "recaps_story_rough_skip": "Hopp over",
   "recaps_story_rough_tags": "Tagger",
   "recaps_story_share": "Del",
   "recaps_story_share_heading_best": "Min beste dag",

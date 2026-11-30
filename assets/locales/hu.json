@@ -994,8 +994,7 @@
     "one": "1 éjszaka egy pillantásra",
     "other": "Mind a {{count}} egymás mellett"
   },
-  "recaps_story_rough_ask_hint": "Válassz annyit, amennyit szeretnél.",
-  "recaps_story_rough_ask_title": "Szerinted mi állt mögöttük?",
+  "recaps_story_rough_ask_title": "Koppints arra, ami szerinted ezeket a nehéz éjszakákat okozta",
   "recaps_story_rough_back": "Vissza a visszatekintéshez",
   "recaps_story_rough_closing_body": "A napjaidat te ismered a legjobban, és minden bejegyzés segít.",
   "recaps_story_rough_closing_title": "Az ilyen visszatekintéstől lesznek tisztábbak a minták.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Nincs bejegyzés",
   "recaps_story_rough_people": "Kapcsolatban",
   "recaps_story_rough_people_short": "Emberek",
+  "recaps_story_rough_skip": "Kihagyás",
   "recaps_story_rough_tags": "Címkék",
   "recaps_story_share": "Megosztás",
   "recaps_story_share_heading_best": "A legjobb napom",

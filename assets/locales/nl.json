@@ -994,8 +994,7 @@
     "one": "1 nacht in beeld",
     "other": "Alle {{count}} naast elkaar"
   },
-  "recaps_story_rough_ask_hint": "Kies er zoveel als je wilt.",
-  "recaps_story_rough_ask_title": "Wat zat er volgens jou achter?",
+  "recaps_story_rough_ask_title": "Tik aan wat volgens jou deze zware nachten veroorzaakte",
   "recaps_story_rough_back": "Terug naar je terugblik",
   "recaps_story_rough_closing_body": "Jij kent je dagen het best, en elke check-in helpt.",
   "recaps_story_rough_closing_title": "Zo terugkijken maakt patronen duidelijker.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Niets ingevuld",
   "recaps_story_rough_people": "Contact met",
   "recaps_story_rough_people_short": "Mensen",
+  "recaps_story_rough_skip": "Overslaan",
   "recaps_story_rough_tags": "Tags",
   "recaps_story_share": "Delen",
   "recaps_story_share_heading_best": "Mijn beste dag",

@@ -994,8 +994,7 @@
     "one": "1 Night, Side by Side",
     "other": "All {{count}}, Side by Side"
   },
-  "recaps_story_rough_ask_hint": "Pick as many as you like.",
-  "recaps_story_rough_ask_title": "What do you think was behind them?",
+  "recaps_story_rough_ask_title": "Tap what you think caused these rough nights",
   "recaps_story_rough_back": "Back to Your Recap",
   "recaps_story_rough_closing_body": "You know your days best, and every check-in helps.",
   "recaps_story_rough_closing_title": "Looking back like this is how patterns get clearer.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Nothing logged",
   "recaps_story_rough_people": "Connected with",
   "recaps_story_rough_people_short": "People",
+  "recaps_story_rough_skip": "Skip",
   "recaps_story_rough_tags": "Tags",
   "recaps_story_share": "Share",
   "recaps_story_share_heading_best": "My Best Day",

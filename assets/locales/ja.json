@@ -994,8 +994,7 @@
     "one": "1晩を並べて",
     "other": "{{count}}晩すべてを並べて"
   },
-  "recaps_story_rough_ask_hint": "いくつでも選べます。",
-  "recaps_story_rough_ask_title": "その背景には何があったと思う？",
+  "recaps_story_rough_ask_title": "つらい夜の原因だと思うものをタップしてください",
   "recaps_story_rough_back": "振り返りに戻る",
   "recaps_story_rough_closing_body": "あなたの毎日をいちばん知っているのはあなた。一つひとつの記録が役に立ちます。",
   "recaps_story_rough_closing_title": "こうして振り返ることで、パターンが見えてきます。",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "記録なし",
   "recaps_story_rough_people": "つながった人",
   "recaps_story_rough_people_short": "人",
+  "recaps_story_rough_skip": "スキップ",
   "recaps_story_rough_tags": "タグ",
   "recaps_story_share": "共有",
   "recaps_story_share_heading_best": "わたしのいちばんの日",

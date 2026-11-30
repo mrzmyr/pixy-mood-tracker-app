@@ -10,6 +10,7 @@ import Animated, {
 } from "react-native-reanimated";
 import Plus from "lucide-react-native/icons/plus";
 import Button from "@/components/button";
+import LinkButton from "@/components/link-button";
 import { SkyFlightZone } from "@/components/sky-flight-zone";
 import { RADIUS } from "@/constants/radius";
 import {
@@ -823,7 +824,7 @@ const PickChip = ({
 /**
  * What the user thinks was behind the rough nights: tags and people of
  * those evenings, "Not sure", and "I missed a tag". The story waits until
- * Done.
+ * Done or Skip.
  */
 export const RoughNightsAsk = ({
   slide,
@@ -833,6 +834,7 @@ export const RoughNightsAsk = ({
   onNotSure,
   onMissed,
   onDone,
+  onSkip,
 }: {
   slide: RoughNightsAskSlide;
   ctx: SlideContext;
@@ -841,6 +843,7 @@ export const RoughNightsAsk = ({
   onNotSure: () => void;
   onMissed: () => void;
   onDone: () => void;
+  onSkip: () => void;
 }) => {
   const press = use(StoryPressContext);
   const theme = getStoryTheme(ctx.isDark);
@@ -916,10 +919,7 @@ export const RoughNightsAsk = ({
       delayLongPress={200}
       style={{ flex: 1 }}
     >
-      <Eyebrow theme={theme} text={t("recaps_story_rough_nights")} />
-      <View style={{ marginTop: 8 }}>
-        <SlideHeader theme={theme} title={title} />
-      </View>
+      <SlideHeader theme={theme} title={title} />
       <Reveal at={at} style={{ gap: 18, marginTop: 20 }}>
         {section("tag", t("recaps_story_rough_tags"))}
         {section("person", t("recaps_story_rough_people_short"))}
@@ -941,16 +941,11 @@ export const RoughNightsAsk = ({
             testID="recap-rough-missed"
           />
         </Chips>
-        <StoryText
-          kind="label"
-          theme={theme}
-          tone="muted"
-          style={{ fontWeight: "400" }}
-        >
-          {t("recaps_story_rough_ask_hint")}
-        </StoryText>
       </Reveal>
       <SkyFlightZone style={{ flex: 1 }} />
+      <LinkButton type="secondary" onPress={onSkip} testID="recap-rough-skip">
+        {t("recaps_story_rough_skip")}
+      </LinkButton>
       <Button
         type="primary"
         disabled={answer.picks.size === 0 && !answer.isNotSure}

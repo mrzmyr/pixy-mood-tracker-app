@@ -994,8 +994,7 @@
     "one": "1 noite em resumo",
     "other": "Todas as {{count}}, lado a lado"
   },
-  "recaps_story_rough_ask_hint": "Escolha quantas quiser.",
-  "recaps_story_rough_ask_title": "O que você acha que estava por trás?",
+  "recaps_story_rough_ask_title": "Toque no que você acha que causou essas noites difíceis",
   "recaps_story_rough_back": "Voltar ao resumo",
   "recaps_story_rough_closing_body": "Você conhece seus dias melhor que ninguém, e cada registro ajuda.",
   "recaps_story_rough_closing_title": "Olhar para trás assim é o que deixa os padrões mais claros.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Nada registrado",
   "recaps_story_rough_people": "Em contato com",
   "recaps_story_rough_people_short": "Pessoas",
+  "recaps_story_rough_skip": "Ignorar",
   "recaps_story_rough_tags": "Tags",
   "recaps_story_share": "Compartilhar",
   "recaps_story_share_heading_best": "Meu melhor dia",

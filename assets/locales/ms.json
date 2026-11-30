@@ -994,8 +994,7 @@
     "one": "1 Malam, Sebelah-menyebelah",
     "other": "Kesemua {{count}}, Sebelah-menyebelah"
   },
-  "recaps_story_rough_ask_hint": "Pilih seberapa banyak yang anda mahu.",
-  "recaps_story_rough_ask_title": "Pada Pendapat Anda, Apa Puncanya?",
+  "recaps_story_rough_ask_title": "Ketik perkara yang anda rasa menyebabkan malam-malam sukar ini",
   "recaps_story_rough_back": "Kembali ke Imbasan Anda",
   "recaps_story_rough_closing_body": "Anda paling kenal hari-hari anda, dan setiap catatan membantu.",
   "recaps_story_rough_closing_title": "Melihat kembali begini membuatkan corak lebih jelas.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Tiada catatan",
   "recaps_story_rough_people": "Berhubung dengan",
   "recaps_story_rough_people_short": "Orang",
+  "recaps_story_rough_skip": "Langkau",
   "recaps_story_rough_tags": "Tag",
   "recaps_story_share": "Kongsi",
   "recaps_story_share_heading_best": "Hari terbaik saya",

@@ -458,6 +458,8 @@ export interface RoughNightsControls {
   onNotSure: () => void;
   onMissed: () => void;
   onDone: () => void;
+  /** Moves on from the question without an answer. */
+  onSkipAsk: () => void;
   onBack: () => void;
 }
 
@@ -470,6 +472,7 @@ const NO_ROUGH: RoughNightsControls = {
   onNotSure: noop,
   onMissed: noop,
   onDone: noop,
+  onSkipAsk: noop,
   onBack: noop,
 };
 
@@ -483,7 +486,7 @@ const RoughNightsBody = ({
   rough?: RoughNightsControls;
 }) => {
   const press = use(StoryPressContext);
-  const { answer, onToggle, onNotSure, onMissed, onDone, onBack } =
+  const { answer, onToggle, onNotSure, onMissed, onDone, onSkipAsk, onBack } =
     rough ?? NO_ROUGH;
   // Each answer moves the story on, after the screen added or kept slides.
   const andNext = (action: () => void) => () => {
@@ -519,6 +522,7 @@ const RoughNightsBody = ({
           onNotSure={onNotSure}
           onMissed={onMissed}
           onDone={andNext(onDone)}
+          onSkip={andNext(onSkipAsk)}
         />
       );
     }

@@ -994,8 +994,7 @@
     "one": "1 Malam, Berdampingan",
     "other": "Semua {{count}}, Berdampingan"
   },
-  "recaps_story_rough_ask_hint": "Pilih sebanyak yang kamu mau.",
-  "recaps_story_rough_ask_title": "Menurutmu Apa yang Ada di Baliknya?",
+  "recaps_story_rough_ask_title": "Ketuk hal yang menurutmu menyebabkan malam-malam berat ini",
   "recaps_story_rough_back": "Kembali ke Rekapmu",
   "recaps_story_rough_closing_body": "Kamu paling tahu hari-harimu, dan setiap catatan membantu.",
   "recaps_story_rough_closing_title": "Melihat ke belakang seperti ini membuat pola jadi lebih jelas.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Tidak ada catatan",
   "recaps_story_rough_people": "Terhubung dengan",
   "recaps_story_rough_people_short": "Orang",
+  "recaps_story_rough_skip": "Lewati",
   "recaps_story_rough_tags": "Tag",
   "recaps_story_share": "Bagikan",
   "recaps_story_share_heading_best": "Hari terbaikku",

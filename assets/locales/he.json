@@ -994,8 +994,7 @@
     "one": "לילה אחד, זה לצד זה",
     "other": "כל ה־{{count}}, זה לצד זה"
   },
-  "recaps_story_rough_ask_hint": "אפשר לבחור כמה שרוצים.",
-  "recaps_story_rough_ask_title": "מה לדעתך עמד מאחוריהם?",
+  "recaps_story_rough_ask_title": "הקש על מה שלדעתך גרם ללילות הקשים האלה",
   "recaps_story_rough_back": "חזרה לסיכום",
   "recaps_story_rough_closing_body": "את הימים שלך אף אחד לא מכיר טוב יותר, וכל תיעוד עוזר.",
   "recaps_story_rough_closing_title": "ככה, במבט לאחור, הדפוסים מתבהרים.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "לא תועד כלום",
   "recaps_story_rough_people": "בקשר עם",
   "recaps_story_rough_people_short": "אנשים",
+  "recaps_story_rough_skip": "דילוג",
   "recaps_story_rough_tags": "תגים",
   "recaps_story_share": "שיתוף",
   "recaps_story_share_heading_best": "היום הכי טוב שלי",

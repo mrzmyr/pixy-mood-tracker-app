@@ -994,8 +994,7 @@
     "one": "1 yö yhdellä silmäyksellä",
     "other": "Kaikki {{count}} rinnakkain"
   },
-  "recaps_story_rough_ask_hint": "Valitse niin monta kuin haluat.",
-  "recaps_story_rough_ask_title": "Mitä luulet niiden taustalla olleen?",
+  "recaps_story_rough_ask_title": "Napauta sitä, minkä uskot aiheuttaneen nämä huonot yöt",
   "recaps_story_rough_back": "Takaisin katsaukseen",
   "recaps_story_rough_closing_body": "Tunnet päiväsi parhaiten, ja jokainen kirjaus auttaa.",
   "recaps_story_rough_closing_title": "Näin taaksepäin katsomalla kaavat selkenevät.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Ei kirjauksia",
   "recaps_story_rough_people": "Yhteydessä",
   "recaps_story_rough_people_short": "Ihmiset",
+  "recaps_story_rough_skip": "Ohita",
   "recaps_story_rough_tags": "Tunnisteet",
   "recaps_story_share": "Jaa",
   "recaps_story_share_heading_best": "Paras päiväni",

@@ -994,8 +994,7 @@
     "one": "1 natt i överblick",
     "other": "Alla {{count}} sida vid sida"
   },
-  "recaps_story_rough_ask_hint": "Välj så många du vill.",
-  "recaps_story_rough_ask_title": "Vad tror du låg bakom?",
+  "recaps_story_rough_ask_title": "Tryck på det du tror orsakade de tunga nätterna",
   "recaps_story_rough_back": "Tillbaka till tillbakablicken",
   "recaps_story_rough_closing_body": "Du känner dina dagar bäst, och varje incheckning hjälper.",
   "recaps_story_rough_closing_title": "Att blicka tillbaka så här gör mönster tydligare.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Inget loggat",
   "recaps_story_rough_people": "I kontakt med",
   "recaps_story_rough_people_short": "Personer",
+  "recaps_story_rough_skip": "Hoppa över",
   "recaps_story_rough_tags": "Taggar",
   "recaps_story_share": "Dela",
   "recaps_story_share_heading_best": "Min bästa dag",

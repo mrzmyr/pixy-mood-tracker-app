@@ -994,8 +994,7 @@
     "one": "1 คืน แบบเทียบกัน",
     "other": "ทั้ง {{count}} คืน แบบเทียบกัน"
   },
-  "recaps_story_rough_ask_hint": "เลือกได้มากเท่าที่ต้องการ",
-  "recaps_story_rough_ask_title": "คุณคิดว่าอะไรอยู่เบื้องหลัง",
+  "recaps_story_rough_ask_title": "แตะสิ่งที่คุณคิดว่าเป็นสาเหตุของคืนที่นอนไม่ดีเหล่านี้",
   "recaps_story_rough_back": "กลับไปที่สรุปย้อนหลัง",
   "recaps_story_rough_closing_body": "คุณรู้จักวันของตัวเองดีที่สุด และการบันทึกทุกครั้งช่วยได้",
   "recaps_story_rough_closing_title": "การมองย้อนกลับแบบนี้ทำให้เห็นรูปแบบชัดขึ้น",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "ไม่ได้บันทึกอะไร",
   "recaps_story_rough_people": "ติดต่อกับ",
   "recaps_story_rough_people_short": "ผู้คน",
+  "recaps_story_rough_skip": "ข้าม",
   "recaps_story_rough_tags": "แท็ก",
   "recaps_story_share": "แชร์",
   "recaps_story_share_heading_best": "วันที่ดีที่สุดของฉัน",

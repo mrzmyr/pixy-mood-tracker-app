@@ -994,8 +994,7 @@
     "one": "ليلة واحدة، جنبًا إلى جنب",
     "other": "كل الليالي ({{count}})، جنبًا إلى جنب"
   },
-  "recaps_story_rough_ask_hint": "اختر ما تشاء.",
-  "recaps_story_rough_ask_title": "ما الذي تظن أنه كان وراءها؟",
+  "recaps_story_rough_ask_title": "اضغط على ما تعتقد أنه سبّب هذه الليالي الصعبة",
   "recaps_story_rough_back": "العودة إلى ملخصك",
   "recaps_story_rough_closing_body": "أنت أعلم بأيامك، وكل تسجيل يساعد.",
   "recaps_story_rough_closing_title": "النظر إلى الوراء هكذا يجعل الأنماط أوضح.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "لا شيء مسجّل",
   "recaps_story_rough_people": "على تواصل مع",
   "recaps_story_rough_people_short": "الأشخاص",
+  "recaps_story_rough_skip": "تخطٍّ",
   "recaps_story_rough_tags": "العلامات",
   "recaps_story_share": "مشاركة",
   "recaps_story_share_heading_best": "أفضل أيامي",

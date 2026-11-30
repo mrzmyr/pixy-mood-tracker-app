@@ -994,8 +994,7 @@
     "one": "1 Gece, Yan Yana",
     "other": "{{count}} Gecenin Hepsi, Yan Yana"
   },
-  "recaps_story_rough_ask_hint": "İstediğin kadar seç.",
-  "recaps_story_rough_ask_title": "Sence Arkasında Ne Vardı?",
+  "recaps_story_rough_ask_title": "Bu zor gecelere neyin yol açtığını düşünüyorsan ona dokun",
   "recaps_story_rough_back": "Özetine Dön",
   "recaps_story_rough_closing_body": "Günlerini en iyi sen bilirsin, her kayıt da yardımcı olur.",
   "recaps_story_rough_closing_title": "Böyle geriye bakmak, örüntüleri netleştirir.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Kayıt yok",
   "recaps_story_rough_people": "Bağlantıda olduğun kişiler",
   "recaps_story_rough_people_short": "Kişiler",
+  "recaps_story_rough_skip": "Atla",
   "recaps_story_rough_tags": "Etiketler",
   "recaps_story_share": "Paylaş",
   "recaps_story_share_heading_best": "En iyi günüm",

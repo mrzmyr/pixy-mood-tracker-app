@@ -994,8 +994,7 @@
     "one": "1 đêm, đặt cạnh nhau",
     "other": "Cả {{count}} đêm, đặt cạnh nhau"
   },
-  "recaps_story_rough_ask_hint": "Chọn bao nhiêu tùy bạn.",
-  "recaps_story_rough_ask_title": "Bạn nghĩ điều gì đứng sau những đêm đó?",
+  "recaps_story_rough_ask_title": "Chạm vào điều bạn nghĩ đã gây ra những đêm khó ngủ này",
   "recaps_story_rough_back": "Quay lại tổng kết",
   "recaps_story_rough_closing_body": "Bạn hiểu ngày của mình nhất, và mỗi lần ghi lại đều có ích.",
   "recaps_story_rough_closing_title": "Nhìn lại như thế này giúp các khuôn mẫu rõ hơn.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Chưa ghi gì",
   "recaps_story_rough_people": "Đã kết nối với",
   "recaps_story_rough_people_short": "Mọi người",
+  "recaps_story_rough_skip": "Bỏ qua",
   "recaps_story_rough_tags": "Thẻ",
   "recaps_story_share": "Chia sẻ",
   "recaps_story_share_heading_best": "Ngày tuyệt nhất của tôi",

@@ -994,8 +994,7 @@
     "one": "1 ночь крупным планом",
     "other": "Все ({{count}}) рядом"
   },
-  "recaps_story_rough_ask_hint": "Выбери сколько хочешь.",
-  "recaps_story_rough_ask_title": "Как думаешь, что за ними стояло?",
+  "recaps_story_rough_ask_title": "Нажми на то, что, по-твоему, вызвало эти тяжёлые ночи",
   "recaps_story_rough_back": "Назад к итогам",
   "recaps_story_rough_closing_body": "Ты лучше всех знаешь свои дни, и каждая запись помогает.",
   "recaps_story_rough_closing_title": "Такой взгляд назад помогает лучше видеть закономерности.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Ничего не записано",
   "recaps_story_rough_people": "На связи с",
   "recaps_story_rough_people_short": "Люди",
+  "recaps_story_rough_skip": "Пропустить",
   "recaps_story_rough_tags": "Теги",
   "recaps_story_share": "Поделиться",
   "recaps_story_share_heading_best": "Мой лучший день",

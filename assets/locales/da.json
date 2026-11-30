@@ -994,8 +994,7 @@
     "one": "1 nat i overblik",
     "other": "Alle {{count}} side om side"
   },
-  "recaps_story_rough_ask_hint": "Vælg så mange, du vil.",
-  "recaps_story_rough_ask_title": "Hvad tror du, der lå bag?",
+  "recaps_story_rough_ask_title": "Tryk på det, du tror, der gav de hårde nætter",
   "recaps_story_rough_back": "Tilbage til dit tilbageblik",
   "recaps_story_rough_closing_body": "Du kender dine dage bedst, og hvert check-in hjælper.",
   "recaps_story_rough_closing_title": "Når du ser tilbage sådan, bliver mønstre tydeligere.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Intet registreret",
   "recaps_story_rough_people": "I kontakt med",
   "recaps_story_rough_people_short": "Personer",
+  "recaps_story_rough_skip": "Spring over",
   "recaps_story_rough_tags": "Tags",
   "recaps_story_share": "Del",
   "recaps_story_share_heading_best": "Min bedste dag",

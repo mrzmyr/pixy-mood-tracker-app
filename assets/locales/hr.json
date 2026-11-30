@@ -994,8 +994,7 @@
     "one": "1 noć u pregledu",
     "other": "Sve ({{count}}) jedna uz drugu"
   },
-  "recaps_story_rough_ask_hint": "Odaberi koliko god želiš.",
-  "recaps_story_rough_ask_title": "Što misliš, što je stajalo iza njih?",
+  "recaps_story_rough_ask_title": "Dodirni ono što misliš da je uzrokovalo ove teške noći",
   "recaps_story_rough_back": "Natrag na osvrt",
   "recaps_story_rough_closing_body": "Ti najbolje poznaješ svoje dane, a svaki unos pomaže.",
   "recaps_story_rough_closing_title": "Ovakav pogled unatrag čini obrasce jasnijima.",
@@ -1015,6 +1014,7 @@
   "recaps_story_rough_nothing": "Ništa nije zapisano",
   "recaps_story_rough_people": "U kontaktu s",
   "recaps_story_rough_people_short": "Ljudi",
+  "recaps_story_rough_skip": "Preskoči",
   "recaps_story_rough_tags": "Oznake",
   "recaps_story_share": "Podijeli",
   "recaps_story_share_heading_best": "Moj najbolji dan",
