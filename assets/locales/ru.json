@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "Такой взгляд назад помогает лучше видеть закономерности.",
   "recaps_story_rough_done": "Готово",
   "recaps_story_rough_evening": "%{weekday}, вечер",
-  "recaps_story_rough_eyebrow": "Трудная ночь %{position} из %{count}",
-  "recaps_story_rough_felt": "Чувства",
   "recaps_story_rough_missed": "Не хватает тега",
   "recaps_story_rough_more": {
     "one": "+1 ещё",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "почти каждый день",
   "recaps_story_rough_nights": "Трудные ночи",
   "recaps_story_rough_not_sure": "Не знаю",
-  "recaps_story_rough_note": "Заметка",
   "recaps_story_rough_nothing": "Ничего не записано",
-  "recaps_story_rough_people": "На связи с",
   "recaps_story_rough_people_short": "Люди",
   "recaps_story_rough_tags": "Теги",
   "recaps_story_share": "Поделиться",

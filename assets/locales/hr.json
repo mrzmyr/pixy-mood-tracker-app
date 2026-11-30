@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "Ovakav pogled unatrag čini obrasce jasnijima.",
   "recaps_story_rough_done": "Gotovo",
   "recaps_story_rough_evening": "%{weekday} navečer",
-  "recaps_story_rough_eyebrow": "Teška noć %{position} od %{count}",
-  "recaps_story_rough_felt": "Osjećaji",
   "recaps_story_rough_missed": "Nedostaje oznaka",
   "recaps_story_rough_more": {
     "one": "+1 više",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "većinu dana",
   "recaps_story_rough_nights": "Teške noći",
   "recaps_story_rough_not_sure": "Ne znam",
-  "recaps_story_rough_note": "Bilješka",
   "recaps_story_rough_nothing": "Ništa nije zapisano",
-  "recaps_story_rough_people": "U kontaktu s",
   "recaps_story_rough_people_short": "Ljudi",
   "recaps_story_rough_tags": "Oznake",
   "recaps_story_share": "Podijeli",

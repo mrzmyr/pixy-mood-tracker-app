@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "Takové ohlédnutí pomáhá, aby vzorce byly jasnější.",
   "recaps_story_rough_done": "Hotovo",
   "recaps_story_rough_evening": "%{weekday} večer",
-  "recaps_story_rough_eyebrow": "Těžká noc %{position} z %{count}",
-  "recaps_story_rough_felt": "Pocity",
   "recaps_story_rough_missed": "Chybí mi tag",
   "recaps_story_rough_more": {
     "one": "+1 další",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "většinu dní",
   "recaps_story_rough_nights": "Těžké noci",
   "recaps_story_rough_not_sure": "Nevím",
-  "recaps_story_rough_note": "Poznámka",
   "recaps_story_rough_nothing": "Nic nezapsáno",
-  "recaps_story_rough_people": "V kontaktu s",
   "recaps_story_rough_people_short": "Lidé",
   "recaps_story_rough_tags": "Tagy",
   "recaps_story_share": "Sdílet",

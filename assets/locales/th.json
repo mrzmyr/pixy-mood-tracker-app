@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "การมองย้อนกลับแบบนี้ทำให้เห็นรูปแบบชัดขึ้น",
   "recaps_story_rough_done": "เสร็จแล้ว",
   "recaps_story_rough_evening": "%{weekday} ตอนเย็น",
-  "recaps_story_rough_eyebrow": "คืนที่นอนไม่ดี %{position} จาก %{count}",
-  "recaps_story_rough_felt": "รู้สึก",
   "recaps_story_rough_missed": "ฉันลืมแท็กไป",
   "recaps_story_rough_more": {
     "one": "+อีก 1",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "แทบทุกวัน",
   "recaps_story_rough_nights": "คืนที่นอนไม่ดี",
   "recaps_story_rough_not_sure": "ไม่แน่ใจ",
-  "recaps_story_rough_note": "บันทึก",
   "recaps_story_rough_nothing": "ไม่ได้บันทึกอะไร",
-  "recaps_story_rough_people": "ติดต่อกับ",
   "recaps_story_rough_people_short": "ผู้คน",
   "recaps_story_rough_tags": "แท็ก",
   "recaps_story_share": "แชร์",

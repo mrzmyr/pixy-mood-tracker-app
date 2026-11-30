@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "Näin taaksepäin katsomalla kaavat selkenevät.",
   "recaps_story_rough_done": "Valmis",
   "recaps_story_rough_evening": "%{weekday}-ilta",
-  "recaps_story_rough_eyebrow": "Levoton yö %{position}/%{count}",
-  "recaps_story_rough_felt": "Tunteet",
   "recaps_story_rough_missed": "Unohdin tunnisteen",
   "recaps_story_rough_more": {
     "one": "+1 lisää",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "useimpina päivinä",
   "recaps_story_rough_nights": "Levottomat yöt",
   "recaps_story_rough_not_sure": "En ole varma",
-  "recaps_story_rough_note": "Muistiinpano",
   "recaps_story_rough_nothing": "Ei kirjauksia",
-  "recaps_story_rough_people": "Yhteydessä",
   "recaps_story_rough_people_short": "Ihmiset",
   "recaps_story_rough_tags": "Tunnisteet",
   "recaps_story_share": "Jaa",

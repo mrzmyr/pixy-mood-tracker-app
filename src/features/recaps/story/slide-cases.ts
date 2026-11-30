@@ -399,6 +399,27 @@ export const SLIDE_CASES: Record<StorySlideType, SlideCase[]> = {
       build: (kit) => roughCase(kit, "heavy", 2),
     },
     {
+      name: "Tags only",
+      build: (kit) => {
+        const slide = roughCase(kit, "typical", 1);
+        return { ...slide, night: { ...slide.night, emotions: [] } };
+      },
+    },
+    {
+      name: "Emotions and note",
+      build: (kit) => {
+        const slide = roughCase(kit, "typical", 1);
+        return {
+          ...slide,
+          night: {
+            ...slide.night,
+            tagIds: [],
+            note: "Long day. Kept going over tomorrow in my head.",
+          },
+        };
+      },
+    },
+    {
       name: "Nothing logged",
       build: (kit) => roughCase(kit, "empty", 1),
     },

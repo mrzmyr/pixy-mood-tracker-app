@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "Å se tilbake slik gjør mønstre tydeligere.",
   "recaps_story_rough_done": "Ferdig",
   "recaps_story_rough_evening": "%{weekday} kveld",
-  "recaps_story_rough_eyebrow": "Urolig natt %{position} av %{count}",
-  "recaps_story_rough_felt": "Følte",
   "recaps_story_rough_missed": "Jeg glemte en tagg",
   "recaps_story_rough_more": {
     "one": "+1 til",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "de fleste dager",
   "recaps_story_rough_nights": "Urolige netter",
   "recaps_story_rough_not_sure": "Vet ikke",
-  "recaps_story_rough_note": "Notat",
   "recaps_story_rough_nothing": "Ingenting registrert",
-  "recaps_story_rough_people": "I kontakt med",
   "recaps_story_rough_people_short": "Personer",
   "recaps_story_rough_tags": "Tagger",
   "recaps_story_share": "Del",

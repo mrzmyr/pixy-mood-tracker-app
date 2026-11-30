@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "Nhìn lại như thế này giúp các khuôn mẫu rõ hơn.",
   "recaps_story_rough_done": "Xong",
   "recaps_story_rough_evening": "Tối %{weekday}",
-  "recaps_story_rough_eyebrow": "Đêm khó ngủ %{position}/%{count}",
-  "recaps_story_rough_felt": "Cảm thấy",
   "recaps_story_rough_missed": "Tôi quên một thẻ",
   "recaps_story_rough_more": {
     "one": "+1 nữa",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "hầu hết các ngày",
   "recaps_story_rough_nights": "Những đêm khó ngủ",
   "recaps_story_rough_not_sure": "Không chắc",
-  "recaps_story_rough_note": "Ghi chú",
   "recaps_story_rough_nothing": "Chưa ghi gì",
-  "recaps_story_rough_people": "Đã kết nối với",
   "recaps_story_rough_people_short": "Mọi người",
   "recaps_story_rough_tags": "Thẻ",
   "recaps_story_share": "Chia sẻ",

@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "So zurückzuschauen macht Muster klarer.",
   "recaps_story_rough_done": "Fertig",
   "recaps_story_rough_evening": "%{weekday}abend",
-  "recaps_story_rough_eyebrow": "Unruhige Nacht %{position} von %{count}",
-  "recaps_story_rough_felt": "Gefühle",
   "recaps_story_rough_missed": "Mir fehlt ein Schlagwort",
   "recaps_story_rough_more": {
     "one": "+1 weiteres",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "an den meisten Tagen",
   "recaps_story_rough_nights": "Unruhige Nächte",
   "recaps_story_rough_not_sure": "Weiß nicht",
-  "recaps_story_rough_note": "Notiz",
   "recaps_story_rough_nothing": "Nichts eingetragen",
-  "recaps_story_rough_people": "In Kontakt mit",
   "recaps_story_rough_people_short": "Personen",
   "recaps_story_rough_tags": "Schlagwörter",
   "recaps_story_share": "Teilen",

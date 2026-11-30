@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "이렇게 돌아보면 패턴이 더 선명해져요.",
   "recaps_story_rough_done": "완료",
   "recaps_story_rough_evening": "%{weekday} 저녁",
-  "recaps_story_rough_eyebrow": "힘든 밤 %{position}/%{count}",
-  "recaps_story_rough_felt": "느낀 감정",
   "recaps_story_rough_missed": "태그를 빠뜨렸어요",
   "recaps_story_rough_more": {
     "one": "+1개 더",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "거의 매일",
   "recaps_story_rough_nights": "힘든 밤",
   "recaps_story_rough_not_sure": "잘 모르겠어요",
-  "recaps_story_rough_note": "메모",
   "recaps_story_rough_nothing": "기록 없음",
-  "recaps_story_rough_people": "연결된 사람",
   "recaps_story_rough_people_short": "사람",
   "recaps_story_rough_tags": "태그",
   "recaps_story_share": "공유",

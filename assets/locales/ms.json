@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "Melihat kembali begini membuatkan corak lebih jelas.",
   "recaps_story_rough_done": "Selesai",
   "recaps_story_rough_evening": "Malam %{weekday}",
-  "recaps_story_rough_eyebrow": "Malam sukar %{position} daripada %{count}",
-  "recaps_story_rough_felt": "Dirasai",
   "recaps_story_rough_missed": "Saya terlepas satu tag",
   "recaps_story_rough_more": {
     "one": "+1 lagi",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "kebanyakan hari",
   "recaps_story_rough_nights": "Malam-malam sukar",
   "recaps_story_rough_not_sure": "Tidak pasti",
-  "recaps_story_rough_note": "Nota",
   "recaps_story_rough_nothing": "Tiada catatan",
-  "recaps_story_rough_people": "Berhubung dengan",
   "recaps_story_rough_people_short": "Orang",
   "recaps_story_rough_tags": "Tag",
   "recaps_story_share": "Kongsi",

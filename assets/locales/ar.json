@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "النظر إلى الوراء هكذا يجعل الأنماط أوضح.",
   "recaps_story_rough_done": "تم",
   "recaps_story_rough_evening": "مساء %{weekday}",
-  "recaps_story_rough_eyebrow": "ليلة صعبة %{position} من %{count}",
-  "recaps_story_rough_felt": "المشاعر",
   "recaps_story_rough_missed": "نسيت علامة",
   "recaps_story_rough_more": {
     "one": "+1 أخرى",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "معظم الأيام",
   "recaps_story_rough_nights": "ليالٍ صعبة",
   "recaps_story_rough_not_sure": "لا أعرف",
-  "recaps_story_rough_note": "ملاحظة",
   "recaps_story_rough_nothing": "لا شيء مسجّل",
-  "recaps_story_rough_people": "على تواصل مع",
   "recaps_story_rough_people_short": "الأشخاص",
   "recaps_story_rough_tags": "العلامات",
   "recaps_story_share": "مشاركة",

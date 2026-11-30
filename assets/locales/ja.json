@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "こうして振り返ることで、パターンが見えてきます。",
   "recaps_story_rough_done": "完了",
   "recaps_story_rough_evening": "%{weekday}の夜",
-  "recaps_story_rough_eyebrow": "眠れなかった夜 %{position}/%{count}",
-  "recaps_story_rough_felt": "感じたこと",
   "recaps_story_rough_missed": "タグを付け忘れた",
   "recaps_story_rough_more": {
     "one": "ほか1件",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "ほぼ毎日",
   "recaps_story_rough_nights": "眠れなかった夜",
   "recaps_story_rough_not_sure": "わからない",
-  "recaps_story_rough_note": "メモ",
   "recaps_story_rough_nothing": "記録なし",
-  "recaps_story_rough_people": "つながった人",
   "recaps_story_rough_people_short": "人",
   "recaps_story_rough_tags": "タグ",
   "recaps_story_share": "共有",

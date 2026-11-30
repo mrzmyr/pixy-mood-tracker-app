@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "Privind înapoi așa, tiparele devin mai clare.",
   "recaps_story_rough_done": "Gata",
   "recaps_story_rough_evening": "%{weekday} seara",
-  "recaps_story_rough_eyebrow": "Noapte grea %{position} din %{count}",
-  "recaps_story_rough_felt": "Ai simțit",
   "recaps_story_rough_missed": "Am omis o etichetă",
   "recaps_story_rough_more": {
     "one": "+1 în plus",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "în majoritatea zilelor",
   "recaps_story_rough_nights": "Nopți grele",
   "recaps_story_rough_not_sure": "Nu știu",
-  "recaps_story_rough_note": "Notă",
   "recaps_story_rough_nothing": "Nimic înregistrat",
-  "recaps_story_rough_people": "În legătură cu",
   "recaps_story_rough_people_short": "Persoane",
   "recaps_story_rough_tags": "Etichete",
   "recaps_story_share": "Distribuie",

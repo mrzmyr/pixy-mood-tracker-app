@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "Zo terugkijken maakt patronen duidelijker.",
   "recaps_story_rough_done": "Klaar",
   "recaps_story_rough_evening": "%{weekday}avond",
-  "recaps_story_rough_eyebrow": "Onrustige nacht %{position} van %{count}",
-  "recaps_story_rough_felt": "Gevoeld",
   "recaps_story_rough_missed": "Ik mis een tag",
   "recaps_story_rough_more": {
     "one": "+1 meer",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "de meeste dagen",
   "recaps_story_rough_nights": "Onrustige nachten",
   "recaps_story_rough_not_sure": "Weet ik niet",
-  "recaps_story_rough_note": "Notitie",
   "recaps_story_rough_nothing": "Niets ingevuld",
-  "recaps_story_rough_people": "Contact met",
   "recaps_story_rough_people_short": "Mensen",
   "recaps_story_rough_tags": "Tags",
   "recaps_story_share": "Delen",

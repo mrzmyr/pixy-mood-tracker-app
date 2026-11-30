@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "Takie spojrzenie wstecz sprawia, że wzorce stają się wyraźniejsze.",
   "recaps_story_rough_done": "Gotowe",
   "recaps_story_rough_evening": "%{weekday} wieczorem",
-  "recaps_story_rough_eyebrow": "Trudna noc %{position} z %{count}",
-  "recaps_story_rough_felt": "Uczucia",
   "recaps_story_rough_missed": "Brakuje tagu",
   "recaps_story_rough_more": {
     "one": "+1 więcej",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "większość dni",
   "recaps_story_rough_nights": "Trudne noce",
   "recaps_story_rough_not_sure": "Nie wiem",
-  "recaps_story_rough_note": "Notatka",
   "recaps_story_rough_nothing": "Nic nie zapisano",
-  "recaps_story_rough_people": "W kontakcie z",
   "recaps_story_rough_people_short": "Osoby",
   "recaps_story_rough_tags": "Tagi",
   "recaps_story_share": "Udostępnij",

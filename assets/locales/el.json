@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "Έτσι, κοιτώντας πίσω, τα μοτίβα γίνονται πιο καθαρά.",
   "recaps_story_rough_done": "Τέλος",
   "recaps_story_rough_evening": "%{weekday} βράδυ",
-  "recaps_story_rough_eyebrow": "Δύσκολη νύχτα %{position} από %{count}",
-  "recaps_story_rough_felt": "Ένιωσες",
   "recaps_story_rough_missed": "Ξέχασα μια ετικέτα",
   "recaps_story_rough_more": {
     "one": "+1 ακόμα",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "τις περισσότερες μέρες",
   "recaps_story_rough_nights": "Δύσκολες νύχτες",
   "recaps_story_rough_not_sure": "Δεν ξέρω",
-  "recaps_story_rough_note": "Σημείωση",
   "recaps_story_rough_nothing": "Τίποτα καταγεγραμμένο",
-  "recaps_story_rough_people": "Σε επαφή με",
   "recaps_story_rough_people_short": "Άτομα",
   "recaps_story_rough_tags": "Ετικέτες",
   "recaps_story_share": "Κοινοποίηση",

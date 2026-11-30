@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "Melihat ke belakang seperti ini membuat pola jadi lebih jelas.",
   "recaps_story_rough_done": "Selesai",
   "recaps_story_rough_evening": "%{weekday} malam",
-  "recaps_story_rough_eyebrow": "Malam berat %{position} dari %{count}",
-  "recaps_story_rough_felt": "Dirasakan",
   "recaps_story_rough_missed": "Ada tag yang terlewat",
   "recaps_story_rough_more": {
     "one": "+1 lagi",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "hampir setiap hari",
   "recaps_story_rough_nights": "Malam-malam berat",
   "recaps_story_rough_not_sure": "Tidak yakin",
-  "recaps_story_rough_note": "Catatan",
   "recaps_story_rough_nothing": "Tidak ada catatan",
-  "recaps_story_rough_people": "Terhubung dengan",
   "recaps_story_rough_people_short": "Orang",
   "recaps_story_rough_tags": "Tag",
   "recaps_story_share": "Bagikan",

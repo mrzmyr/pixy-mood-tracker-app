@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "Att blicka tillbaka så här gör mönster tydligare.",
   "recaps_story_rough_done": "Klar",
   "recaps_story_rough_evening": "%{weekday} kväll",
-  "recaps_story_rough_eyebrow": "Orolig natt %{position} av %{count}",
-  "recaps_story_rough_felt": "Kände",
   "recaps_story_rough_missed": "Jag missade en tagg",
   "recaps_story_rough_more": {
     "one": "+1 till",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "de flesta dagar",
   "recaps_story_rough_nights": "Oroliga nätter",
   "recaps_story_rough_not_sure": "Vet inte",
-  "recaps_story_rough_note": "Anteckning",
   "recaps_story_rough_nothing": "Inget loggat",
-  "recaps_story_rough_people": "I kontakt med",
   "recaps_story_rough_people_short": "Personer",
   "recaps_story_rough_tags": "Taggar",
   "recaps_story_share": "Dela",

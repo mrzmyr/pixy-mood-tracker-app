@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "Mirar atrás así es lo que aclara los patrones.",
   "recaps_story_rough_done": "Listo",
   "recaps_story_rough_evening": "%{weekday} por la noche",
-  "recaps_story_rough_eyebrow": "Noche difícil %{position} de %{count}",
-  "recaps_story_rough_felt": "Sentiste",
   "recaps_story_rough_missed": "Me faltó una etiqueta",
   "recaps_story_rough_more": {
     "one": "+1 más",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "casi todos los días",
   "recaps_story_rough_nights": "Noches difíciles",
   "recaps_story_rough_not_sure": "No sé",
-  "recaps_story_rough_note": "Nota",
   "recaps_story_rough_nothing": "Nada registrado",
-  "recaps_story_rough_people": "En contacto con",
   "recaps_story_rough_people_short": "Personas",
   "recaps_story_rough_tags": "Etiquetas",
   "recaps_story_share": "Compartir",

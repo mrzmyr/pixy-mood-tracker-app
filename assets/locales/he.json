@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "ככה, במבט לאחור, הדפוסים מתבהרים.",
   "recaps_story_rough_done": "סיום",
   "recaps_story_rough_evening": "%{weekday} בערב",
-  "recaps_story_rough_eyebrow": "לילה קשה %{position} מתוך %{count}",
-  "recaps_story_rough_felt": "רגשות",
   "recaps_story_rough_missed": "פספסתי תג",
   "recaps_story_rough_more": {
     "one": "+1 נוסף",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "ברוב הימים",
   "recaps_story_rough_nights": "לילות קשים",
   "recaps_story_rough_not_sure": "לא ברור",
-  "recaps_story_rough_note": "הערה",
   "recaps_story_rough_nothing": "לא תועד כלום",
-  "recaps_story_rough_people": "בקשר עם",
   "recaps_story_rough_people_short": "אנשים",
   "recaps_story_rough_tags": "תגים",
   "recaps_story_share": "שיתוף",

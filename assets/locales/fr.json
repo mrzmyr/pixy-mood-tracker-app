@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "C’est en regardant en arrière comme ça que les tendances s’éclaircissent.",
   "recaps_story_rough_done": "Terminé",
   "recaps_story_rough_evening": "%{weekday} soir",
-  "recaps_story_rough_eyebrow": "Nuit difficile %{position} sur %{count}",
-  "recaps_story_rough_felt": "Ressenti",
   "recaps_story_rough_missed": "J’ai oublié un mot clé",
   "recaps_story_rough_more": {
     "one": "+1 autre",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "la plupart des jours",
   "recaps_story_rough_nights": "Nuits difficiles",
   "recaps_story_rough_not_sure": "Je ne sais pas",
-  "recaps_story_rough_note": "Note",
   "recaps_story_rough_nothing": "Rien de noté",
-  "recaps_story_rough_people": "En lien avec",
   "recaps_story_rough_people_short": "Personnes",
   "recaps_story_rough_tags": "Mots clés",
   "recaps_story_share": "Partager",

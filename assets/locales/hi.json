@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "ऐसे पीछे देखने से पैटर्न साफ़ होते हैं।",
   "recaps_story_rough_done": "हो गया",
   "recaps_story_rough_evening": "%{weekday} की शाम",
-  "recaps_story_rough_eyebrow": "मुश्किल रात %{position}/%{count}",
-  "recaps_story_rough_felt": "महसूस किया",
   "recaps_story_rough_missed": "मुझसे एक टैग छूट गया",
   "recaps_story_rough_more": {
     "one": "+1 और",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "ज़्यादातर दिन",
   "recaps_story_rough_nights": "मुश्किल रातें",
   "recaps_story_rough_not_sure": "पक्का नहीं",
-  "recaps_story_rough_note": "नोट",
   "recaps_story_rough_nothing": "कुछ दर्ज नहीं",
-  "recaps_story_rough_people": "इनसे जुड़े",
   "recaps_story_rough_people_short": "लोग",
   "recaps_story_rough_tags": "टैग",
   "recaps_story_share": "साझा करें",

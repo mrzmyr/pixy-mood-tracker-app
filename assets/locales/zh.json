@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "像这样回头看，规律会越来越清晰。",
   "recaps_story_rough_done": "完成",
   "recaps_story_rough_evening": "%{weekday}晚上",
-  "recaps_story_rough_eyebrow": "难熬的夜晚 %{position}/%{count}",
-  "recaps_story_rough_felt": "感受",
   "recaps_story_rough_missed": "我漏了一个标签",
   "recaps_story_rough_more": {
     "one": "还有 1 个",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "大多数日子",
   "recaps_story_rough_nights": "难熬的夜晚",
   "recaps_story_rough_not_sure": "不确定",
-  "recaps_story_rough_note": "笔记",
   "recaps_story_rough_nothing": "没有记录",
-  "recaps_story_rough_people": "联系过",
   "recaps_story_rough_people_short": "人物",
   "recaps_story_rough_tags": "标签",
   "recaps_story_share": "分享",

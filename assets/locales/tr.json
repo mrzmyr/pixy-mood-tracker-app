@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "Böyle geriye bakmak, örüntüleri netleştirir.",
   "recaps_story_rough_done": "Tamam",
   "recaps_story_rough_evening": "%{weekday} akşamı",
-  "recaps_story_rough_eyebrow": "Zor gece %{position}/%{count}",
-  "recaps_story_rough_felt": "Hissettiklerin",
   "recaps_story_rough_missed": "Bir etiketi unuttum",
   "recaps_story_rough_more": {
     "one": "+1 daha",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "çoğu gün",
   "recaps_story_rough_nights": "Zor geceler",
   "recaps_story_rough_not_sure": "Emin değilim",
-  "recaps_story_rough_note": "Not",
   "recaps_story_rough_nothing": "Kayıt yok",
-  "recaps_story_rough_people": "Bağlantıda olduğun kişiler",
   "recaps_story_rough_people_short": "Kişiler",
   "recaps_story_rough_tags": "Etiketler",
   "recaps_story_share": "Paylaş",

@@ -329,34 +329,11 @@ const More = ({ theme, count }: { theme: StoryTheme; count: number }) =>
     </View>
   ) : null;
 
-const Group = ({
-  theme,
-  title,
-  isEmpty,
-  children,
-}: {
-  theme: StoryTheme;
-  title: string;
-  isEmpty: boolean;
-  children: React.ReactNode;
-}) => (
-  <View style={{ gap: 8 }}>
-    <Eyebrow theme={theme} text={title} />
-    {isEmpty ? (
-      <StoryText kind="body" theme={theme} tone="muted">
-        {t("recaps_story_rough_nothing")}
-      </StoryText>
-    ) : (
-      children
-    )}
-  </View>
-);
-
 /**
- * One rough night: the evening's date and the night's sleep meter, then
+ * One rough night: the night's sleep meter and the evening's date, then
  * photos, tags, people, emotions, and the note of that evening. Steps the
- * user has off never show; steps that are on but empty say so. Tags seen
- * on an earlier rough night that stand out get a count. Pixy claims nothing.
+ * user has off or left empty never show. Tags seen on an earlier rough
+ * night that stand out get a count. Pixy claims nothing.
  */
 export const RoughNightView = ({
   slide,
@@ -387,33 +364,21 @@ export const RoughNightView = ({
 
   return (
     <View style={{ flex: 1, gap: groupGap }}>
-      <Reveal at={0}>
-        <Eyebrow
-          theme={theme}
-          text={t("recaps_story_rough_eyebrow", {
-            position: slide.position,
-            count: slide.count,
-          })}
-        />
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "flex-end",
-            justifyContent: "space-between",
-            marginTop: 10,
-          }}
-        >
-          <View>
-            <StoryText kind="title" theme={theme}>
-              {labels.date}
-            </StoryText>
-            <StoryText kind="body" theme={theme} tone="muted">
-              {labels.weekday}
-            </StoryText>
-          </View>
-          <View accessible accessibilityLabel={meterLabel(night.quality)}>
-            <SleepQualityMeter value={night.quality} height={56} />
-          </View>
+      <Reveal at={0} style={{ alignItems: "flex-start", gap: 12 }}>
+        <View accessible accessibilityLabel={meterLabel(night.quality)}>
+          <GlassChip
+            theme={theme}
+            marker={<SleepQualityMeter value={night.quality} height={20} />}
+            label={meterLabel(night.quality)}
+          />
+        </View>
+        <View>
+          <StoryText kind="title" theme={theme}>
+            {labels.date}
+          </StoryText>
+          <StoryText kind="body" theme={theme} tone="muted">
+            {labels.weekday}
+          </StoryText>
         </View>
       </Reveal>
       {on("photos") && night.photos.length > 0 && (
@@ -458,106 +423,75 @@ export const RoughNightView = ({
           )}
         </Reveal>
       )}
-      {on("tags") && (
+      {on("tags") && tags.length > 0 && (
         <Reveal at={250}>
-          <Group
-            theme={theme}
-            title={t("recaps_story_rough_tags")}
-            isEmpty={tags.length === 0}
-          >
-            <Chips>
-              {tags.slice(0, CAP.tags).map((tag) => {
-                const key = itemKey({ kind: "tag", id: tag.id });
-                const before = marked.has(key)
-                  ? seenBefore(sleep, key, slide.position)
-                  : 0;
-                return (
-                  <GlassChip
-                    key={tag.id}
-                    theme={theme}
-                    marker={<TagDot tag={tag} />}
-                    label={tag.title}
-                    trailing={
-                      <TagTrailing
-                        theme={theme}
-                        isEveryday={everyday.has(key)}
-                        seen={before}
-                      />
-                    }
-                    isSmall={isDense}
-                  />
-                );
-              })}
-              <More theme={theme} count={tags.length - CAP.tags} />
-            </Chips>
-          </Group>
-        </Reveal>
-      )}
-      {on("people") && (
-        <Reveal at={350}>
-          <Group
-            theme={theme}
-            title={t("recaps_story_rough_people")}
-            isEmpty={people.length === 0}
-          >
-            <Chips>
-              {people.slice(0, CAP.people).map((person) => (
+          <Chips>
+            {tags.slice(0, CAP.tags).map((tag) => {
+              const key = itemKey({ kind: "tag", id: tag.id });
+              const before = marked.has(key)
+                ? seenBefore(sleep, key, slide.position)
+                : 0;
+              return (
                 <GlassChip
-                  key={person.id}
+                  key={tag.id}
                   theme={theme}
-                  marker={
-                    <RingedAvatar person={person} size={isDense ? 18 : 22} />
+                  marker={<TagDot tag={tag} />}
+                  label={tag.title}
+                  trailing={
+                    <TagTrailing
+                      theme={theme}
+                      isEveryday={everyday.has(key)}
+                      seen={before}
+                    />
                   }
-                  label={person.name}
                   isSmall={isDense}
-                  isPerson
                 />
-              ))}
-              <More theme={theme} count={people.length - CAP.people} />
-            </Chips>
-          </Group>
+              );
+            })}
+            <More theme={theme} count={tags.length - CAP.tags} />
+          </Chips>
         </Reveal>
       )}
-      {on("emotions") && (
-        <Reveal at={450}>
-          <Group
-            theme={theme}
-            title={t("recaps_story_rough_felt")}
-            isEmpty={night.emotions.length === 0}
-          >
-            <Chips>
-              {night.emotions.slice(0, CAP.emotions).map((key) => (
-                <GlassChip
-                  key={key}
-                  theme={theme}
-                  marker={<EmotionMarker theme={theme} emotionKey={key} />}
-                  label={tDynamic(`log_emotion_${key}`)}
-                  isSmall={isDense}
-                />
-              ))}
-              <More
+      {on("people") && people.length > 0 && (
+        <Reveal at={350}>
+          <Chips>
+            {people.slice(0, CAP.people).map((person) => (
+              <GlassChip
+                key={person.id}
                 theme={theme}
-                count={night.emotions.length - CAP.emotions}
+                marker={
+                  <RingedAvatar person={person} size={isDense ? 18 : 22} />
+                }
+                label={person.name}
+                isSmall={isDense}
+                isPerson
               />
-            </Chips>
-          </Group>
+            ))}
+            <More theme={theme} count={people.length - CAP.people} />
+          </Chips>
         </Reveal>
       )}
-      {on("message") && (
+      {on("emotions") && night.emotions.length > 0 && (
+        <Reveal at={450}>
+          <Chips>
+            {night.emotions.slice(0, CAP.emotions).map((key) => (
+              <GlassChip
+                key={key}
+                theme={theme}
+                marker={<EmotionMarker theme={theme} emotionKey={key} />}
+                label={tDynamic(`log_emotion_${key}`)}
+                isSmall={isDense}
+              />
+            ))}
+            <More theme={theme} count={night.emotions.length - CAP.emotions} />
+          </Chips>
+        </Reveal>
+      )}
+      {on("message") && night.note.length > 0 && (
         <Reveal at={550}>
-          <Group
-            theme={theme}
-            title={t("recaps_story_rough_note")}
-            isEmpty={night.note.length === 0}
-          >
-            <StoryText
-              kind="body"
-              theme={theme}
-              numberOfLines={isDense ? 2 : 5}
-            >
-              {night.note}
-            </StoryText>
-          </Group>
+          <StoryText kind="body" theme={theme} numberOfLines={isDense ? 2 : 5}>
+            {night.note}
+          </StoryText>
         </Reveal>
       )}
       <SkyFlightZone style={{ flex: 1 }} />

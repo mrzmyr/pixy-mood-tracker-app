@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "Looking back like this is how patterns get clearer.",
   "recaps_story_rough_done": "Done",
   "recaps_story_rough_evening": "%{weekday} evening",
-  "recaps_story_rough_eyebrow": "Rough night %{position} of %{count}",
-  "recaps_story_rough_felt": "Felt",
   "recaps_story_rough_missed": "I missed a tag",
   "recaps_story_rough_more": {
     "one": "+1 more",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "most days",
   "recaps_story_rough_nights": "Rough nights",
   "recaps_story_rough_not_sure": "Not sure",
-  "recaps_story_rough_note": "Note",
   "recaps_story_rough_nothing": "Nothing logged",
-  "recaps_story_rough_people": "Connected with",
   "recaps_story_rough_people_short": "People",
   "recaps_story_rough_tags": "Tags",
   "recaps_story_share": "Share",

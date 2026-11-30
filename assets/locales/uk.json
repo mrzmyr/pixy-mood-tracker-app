@@ -1001,8 +1001,6 @@
   "recaps_story_rough_closing_title": "Такий погляд назад допомагає краще бачити закономірності.",
   "recaps_story_rough_done": "Готово",
   "recaps_story_rough_evening": "%{weekday}, вечір",
-  "recaps_story_rough_eyebrow": "Важка ніч %{position} з %{count}",
-  "recaps_story_rough_felt": "Почуття",
   "recaps_story_rough_missed": "Бракує тегу",
   "recaps_story_rough_more": {
     "one": "+1 ще",
@@ -1011,9 +1009,7 @@
   "recaps_story_rough_most_days": "майже щодня",
   "recaps_story_rough_nights": "Важкі ночі",
   "recaps_story_rough_not_sure": "Не знаю",
-  "recaps_story_rough_note": "Нотатка",
   "recaps_story_rough_nothing": "Нічого не записано",
-  "recaps_story_rough_people": "На зв’язку з",
   "recaps_story_rough_people_short": "Люди",
   "recaps_story_rough_tags": "Теги",
   "recaps_story_share": "Поділитися",
