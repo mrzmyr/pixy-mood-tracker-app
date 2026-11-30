@@ -167,7 +167,7 @@
   "entries_per_day": "Genomsnittlig poster per dag",
   "entries_reached_max": "Du nådde det maximala antalet {{max_count}} poster. Ta bort några poster för att lägga till nya.",
   "evening": "Kväll",
-  "evening_reflection": "Kvällsreflektion",
+  "evening_reflection": "Reflektion",
   "evening_reflection_hint": "En påminnelse per dag för att se tillbaka på din dag.",
   "export": "Exportera",
   "export_csv_help": "Exportera inlägg för kalkylark. CSV-filer kan inte importeras till Pixy.",

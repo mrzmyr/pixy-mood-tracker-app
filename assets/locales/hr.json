@@ -167,7 +167,7 @@
   "entries_per_day": "Prosj. unosa po danu",
   "entries_reached_max": "Dosegli ste maksimum od {{max_count}} unosa. Molimo izbrišite neke unose da biste dodali nove.",
   "evening": "Večer",
-  "evening_reflection": "Večernji osvrt",
+  "evening_reflection": "Osvrt",
   "evening_reflection_hint": "Jedan podsjetnik dnevno da se osvrneš na svoj dan.",
   "export": "Izvoz",
   "export_csv_help": "Izvezi unose za tablice. CSV datoteke ne mogu se uvesti u Pixy.",

@@ -167,7 +167,7 @@
   "entries_per_day": "Media ingressi al giorno",
   "entries_reached_max": "Hai raggiunto il massimo di {{max_count}} voci. Si prega di eliminare alcune voci per aggiungerne di nuove.",
   "evening": "Sera",
-  "evening_reflection": "Riflessione serale",
+  "evening_reflection": "Riflessione",
   "evening_reflection_hint": "Un promemoria al giorno per ripensare alla tua giornata.",
   "export": "Esportare",
   "export_csv_help": "Esporta le voci per i fogli di calcolo. I file CSV non possono essere importati in Pixy.",

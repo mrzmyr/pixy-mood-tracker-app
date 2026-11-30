@@ -167,7 +167,7 @@
   "entries_per_day": "Mediu intrări pe zi",
   "entries_reached_max": "Ați atins maximul de {{max_count}} intrări. Vă rugăm să ștergeți unele intrări pentru a adăuga altele noi.",
   "evening": "Seară",
-  "evening_reflection": "Reflecția de seară",
+  "evening_reflection": "Reflecție",
   "evening_reflection_hint": "Un memento pe zi ca să privești înapoi la ziua ta.",
   "export": "Export",
   "export_csv_help": "Exportă înregistrările pentru foi de calcul. Fișierele CSV nu pot fi importate în Pixy.",

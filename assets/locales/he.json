@@ -167,7 +167,7 @@
   "entries_per_day": "ממוצע כניסות ליום",
   "entries_reached_max": "הגעת למקסימום של {{max_count}} ערכים. נא למחוק כמה ערכים כדי להוסיף ערכים חדשים.",
   "evening": "עֶרֶב",
-  "evening_reflection": "הרהור ערב",
+  "evening_reflection": "הרהור",
   "evening_reflection_hint": "תזכורת אחת ביום להביט לאחור על היום שלכם.",
   "export": "יְצוּא",
   "export_csv_help": "ייצוא רשומות לגיליונות אלקטרוניים. אי אפשר לייבא קובצי CSV אל Pixy.",

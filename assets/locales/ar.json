@@ -167,7 +167,7 @@
   "entries_per_day": "متوسط إدخالات في اليوم",
   "entries_reached_max": "لقد وصلت إلى الحد الأقصى وهو {{max_count}} إدخال. الرجاء حذف بعض الإدخالات لإضافة أخرى جديدة.",
   "evening": "اخر النهار",
-  "evening_reflection": "تأمل المساء",
+  "evening_reflection": "تأمل",
   "evening_reflection_hint": "تذكير واحد يوميًا لتنظر إلى يومك.",
   "export": "يصدر",
   "export_csv_help": "صدّر الإدخالات لجداول البيانات. لا يمكن استيراد ملفات CSV إلى Pixy.",

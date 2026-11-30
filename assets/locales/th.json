@@ -167,7 +167,7 @@
   "entries_per_day": "เฉลี่ย รายการต่อวัน",
   "entries_reached_max": "คุณถึงจำนวนสูงสุด {{max_count}} รายการแล้ว โปรดลบบางรายการเพื่อเพิ่มรายการใหม่",
   "evening": "ตอนเย็น",
-  "evening_reflection": "ทบทวนตอนเย็น",
+  "evening_reflection": "ทบทวน",
   "evening_reflection_hint": "การเตือนวันละครั้งเพื่อย้อนมองวันของคุณ",
   "export": "ส่งออก",
   "export_csv_help": "ส่งออกรายการสำหรับสเปรดชีต ไฟล์ CSV นำเข้า Pixy ไม่ได้",

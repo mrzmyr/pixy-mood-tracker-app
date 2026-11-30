@@ -167,7 +167,7 @@
   "entries_per_day": "平均1 日あたりのエントリ数",
   "entries_reached_max": "最大 {{max_count}} エントリに達しました。新しいエントリを追加するには、いくつかのエントリを削除してください。",
   "evening": "夜",
-  "evening_reflection": "夜のふり返り",
+  "evening_reflection": "ふり返り",
   "evening_reflection_hint": "一日をふり返るためのリマインダーを1日1回お送りします。",
   "export": "輸出",
   "export_csv_help": "表計算ソフト用にエントリをエクスポートします。CSVファイルはPixyにインポートできません。",

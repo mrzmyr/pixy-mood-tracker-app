@@ -167,7 +167,7 @@
   "entries_per_day": "Moy. entrées par jour",
   "entries_reached_max": "Vous avez atteint le maximum de {{max_count}} entrées. Veuillez supprimer certaines entrées pour en ajouter de nouvelles.",
   "evening": "Soirée",
-  "evening_reflection": "Bilan du soir",
+  "evening_reflection": "Bilan",
   "evening_reflection_hint": "Un rappel par jour pour revenir sur ta journée.",
   "export": "Exportation",
   "export_csv_help": "Exporte tes entrées pour un tableur. Les fichiers CSV ne peuvent pas être importés dans Pixy.",

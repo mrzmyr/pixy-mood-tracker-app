@@ -167,7 +167,7 @@
   "entries_per_day": "Gns. poster om dagen",
   "entries_reached_max": "Du har nået det maksimale antal af {{max_count}} poster. Slet venligst nogle poster for at tilføje nye.",
   "evening": "Aften",
-  "evening_reflection": "Aftenrefleksion",
+  "evening_reflection": "Refleksion",
   "evening_reflection_hint": "Én påmindelse om dagen til at se tilbage på din dag.",
   "export": "Eksport",
   "export_csv_help": "Eksportér indlæg til regneark. CSV-filer kan ikke importeres i Pixy.",

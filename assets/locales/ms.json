@@ -167,7 +167,7 @@
   "entries_per_day": "Purata penyertaan setiap hari",
   "entries_reached_max": "Anda mencapai maksimum {{max_count}} entri. Sila padamkan beberapa entri untuk menambah yang baharu.",
   "evening": "Petang",
-  "evening_reflection": "Renungan Malam",
+  "evening_reflection": "Renungan",
   "evening_reflection_hint": "Satu peringatan sehari untuk mengimbas kembali hari anda.",
   "export": "Eksport",
   "export_csv_help": "Eksport entri untuk hamparan. Fail CSV tidak boleh diimport ke dalam Pixy.",

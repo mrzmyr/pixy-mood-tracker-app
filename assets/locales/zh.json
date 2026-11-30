@@ -167,7 +167,7 @@
   "entries_per_day": "平均。每天条目",
   "entries_reached_max": "您已达到 {{max_count}} 个条目的最大值。请删除一些条目以添加新条目。",
   "evening": "晚上",
-  "evening_reflection": "晚间回顾",
+  "evening_reflection": "回顾",
   "evening_reflection_hint": "每天一次提醒，回顾你的一天。",
   "export": "导出",
   "export_csv_help": "导出记录以用于电子表格。CSV 文件无法导入 Pixy。",

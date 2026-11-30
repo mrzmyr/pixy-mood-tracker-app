@@ -167,7 +167,7 @@
   "entries_per_day": "Ort. günlük girdiler",
   "entries_reached_max": "Maksimum {{max_count}} girişe ulaştınız. Yenilerini eklemek için lütfen bazı girişleri silin.",
   "evening": "Akşam",
-  "evening_reflection": "Akşam Değerlendirmesi",
+  "evening_reflection": "Değerlendirme",
   "evening_reflection_hint": "Gününe dönüp bakman için günde bir hatırlatıcı.",
   "export": "İhracat",
   "export_csv_help": "Girdileri tablolar için dışa aktar. CSV dosyaları Pixy’ye içe aktarılamaz.",
