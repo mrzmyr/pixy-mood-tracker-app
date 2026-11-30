@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.119.0](https://github.com/mrzmyr/pixy-mood-tracker-app/compare/v1.118.0...v1.119.0) (2026-11-30)
+
+
+### Features
+
+* **calendar:** open voice and quick check-in from the add button ([#1209](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1209)) ([80e9d7e](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/80e9d7e99aa0c80e3679a226cd58ec7973d2b059))
+* **voice:** rework voice mode transcript, controls, and glow ([#1212](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1212)) ([9519dfa](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/9519dfa85471aab884f0eae925f6de70df66cc5f))
+
+
+### Bug Fixes
+
+* **profile:** use system field fill for avatar background ([#1213](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1213)) ([5bedf86](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/5bedf86162bbc3805d8fb5b1cbd798731749c14d))
+
 ## [1.118.0](https://github.com/mrzmyr/pixy-mood-tracker-app/compare/v1.117.0...v1.118.0) (2026-11-24)
 
 
