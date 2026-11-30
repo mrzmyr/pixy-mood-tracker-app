@@ -932,9 +932,6 @@
     "one": "1 dag",
     "other": "{{count}} dager"
   },
-  "recaps_story_hard_title": "%{tag} fulgte dine tyngre dager",
-  "recaps_story_lifted_note": "Sammenlignet med dager uten taggen.",
-  "recaps_story_lifted_title": "Dager med %{tag} føltes lettest",
   "recaps_story_missed_add": {
     "one": "Legg til 1 kveld",
     "other": "Legg til {{count}} kvelder"
@@ -1034,6 +1031,8 @@
   "recaps_story_sleep_look": "La oss se",
   "recaps_story_sleep_skip": "Ikke nå",
   "recaps_story_sleep_title": "Nettene dine i %{month}",
+  "recaps_story_tags_best_title": "Disse dagene føltes best",
+  "recaps_story_tags_harder_title": "Dine tyngre dager",
   "recaps_tag_back_text": {
     "one": "Én dag, etter %{weeks} uker uten.",
     "other": "{{count}} dager, etter %{weeks} uker uten."

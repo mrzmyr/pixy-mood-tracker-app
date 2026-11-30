@@ -202,11 +202,10 @@ const TagEffects = ({
   const isPositive = slide.type === "positive-tags";
   const max = Math.max(...slide.rows.map((row) => Math.abs(row.delta)));
   const title = isPositive
-    ? t("recaps_story_lifted_title", { tag: topTag.title })
-    : t("recaps_story_hard_title", { tag: topTag.title });
+    ? t("recaps_story_tags_best_title")
+    : t("recaps_story_tags_harder_title");
   const start = titleRevealEnd(title);
   const rowAt = (index: number) => start + index * ROW_STEP_MS;
-  const note = t("recaps_story_lifted_note");
   return (
     <>
       <SlideHeader theme={theme} title={title} />
@@ -251,6 +250,7 @@ const TagEffects = ({
                   kind="label"
                   theme={theme}
                   tone="muted"
+                  style={{ fontWeight: "400" }}
                 />
               </View>
               <RevealBar
@@ -262,13 +262,6 @@ const TagEffects = ({
             </View>
           );
         })}
-        <RevealText
-          text={note}
-          at={rowAt(slide.rows.length)}
-          kind="body"
-          theme={theme}
-          tone="muted"
-        />
       </SlideCard>
     </>
   );

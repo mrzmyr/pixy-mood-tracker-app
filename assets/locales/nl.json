@@ -932,9 +932,6 @@
     "one": "1 dag",
     "other": "{{count}} dagen"
   },
-  "recaps_story_hard_title": "%{tag} hoorde bij je zwaardere dagen",
-  "recaps_story_lifted_note": "Vergeleken met dagen zonder de tag.",
-  "recaps_story_lifted_title": "Dagen met %{tag} voelden het lichtst",
   "recaps_story_missed_add": {
     "one": "Toevoegen aan 1 avond",
     "other": "Toevoegen aan {{count}} avonden"
@@ -1034,6 +1031,8 @@
   "recaps_story_sleep_look": "Bekijken",
   "recaps_story_sleep_skip": "Later",
   "recaps_story_sleep_title": "Je nachten in %{month}",
+  "recaps_story_tags_best_title": "Deze dagen voelden het best",
+  "recaps_story_tags_harder_title": "Je zwaardere dagen",
   "recaps_tag_back_text": {
     "one": "Op één dag, na %{weeks} weken zonder.",
     "other": "Op {{count}} dagen, na %{weeks} weken zonder."

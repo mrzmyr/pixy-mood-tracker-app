@@ -932,9 +932,6 @@
     "one": "1 hari",
     "other": "{{count}} hari"
   },
-  "recaps_story_hard_title": "%{tag} menyertai hari-hari beratmu",
-  "recaps_story_lifted_note": "Dibandingkan hari tanpa tag ini.",
-  "recaps_story_lifted_title": "Hari dengan %{tag} terasa paling ringan",
   "recaps_story_missed_add": {
     "one": "Tambahkan ke 1 Malam",
     "other": "Tambahkan ke {{count}} Malam"
@@ -1034,6 +1031,8 @@
   "recaps_story_sleep_look": "Ayo Lihat",
   "recaps_story_sleep_skip": "Lewati Dulu",
   "recaps_story_sleep_title": "Malam-malammu di %{month}",
+  "recaps_story_tags_best_title": "Hari-hari ini terasa paling baik",
+  "recaps_story_tags_harder_title": "Hari-hari beratmu",
   "recaps_tag_back_text": {
     "one": "Pada satu hari, setelah %{weeks} minggu tanpa.",
     "other": "Pada {{count}} hari, setelah %{weeks} minggu tanpa."

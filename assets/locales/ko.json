@@ -932,9 +932,6 @@
     "one": "1일",
     "other": "{{count}}일"
   },
-  "recaps_story_hard_title": "%{tag}, 힘들었던 날과 함께했어요",
-  "recaps_story_lifted_note": "이 태그가 없는 날과 비교했어요.",
-  "recaps_story_lifted_title": "%{tag} 있는 날이 가장 가벼웠어요",
   "recaps_story_missed_add": {
     "one": "1일 저녁에 추가",
     "other": "{{count}}일 저녁에 추가"
@@ -1034,6 +1031,8 @@
   "recaps_story_sleep_look": "볼게요",
   "recaps_story_sleep_skip": "나중에",
   "recaps_story_sleep_title": "%{month}의 밤",
+  "recaps_story_tags_best_title": "이런 날이 가장 좋았어요",
+  "recaps_story_tags_harder_title": "힘들었던 날",
   "recaps_tag_back_text": {
     "one": "%{weeks}주 만에 하루.",
     "other": "%{weeks}주 만에 {{count}}일."

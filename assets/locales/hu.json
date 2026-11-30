@@ -932,9 +932,6 @@
     "one": "1 nap",
     "other": "{{count}} nap"
   },
-  "recaps_story_hard_title": "%{tag} a nehezebb napjaiddal járt együtt",
-  "recaps_story_lifted_note": "A címke nélküli napokhoz képest.",
-  "recaps_story_lifted_title": "%{tag}: a legkönnyebb napok",
   "recaps_story_missed_add": {
     "one": "Hozzáadás 1 estéhez",
     "other": "Hozzáadás {{count}} estéhez"
@@ -1034,6 +1031,8 @@
   "recaps_story_sleep_look": "Nézzük",
   "recaps_story_sleep_skip": "Most nem",
   "recaps_story_sleep_title": "Éjszakáid: %{month}",
+  "recaps_story_tags_best_title": "Ezek a napok voltak a legjobbak",
+  "recaps_story_tags_harder_title": "A nehezebb napjaid",
   "recaps_tag_back_text": {
     "one": "Egy napon, %{weeks} hét szünet után.",
     "other": "{{count}} napon, %{weeks} hét szünet után."

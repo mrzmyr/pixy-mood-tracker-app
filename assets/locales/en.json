@@ -932,9 +932,6 @@
     "one": "1 day",
     "other": "{{count}} days"
   },
-  "recaps_story_hard_title": "%{tag} Went with Your Harder Days",
-  "recaps_story_lifted_note": "Compared with days without the tag.",
-  "recaps_story_lifted_title": "%{tag} Days Felt Lightest",
   "recaps_story_missed_add": {
     "one": "Add to 1 Evening",
     "other": "Add to {{count}} Evenings"
@@ -1034,6 +1031,8 @@
   "recaps_story_sleep_look": "Let’s Look",
   "recaps_story_sleep_skip": "Skip for Now",
   "recaps_story_sleep_title": "Your Nights in %{month}",
+  "recaps_story_tags_best_title": "These days felt best",
+  "recaps_story_tags_harder_title": "Your harder days",
   "recaps_tag_back_text": {
     "one": "On one day, after %{weeks} weeks without.",
     "other": "On {{count}} days, after %{weeks} weeks without."

@@ -932,9 +932,6 @@
     "one": "1 gün",
     "other": "{{count}} gün"
   },
-  "recaps_story_hard_title": "%{tag} daha zor günlerine eşlik etti",
-  "recaps_story_lifted_note": "Etiketin olmadığı günlerle karşılaştırıldı.",
-  "recaps_story_lifted_title": "%{tag} olan günler en hafif hissettirdi",
   "recaps_story_missed_add": {
     "one": "1 Akşama Ekle",
     "other": "{{count}} Akşama Ekle"
@@ -1034,6 +1031,8 @@
   "recaps_story_sleep_look": "Bakalım",
   "recaps_story_sleep_skip": "Şimdilik Atla",
   "recaps_story_sleep_title": "%{month} Ayındaki Gecelerin",
+  "recaps_story_tags_best_title": "Bu günler en iyi hissettirdi",
+  "recaps_story_tags_harder_title": "Daha zor günlerin",
   "recaps_tag_back_text": {
     "one": "Bir gün, %{weeks} haftalık aradan sonra.",
     "other": "{{count}} gün, %{weeks} haftalık aradan sonra."

@@ -932,9 +932,6 @@
     "one": "1 μέρα",
     "other": "{{count}} μέρες"
   },
-  "recaps_story_hard_title": "%{tag}: συχνά στις πιο δύσκολες μέρες σου",
-  "recaps_story_lifted_note": "Σε σύγκριση με μέρες χωρίς την ετικέτα.",
-  "recaps_story_lifted_title": "Οι μέρες με %{tag} ήταν οι πιο ανάλαφρες",
   "recaps_story_missed_add": {
     "one": "Προσθήκη σε 1 βράδυ",
     "other": "Προσθήκη σε {{count}} βράδια"
@@ -1034,6 +1031,8 @@
   "recaps_story_sleep_look": "Ας δούμε",
   "recaps_story_sleep_skip": "Όχι τώρα",
   "recaps_story_sleep_title": "Οι νύχτες σου τον %{month}",
+  "recaps_story_tags_best_title": "Αυτές οι μέρες ήταν οι καλύτερες",
+  "recaps_story_tags_harder_title": "Οι πιο δύσκολες μέρες σου",
   "recaps_tag_back_text": {
     "one": "Μία μέρα, μετά από %{weeks} εβδομάδες χωρίς.",
     "other": "{{count}} μέρες, μετά από %{weeks} εβδομάδες χωρίς."

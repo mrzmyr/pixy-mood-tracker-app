@@ -932,9 +932,6 @@
     "one": "1日",
     "other": "{{count}}日"
   },
-  "recaps_story_hard_title": "%{tag}は、つらかった日によく重なっていました",
-  "recaps_story_lifted_note": "このタグがない日との比較。",
-  "recaps_story_lifted_title": "%{tag}の日がいちばん軽やかでした",
   "recaps_story_missed_add": {
     "one": "1晩に追加",
     "other": "{{count}}晩に追加"
@@ -1034,6 +1031,8 @@
   "recaps_story_sleep_look": "見てみる",
   "recaps_story_sleep_skip": "今はスキップ",
   "recaps_story_sleep_title": "%{month}の夜",
+  "recaps_story_tags_best_title": "この日がいちばん良い日でした",
+  "recaps_story_tags_harder_title": "つらめの日",
   "recaps_tag_back_text": {
     "one": "%{weeks}週間ぶりに1日。",
     "other": "%{weeks}週間ぶりに{{count}}日。"

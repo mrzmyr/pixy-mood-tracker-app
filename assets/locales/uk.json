@@ -932,9 +932,6 @@
     "one": "1 день",
     "other": "Днів: {{count}}"
   },
-  "recaps_story_hard_title": "%{tag}: часто в непрості дні",
-  "recaps_story_lifted_note": "Порівняно з днями без тегу.",
-  "recaps_story_lifted_title": "Дні з %{tag} були найлегшими",
   "recaps_story_missed_add": {
     "one": "Додати до 1 вечора",
     "other": "Додати до вечорів: {{count}}"
@@ -1034,6 +1031,8 @@
   "recaps_story_sleep_look": "Подивімось",
   "recaps_story_sleep_skip": "Пропустити",
   "recaps_story_sleep_title": "Твої ночі: %{month}",
+  "recaps_story_tags_best_title": "Ці дні були найкращими",
+  "recaps_story_tags_harder_title": "Твої важчі дні",
   "recaps_tag_back_text": {
     "one": "Один день, після %{weeks} тиж. без.",
     "other": "{{count}} дн., після %{weeks} тиж. без."

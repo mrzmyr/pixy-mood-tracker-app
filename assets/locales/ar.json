@@ -932,9 +932,6 @@
     "one": "يوم واحد",
     "other": "الأيام: {{count}}"
   },
-  "recaps_story_hard_title": "%{tag} رافق أيامك الصعبة",
-  "recaps_story_lifted_note": "مقارنةً بالأيام دون هذا الوسم.",
-  "recaps_story_lifted_title": "أيام %{tag} كانت الأخف",
   "recaps_story_missed_add": {
     "one": "إضافة إلى أمسية واحدة",
     "other": "إضافة إلى {{count}} أمسيات"
@@ -1034,6 +1031,8 @@
   "recaps_story_sleep_look": "لنلقِ نظرة",
   "recaps_story_sleep_skip": "ليس الآن",
   "recaps_story_sleep_title": "لياليك في %{month}",
+  "recaps_story_tags_best_title": "هذه الأيام كانت الأفضل",
+  "recaps_story_tags_harder_title": "أيامك الأصعب",
   "recaps_tag_back_text": {
     "one": "في يوم واحد، بعد %{weeks} أسابيع من دونه.",
     "other": "في {{count}} يومًا، بعد %{weeks} أسابيع من دونه."

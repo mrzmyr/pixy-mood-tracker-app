@@ -932,9 +932,6 @@
     "one": "1 den",
     "other": "Dní: {{count}}"
   },
-  "recaps_story_hard_title": "%{tag}: často v tvých těžších dnech",
-  "recaps_story_lifted_note": "Ve srovnání s dny bez štítku.",
-  "recaps_story_lifted_title": "Dny se štítkem %{tag} byly nejlehčí",
   "recaps_story_missed_add": {
     "one": "Přidat k 1 večeru",
     "other": "Přidat k večerům: {{count}}"
@@ -1034,6 +1031,8 @@
   "recaps_story_sleep_look": "Podívejme se",
   "recaps_story_sleep_skip": "Teď ne",
   "recaps_story_sleep_title": "Tvoje noci: %{month}",
+  "recaps_story_tags_best_title": "Tyto dny byly nejlepší",
+  "recaps_story_tags_harder_title": "Tvoje těžší dny",
   "recaps_tag_back_text": {
     "one": "Jeden den, po %{weeks} týdnech bez.",
     "other": "{{count}} dní, po %{weeks} týdnech bez."

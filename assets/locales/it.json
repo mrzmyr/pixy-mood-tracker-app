@@ -932,9 +932,6 @@
     "one": "1 giorno",
     "other": "{{count}} giorni"
   },
-  "recaps_story_hard_title": "%{tag} ha accompagnato i tuoi giorni difficili",
-  "recaps_story_lifted_note": "Rispetto ai giorni senza il tag.",
-  "recaps_story_lifted_title": "I giorni con %{tag} sono stati i più leggeri",
   "recaps_story_missed_add": {
     "one": "Aggiungi a 1 sera",
     "other": "Aggiungi a {{count}} sere"
@@ -1034,6 +1031,8 @@
   "recaps_story_sleep_look": "Vediamo",
   "recaps_story_sleep_skip": "Più tardi",
   "recaps_story_sleep_title": "Le tue notti di %{month}",
+  "recaps_story_tags_best_title": "Questi giorni sono stati i migliori",
+  "recaps_story_tags_harder_title": "I tuoi giorni più difficili",
   "recaps_tag_back_text": {
     "one": "Un giorno, dopo %{weeks} settimane senza.",
     "other": "{{count}} giorni, dopo %{weeks} settimane senza."

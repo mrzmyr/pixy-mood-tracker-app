@@ -932,9 +932,6 @@
     "one": "1 dzień",
     "other": "Dni: {{count}}"
   },
-  "recaps_story_hard_title": "%{tag}: często w Twoje trudniejsze dni",
-  "recaps_story_lifted_note": "W porównaniu z dniami bez tego tagu.",
-  "recaps_story_lifted_title": "Dni z %{tag} były najlżejsze",
   "recaps_story_missed_add": {
     "one": "Dodaj do 1 wieczoru",
     "other": "Dodaj do wieczorów: {{count}}"
@@ -1034,6 +1031,8 @@
   "recaps_story_sleep_look": "Zobaczmy",
   "recaps_story_sleep_skip": "Pomiń na razie",
   "recaps_story_sleep_title": "Twoje noce: %{month}",
+  "recaps_story_tags_best_title": "Te dni były najlepsze",
+  "recaps_story_tags_harder_title": "Twoje trudniejsze dni",
   "recaps_tag_back_text": {
     "one": "Jeden dzień, po %{weeks} tygodniach przerwy.",
     "other": "{{count}} dni, po %{weeks} tygodniach przerwy."

@@ -932,9 +932,6 @@
     "one": "1 deň",
     "other": "Dní: {{count}}"
   },
-  "recaps_story_hard_title": "%{tag}: často v tvojich ťažších dňoch",
-  "recaps_story_lifted_note": "V porovnaní s dňami bez štítku.",
-  "recaps_story_lifted_title": "Dni so štítkom %{tag} boli najľahšie",
   "recaps_story_missed_add": {
     "one": "Pridať k 1 večeru",
     "other": "Pridať k večerom: {{count}}"
@@ -1034,6 +1031,8 @@
   "recaps_story_sleep_look": "Pozrime sa",
   "recaps_story_sleep_skip": "Teraz nie",
   "recaps_story_sleep_title": "Tvoje noci: %{month}",
+  "recaps_story_tags_best_title": "Tieto dni boli najlepšie",
+  "recaps_story_tags_harder_title": "Tvoje ťažšie dni",
   "recaps_tag_back_text": {
     "one": "Jeden deň, po %{weeks} týždňoch bez.",
     "other": "{{count}} dní, po %{weeks} týždňoch bez."

@@ -932,9 +932,6 @@
     "one": "1 วัน",
     "other": "{{count}} วัน"
   },
-  "recaps_story_hard_title": "%{tag} มักมาพร้อมวันที่หนักกว่าของคุณ",
-  "recaps_story_lifted_note": "เทียบกับวันที่ไม่มีแท็กนี้",
-  "recaps_story_lifted_title": "วันที่มี %{tag} รู้สึกเบาที่สุด",
   "recaps_story_missed_add": {
     "one": "เพิ่มใน 1 คืน",
     "other": "เพิ่มใน {{count}} คืน"
@@ -1034,6 +1031,8 @@
   "recaps_story_sleep_look": "ไปดูกัน",
   "recaps_story_sleep_skip": "ข้ามไปก่อน",
   "recaps_story_sleep_title": "คืนของคุณใน%{month}",
+  "recaps_story_tags_best_title": "วันเหล่านี้รู้สึกดีที่สุด",
+  "recaps_story_tags_harder_title": "วันที่หนักกว่าของคุณ",
   "recaps_tag_back_text": {
     "one": "1 วัน หลังจากหายไป %{weeks} สัปดาห์",
     "other": "{{count}} วัน หลังจากหายไป %{weeks} สัปดาห์"

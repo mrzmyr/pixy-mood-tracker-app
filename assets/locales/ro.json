@@ -932,9 +932,6 @@
     "one": "1 zi",
     "other": "{{count}} zile"
   },
-  "recaps_story_hard_title": "%{tag} a însoțit zilele tale mai grele",
-  "recaps_story_lifted_note": "Comparat cu zilele fără etichetă.",
-  "recaps_story_lifted_title": "Zilele cu %{tag} au fost cele mai ușoare",
   "recaps_story_missed_add": {
     "one": "Adaugă la 1 seară",
     "other": "Adaugă la {{count}} seri"
@@ -1034,6 +1031,8 @@
   "recaps_story_sleep_look": "Hai să vedem",
   "recaps_story_sleep_skip": "Nu acum",
   "recaps_story_sleep_title": "Nopțile tale din %{month}",
+  "recaps_story_tags_best_title": "Aceste zile au fost cele mai bune",
+  "recaps_story_tags_harder_title": "Zilele tale mai grele",
   "recaps_tag_back_text": {
     "one": "Într-o zi, după %{weeks} săptămâni fără.",
     "other": "În {{count}} zile, după %{weeks} săptămâni fără."
