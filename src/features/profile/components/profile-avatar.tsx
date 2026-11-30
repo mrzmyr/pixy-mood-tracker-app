@@ -79,7 +79,7 @@ export const ProfileAvatar = ({
         height: size,
         borderRadius: size / 2,
         overflow: "hidden",
-        backgroundColor: colors.backgroundSecondary,
+        backgroundColor: colors.avatarBackground,
         alignItems: "center",
         justifyContent: "center",
       }}
