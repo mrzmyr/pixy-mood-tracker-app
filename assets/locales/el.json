@@ -989,11 +989,6 @@
   "recaps_story_quiz_wrong": "Παραλίγο. Ήταν %{name}.",
   "recaps_story_ready": "Έτοιμο για προβολή",
   "recaps_story_rough_added": "προστέθηκε",
-  "recaps_story_rough_all_hint": "Βλέπεις κάτι πάνω από μία φορά;",
-  "recaps_story_rough_all_title": {
-    "one": "1 νύχτα με μια ματιά",
-    "other": "Και οι {{count}} δίπλα δίπλα"
-  },
   "recaps_story_rough_ask_hint": "Διάλεξε όσες θέλεις.",
   "recaps_story_rough_ask_title": "Τι πιστεύεις ότι υπήρχε πίσω τους;",
   "recaps_story_rough_back": "Πίσω στην ανασκόπηση",

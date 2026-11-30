@@ -403,12 +403,6 @@ export const SLIDE_CASES: Record<StorySlideType, SlideCase[]> = {
       build: (kit) => roughCase(kit, "empty", 1),
     },
   ],
-  "rough-nights-all": [
-    {
-      name: "4 nights",
-      build: (kit) => ({ type: "rough-nights-all", sleep: sleepCase(kit) }),
-    },
-  ],
   "rough-nights-ask": [
     {
       name: "Tags and people",

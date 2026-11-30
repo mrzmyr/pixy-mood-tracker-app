@@ -989,11 +989,6 @@
   "recaps_story_quiz_wrong": "差一点。是%{name}。",
   "recaps_story_ready": "可以观看了",
   "recaps_story_rough_added": "已添加",
-  "recaps_story_rough_all_hint": "有没有反复出现的？",
-  "recaps_story_rough_all_title": {
-    "one": "1 个夜晚，放在一起看",
-    "other": "全部 {{count}} 个，放在一起看"
-  },
   "recaps_story_rough_ask_hint": "想选几个都可以。",
   "recaps_story_rough_ask_title": "你觉得背后是什么原因？",
   "recaps_story_rough_back": "返回回顾",

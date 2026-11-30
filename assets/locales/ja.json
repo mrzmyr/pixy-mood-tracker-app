@@ -989,11 +989,6 @@
   "recaps_story_quiz_wrong": "惜しい。正解は%{name}でした。",
   "recaps_story_ready": "視聴できます",
   "recaps_story_rough_added": "追加済み",
-  "recaps_story_rough_all_hint": "何度も見かけるものはある？",
-  "recaps_story_rough_all_title": {
-    "one": "1晩を並べて",
-    "other": "{{count}}晩すべてを並べて"
-  },
   "recaps_story_rough_ask_hint": "いくつでも選べます。",
   "recaps_story_rough_ask_title": "その背景には何があったと思う？",
   "recaps_story_rough_back": "振り返りに戻る",

@@ -48,7 +48,7 @@ const isSource = (value: unknown): value is StorySource =>
 
 /** Rough-night slides hold hard evenings: never shared as an image. */
 const isPrivate = (slide: StorySlide | undefined) =>
-  slide?.type === "rough-night" || slide?.type === "rough-nights-all";
+  slide?.type === "rough-night";
 
 /**
  * Share bottom left; Helpful and Not Helpful bottom right. The last slide

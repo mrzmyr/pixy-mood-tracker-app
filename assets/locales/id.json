@@ -989,11 +989,6 @@
   "recaps_story_quiz_wrong": "Hampir. Ternyata %{name}.",
   "recaps_story_ready": "Siap ditonton",
   "recaps_story_rough_added": "ditambahkan",
-  "recaps_story_rough_all_hint": "Ada yang muncul lebih dari sekali?",
-  "recaps_story_rough_all_title": {
-    "one": "1 Malam, Berdampingan",
-    "other": "Semua {{count}}, Berdampingan"
-  },
   "recaps_story_rough_ask_hint": "Pilih sebanyak yang kamu mau.",
   "recaps_story_rough_ask_title": "Menurutmu Apa yang Ada di Baliknya?",
   "recaps_story_rough_back": "Kembali ke Rekapmu",

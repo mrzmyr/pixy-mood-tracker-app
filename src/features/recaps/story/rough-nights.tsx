@@ -19,8 +19,6 @@ import {
 } from "@/features/logger";
 import { t, tDynamic } from "@/lib/translation";
 import { RingedAvatar } from "../components/ringed-avatar";
-import type { Person } from "@/features/people";
-import type { Tag } from "@/features/tags";
 import type { DateKey } from "../types";
 import { monthName } from "./format";
 import {
@@ -49,7 +47,6 @@ import type { StoryTheme } from "./theme";
 import type {
   RoughNightItem,
   RoughNightSlide,
-  RoughNightsAllSlide,
   RoughNightsAskSlide,
   SleepSlide,
 } from "./types";
@@ -560,158 +557,6 @@ export const RoughNightView = ({
           </Group>
         </Reveal>
       )}
-      <SkyFlightZone style={{ flex: 1 }} />
-    </View>
-  );
-};
-
-// ---------------------------------------------------------------- all nights
-
-/**
- * What one overview row shows: tags, people, and a photo. Without those,
- * emotions; without emotions, the note or "Nothing logged".
- */
-const OverviewItems = ({
-  theme,
-  night,
-  tags,
-  people,
-}: {
-  theme: StoryTheme;
-  night: RoughNightSlide["night"];
-  tags: Tag[];
-  people: Person[];
-}) => {
-  if (tags.length > 0 || people.length > 0 || night.photos.length > 0) {
-    return (
-      <>
-        {tags.slice(0, 4).map((tag) => (
-          <GlassChip
-            key={tag.id}
-            theme={theme}
-            marker={<TagDot tag={tag} size={7} />}
-            label={tag.title}
-            isSmall
-          />
-        ))}
-        {people.slice(0, 3).map((person) => (
-          <RingedAvatar key={person.id} person={person} size={24} />
-        ))}
-        {night.photos.slice(0, 1).map((photo) => (
-          <StoryImage
-            key={photo.id}
-            photo={photo}
-            style={{ width: 26, height: 26, borderRadius: RADIUS.sm }}
-          />
-        ))}
-      </>
-    );
-  }
-  if (night.emotions.length > 0) {
-    return night.emotions.slice(0, 3).map((key) => (
-      <GlassChip
-        key={key}
-        theme={theme}
-        // oxlint-disable-next-line no-use-before-define -- defined above the night slide, read at render
-        marker={<EmotionMarker theme={theme} emotionKey={key} />}
-        label={tDynamic(`log_emotion_${key}`)}
-        isSmall
-      />
-    ));
-  }
-  return (
-    <StoryText
-      kind="label"
-      theme={theme}
-      tone="muted"
-      numberOfLines={2}
-      style={{ fontSize: 13, fontWeight: "400" }}
-    >
-      {night.note || t("recaps_story_rough_nothing")}
-    </StoryText>
-  );
-};
-
-/** Every rough night in one row each, so repeats are easy to spot. */
-export const RoughNightsAll = ({
-  slide,
-  ctx,
-}: {
-  slide: RoughNightsAllSlide;
-  ctx: SlideContext;
-}) => {
-  const theme = getStoryTheme(ctx.isDark);
-  const palette = STORY_PALETTE[theme];
-  const title = t("recaps_story_rough_all_title", {
-    count: slide.sleep.roughNights.length,
-  });
-  return (
-    <View style={{ flex: 1 }}>
-      <Eyebrow theme={theme} text={t("recaps_story_rough_nights")} />
-      <View style={{ marginTop: 8 }}>
-        <SlideHeader theme={theme} title={title} />
-      </View>
-      <Reveal at={titleRevealEnd(title)} style={{ marginTop: 6 }}>
-        <StoryText kind="body" theme={theme} tone="muted">
-          {t("recaps_story_rough_all_hint")}
-        </StoryText>
-      </Reveal>
-      <View style={{ gap: 6, marginTop: 20 }}>
-        {slide.sleep.roughNights.map((night, index) => {
-          const tags = night.tagIds.flatMap((id) => ctx.tags.get(id) ?? []);
-          const people = night.personIds.flatMap(
-            (id) => ctx.people.get(id) ?? []
-          );
-          return (
-            <Reveal
-              key={night.evening}
-              at={titleRevealEnd(title) + 200 + index * 90}
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                gap: 10,
-                paddingHorizontal: 10,
-                paddingVertical: 7,
-                borderRadius: RADIUS.lg,
-                borderWidth: 1,
-                borderColor: palette.chipBorder,
-                backgroundColor: palette.glass,
-              }}
-            >
-              <View style={{ width: 44 }}>
-                <StoryText kind="label" theme={theme} style={{ fontSize: 12 }}>
-                  {dayjs(night.evening).format("ddd")}
-                </StoryText>
-                <StoryText
-                  kind="label"
-                  theme={theme}
-                  tone="muted"
-                  style={{ fontSize: 12, fontWeight: "400" }}
-                >
-                  {dayjs(night.evening).format("D MMM")}
-                </StoryText>
-              </View>
-              <SleepQualityMeter value={night.quality} height={28} />
-              <View
-                style={{
-                  flex: 1,
-                  flexDirection: "row",
-                  flexWrap: "wrap",
-                  gap: 4,
-                  alignItems: "center",
-                }}
-              >
-                <OverviewItems
-                  theme={theme}
-                  night={night}
-                  tags={tags}
-                  people={people}
-                />
-              </View>
-            </Reveal>
-          );
-        })}
-      </View>
       <SkyFlightZone style={{ flex: 1 }} />
     </View>
   );

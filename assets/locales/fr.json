@@ -989,11 +989,6 @@
   "recaps_story_quiz_wrong": "Presque. C’était %{name}.",
   "recaps_story_ready": "Prêt à regarder",
   "recaps_story_rough_added": "ajouté",
-  "recaps_story_rough_all_hint": "Quelque chose revient plus d’une fois ?",
-  "recaps_story_rough_all_title": {
-    "one": "1 nuit en un coup d’œil",
-    "other": "Les {{count}} côte à côte"
-  },
   "recaps_story_rough_ask_hint": "Choisis-en autant que tu veux.",
   "recaps_story_rough_ask_title": "Qu’est-ce qui était derrière, selon toi ?",
   "recaps_story_rough_back": "Retour au bilan",

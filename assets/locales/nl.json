@@ -989,11 +989,6 @@
   "recaps_story_quiz_wrong": "Bijna. Het was %{name}.",
   "recaps_story_ready": "Klaar om te bekijken",
   "recaps_story_rough_added": "toegevoegd",
-  "recaps_story_rough_all_hint": "Zie je iets vaker terugkomen?",
-  "recaps_story_rough_all_title": {
-    "one": "1 nacht in beeld",
-    "other": "Alle {{count}} naast elkaar"
-  },
   "recaps_story_rough_ask_hint": "Kies er zoveel als je wilt.",
   "recaps_story_rough_ask_title": "Wat zat er volgens jou achter?",
   "recaps_story_rough_back": "Terug naar je terugblik",

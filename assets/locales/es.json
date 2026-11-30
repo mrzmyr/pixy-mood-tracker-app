@@ -989,11 +989,6 @@
   "recaps_story_quiz_wrong": "Casi. Era %{name}.",
   "recaps_story_ready": "Listo para ver",
   "recaps_story_rough_added": "añadida",
-  "recaps_story_rough_all_hint": "¿Ves algo que se repita?",
-  "recaps_story_rough_all_title": {
-    "one": "1 noche de un vistazo",
-    "other": "Las {{count}}, una al lado de otra"
-  },
   "recaps_story_rough_ask_hint": "Elige todas las que quieras.",
   "recaps_story_rough_ask_title": "¿Qué crees que hubo detrás?",
   "recaps_story_rough_back": "Volver al resumen",

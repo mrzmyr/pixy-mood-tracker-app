@@ -989,11 +989,6 @@
   "recaps_story_quiz_wrong": "Melkein. Se oli %{name}.",
   "recaps_story_ready": "Valmis katsottavaksi",
   "recaps_story_rough_added": "lisätty",
-  "recaps_story_rough_all_hint": "Näetkö jotain useammin kuin kerran?",
-  "recaps_story_rough_all_title": {
-    "one": "1 yö yhdellä silmäyksellä",
-    "other": "Kaikki {{count}} rinnakkain"
-  },
   "recaps_story_rough_ask_hint": "Valitse niin monta kuin haluat.",
   "recaps_story_rough_ask_title": "Mitä luulet niiden taustalla olleen?",
   "recaps_story_rough_back": "Takaisin katsaukseen",

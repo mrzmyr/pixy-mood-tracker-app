@@ -168,7 +168,6 @@ describe("rough night slides", () => {
       "rough-night",
       "rough-night",
       "rough-night",
-      "rough-nights-all",
       "rough-nights-ask",
       "rough-nights-closing",
     ]);

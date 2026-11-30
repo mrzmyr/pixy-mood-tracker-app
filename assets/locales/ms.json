@@ -989,11 +989,6 @@
   "recaps_story_quiz_wrong": "Hampir. Ia %{name}.",
   "recaps_story_ready": "Sedia untuk ditonton",
   "recaps_story_rough_added": "ditambah",
-  "recaps_story_rough_all_hint": "Ada yang muncul lebih daripada sekali?",
-  "recaps_story_rough_all_title": {
-    "one": "1 Malam, Sebelah-menyebelah",
-    "other": "Kesemua {{count}}, Sebelah-menyebelah"
-  },
   "recaps_story_rough_ask_hint": "Pilih seberapa banyak yang anda mahu.",
   "recaps_story_rough_ask_title": "Pada Pendapat Anda, Apa Puncanya?",
   "recaps_story_rough_back": "Kembali ke Imbasan Anda",

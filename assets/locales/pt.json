@@ -989,11 +989,6 @@
   "recaps_story_quiz_wrong": "Quase. Era %{name}.",
   "recaps_story_ready": "Pronto para assistir",
   "recaps_story_rough_added": "adicionada",
-  "recaps_story_rough_all_hint": "Algo aparece mais de uma vez?",
-  "recaps_story_rough_all_title": {
-    "one": "1 noite em resumo",
-    "other": "Todas as {{count}}, lado a lado"
-  },
   "recaps_story_rough_ask_hint": "Escolha quantas quiser.",
   "recaps_story_rough_ask_title": "O que você acha que estava por trás?",
   "recaps_story_rough_back": "Voltar ao resumo",

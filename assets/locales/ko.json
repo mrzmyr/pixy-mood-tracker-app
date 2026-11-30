@@ -989,11 +989,6 @@
   "recaps_story_quiz_wrong": "아깝네요. 정답은 %{name}였어요.",
   "recaps_story_ready": "지금 볼 수 있어요",
   "recaps_story_rough_added": "추가됨",
-  "recaps_story_rough_all_hint": "여러 번 보이는 게 있나요?",
-  "recaps_story_rough_all_title": {
-    "one": "1일 밤, 나란히",
-    "other": "{{count}}일 밤 모두, 나란히"
-  },
   "recaps_story_rough_ask_hint": "원하는 만큼 고르세요.",
   "recaps_story_rough_ask_title": "그 뒤에 무엇이 있었다고 생각하나요?",
   "recaps_story_rough_back": "돌아보기로 돌아가기",

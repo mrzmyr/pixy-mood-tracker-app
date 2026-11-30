@@ -989,11 +989,6 @@
   "recaps_story_quiz_wrong": "Gần đúng rồi. Đó là %{name}.",
   "recaps_story_ready": "Sẵn sàng để xem",
   "recaps_story_rough_added": "đã thêm",
-  "recaps_story_rough_all_hint": "Bạn thấy điều gì lặp lại không?",
-  "recaps_story_rough_all_title": {
-    "one": "1 đêm, đặt cạnh nhau",
-    "other": "Cả {{count}} đêm, đặt cạnh nhau"
-  },
   "recaps_story_rough_ask_hint": "Chọn bao nhiêu tùy bạn.",
   "recaps_story_rough_ask_title": "Bạn nghĩ điều gì đứng sau những đêm đó?",
   "recaps_story_rough_back": "Quay lại tổng kết",

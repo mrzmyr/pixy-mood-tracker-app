@@ -989,11 +989,6 @@
   "recaps_story_quiz_wrong": "Tesne vedľa. Bol(a) to %{name}.",
   "recaps_story_ready": "Pripravené na pozretie",
   "recaps_story_rough_added": "pridané",
-  "recaps_story_rough_all_hint": "Vidíš niečo viackrát?",
-  "recaps_story_rough_all_title": {
-    "one": "1 noc v prehľade",
-    "other": "Všetky ({{count}}) vedľa seba"
-  },
   "recaps_story_rough_ask_hint": "Vyber, koľko chceš.",
   "recaps_story_rough_ask_title": "Čo podľa teba za nimi stálo?",
   "recaps_story_rough_back": "Späť na ohliadnutie",

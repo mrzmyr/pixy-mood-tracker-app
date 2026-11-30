@@ -989,11 +989,6 @@
   "recaps_story_quiz_wrong": "Těsně vedle. Byl(a) to %{name}.",
   "recaps_story_ready": "Připraveno ke shlédnutí",
   "recaps_story_rough_added": "přidáno",
-  "recaps_story_rough_all_hint": "Vidíš něco víckrát?",
-  "recaps_story_rough_all_title": {
-    "one": "1 noc v přehledu",
-    "other": "Všechny ({{count}}) vedle sebe"
-  },
   "recaps_story_rough_ask_hint": "Vyber, kolik chceš.",
   "recaps_story_rough_ask_title": "Co podle tebe za nimi stálo?",
   "recaps_story_rough_back": "Zpět na ohlédnutí",

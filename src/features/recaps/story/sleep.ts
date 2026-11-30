@@ -177,7 +177,7 @@ export const sleep = (input: RecapInput): SleepSlide | null => {
   };
 };
 
-/** Rough nights of the month after Yes: rough nights, overview, ask, end. */
+/** Rough nights of the month after Yes: rough nights, ask, end. */
 export const buildRoughNightSlides = (slide: SleepSlide): StorySlide[] => [
   ...slide.roughNights.map((night, index) => ({
     type: "rough-night" as const,
@@ -186,7 +186,6 @@ export const buildRoughNightSlides = (slide: SleepSlide): StorySlide[] => [
     night,
     sleep: slide,
   })),
-  { type: "rough-nights-all", sleep: slide },
   ...(slide.items.length > 0
     ? [{ type: "rough-nights-ask" as const, sleep: slide }]
     : []),

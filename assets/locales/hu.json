@@ -989,11 +989,6 @@
   "recaps_story_quiz_wrong": "Majdnem. %{name} volt az.",
   "recaps_story_ready": "Megnézhető",
   "recaps_story_rough_added": "hozzáadva",
-  "recaps_story_rough_all_hint": "Látsz valamit többször is?",
-  "recaps_story_rough_all_title": {
-    "one": "1 éjszaka egy pillantásra",
-    "other": "Mind a {{count}} egymás mellett"
-  },
   "recaps_story_rough_ask_hint": "Válassz annyit, amennyit szeretnél.",
   "recaps_story_rough_ask_title": "Szerinted mi állt mögöttük?",
   "recaps_story_rough_back": "Vissza a visszatekintéshez",

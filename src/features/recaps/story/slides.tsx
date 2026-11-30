@@ -31,7 +31,6 @@ import type { QuizAnswer } from "./people-quiz";
 import { SkyFlightZone } from "@/components/sky-flight-zone";
 import { StoryPressContext } from "./press-context";
 import {
-  RoughNightsAll,
   RoughNightsAsk,
   RoughNightsClosing,
   RoughNightView,
@@ -506,9 +505,6 @@ const RoughNightsBody = ({
     case "rough-night": {
       return <RoughNightView slide={slide} ctx={ctx} />;
     }
-    case "rough-nights-all": {
-      return <RoughNightsAll slide={slide} ctx={ctx} />;
-    }
     case "rough-nights-ask": {
       return (
         <RoughNightsAsk
@@ -540,7 +536,6 @@ const RoughNightsBody = ({
 const ROUGH_TYPES = new Set<StorySlide["type"]>([
   "sleep",
   "rough-night",
-  "rough-nights-all",
   "rough-nights-ask",
   "rough-nights-closing",
 ]);

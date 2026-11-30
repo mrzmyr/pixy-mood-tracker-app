@@ -172,7 +172,7 @@ export interface RoughNightItem {
 /**
  * Sleep calendar of the month. With 2+ rough nights that have something
  * logged the evening before, it asks if the user wants to look closer.
- * The answer opens one slide per rough night, an overview, a question,
+ * The answer opens one slide per rough night, a question,
  * and a closing slide (`buildRoughNightSlides`).
  */
 export interface SleepSlide {
@@ -211,12 +211,6 @@ export interface RoughNightSlide {
   sleep: SleepSlide;
 }
 
-/** All rough nights side by side. */
-export interface RoughNightsAllSlide {
-  type: "rough-nights-all";
-  sleep: SleepSlide;
-}
-
 /** What the user thinks was behind the rough nights. Waits for Done. */
 export interface RoughNightsAskSlide {
   type: "rough-nights-ask";
@@ -241,7 +235,6 @@ export type StorySlide =
   | ComingUpSlide
   | SleepSlide
   | RoughNightSlide
-  | RoughNightsAllSlide
   | RoughNightsAskSlide
   | RoughNightsClosingSlide
   | ShareSlide;

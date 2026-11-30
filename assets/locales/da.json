@@ -989,11 +989,6 @@
   "recaps_story_quiz_wrong": "Tæt på. Det var %{name}.",
   "recaps_story_ready": "Klar til at se",
   "recaps_story_rough_added": "tilføjet",
-  "recaps_story_rough_all_hint": "Ser du noget mere end én gang?",
-  "recaps_story_rough_all_title": {
-    "one": "1 nat i overblik",
-    "other": "Alle {{count}} side om side"
-  },
   "recaps_story_rough_ask_hint": "Vælg så mange, du vil.",
   "recaps_story_rough_ask_title": "Hvad tror du, der lå bag?",
   "recaps_story_rough_back": "Tilbage til dit tilbageblik",

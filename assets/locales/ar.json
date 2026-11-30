@@ -989,11 +989,6 @@
   "recaps_story_quiz_wrong": "قريب جدًا. كان %{name}.",
   "recaps_story_ready": "جاهز للمشاهدة",
   "recaps_story_rough_added": "أُضيفت",
-  "recaps_story_rough_all_hint": "هل ترى شيئًا يتكرر؟",
-  "recaps_story_rough_all_title": {
-    "one": "ليلة واحدة، جنبًا إلى جنب",
-    "other": "كل الليالي ({{count}})، جنبًا إلى جنب"
-  },
   "recaps_story_rough_ask_hint": "اختر ما تشاء.",
   "recaps_story_rough_ask_title": "ما الذي تظن أنه كان وراءها؟",
   "recaps_story_rough_back": "العودة إلى ملخصك",
