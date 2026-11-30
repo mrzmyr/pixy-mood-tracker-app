@@ -33,6 +33,16 @@ describe("logDates", () => {
     expect(getItemDate(item)).toBe("2025-09-07");
   });
 
+  it("keeps the logged day when the shown time moves past midnight", () => {
+    // 23:30 on Mar 29 in UTC. Nuuk skips 23:00 to 00:00 that night.
+    const item = _generateItem({
+      dateTime: "2025-03-29T23:30:00.000Z",
+      utcOffset: 0,
+    });
+
+    expect(getItemDate(item)).toBe("2025-03-29");
+  });
+
   it("shows the local day and time of dateTime without a stored offset", () => {
     const dateTime = "2027-01-02T11:00:00.000Z";
     // A stored `date` alone moves nothing: older versions left it stale.

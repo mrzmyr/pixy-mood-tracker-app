@@ -22,6 +22,22 @@ export const toUtcOffset = (dateTime: string): number | undefined => {
   return Number.isFinite(utcOffset) ? utcOffset : undefined;
 };
 
+type Timed = Pick<LogItem, "dateTime" | "utcOffset">;
+
+/**
+ * Wall-clock time where the entry was logged, held in the UTC fields of a
+ * `Date`. `undefined` when it equals the local time of `dateTime`: the
+ * entry has no `utcOffset`, or was logged in the current time zone.
+ */
+const toWallClock = ({ dateTime, utcOffset }: Timed): Date | undefined => {
+  const time = dayjs(dateTime);
+  // Stored data is unvalidated JSON: the offset can be missing or `null`.
+  const shift = (utcOffset ?? Number.NaN) - time.utcOffset();
+  return Number.isFinite(shift) && shift !== 0
+    ? new Date(time.valueOf() + (utcOffset ?? 0) * 60_000)
+    : undefined;
+};
+
 /**
  * Entry time as shown: the wall-clock time where the entry was logged, read
  * as a time in the current time zone.
@@ -30,35 +46,33 @@ export const toUtcOffset = (dateTime: string): number | undefined => {
  * device time zone and would move entries after travel. `utcOffset` holds
  * the zone of logging and undoes that. Entries without it, logged before it
  * existed, show the local time of `dateTime`.
+ *
+ * A wall-clock time that a clock change skips here moves forward, also past
+ * midnight. Read the day with {@link toShownDate}.
  */
-export const toShownTime = ({
-  dateTime,
-  utcOffset,
-}: Pick<LogItem, "dateTime" | "utcOffset">): dayjs.Dayjs => {
-  const time = dayjs(dateTime);
-  // Stored data is unvalidated JSON: the offset can be missing or `null`.
-  const shift = (utcOffset ?? Number.NaN) - time.utcOffset();
-  if (!Number.isFinite(shift) || shift === 0) {
-    return time;
-  }
-  // Wall-clock fields of the logging zone, rebuilt as a local time. Adding
-  // `shift` to the instant fails when a clock change here lies in between.
-  const wall = new Date(time.valueOf() + (utcOffset ?? 0) * 60_000);
-  return dayjs(
-    new Date(
-      wall.getUTCFullYear(),
-      wall.getUTCMonth(),
-      wall.getUTCDate(),
-      wall.getUTCHours(),
-      wall.getUTCMinutes(),
-      wall.getUTCSeconds(),
-      wall.getUTCMilliseconds()
-    )
-  );
+export const toShownTime = (item: Timed): dayjs.Dayjs => {
+  const wall = toWallClock(item);
+  return wall === undefined
+    ? dayjs(item.dateTime)
+    : dayjs(
+        new Date(
+          wall.getUTCFullYear(),
+          wall.getUTCMonth(),
+          wall.getUTCDate(),
+          wall.getUTCHours(),
+          wall.getUTCMinutes(),
+          wall.getUTCSeconds(),
+          wall.getUTCMilliseconds()
+        )
+      );
 };
 
+/** Calendar day of {@link toShownTime} in `DATE_FORMAT`. */
+export const toShownDate = (item: Timed): string =>
+  toWallClock(item)?.toISOString().slice(0, 10) ?? toLogDate(item.dateTime);
+
 /**
- * Calendar day of the entry in `DATE_FORMAT`: the day of {@link toShownTime}.
+ * Calendar day of the entry in `DATE_FORMAT`: {@link toShownDate}.
  *
  * Cached per entry: screens scan every entry on each render, and parsing
  * thousands of dates with dayjs blocks the JS thread for hundreds of ms.
@@ -66,10 +80,8 @@ export const toShownTime = ({
 export const getItemDate = (item: LogItem): string => {
   let date = localDates.get(item);
   if (date === undefined) {
-    const time = toShownTime(item);
-    date = time.format(DATE_FORMAT);
+    date = toShownDate(item);
     localDates.set(item, date);
-    shownTimes.set(item, time.valueOf());
   }
   return date;
 };
@@ -86,11 +98,13 @@ export const getItemTime = (item: LogItem): number => {
 
 /**
  * {@link toShownTime} of the entry in epoch milliseconds, cached per entry.
- * Always on the day of {@link getItemDate}: use it to order entries and to
- * compare them with day bounds.
+ * Use it to order entries and to compare them with day bounds.
  */
 export const getItemShownTime = (item: LogItem): number => {
-  getItemDate(item);
-  // SAFETY: getItemDate fills both caches.
-  return shownTimes.get(item) as number;
+  let time = shownTimes.get(item);
+  if (time === undefined) {
+    time = toShownTime(item).valueOf();
+    shownTimes.set(item, time);
+  }
+  return time;
 };

@@ -1,7 +1,6 @@
 import { createStructuredError } from "@/lib/errors";
 import type { LogItem } from "@/features/logs";
-import { DATE_FORMAT } from "@/constants/config";
-import { getItemDate, toShownTime } from "@/lib/log-dates";
+import { getItemDate, toShownDate } from "@/lib/log-dates";
 
 /**
  * Entry being created or edited. `rating` and sleep `quality` are `null`
@@ -15,8 +14,7 @@ export type LogDraft = Omit<LogItem, "rating" | "sleep"> & {
 };
 
 /** Day the draft's entry shows on once saved. See `getItemDate`. */
-export const getDraftDate = (draft: LogDraft): string =>
-  toShownTime(draft).format(DATE_FORMAT);
+export const getDraftDate = (draft: LogDraft): string => toShownDate(draft);
 
 /** Where the create logger closes to after the confirmation. */
 export type LoggerCloseTarget = "calendar" | "back";
@@ -74,7 +72,7 @@ export const hasDraftContent = (draft: LogDraft): boolean =>
 
 /**
  * Date edits and overlapping check-ins must never replace another daily
- * value. An edit that changes neither the time nor the value never
+ * value. An edit that changes neither the day nor the value never
  * conflicts: it must not fail on a clash it did not create.
  */
 export const getMenstruationConflict = ({
@@ -87,7 +85,8 @@ export const getMenstruationConflict = ({
   const stored = items.find((item) => item.id === draft.id);
   if (
     draft.menstruation === undefined ||
-    (stored?.dateTime === draft.dateTime &&
+    (stored !== undefined &&
+      getItemDate(stored) === getDraftDate(draft) &&
       stored.menstruation?.flow === draft.menstruation.flow) ||
     !items.some(
       (item) =>

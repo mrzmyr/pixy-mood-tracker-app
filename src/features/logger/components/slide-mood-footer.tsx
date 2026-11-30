@@ -74,8 +74,12 @@ export const SlideMoodFooter = ({
   const entryTimePicker = useEntryTimePicker({
     value: dateTime ? new Date(dateTime) : fallbackDateTime,
     onChange: (date) => {
-      // Confirming the shown time must not move the stored instant.
-      if (!shownTime.isSame(date, "minute")) {
+      // Confirming the shown time of an entry from another time zone must
+      // not move its stored instant.
+      if (
+        shownTime.isSame(draft.dateTime) ||
+        !shownTime.isSame(date, "minute")
+      ) {
         setDateTime(date.toISOString());
       }
     },

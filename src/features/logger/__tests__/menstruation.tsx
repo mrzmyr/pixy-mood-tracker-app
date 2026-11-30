@@ -209,7 +209,25 @@ test("date changes and overlapping creates cannot overwrite another daily value"
       ],
     })
   ).not.toBeNull();
-  // An edit that keeps time and value never fails on an existing clash.
+  // A day change through the offset alone still conflicts.
+  expect(
+    getMenstruationConflict({
+      draft: {
+        ...draft,
+        dateTime: "2027-01-02T11:00:00.000Z",
+        utcOffset: 14 * 60,
+      },
+      items: [
+        { ...draft, dateTime: "2027-01-02T11:00:00.000Z", utcOffset: -11 * 60 },
+        {
+          ...stored,
+          dateTime: "2027-01-02T20:00:00.000Z",
+          utcOffset: 14 * 60,
+        },
+      ],
+    })
+  ).not.toBeNull();
+  // An edit that keeps day and value never fails on an existing clash.
   expect(getMenstruationConflict({ draft, items: [draft, stored] })).toBeNull();
   expect(
     getMenstruationConflict({
