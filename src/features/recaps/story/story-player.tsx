@@ -28,6 +28,8 @@ import { usePixyIdle } from "@/features/logger";
 import { t } from "@/lib/translation";
 import { StoryPressContext } from "./press-context";
 import { StoryHoldContext } from "./hold-context";
+import { SlideScroll } from "./slide-scroll";
+import type { StoryPressProps } from "./slide-scroll";
 import { STORY_PALETTE, STORY_SCREEN_PADDING, STORY_SLIDE_MS } from "./theme";
 import type { StoryTheme } from "./theme";
 
@@ -50,6 +52,11 @@ export interface PlayerSlide {
    * feedback sit on other slides. `renderBottom` draws nothing for it.
    */
   hasOwnButtons?: boolean;
+  /**
+   * Slide scrolls part of itself with `StoryScrollView`, for example under
+   * a pinned control. The player then does not scroll it.
+   */
+  scrollsItself?: boolean;
 }
 
 /** Pixy waits for the first slide to settle, then glides in this long. */
@@ -200,6 +207,34 @@ const useNextAfterRender = (advance: () => void) => {
     }
   }, [requests]);
   return () => setRequests((count) => count + 1);
+};
+
+/** A touch that moves farther up or down is a drag, not a tap. */
+const DRAG_SLOP = 10;
+
+/**
+ * Tap and hold of the story, for the screen and again inside the slide
+ * scroll. A touch that moved up or down, for example a drag on content
+ * that fits, never moves the story.
+ */
+const useStoryPress = (
+  onTap: (event: GestureResponderEvent) => void,
+  setIsHolding: (isHolding: boolean) => void
+): StoryPressProps => {
+  const startY = useRef(0);
+  return {
+    delayLongPress: 200,
+    onLongPress: () => setIsHolding(true),
+    onPressOut: () => setIsHolding(false),
+    onPressIn: (event) => {
+      startY.current = event.nativeEvent.pageY;
+    },
+    onPress: (event) => {
+      if (Math.abs(event.nativeEvent.pageY - startY.current) <= DRAG_SLOP) {
+        onTap(event);
+      }
+    },
+  };
 };
 
 /** Wall clock in ms. Only event handlers and effects call it. */
@@ -371,6 +406,7 @@ export const StoryPlayer = ({
     const { pageX } = event.nativeEvent;
     goTo(pageX < 120 ? index - 1 : index + 1);
   };
+  const press = useStoryPress(onPress, setIsHolding);
 
   const controls: PlayerControls = {
     pause: () => setIsPausedByUser(true),
@@ -394,10 +430,7 @@ export const StoryPlayer = ({
           <Pressable
             accessible={false}
             style={StyleSheet.absoluteFill}
-            onLongPress={() => setIsHolding(true)}
-            delayLongPress={200}
-            onPressOut={() => setIsHolding(false)}
-            onPress={onPress}
+            {...press}
             testID="recap-story-tap"
           >
             <Animated.View
@@ -415,7 +448,12 @@ export const StoryPlayer = ({
             >
               <StoryPressContext value={{ onPress, setIsHolding, next }}>
                 <StoryHoldContext value={holdBySlide}>
-                  {slide.content}
+                  <SlideScroll
+                    press={press}
+                    scrollsItself={slide.scrollsItself}
+                  >
+                    {slide.content}
+                  </SlideScroll>
                 </StoryHoldContext>
               </StoryPressContext>
             </Animated.View>

@@ -344,6 +344,7 @@ const RecapStory = () => {
       durationMs: duration ?? undefined,
       isHeld: duration === null,
       hasOwnButtons: rough.hasOwnButtons(slide),
+      scrollsItself: slide.type === "best-day",
       content: contentOf(slide, index),
     };
   });

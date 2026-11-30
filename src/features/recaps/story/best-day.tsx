@@ -3,12 +3,7 @@ import memoize from "lodash/memoize";
 import { use, useEffect, useId, useRef, useState } from "react";
 import MaskedView from "@react-native-masked-view/masked-view";
 import { LinearGradient as FadeGradient } from "expo-linear-gradient";
-import {
-  ScrollView,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { StyleSheet, useWindowDimensions, View } from "react-native";
 import type { ViewStyle } from "react-native";
 import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import Animated, {
@@ -43,6 +38,7 @@ import { RADIUS } from "@/constants/radius";
 import { EmotionIndicator, EMOTIONS } from "@/features/logger";
 import { t, tDynamic } from "@/lib/translation";
 import { RingedAvatar } from "../components/ringed-avatar";
+import { StoryScrollView } from "./slide-scroll";
 import { TapConfetti } from "./tap-confetti";
 import {
   GlassChip,
@@ -614,7 +610,7 @@ const DayLayout = ({
           style={{ flexGrow: 0, flexShrink: 1 }}
           maskElement={<BottomFadeMask isOn={isOverflowing} />}
         >
-          <ScrollView
+          <StoryScrollView
             style={{ flexGrow: 0 }}
             contentContainerStyle={{
               paddingBottom: isOverflowing ? FADE_HEIGHT : 24,
@@ -767,7 +763,7 @@ const DayLayout = ({
                 )}
               </View>
             </Reveal>
-          </ScrollView>
+          </StoryScrollView>
         </MaskedView>
         {isUnlocked ? (
           // All the sky under the day: the list's bottom padding keeps

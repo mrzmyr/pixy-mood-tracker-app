@@ -65,6 +65,7 @@ export const RecapStoryPlayground = ({
     theme: getStoryTheme(isDark),
     // No timer: the playground holds each slide until a tap.
     isWaiting: true,
+    scrollsItself: page.slide.type === "best-day",
     content: contentOf(page, index),
   }));
 
