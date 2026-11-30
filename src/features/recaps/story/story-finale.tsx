@@ -1,17 +1,28 @@
-import { View } from "react-native";
-import { SkyFlightZone } from "@/components/sky-flight-zone";
-import { ShareCard } from "./share-card";
+import { ShareCarousel } from "./share-cards/carousel";
+import type { ShareChoice } from "./share-cards/carousel";
 import type { SlideContext } from "./slides";
-import { STORY_BLOCK_GAP } from "./theme";
+import type { ShareSlide } from "./types";
 
 /**
- * Last slide, on the sky: the card to send on, at the top like the content
- * of every slide. A full-width Share button sits in the bottom bar. Cloudy flies
- * in the free sky below and never crosses the card. Reduced motion: no Pixy.
+ * Last slide, on the sky: share cards to swipe through, a strip of card
+ * styles below, and a full-width Share button in the bottom bar. No free
+ * sky is left, so Cloudy stays away.
  */
-export const StoryFinale = ({ ctx }: { ctx: SlideContext }) => (
-  <View style={{ flex: 1 }}>
-    <ShareCard ctx={ctx} />
-    <SkyFlightZone style={{ flex: 1, marginTop: STORY_BLOCK_GAP }} />
-  </View>
+export const StoryFinale = ({
+  ctx,
+  slide,
+  choice,
+  onChoice,
+}: {
+  ctx: SlideContext;
+  slide: ShareSlide;
+  choice: ShareChoice;
+  onChoice: (choice: ShareChoice) => void;
+}) => (
+  <ShareCarousel
+    ctx={ctx}
+    cards={slide.cards}
+    choice={choice}
+    onChoice={onChoice}
+  />
 );

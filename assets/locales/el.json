@@ -899,6 +899,84 @@
     "one": "1 ταξίδι μακριά από το σπίτι.",
     "other": "%{count} ταξίδια μακριά από το σπίτι."
   },
+  "recaps_share_card_after_good": "Μετά από καλές νύχτες",
+  "recaps_share_card_after_rough": "Μετά από δύσκολες νύχτες",
+  "recaps_share_card_all_felt": "Όλα όσα ένιωσα",
+  "recaps_share_card_best_weekday": "Η καλύτερη μέρα της εβδομάδας",
+  "recaps_share_card_brightest": "Οι πιο φωτεινές μου μέρες",
+  "recaps_share_card_check_ins": {
+    "one": "Καταγραφή",
+    "other": "Καταγραφές"
+  },
+  "recaps_share_card_connected_with": "Με ποιους ήμουν σε επαφή",
+  "recaps_share_card_day_by_day": "Μέρα με τη μέρα",
+  "recaps_share_card_days": {
+    "one": "Μέρα",
+    "other": "Μέρες"
+  },
+  "recaps_share_card_days_checked": "Μέρες με καταγραφή",
+  "recaps_share_card_days_left": {
+    "one": "Μέρα έμεινε στο %{year}",
+    "other": "Μέρες έμειναν στο %{year}"
+  },
+  "recaps_share_card_felt": "Ο μήνας μου ήταν",
+  "recaps_share_card_felt_most": "Τι ένιωσα περισσότερο",
+  "recaps_share_card_filled": "Τι γέμισε τις μέρες μου",
+  "recaps_share_card_first_half": "Πρώτο μισό",
+  "recaps_share_card_good_felt": "Τις καλές μέρες ένιωσα",
+  "recaps_share_card_good_nights": {
+    "one": "Νύχτα καλού ύπνου",
+    "other": "Νύχτες καλού ύπνου"
+  },
+  "recaps_share_card_good_share": "των ημερών μου ήταν καλές",
+  "recaps_share_card_in_photos": "Ο μήνας μου σε φωτογραφίες",
+  "recaps_share_card_moments": "Μικρές στιγμές",
+  "recaps_share_card_moments_moods": "Στιγμές και διαθέσεις",
+  "recaps_share_card_mood_mix": "Οι μέρες μου ανά διάθεση",
+  "recaps_share_card_most_connected": "Περισσότερη επαφή",
+  "recaps_share_card_most_felt": "Το ένιωσα πιο συχνά",
+  "recaps_share_card_nights": "Οι νύχτες μου",
+  "recaps_share_card_numbers": "Ο μήνας μου σε αριθμούς",
+  "recaps_share_card_people_count": {
+    "one": "Άτομο σε επαφή",
+    "other": "Άτομα σε επαφή"
+  },
+  "recaps_share_card_person_days": "Μέρες σε επαφή με %{name}",
+  "recaps_share_card_photos": {
+    "one": "Φωτογραφία",
+    "other": "Φωτογραφίες"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 φωτογραφία",
+    "other": "{{count}} φωτογραφίες"
+  },
+  "recaps_share_card_places": "Πού έκανα καταγραφές",
+  "recaps_share_card_position": "Κάρτα %{index} από %{total}",
+  "recaps_share_card_scenes": "Σκηνές από %{month}",
+  "recaps_share_card_second_half": "Δεύτερο μισό",
+  "recaps_share_card_sleep_mood": "Ύπνος και διάθεση",
+  "recaps_share_card_sleep_pixels": "Ύπνος: %{month}",
+  "recaps_share_card_slot_afternoon": "Κυρίως το απόγευμα",
+  "recaps_share_card_slot_evening": "Κυρίως το βράδυ",
+  "recaps_share_card_slot_morning": "Κυρίως το πρωί",
+  "recaps_share_card_slot_night": "Κυρίως τη νύχτα",
+  "recaps_share_card_snapshots": "Στιγμιότυπα",
+  "recaps_share_card_streak": {
+    "one": "Μέρα στη σειρά",
+    "other": "Μέρες στη σειρά"
+  },
+  "recaps_share_card_style": "Στυλ %{index} από %{total}",
+  "recaps_share_card_tag_count": {
+    "one": "Ετικέτα",
+    "other": "Ετικέτες"
+  },
+  "recaps_share_card_tag_days": "Μέρες με %{tag}",
+  "recaps_share_card_top_tag": "Η πιο συχνή μου ετικέτα",
+  "recaps_share_card_top_tags": "Οι κορυφαίες μου ετικέτες",
+  "recaps_share_card_trip": "Ταξίδι: %{city}",
+  "recaps_share_card_week": "Η εβδομάδα μου",
+  "recaps_share_card_weekdays": "Καθημερινές",
+  "recaps_share_card_weekend": "Σαββατοκύριακο",
   "recaps_sleep_chart_title_month": "Ύπνος αυτόν τον μήνα",
   "recaps_step_turned_on": "Προστέθηκε στην καταγραφή",
   "recaps_story_banner_label_month": "Ανασκόπηση μήνα",

@@ -34,7 +34,7 @@ import { t } from "@/lib/translation";
 import { StoryFinale } from "../story/story-finale";
 import { getSlideDuration } from "../story/timing";
 import { StoryShareButton } from "../story/story-share-button";
-import { useShareFrame } from "../story/use-share-frame";
+import { useStoryShare } from "../story/use-story-share";
 import { getStoryCardKey, parseStoryOrigin } from "../story/story-motion";
 import {
   StoryTransitionView,
@@ -158,7 +158,6 @@ const RecapStory = () => {
   const [asking, setAsking] = useState<number | null>(null);
   // Person tapped on each quiz slide, by slide index.
   const [picks, setPicks] = useState<ReadonlyMap<number, string>>(new Map());
-  const { isSharing, share: shareFrame, frame } = useShareFrame();
   const lastShown = useRef(0);
   // The best day slide waits for the swipe; once open it stays open.
   const [isBestDayUnlocked, setIsBestDayUnlocked] = useState(false);
@@ -178,6 +177,10 @@ const RecapStory = () => {
     isDark: colorScheme === "dark",
   };
 
+  const { isSharing, frame, share, choice, setChoice } = useStoryShare({
+    ctx,
+    dialogTitle: shareTitle,
+  });
   const count = story?.length ?? 0;
   const onOpen = useEffectEvent(() => {
     if (story) {
@@ -283,35 +286,16 @@ const RecapStory = () => {
     void (isCorrect ? haptics.success() : haptics.selection());
   };
 
-  /**
-   * Shares the slide at `index` as an image: a calm card with the heading,
-   * the slide's content, and the app, drawn behind the story (`ShareFrame`).
-   * Capture starts once the card is laid out and its images loaded.
-   */
-  const share = (index: number) => {
-    const slide = story[index];
-    if (!slide) {
-      return;
-    }
-    shareFrame({
-      slide,
-      ctx,
-      // The share card shows pixels only, no photos.
-      photos: [],
-      dialogTitle: shareTitle,
-      onShared: () => {
-        analytics.track("recaps:story_shared", { slide_type: slide.type });
-        requestStoreReviewPrompt({
-          kind: "content_shared",
-          entriesCount: logState.items.length,
-        });
-      },
-    });
-  };
-
   const contentOf = (slide: StorySlide, index: number) => {
     if (slide.type === "share") {
-      return <StoryFinale ctx={ctx} />;
+      return (
+        <StoryFinale
+          ctx={ctx}
+          slide={slide}
+          choice={choice}
+          onChoice={setChoice}
+        />
+      );
     }
     return (
       <SlideContent
@@ -382,7 +366,12 @@ const RecapStory = () => {
                 isAnswered={answers.has(index)}
                 canShare={!isPrivate(slideOf(index))}
                 pause={controls.pause}
-                onShare={() => share(index)}
+                onShare={() => {
+                  const slide = slideOf(index);
+                  if (slide) {
+                    share(slide);
+                  }
+                }}
                 isFinale={slideOf(index)?.type === "share"}
                 onHelpful={() => send(index, true, [], "")}
                 onNotHelpful={() => setAsking(index)}

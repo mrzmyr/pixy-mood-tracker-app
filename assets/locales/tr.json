@@ -899,6 +899,84 @@
     "one": "Evden uzakta 1 seyahat.",
     "other": "Evden uzakta %{count} seyahat."
   },
+  "recaps_share_card_after_good": "İyi gecelerden sonra",
+  "recaps_share_card_after_rough": "Zor gecelerden sonra",
+  "recaps_share_card_all_felt": "Hissettiğim her şey",
+  "recaps_share_card_best_weekday": "En iyi hafta günüm",
+  "recaps_share_card_brightest": "En parlak günlerim",
+  "recaps_share_card_check_ins": {
+    "one": "Kayıt",
+    "other": "Kayıt"
+  },
+  "recaps_share_card_connected_with": "Bağlantıda olduklarım",
+  "recaps_share_card_day_by_day": "Gün gün",
+  "recaps_share_card_days": {
+    "one": "Gün",
+    "other": "Gün"
+  },
+  "recaps_share_card_days_checked": "Kayıtlı gün",
+  "recaps_share_card_days_left": {
+    "one": "%{year} yılında kalan gün",
+    "other": "%{year} yılında kalan gün"
+  },
+  "recaps_share_card_felt": "Ayım şöyleydi",
+  "recaps_share_card_felt_most": "En çok hissettiğim",
+  "recaps_share_card_filled": "Günlerimi dolduranlar",
+  "recaps_share_card_first_half": "İlk yarı",
+  "recaps_share_card_good_felt": "İyi günlerde hissettiklerim",
+  "recaps_share_card_good_nights": {
+    "one": "İyi uyunan gece",
+    "other": "İyi uyunan gece"
+  },
+  "recaps_share_card_good_share": "günüm iyi geçti",
+  "recaps_share_card_in_photos": "Fotoğraflarla ayım",
+  "recaps_share_card_moments": "Küçük anlar",
+  "recaps_share_card_moments_moods": "Anlar ve ruh halleri",
+  "recaps_share_card_mood_mix": "Ruh haline göre günlerim",
+  "recaps_share_card_most_connected": "En çok bağlantı",
+  "recaps_share_card_most_felt": "En sık hissedilen",
+  "recaps_share_card_nights": "Gecelerim",
+  "recaps_share_card_numbers": "Rakamlarla ayım",
+  "recaps_share_card_people_count": {
+    "one": "Bağlantıdaki kişi",
+    "other": "Bağlantıdaki kişi"
+  },
+  "recaps_share_card_person_days": "%{name} ile bağlantılı günler",
+  "recaps_share_card_photos": {
+    "one": "Fotoğraf",
+    "other": "Fotoğraf"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 fotoğraf",
+    "other": "{{count}} fotoğraf"
+  },
+  "recaps_share_card_places": "Kayıt yaptığım yerler",
+  "recaps_share_card_position": "Kart %{index}/%{total}",
+  "recaps_share_card_scenes": "%{month} sahneleri",
+  "recaps_share_card_second_half": "İkinci yarı",
+  "recaps_share_card_sleep_mood": "Uyku ve ruh hali",
+  "recaps_share_card_sleep_pixels": "%{month} uykusu",
+  "recaps_share_card_slot_afternoon": "Çoğunlukla öğleden sonra",
+  "recaps_share_card_slot_evening": "Çoğunlukla akşam",
+  "recaps_share_card_slot_morning": "Çoğunlukla sabah",
+  "recaps_share_card_slot_night": "Çoğunlukla gece",
+  "recaps_share_card_snapshots": "Anlık kareler",
+  "recaps_share_card_streak": {
+    "one": "Gün üst üste",
+    "other": "Gün üst üste"
+  },
+  "recaps_share_card_style": "Stil %{index}/%{total}",
+  "recaps_share_card_tag_count": {
+    "one": "Kullanılan etiket",
+    "other": "Kullanılan etiket"
+  },
+  "recaps_share_card_tag_days": "%{tag} olan günler",
+  "recaps_share_card_top_tag": "En çok kullandığım etiket",
+  "recaps_share_card_top_tags": "En sevdiğim etiketler",
+  "recaps_share_card_trip": "%{city} yolculuğu",
+  "recaps_share_card_week": "Haftam",
+  "recaps_share_card_weekdays": "Hafta içi",
+  "recaps_share_card_weekend": "Hafta sonu",
   "recaps_sleep_chart_title_month": "Bu ayki uyku",
   "recaps_step_turned_on": "Kaydına eklendi",
   "recaps_story_banner_label_month": "Ay Özeti",

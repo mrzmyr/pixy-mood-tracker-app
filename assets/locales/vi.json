@@ -899,6 +899,84 @@
     "one": "1 chuyến đi xa nhà.",
     "other": "%{count} chuyến đi xa nhà."
   },
+  "recaps_share_card_after_good": "Sau những đêm ngủ ngon",
+  "recaps_share_card_after_rough": "Sau những đêm khó ngủ",
+  "recaps_share_card_all_felt": "Mọi điều tôi đã cảm thấy",
+  "recaps_share_card_best_weekday": "Ngày tốt nhất trong tuần",
+  "recaps_share_card_brightest": "Những ngày tươi sáng nhất",
+  "recaps_share_card_check_ins": {
+    "one": "Lượt ghi",
+    "other": "Lượt ghi"
+  },
+  "recaps_share_card_connected_with": "Những người tôi đã kết nối",
+  "recaps_share_card_day_by_day": "Từng ngày một",
+  "recaps_share_card_days": {
+    "one": "Ngày",
+    "other": "Ngày"
+  },
+  "recaps_share_card_days_checked": "Ngày có ghi nhận",
+  "recaps_share_card_days_left": {
+    "one": "Ngày còn lại của %{year}",
+    "other": "Ngày còn lại của %{year}"
+  },
+  "recaps_share_card_felt": "Tháng của tôi",
+  "recaps_share_card_felt_most": "Điều tôi cảm thấy nhiều nhất",
+  "recaps_share_card_filled": "Điều lấp đầy ngày của tôi",
+  "recaps_share_card_first_half": "Nửa đầu",
+  "recaps_share_card_good_felt": "Những ngày tốt, tôi thấy",
+  "recaps_share_card_good_nights": {
+    "one": "Đêm ngủ ngon",
+    "other": "Đêm ngủ ngon"
+  },
+  "recaps_share_card_good_share": "số ngày của tôi thật tốt",
+  "recaps_share_card_in_photos": "Tháng của tôi qua ảnh",
+  "recaps_share_card_moments": "Những khoảnh khắc nhỏ",
+  "recaps_share_card_moments_moods": "Khoảnh khắc và tâm trạng",
+  "recaps_share_card_mood_mix": "Ngày của tôi theo tâm trạng",
+  "recaps_share_card_most_connected": "Kết nối nhiều nhất",
+  "recaps_share_card_most_felt": "Cảm thấy thường xuyên nhất",
+  "recaps_share_card_nights": "Những đêm của tôi",
+  "recaps_share_card_numbers": "Tháng của tôi qua con số",
+  "recaps_share_card_people_count": {
+    "one": "Người đã kết nối",
+    "other": "Người đã kết nối"
+  },
+  "recaps_share_card_person_days": "Ngày kết nối với %{name}",
+  "recaps_share_card_photos": {
+    "one": "Ảnh",
+    "other": "Ảnh"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 ảnh",
+    "other": "{{count}} ảnh"
+  },
+  "recaps_share_card_places": "Nơi tôi đã ghi nhận",
+  "recaps_share_card_position": "Thẻ %{index}/%{total}",
+  "recaps_share_card_scenes": "Khung cảnh %{month}",
+  "recaps_share_card_second_half": "Nửa sau",
+  "recaps_share_card_sleep_mood": "Giấc ngủ và tâm trạng",
+  "recaps_share_card_sleep_pixels": "Giấc ngủ %{month}",
+  "recaps_share_card_slot_afternoon": "Chủ yếu vào buổi chiều",
+  "recaps_share_card_slot_evening": "Chủ yếu vào buổi tối",
+  "recaps_share_card_slot_morning": "Chủ yếu vào buổi sáng",
+  "recaps_share_card_slot_night": "Chủ yếu vào ban đêm",
+  "recaps_share_card_snapshots": "Ảnh chụp nhanh",
+  "recaps_share_card_streak": {
+    "one": "Ngày liên tiếp",
+    "other": "Ngày liên tiếp"
+  },
+  "recaps_share_card_style": "Kiểu %{index}/%{total}",
+  "recaps_share_card_tag_count": {
+    "one": "Thẻ đã dùng",
+    "other": "Thẻ đã dùng"
+  },
+  "recaps_share_card_tag_days": "Ngày có %{tag}",
+  "recaps_share_card_top_tag": "Thẻ tôi dùng nhiều nhất",
+  "recaps_share_card_top_tags": "Các thẻ hàng đầu",
+  "recaps_share_card_trip": "Đi xa ở %{city}",
+  "recaps_share_card_week": "Tuần của tôi",
+  "recaps_share_card_weekdays": "Ngày thường",
+  "recaps_share_card_weekend": "Cuối tuần",
   "recaps_sleep_chart_title_month": "Giấc ngủ tháng này",
   "recaps_step_turned_on": "Đã thêm vào ghi chép",
   "recaps_story_banner_label_month": "Tổng kết tháng",

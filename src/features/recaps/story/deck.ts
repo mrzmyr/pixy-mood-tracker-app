@@ -7,6 +7,7 @@ import { parsePlace } from "../places";
 import { getActiveTags } from "../cards/nudges";
 import { getPlaceVisits, peopleOn } from "../cards/summaries";
 import { THRESHOLDS } from "../thresholds";
+import { buildShareCards } from "./share-cards/data";
 import { sleep } from "./sleep";
 import type { DateKey, RecapDay, RecapInput } from "../types";
 import type {
@@ -344,12 +345,20 @@ const comingUp = (input: RecapInput): ComingUpSlide | null => {
   };
 };
 
-/** Share card with 3+ bright photo days' photos, else none. Always last. */
-const share = (input: RecapInput): ShareSlide => {
-  const photos = uniqueBrightPhotos(input.days);
+/** Share cards of the period, the pixel card first. Always last. */
+export const share = (input: RecapInput): ShareSlide => {
+  const found = uniqueBrightPhotos(input.days);
+  const photos = found.length >= THRESHOLDS.sharePhotos ? found : [];
   return {
     type: "share",
-    photos: photos.length >= THRESHOLDS.sharePhotos ? photos : [],
+    photos,
+    cards: buildShareCards(input, {
+      bestDay: bestDay(input),
+      positiveTags: positiveTags(input),
+      newPeople: newPeople(input),
+      comingUp: comingUp(input),
+      photos,
+    }),
   };
 };
 

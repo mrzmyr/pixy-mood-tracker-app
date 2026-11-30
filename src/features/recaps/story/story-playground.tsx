@@ -6,15 +6,23 @@ import { getPlaygroundPages } from "./playground-pages";
 import type { PlaygroundData, PlaygroundPage } from "./playground-pages";
 import { SlideContent } from "./slides";
 import { getStoryTheme } from "./theme";
+import { ShareContactSheet } from "./share-cards/contact-sheet";
+import type { ShareChoice } from "./share-cards/carousel";
+import { SHARE_CARD_STYLES, defaultShareStyle } from "./share-cards/styles";
 import { StoryFinale } from "./story-finale";
 import { StoryPlayer } from "./story-player";
 import type { PlayerSlide } from "./story-player";
 import { StoryShareButton } from "./story-share-button";
 import { useShareFrame } from "./use-share-frame";
 
+/** Share slide with every card that has data, for the contact sheets. */
+const SHARE_DECK = "share/0";
+
 /**
  * Story player over the pages of `deck`. Slides wait for a tap instead of
  * moving on. Share captures the slide as in the app; feedback is left out.
+ * `share-sheet/<style>`: every share card in one style.
+ * `share-styles/<card>`: one share card in every style.
  */
 export const RecapStoryPlayground = ({
   deck,
@@ -28,13 +36,24 @@ export const RecapStoryPlayground = ({
   isDark: boolean;
   onClose: () => void;
 }) => {
-  const pages = getPlaygroundPages(deck, data, isDark);
+  const [sheet, position] = deck.split("/");
+  const isSheet = sheet === "share-sheet" || sheet === "share-styles";
+  const pages = getPlaygroundPages(isSheet ? SHARE_DECK : deck, data, isDark);
   const { isSharing, share: shareFrame, frame } = useShareFrame();
   const [picks, setPicks] = useState<ReadonlyMap<number, string>>(new Map());
+  const [choice, setChoice] = useState<ShareChoice>({
+    card: 0,
+    style: defaultShareStyle(isDark),
+  });
 
   const contentOf = ({ slide, ctx }: PlaygroundPage, index: number) =>
     slide.type === "share" ? (
-      <StoryFinale ctx={ctx} />
+      <StoryFinale
+        ctx={ctx}
+        slide={slide}
+        choice={choice}
+        onChoice={setChoice}
+      />
     ) : (
       <SlideContent
         slide={slide}
@@ -51,10 +70,13 @@ export const RecapStoryPlayground = ({
     if (!page) {
       return;
     }
+    const item =
+      page.slide.type === "share" ? page.slide.cards[choice.card] : undefined;
+    const look = SHARE_CARD_STYLES[choice.style];
     shareFrame({
       slide: page.slide,
       ctx: page.ctx,
-      photos: [],
+      card: item && look ? { item, look } : null,
       dialogTitle: "Playground",
       onShared: noop,
     });
@@ -70,6 +92,18 @@ export const RecapStoryPlayground = ({
 
   if (slides.length === 0) {
     return null;
+  }
+
+  const [sharePage] = pages;
+  if (isSheet && sharePage?.slide.type === "share") {
+    const index = Number(position ?? 0);
+    return (
+      <ShareContactSheet
+        ctx={sharePage.ctx}
+        cards={sharePage.slide.cards}
+        mode={sheet === "share-sheet" ? { style: index } : { card: index }}
+      />
+    );
   }
 
   return (

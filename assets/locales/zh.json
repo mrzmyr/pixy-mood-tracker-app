@@ -899,6 +899,84 @@
     "one": "1 次离家出行。",
     "other": "%{count} 次离家出行。"
   },
+  "recaps_share_card_after_good": "睡得好的夜晚之后",
+  "recaps_share_card_after_rough": "睡得差的夜晚之后",
+  "recaps_share_card_all_felt": "我感受到的一切",
+  "recaps_share_card_best_weekday": "我最好的星期几",
+  "recaps_share_card_brightest": "我最明亮的日子",
+  "recaps_share_card_check_ins": {
+    "one": "次记录",
+    "other": "次记录"
+  },
+  "recaps_share_card_connected_with": "我联系过的人",
+  "recaps_share_card_day_by_day": "每一天",
+  "recaps_share_card_days": {
+    "one": "天",
+    "other": "天"
+  },
+  "recaps_share_card_days_checked": "有记录的天数",
+  "recaps_share_card_days_left": {
+    "one": "%{year} 年剩余天数",
+    "other": "%{year} 年剩余天数"
+  },
+  "recaps_share_card_felt": "我这个月的感觉",
+  "recaps_share_card_felt_most": "我最常有的感受",
+  "recaps_share_card_filled": "填满我日子的事",
+  "recaps_share_card_first_half": "上半月",
+  "recaps_share_card_good_felt": "好日子里我感到",
+  "recaps_share_card_good_nights": {
+    "one": "睡得好的夜晚",
+    "other": "睡得好的夜晚"
+  },
+  "recaps_share_card_good_share": "的日子感觉不错",
+  "recaps_share_card_in_photos": "照片里的这个月",
+  "recaps_share_card_moments": "小小瞬间",
+  "recaps_share_card_moments_moods": "瞬间与心情",
+  "recaps_share_card_mood_mix": "按心情看我的日子",
+  "recaps_share_card_most_connected": "联系最多",
+  "recaps_share_card_most_felt": "最常有的感受",
+  "recaps_share_card_nights": "我的夜晚",
+  "recaps_share_card_numbers": "数字里的这个月",
+  "recaps_share_card_people_count": {
+    "one": "位联系过的人",
+    "other": "位联系过的人"
+  },
+  "recaps_share_card_person_days": "与 %{name} 联系的日子",
+  "recaps_share_card_photos": {
+    "one": "张照片",
+    "other": "张照片"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 张照片",
+    "other": "{{count}} 张照片"
+  },
+  "recaps_share_card_places": "我记录的地方",
+  "recaps_share_card_position": "卡片 %{index}/%{total}",
+  "recaps_share_card_scenes": "%{month}的片段",
+  "recaps_share_card_second_half": "下半月",
+  "recaps_share_card_sleep_mood": "睡眠与心情",
+  "recaps_share_card_sleep_pixels": "%{month}的睡眠",
+  "recaps_share_card_slot_afternoon": "多在下午",
+  "recaps_share_card_slot_evening": "多在傍晚",
+  "recaps_share_card_slot_morning": "多在早上",
+  "recaps_share_card_slot_night": "多在深夜",
+  "recaps_share_card_snapshots": "快照",
+  "recaps_share_card_streak": {
+    "one": "天连续",
+    "other": "天连续"
+  },
+  "recaps_share_card_style": "样式 %{index}/%{total}",
+  "recaps_share_card_tag_count": {
+    "one": "个用过的标签",
+    "other": "个用过的标签"
+  },
+  "recaps_share_card_tag_days": "有 %{tag} 的日子",
+  "recaps_share_card_top_tag": "我最常用的标签",
+  "recaps_share_card_top_tags": "我的常用标签",
+  "recaps_share_card_trip": "在 %{city} 旅行",
+  "recaps_share_card_week": "我的一周",
+  "recaps_share_card_weekdays": "工作日",
+  "recaps_share_card_weekend": "周末",
   "recaps_sleep_chart_title_month": "本月睡眠",
   "recaps_step_turned_on": "已添加到你的记录",
   "recaps_story_banner_label_month": "月度回顾",

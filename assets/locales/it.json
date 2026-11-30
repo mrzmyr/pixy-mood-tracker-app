@@ -899,6 +899,84 @@
     "one": "1 viaggio lontano da casa.",
     "other": "%{count} viaggi lontano da casa."
   },
+  "recaps_share_card_after_good": "Dopo notti buone",
+  "recaps_share_card_after_rough": "Dopo notti difficili",
+  "recaps_share_card_all_felt": "Tutto ciò che ho provato",
+  "recaps_share_card_best_weekday": "Il mio giorno migliore",
+  "recaps_share_card_brightest": "I miei giorni più luminosi",
+  "recaps_share_card_check_ins": {
+    "one": "Check-in",
+    "other": "Check-in"
+  },
+  "recaps_share_card_connected_with": "Con chi sono stato in contatto",
+  "recaps_share_card_day_by_day": "Giorno per giorno",
+  "recaps_share_card_days": {
+    "one": "Giorno",
+    "other": "Giorni"
+  },
+  "recaps_share_card_days_checked": "Giorni con un check-in",
+  "recaps_share_card_days_left": {
+    "one": "Giorno rimasto nel %{year}",
+    "other": "Giorni rimasti nel %{year}"
+  },
+  "recaps_share_card_felt": "Il mio mese è stato",
+  "recaps_share_card_felt_most": "Ciò che ho provato di più",
+  "recaps_share_card_filled": "Ciò che ha riempito i miei giorni",
+  "recaps_share_card_first_half": "Prima metà",
+  "recaps_share_card_good_felt": "Nei giorni buoni ho provato",
+  "recaps_share_card_good_nights": {
+    "one": "Notte di buon sonno",
+    "other": "Notti di buon sonno"
+  },
+  "recaps_share_card_good_share": "dei miei giorni sono stati buoni",
+  "recaps_share_card_in_photos": "Il mio mese in foto",
+  "recaps_share_card_moments": "Piccoli momenti",
+  "recaps_share_card_moments_moods": "Momenti e umori",
+  "recaps_share_card_mood_mix": "I miei giorni per umore",
+  "recaps_share_card_most_connected": "Più in contatto",
+  "recaps_share_card_most_felt": "Provato più spesso",
+  "recaps_share_card_nights": "Le mie notti",
+  "recaps_share_card_numbers": "Il mio mese in numeri",
+  "recaps_share_card_people_count": {
+    "one": "Persona in contatto",
+    "other": "Persone in contatto"
+  },
+  "recaps_share_card_person_days": "Giorni in contatto con %{name}",
+  "recaps_share_card_photos": {
+    "one": "Foto",
+    "other": "Foto"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 foto",
+    "other": "{{count}} foto"
+  },
+  "recaps_share_card_places": "Dove ho fatto check-in",
+  "recaps_share_card_position": "Scheda %{index} di %{total}",
+  "recaps_share_card_scenes": "Scene di %{month}",
+  "recaps_share_card_second_half": "Seconda metà",
+  "recaps_share_card_sleep_mood": "Sonno e umore",
+  "recaps_share_card_sleep_pixels": "Sonno a %{month}",
+  "recaps_share_card_slot_afternoon": "Soprattutto di pomeriggio",
+  "recaps_share_card_slot_evening": "Soprattutto di sera",
+  "recaps_share_card_slot_morning": "Soprattutto di mattina",
+  "recaps_share_card_slot_night": "Soprattutto di notte",
+  "recaps_share_card_snapshots": "Istantanee",
+  "recaps_share_card_streak": {
+    "one": "Giorno di fila",
+    "other": "Giorni di fila"
+  },
+  "recaps_share_card_style": "Stile %{index} di %{total}",
+  "recaps_share_card_tag_count": {
+    "one": "Tag usato",
+    "other": "Tag usati"
+  },
+  "recaps_share_card_tag_days": "Giorni con %{tag}",
+  "recaps_share_card_top_tag": "Il mio tag più usato",
+  "recaps_share_card_top_tags": "I miei tag principali",
+  "recaps_share_card_trip": "In viaggio a %{city}",
+  "recaps_share_card_week": "La mia settimana",
+  "recaps_share_card_weekdays": "Giorni feriali",
+  "recaps_share_card_weekend": "Weekend",
   "recaps_sleep_chart_title_month": "Sonno questo mese",
   "recaps_step_turned_on": "Aggiunto al tuo check-in",
   "recaps_story_banner_label_month": "Riepilogo del mese",

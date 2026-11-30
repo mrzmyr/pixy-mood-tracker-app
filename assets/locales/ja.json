@@ -899,6 +899,84 @@
     "one": "家を離れた外出が1回。",
     "other": "家を離れた外出が%{count}回。"
   },
+  "recaps_share_card_after_good": "よく眠れた夜の翌日",
+  "recaps_share_card_after_rough": "眠れなかった夜の翌日",
+  "recaps_share_card_all_felt": "感じたすべて",
+  "recaps_share_card_best_weekday": "いちばんいい曜日",
+  "recaps_share_card_brightest": "いちばん明るい日",
+  "recaps_share_card_check_ins": {
+    "one": "チェックイン",
+    "other": "チェックイン"
+  },
+  "recaps_share_card_connected_with": "つながった人",
+  "recaps_share_card_day_by_day": "毎日の記録",
+  "recaps_share_card_days": {
+    "one": "日",
+    "other": "日"
+  },
+  "recaps_share_card_days_checked": "チェックインした日",
+  "recaps_share_card_days_left": {
+    "one": "%{year}年の残り日数",
+    "other": "%{year}年の残り日数"
+  },
+  "recaps_share_card_felt": "今月の気分",
+  "recaps_share_card_felt_most": "いちばん感じたこと",
+  "recaps_share_card_filled": "日々を満たしたもの",
+  "recaps_share_card_first_half": "前半",
+  "recaps_share_card_good_felt": "いい日に感じたこと",
+  "recaps_share_card_good_nights": {
+    "one": "よく眠れた夜",
+    "other": "よく眠れた夜"
+  },
+  "recaps_share_card_good_share": "の日が良い気分",
+  "recaps_share_card_in_photos": "写真で見る今月",
+  "recaps_share_card_moments": "小さな瞬間",
+  "recaps_share_card_moments_moods": "瞬間と気分",
+  "recaps_share_card_mood_mix": "気分別の日々",
+  "recaps_share_card_most_connected": "いちばんつながった人",
+  "recaps_share_card_most_felt": "いちばん多く感じたこと",
+  "recaps_share_card_nights": "私の夜",
+  "recaps_share_card_numbers": "数字で見る今月",
+  "recaps_share_card_people_count": {
+    "one": "つながった人",
+    "other": "つながった人"
+  },
+  "recaps_share_card_person_days": "%{name}とつながった日",
+  "recaps_share_card_photos": {
+    "one": "写真",
+    "other": "写真"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "写真1枚",
+    "other": "写真{{count}}枚"
+  },
+  "recaps_share_card_places": "チェックインした場所",
+  "recaps_share_card_position": "カード %{index}/%{total}",
+  "recaps_share_card_scenes": "%{month}の風景",
+  "recaps_share_card_second_half": "後半",
+  "recaps_share_card_sleep_mood": "睡眠と気分",
+  "recaps_share_card_sleep_pixels": "%{month}の睡眠",
+  "recaps_share_card_slot_afternoon": "主に午後",
+  "recaps_share_card_slot_evening": "主に夕方",
+  "recaps_share_card_slot_morning": "主に朝",
+  "recaps_share_card_slot_night": "主に夜",
+  "recaps_share_card_snapshots": "スナップ",
+  "recaps_share_card_streak": {
+    "one": "日連続",
+    "other": "日連続"
+  },
+  "recaps_share_card_style": "スタイル %{index}/%{total}",
+  "recaps_share_card_tag_count": {
+    "one": "使ったタグ",
+    "other": "使ったタグ"
+  },
+  "recaps_share_card_tag_days": "%{tag}の日",
+  "recaps_share_card_top_tag": "いちばん使ったタグ",
+  "recaps_share_card_top_tags": "よく使ったタグ",
+  "recaps_share_card_trip": "%{city}への旅",
+  "recaps_share_card_week": "私の1週間",
+  "recaps_share_card_weekdays": "平日",
+  "recaps_share_card_weekend": "週末",
   "recaps_sleep_chart_title_month": "今月の睡眠",
   "recaps_step_turned_on": "記録に追加しました",
   "recaps_story_banner_label_month": "月の振り返り",

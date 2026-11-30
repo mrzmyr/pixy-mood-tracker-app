@@ -899,6 +899,84 @@
     "one": "1 út otthonról.",
     "other": "%{count} út otthonról."
   },
+  "recaps_share_card_after_good": "Jó éjszakák után",
+  "recaps_share_card_after_rough": "Nehéz éjszakák után",
+  "recaps_share_card_all_felt": "Minden, amit éreztem",
+  "recaps_share_card_best_weekday": "A legjobb napom a héten",
+  "recaps_share_card_brightest": "A legfényesebb napjaim",
+  "recaps_share_card_check_ins": {
+    "one": "Bejegyzés",
+    "other": "Bejegyzés"
+  },
+  "recaps_share_card_connected_with": "Akikkel kapcsolatban voltam",
+  "recaps_share_card_day_by_day": "Napról napra",
+  "recaps_share_card_days": {
+    "one": "Nap",
+    "other": "Nap"
+  },
+  "recaps_share_card_days_checked": "Nap bejegyzéssel",
+  "recaps_share_card_days_left": {
+    "one": "Nap van hátra %{year}-ből",
+    "other": "Nap van hátra %{year}-ből"
+  },
+  "recaps_share_card_felt": "A hónapom",
+  "recaps_share_card_felt_most": "Amit a legtöbbet éreztem",
+  "recaps_share_card_filled": "Ami kitöltötte a napjaimat",
+  "recaps_share_card_first_half": "Első fele",
+  "recaps_share_card_good_felt": "Jó napokon ezt éreztem",
+  "recaps_share_card_good_nights": {
+    "one": "Jól átaludt éjszaka",
+    "other": "Jól átaludt éjszaka"
+  },
+  "recaps_share_card_good_share": "a napjaimból jó volt",
+  "recaps_share_card_in_photos": "A hónapom képekben",
+  "recaps_share_card_moments": "Apró pillanatok",
+  "recaps_share_card_moments_moods": "Pillanatok és hangulatok",
+  "recaps_share_card_mood_mix": "A napjaim hangulat szerint",
+  "recaps_share_card_most_connected": "Legtöbb kapcsolat",
+  "recaps_share_card_most_felt": "Leggyakrabban érzett",
+  "recaps_share_card_nights": "Az éjszakáim",
+  "recaps_share_card_numbers": "A hónapom számokban",
+  "recaps_share_card_people_count": {
+    "one": "Kapcsolódó személy",
+    "other": "Kapcsolódó személy"
+  },
+  "recaps_share_card_person_days": "Kapcsolatban töltött napok: %{name}",
+  "recaps_share_card_photos": {
+    "one": "Fotó",
+    "other": "Fotó"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 fotó",
+    "other": "{{count}} fotó"
+  },
+  "recaps_share_card_places": "Ahol bejegyzést írtam",
+  "recaps_share_card_position": "%{index}. kártya / %{total}",
+  "recaps_share_card_scenes": "Jelenetek: %{month}",
+  "recaps_share_card_second_half": "Második fele",
+  "recaps_share_card_sleep_mood": "Alvás és hangulat",
+  "recaps_share_card_sleep_pixels": "Alvás: %{month}",
+  "recaps_share_card_slot_afternoon": "Főleg délután",
+  "recaps_share_card_slot_evening": "Főleg este",
+  "recaps_share_card_slot_morning": "Főleg reggel",
+  "recaps_share_card_slot_night": "Főleg éjjel",
+  "recaps_share_card_snapshots": "Pillanatképek",
+  "recaps_share_card_streak": {
+    "one": "Nap egymás után",
+    "other": "Nap egymás után"
+  },
+  "recaps_share_card_style": "%{index}. stílus / %{total}",
+  "recaps_share_card_tag_count": {
+    "one": "Használt címke",
+    "other": "Használt címke"
+  },
+  "recaps_share_card_tag_days": "Napok ezzel: %{tag}",
+  "recaps_share_card_top_tag": "A leggyakoribb címkém",
+  "recaps_share_card_top_tags": "A kedvenc címkéim",
+  "recaps_share_card_trip": "Úton: %{city}",
+  "recaps_share_card_week": "A hetem",
+  "recaps_share_card_weekdays": "Hétköznapok",
+  "recaps_share_card_weekend": "Hétvége",
   "recaps_sleep_chart_title_month": "Alvás ebben a hónapban",
   "recaps_step_turned_on": "Hozzáadva a bejegyzéshez",
   "recaps_story_banner_label_month": "Havi visszatekintés",

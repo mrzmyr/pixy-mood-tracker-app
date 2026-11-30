@@ -321,9 +321,14 @@ export interface AnalyticsEvents {
     is_correct: boolean;
   };
   /** Share card sent from the share sheet. Never the photos or lines. */
-  /** `slide_type`: the shared slide; `share` is the share card. */
+  /**
+   * `slide_type`: the shared slide; `share` is the share card. On `share`,
+   * `card_id` and `style_id`: fixed ids of the picked card and style.
+   */
   "recaps:story_shared": {
     slide_type: string;
+    card_id?: string;
+    style_id?: string;
   };
   /** Story closed by the user or after the last slide. */
   "recaps:story_closed": {

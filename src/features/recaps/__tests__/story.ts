@@ -45,6 +45,10 @@ const slide = <T extends StorySlideType>(
     | Extract<StorySlide, { type: T }>
     | undefined;
 
+/** Item `index` of `list`, wrapping around. */
+const pick = <T>(list: T[], index: number, fallback: T): T =>
+  list[index % list.length] ?? fallback;
+
 /** Entry location named `name`. */
 const at = (name: string) => ({
   location: { latitude: 53.5, longitude: 10, name },
@@ -412,6 +416,9 @@ describe("coming up", () => {
   });
 });
 
+const cardIds = (items: Partial<LogItem>[]) =>
+  slide(story(items), "share")?.cards.map((card) => card.id) ?? [];
+
 describe("share card", () => {
   test("shows 3 photos from 3 bright photo days", () => {
     const items = month((index) =>
@@ -429,5 +436,49 @@ describe("share card", () => {
 
   test("shows only the grid without bright photo days", () => {
     expect(slide(story(month()), "share")?.photos).toEqual([]);
+  });
+
+  test("starts with the pixel card and skips cards without data", () => {
+    const ids = cardIds(month());
+    expect(ids[0]).toBe("pixels");
+    expect(ids).not.toContain("photo-hero");
+    expect(ids).not.toContain("top-tags");
+    expect(ids).not.toContain("connected-with");
+    expect(ids).not.toContain("nights");
+  });
+
+  test("adds photo, tag, emotion, and people cards once the month has them", () => {
+    const ids = cardIds(
+      month((index) => ({
+        photos: [photo(`${index}`)],
+        tags: [{ id: pick(tags, index, swim).id }],
+        emotions: [pick(["joy", "calm", "gratitude"], index, "joy")],
+        people: [{ id: `person-${index % 3}` }],
+      }))
+    );
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        "photo-hero",
+        "photo-mosaic",
+        "top-tags",
+        "top-emotions",
+        "connected-with",
+        "people-count",
+      ])
+    );
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  test("never shows a photo of a harder day", () => {
+    const items = month((index) => ({
+      rating: index < 5 ? "very_bad" : "good",
+      photos: [photo(`${index}`)],
+    }));
+    const hard = new Set(items.slice(0, 5).map((item) => item.date));
+    const shown = slide(story(items), "share")?.cards.flatMap((card) =>
+      card.id === "photo-hero" ? [card.data.photo.date] : []
+    );
+    expect(shown).toHaveLength(1);
+    expect(shown?.some((date) => hard.has(date))).toBe(false);
   });
 });

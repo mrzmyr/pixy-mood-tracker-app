@@ -4,14 +4,15 @@ import type { View as ViewType } from "react-native";
 import { createImageGate } from "./image-gate";
 import type { ImageGate } from "./image-gate";
 import { ShareFrame } from "./share-frame";
+import type { SharedCard } from "./share-frame";
 import { shareStoryCard } from "./share-image";
 import type { SlideContext } from "./slides";
-import type { StoryPhoto, StorySlide } from "./types";
+import type { StorySlide } from "./types";
 
 interface Capture {
   slide: StorySlide;
   ctx: SlideContext;
-  photos: StoryPhoto[];
+  card: SharedCard | null;
   gate: ImageGate;
 }
 
@@ -29,14 +30,14 @@ export const useShareFrame = () => {
   const share = ({
     slide,
     ctx,
-    photos,
+    card = null,
     dialogTitle,
     onShared,
   }: {
     slide: StorySlide;
     ctx: SlideContext;
-    /** Photos of the last slide's card. */
-    photos: StoryPhoto[];
+    /** Last slide: the picked share card in its style. */
+    card?: SharedCard | null;
     dialogTitle: string;
     onShared: () => void;
   }) => {
@@ -53,7 +54,7 @@ export const useShareFrame = () => {
         onShared,
       });
     });
-    setCapture({ slide, ctx, photos, gate });
+    setCapture({ slide, ctx, card, gate });
   };
 
   // Under the story: never on screen, only in the capture.
@@ -65,7 +66,7 @@ export const useShareFrame = () => {
       <ShareFrame
         slide={capture.slide}
         ctx={capture.ctx}
-        photos={capture.photos}
+        card={capture.card}
         frameRef={frameView}
         gate={capture.gate}
       />

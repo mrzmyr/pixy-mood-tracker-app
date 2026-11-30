@@ -899,6 +899,84 @@
     "one": "1 drum departe de casă.",
     "other": "%{count} drumuri departe de casă."
   },
+  "recaps_share_card_after_good": "După nopți bune",
+  "recaps_share_card_after_rough": "După nopți grele",
+  "recaps_share_card_all_felt": "Tot ce am simțit",
+  "recaps_share_card_best_weekday": "Cea mai bună zi a săptămânii",
+  "recaps_share_card_brightest": "Cele mai luminoase zile",
+  "recaps_share_card_check_ins": {
+    "one": "Înregistrare",
+    "other": "Înregistrări"
+  },
+  "recaps_share_card_connected_with": "Cu cine am fost în legătură",
+  "recaps_share_card_day_by_day": "Zi de zi",
+  "recaps_share_card_days": {
+    "one": "Zi",
+    "other": "Zile"
+  },
+  "recaps_share_card_days_checked": "Zile cu înregistrare",
+  "recaps_share_card_days_left": {
+    "one": "Zi rămasă din %{year}",
+    "other": "Zile rămase din %{year}"
+  },
+  "recaps_share_card_felt": "Luna mea a fost",
+  "recaps_share_card_felt_most": "Ce am simțit cel mai mult",
+  "recaps_share_card_filled": "Ce mi-a umplut zilele",
+  "recaps_share_card_first_half": "Prima jumătate",
+  "recaps_share_card_good_felt": "În zilele bune am simțit",
+  "recaps_share_card_good_nights": {
+    "one": "Noapte cu somn bun",
+    "other": "Nopți cu somn bun"
+  },
+  "recaps_share_card_good_share": "din zilele mele au fost bune",
+  "recaps_share_card_in_photos": "Luna mea în fotografii",
+  "recaps_share_card_moments": "Momente mici",
+  "recaps_share_card_moments_moods": "Momente și stări",
+  "recaps_share_card_mood_mix": "Zilele mele după stare",
+  "recaps_share_card_most_connected": "Cel mai mult în legătură",
+  "recaps_share_card_most_felt": "Simțit cel mai des",
+  "recaps_share_card_nights": "Nopțile mele",
+  "recaps_share_card_numbers": "Luna mea în cifre",
+  "recaps_share_card_people_count": {
+    "one": "Persoană în legătură",
+    "other": "Persoane în legătură"
+  },
+  "recaps_share_card_person_days": "Zile în legătură cu %{name}",
+  "recaps_share_card_photos": {
+    "one": "Fotografie",
+    "other": "Fotografii"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 fotografie",
+    "other": "{{count}} fotografii"
+  },
+  "recaps_share_card_places": "Unde am făcut înregistrări",
+  "recaps_share_card_position": "Cardul %{index} din %{total}",
+  "recaps_share_card_scenes": "Scene din %{month}",
+  "recaps_share_card_second_half": "A doua jumătate",
+  "recaps_share_card_sleep_mood": "Somn și stare",
+  "recaps_share_card_sleep_pixels": "Somnul în %{month}",
+  "recaps_share_card_slot_afternoon": "Mai ales după-amiaza",
+  "recaps_share_card_slot_evening": "Mai ales seara",
+  "recaps_share_card_slot_morning": "Mai ales dimineața",
+  "recaps_share_card_slot_night": "Mai ales noaptea",
+  "recaps_share_card_snapshots": "Instantanee",
+  "recaps_share_card_streak": {
+    "one": "Zi la rând",
+    "other": "Zile la rând"
+  },
+  "recaps_share_card_style": "Stilul %{index} din %{total}",
+  "recaps_share_card_tag_count": {
+    "one": "Etichetă folosită",
+    "other": "Etichete folosite"
+  },
+  "recaps_share_card_tag_days": "Zile cu %{tag}",
+  "recaps_share_card_top_tag": "Eticheta mea cea mai folosită",
+  "recaps_share_card_top_tags": "Etichetele mele de top",
+  "recaps_share_card_trip": "Plecat în %{city}",
+  "recaps_share_card_week": "Săptămâna mea",
+  "recaps_share_card_weekdays": "Zile lucrătoare",
+  "recaps_share_card_weekend": "Weekend",
   "recaps_sleep_chart_title_month": "Somnul luna aceasta",
   "recaps_step_turned_on": "Adăugat în înregistrare",
   "recaps_story_banner_label_month": "Retrospectiva lunii",

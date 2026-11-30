@@ -899,6 +899,84 @@
     "one": "1 perjalanan jauh dari rumah.",
     "other": "%{count} perjalanan jauh dari rumah."
   },
+  "recaps_share_card_after_good": "Selepas malam yang baik",
+  "recaps_share_card_after_rough": "Selepas malam yang sukar",
+  "recaps_share_card_all_felt": "Semua yang saya rasa",
+  "recaps_share_card_best_weekday": "Hari terbaik saya dalam seminggu",
+  "recaps_share_card_brightest": "Hari-hari paling ceria saya",
+  "recaps_share_card_check_ins": {
+    "one": "Daftar masuk",
+    "other": "Daftar masuk"
+  },
+  "recaps_share_card_connected_with": "Dengan siapa saya berhubung",
+  "recaps_share_card_day_by_day": "Hari demi hari",
+  "recaps_share_card_days": {
+    "one": "Hari",
+    "other": "Hari"
+  },
+  "recaps_share_card_days_checked": "Hari dengan daftar masuk",
+  "recaps_share_card_days_left": {
+    "one": "Hari berbaki pada %{year}",
+    "other": "Hari berbaki pada %{year}"
+  },
+  "recaps_share_card_felt": "Bulan saya terasa",
+  "recaps_share_card_felt_most": "Yang paling saya rasa",
+  "recaps_share_card_filled": "Yang mengisi hari-hari saya",
+  "recaps_share_card_first_half": "Separuh pertama",
+  "recaps_share_card_good_felt": "Pada hari baik saya rasa",
+  "recaps_share_card_good_nights": {
+    "one": "Malam tidur lena",
+    "other": "Malam tidur lena"
+  },
+  "recaps_share_card_good_share": "hari saya terasa baik",
+  "recaps_share_card_in_photos": "Bulan saya dalam foto",
+  "recaps_share_card_moments": "Detik kecil",
+  "recaps_share_card_moments_moods": "Detik dan mood",
+  "recaps_share_card_mood_mix": "Hari-hari saya mengikut mood",
+  "recaps_share_card_most_connected": "Paling berhubung",
+  "recaps_share_card_most_felt": "Paling kerap dirasa",
+  "recaps_share_card_nights": "Malam-malam saya",
+  "recaps_share_card_numbers": "Bulan saya dalam angka",
+  "recaps_share_card_people_count": {
+    "one": "Orang berhubung",
+    "other": "Orang berhubung"
+  },
+  "recaps_share_card_person_days": "Hari berhubung dengan %{name}",
+  "recaps_share_card_photos": {
+    "one": "Foto",
+    "other": "Foto"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 foto",
+    "other": "{{count}} foto"
+  },
+  "recaps_share_card_places": "Tempat saya daftar masuk",
+  "recaps_share_card_position": "Kad %{index} daripada %{total}",
+  "recaps_share_card_scenes": "Babak dari %{month}",
+  "recaps_share_card_second_half": "Separuh kedua",
+  "recaps_share_card_sleep_mood": "Tidur dan mood",
+  "recaps_share_card_sleep_pixels": "Tidur pada %{month}",
+  "recaps_share_card_slot_afternoon": "Kebanyakannya pada waktu petang",
+  "recaps_share_card_slot_evening": "Kebanyakannya pada waktu malam",
+  "recaps_share_card_slot_morning": "Kebanyakannya pada waktu pagi",
+  "recaps_share_card_slot_night": "Kebanyakannya lewat malam",
+  "recaps_share_card_snapshots": "Petikan gambar",
+  "recaps_share_card_streak": {
+    "one": "Hari berturut-turut",
+    "other": "Hari berturut-turut"
+  },
+  "recaps_share_card_style": "Gaya %{index} daripada %{total}",
+  "recaps_share_card_tag_count": {
+    "one": "Tag digunakan",
+    "other": "Tag digunakan"
+  },
+  "recaps_share_card_tag_days": "Hari dengan %{tag}",
+  "recaps_share_card_top_tag": "Tag paling kerap saya guna",
+  "recaps_share_card_top_tags": "Tag utama saya",
+  "recaps_share_card_trip": "Mengembara di %{city}",
+  "recaps_share_card_week": "Minggu saya",
+  "recaps_share_card_weekdays": "Hari bekerja",
+  "recaps_share_card_weekend": "Hujung minggu",
   "recaps_sleep_chart_title_month": "Tidur bulan ini",
   "recaps_step_turned_on": "Ditambah pada rekod anda",
   "recaps_story_banner_label_month": "Imbasan Bulanan",

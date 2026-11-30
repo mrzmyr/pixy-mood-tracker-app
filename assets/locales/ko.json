@@ -899,6 +899,84 @@
     "one": "집을 떠난 여행 1번.",
     "other": "집을 떠난 여행 %{count}번."
   },
+  "recaps_share_card_after_good": "잘 잔 밤 다음 날",
+  "recaps_share_card_after_rough": "힘든 밤 다음 날",
+  "recaps_share_card_all_felt": "내가 느낀 모든 것",
+  "recaps_share_card_best_weekday": "가장 좋은 요일",
+  "recaps_share_card_brightest": "가장 밝았던 날들",
+  "recaps_share_card_check_ins": {
+    "one": "체크인",
+    "other": "체크인"
+  },
+  "recaps_share_card_connected_with": "연결된 사람들",
+  "recaps_share_card_day_by_day": "하루하루",
+  "recaps_share_card_days": {
+    "one": "일",
+    "other": "일"
+  },
+  "recaps_share_card_days_checked": "체크인한 날",
+  "recaps_share_card_days_left": {
+    "one": "%{year}년 남은 날",
+    "other": "%{year}년 남은 날"
+  },
+  "recaps_share_card_felt": "이번 달의 기분",
+  "recaps_share_card_felt_most": "가장 많이 느낀 감정",
+  "recaps_share_card_filled": "내 하루를 채운 것",
+  "recaps_share_card_first_half": "전반",
+  "recaps_share_card_good_felt": "좋은 날 느낀 감정",
+  "recaps_share_card_good_nights": {
+    "one": "푹 잔 밤",
+    "other": "푹 잔 밤"
+  },
+  "recaps_share_card_good_share": "의 날이 좋았어요",
+  "recaps_share_card_in_photos": "사진으로 보는 이번 달",
+  "recaps_share_card_moments": "작은 순간들",
+  "recaps_share_card_moments_moods": "순간과 기분",
+  "recaps_share_card_mood_mix": "기분별 나의 날들",
+  "recaps_share_card_most_connected": "가장 많이 연결된 사람",
+  "recaps_share_card_most_felt": "가장 자주 느낀 감정",
+  "recaps_share_card_nights": "나의 밤",
+  "recaps_share_card_numbers": "숫자로 보는 이번 달",
+  "recaps_share_card_people_count": {
+    "one": "연결된 사람",
+    "other": "연결된 사람"
+  },
+  "recaps_share_card_person_days": "%{name}님과 연결된 날",
+  "recaps_share_card_photos": {
+    "one": "사진",
+    "other": "사진"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "사진 1장",
+    "other": "사진 {{count}}장"
+  },
+  "recaps_share_card_places": "체크인한 곳",
+  "recaps_share_card_position": "카드 %{index}/%{total}",
+  "recaps_share_card_scenes": "%{month}의 장면들",
+  "recaps_share_card_second_half": "후반",
+  "recaps_share_card_sleep_mood": "수면과 기분",
+  "recaps_share_card_sleep_pixels": "%{month}의 수면",
+  "recaps_share_card_slot_afternoon": "주로 오후에",
+  "recaps_share_card_slot_evening": "주로 저녁에",
+  "recaps_share_card_slot_morning": "주로 아침에",
+  "recaps_share_card_slot_night": "주로 밤에",
+  "recaps_share_card_snapshots": "스냅샷",
+  "recaps_share_card_streak": {
+    "one": "일 연속",
+    "other": "일 연속"
+  },
+  "recaps_share_card_style": "스타일 %{index}/%{total}",
+  "recaps_share_card_tag_count": {
+    "one": "사용한 태그",
+    "other": "사용한 태그"
+  },
+  "recaps_share_card_tag_days": "%{tag} 있는 날",
+  "recaps_share_card_top_tag": "가장 많이 쓴 태그",
+  "recaps_share_card_top_tags": "자주 쓴 태그",
+  "recaps_share_card_trip": "%{city} 여행 중",
+  "recaps_share_card_week": "나의 한 주",
+  "recaps_share_card_weekdays": "평일",
+  "recaps_share_card_weekend": "주말",
   "recaps_sleep_chart_title_month": "이번 달 수면",
   "recaps_step_turned_on": "기록에 추가되었습니다",
   "recaps_story_banner_label_month": "한 달 돌아보기",

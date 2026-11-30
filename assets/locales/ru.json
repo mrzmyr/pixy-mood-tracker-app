@@ -899,6 +899,84 @@
     "one": "1 поездка вдали от дома.",
     "other": "Поездок вдали от дома: %{count}."
   },
+  "recaps_share_card_after_good": "После хороших ночей",
+  "recaps_share_card_after_rough": "После тяжёлых ночей",
+  "recaps_share_card_all_felt": "Всё, что я чувствовал",
+  "recaps_share_card_best_weekday": "Мой лучший день недели",
+  "recaps_share_card_brightest": "Мои самые светлые дни",
+  "recaps_share_card_check_ins": {
+    "one": "Запись",
+    "other": "Записи"
+  },
+  "recaps_share_card_connected_with": "С кем я был на связи",
+  "recaps_share_card_day_by_day": "День за днём",
+  "recaps_share_card_days": {
+    "one": "День",
+    "other": "Дни"
+  },
+  "recaps_share_card_days_checked": "Дни с записью",
+  "recaps_share_card_days_left": {
+    "one": "День до конца %{year}",
+    "other": "Дней до конца %{year}"
+  },
+  "recaps_share_card_felt": "Мой месяц был",
+  "recaps_share_card_felt_most": "Что я чувствовал чаще всего",
+  "recaps_share_card_filled": "Чем были наполнены мои дни",
+  "recaps_share_card_first_half": "Первая половина",
+  "recaps_share_card_good_felt": "В хорошие дни я чувствовал",
+  "recaps_share_card_good_nights": {
+    "one": "Ночь хорошего сна",
+    "other": "Ночей хорошего сна"
+  },
+  "recaps_share_card_good_share": "моих дней были хорошими",
+  "recaps_share_card_in_photos": "Мой месяц в фото",
+  "recaps_share_card_moments": "Маленькие моменты",
+  "recaps_share_card_moments_moods": "Моменты и настроения",
+  "recaps_share_card_mood_mix": "Мои дни по настроению",
+  "recaps_share_card_most_connected": "Больше всего на связи",
+  "recaps_share_card_most_felt": "Чаще всего",
+  "recaps_share_card_nights": "Мои ночи",
+  "recaps_share_card_numbers": "Мой месяц в цифрах",
+  "recaps_share_card_people_count": {
+    "one": "Человек на связи",
+    "other": "Людей на связи"
+  },
+  "recaps_share_card_person_days": "Дни на связи: %{name}",
+  "recaps_share_card_photos": {
+    "one": "Фото",
+    "other": "Фото"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 фото",
+    "other": "Фото: {{count}}"
+  },
+  "recaps_share_card_places": "Где я делал записи",
+  "recaps_share_card_position": "Карточка %{index} из %{total}",
+  "recaps_share_card_scenes": "Сцены: %{month}",
+  "recaps_share_card_second_half": "Вторая половина",
+  "recaps_share_card_sleep_mood": "Сон и настроение",
+  "recaps_share_card_sleep_pixels": "Сон: %{month}",
+  "recaps_share_card_slot_afternoon": "Чаще днём",
+  "recaps_share_card_slot_evening": "Чаще вечером",
+  "recaps_share_card_slot_morning": "Чаще утром",
+  "recaps_share_card_slot_night": "Чаще ночью",
+  "recaps_share_card_snapshots": "Снимки",
+  "recaps_share_card_streak": {
+    "one": "День подряд",
+    "other": "Дней подряд"
+  },
+  "recaps_share_card_style": "Стиль %{index} из %{total}",
+  "recaps_share_card_tag_count": {
+    "one": "Тег",
+    "other": "Тегов"
+  },
+  "recaps_share_card_tag_days": "Дни с %{tag}",
+  "recaps_share_card_top_tag": "Мой самый частый тег",
+  "recaps_share_card_top_tags": "Мои главные теги",
+  "recaps_share_card_trip": "В поездке: %{city}",
+  "recaps_share_card_week": "Моя неделя",
+  "recaps_share_card_weekdays": "Будни",
+  "recaps_share_card_weekend": "Выходные",
   "recaps_sleep_chart_title_month": "Сон в этом месяце",
   "recaps_step_turned_on": "Добавлено в отметку",
   "recaps_story_banner_label_month": "Итоги месяца",

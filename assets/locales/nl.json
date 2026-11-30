@@ -899,6 +899,84 @@
     "one": "1 trip weg van huis.",
     "other": "%{count} trips weg van huis."
   },
+  "recaps_share_card_after_good": "Na goede nachten",
+  "recaps_share_card_after_rough": "Na slechte nachten",
+  "recaps_share_card_all_felt": "Alles wat ik voelde",
+  "recaps_share_card_best_weekday": "Mijn beste weekdag",
+  "recaps_share_card_brightest": "Mijn mooiste dagen",
+  "recaps_share_card_check_ins": {
+    "one": "Check-in",
+    "other": "Check-ins"
+  },
+  "recaps_share_card_connected_with": "Met wie ik verbonden was",
+  "recaps_share_card_day_by_day": "Dag voor dag",
+  "recaps_share_card_days": {
+    "one": "Dag",
+    "other": "Dagen"
+  },
+  "recaps_share_card_days_checked": "Dagen met een check-in",
+  "recaps_share_card_days_left": {
+    "one": "Dag over in %{year}",
+    "other": "Dagen over in %{year}"
+  },
+  "recaps_share_card_felt": "Mijn maand voelde",
+  "recaps_share_card_felt_most": "Wat ik het meest voelde",
+  "recaps_share_card_filled": "Wat mijn dagen vulde",
+  "recaps_share_card_first_half": "Eerste helft",
+  "recaps_share_card_good_felt": "Op goede dagen voelde ik",
+  "recaps_share_card_good_nights": {
+    "one": "Nacht met goede slaap",
+    "other": "Nachten met goede slaap"
+  },
+  "recaps_share_card_good_share": "van mijn dagen voelden goed",
+  "recaps_share_card_in_photos": "Mijn maand in foto’s",
+  "recaps_share_card_moments": "Kleine momenten",
+  "recaps_share_card_moments_moods": "Momenten en stemmingen",
+  "recaps_share_card_mood_mix": "Mijn dagen per stemming",
+  "recaps_share_card_most_connected": "Meest verbonden",
+  "recaps_share_card_most_felt": "Het vaakst gevoeld",
+  "recaps_share_card_nights": "Mijn nachten",
+  "recaps_share_card_numbers": "Mijn maand in cijfers",
+  "recaps_share_card_people_count": {
+    "one": "Persoon verbonden",
+    "other": "Personen verbonden"
+  },
+  "recaps_share_card_person_days": "Dagen verbonden met %{name}",
+  "recaps_share_card_photos": {
+    "one": "Foto",
+    "other": "Foto’s"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 foto",
+    "other": "{{count}} foto’s"
+  },
+  "recaps_share_card_places": "Waar ik incheckte",
+  "recaps_share_card_position": "Kaart %{index} van %{total}",
+  "recaps_share_card_scenes": "Scènes uit %{month}",
+  "recaps_share_card_second_half": "Tweede helft",
+  "recaps_share_card_sleep_mood": "Slaap en stemming",
+  "recaps_share_card_sleep_pixels": "Slaap in %{month}",
+  "recaps_share_card_slot_afternoon": "Vooral ’s middags",
+  "recaps_share_card_slot_evening": "Vooral ’s avonds",
+  "recaps_share_card_slot_morning": "Vooral ’s ochtends",
+  "recaps_share_card_slot_night": "Vooral ’s nachts",
+  "recaps_share_card_snapshots": "Kiekjes",
+  "recaps_share_card_streak": {
+    "one": "Dag op rij",
+    "other": "Dagen op rij"
+  },
+  "recaps_share_card_style": "Stijl %{index} van %{total}",
+  "recaps_share_card_tag_count": {
+    "one": "Tag gebruikt",
+    "other": "Tags gebruikt"
+  },
+  "recaps_share_card_tag_days": "Dagen met %{tag}",
+  "recaps_share_card_top_tag": "Mijn meest gebruikte tag",
+  "recaps_share_card_top_tags": "Mijn toptags",
+  "recaps_share_card_trip": "Op reis in %{city}",
+  "recaps_share_card_week": "Mijn week",
+  "recaps_share_card_weekdays": "Doordeweeks",
+  "recaps_share_card_weekend": "Weekend",
   "recaps_sleep_chart_title_month": "Slaap deze maand",
   "recaps_step_turned_on": "Toegevoegd aan je check-in",
   "recaps_story_banner_label_month": "Maandterugblik",

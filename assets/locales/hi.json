@@ -899,6 +899,84 @@
     "one": "घर से दूर 1 यात्रा।",
     "other": "घर से दूर %{count} यात्राएँ।"
   },
+  "recaps_share_card_after_good": "अच्छी रातों के बाद",
+  "recaps_share_card_after_rough": "मुश्किल रातों के बाद",
+  "recaps_share_card_all_felt": "जो कुछ मैंने महसूस किया",
+  "recaps_share_card_best_weekday": "मेरा सबसे अच्छा वार",
+  "recaps_share_card_brightest": "मेरे सबसे उजले दिन",
+  "recaps_share_card_check_ins": {
+    "one": "चेक-इन",
+    "other": "चेक-इन"
+  },
+  "recaps_share_card_connected_with": "मैं किनसे जुड़ा रहा",
+  "recaps_share_card_day_by_day": "दिन-ब-दिन",
+  "recaps_share_card_days": {
+    "one": "दिन",
+    "other": "दिन"
+  },
+  "recaps_share_card_days_checked": "चेक-इन वाले दिन",
+  "recaps_share_card_days_left": {
+    "one": "%{year} में बचा दिन",
+    "other": "%{year} में बचे दिन"
+  },
+  "recaps_share_card_felt": "मेरा महीना ऐसा रहा",
+  "recaps_share_card_felt_most": "जो मैंने सबसे ज़्यादा महसूस किया",
+  "recaps_share_card_filled": "जिसने मेरे दिन भरे",
+  "recaps_share_card_first_half": "पहला आधा",
+  "recaps_share_card_good_felt": "अच्छे दिनों में मैंने महसूस किया",
+  "recaps_share_card_good_nights": {
+    "one": "अच्छी नींद की रात",
+    "other": "अच्छी नींद की रातें"
+  },
+  "recaps_share_card_good_share": "मेरे दिन अच्छे रहे",
+  "recaps_share_card_in_photos": "तस्वीरों में मेरा महीना",
+  "recaps_share_card_moments": "छोटे पल",
+  "recaps_share_card_moments_moods": "पल और मूड",
+  "recaps_share_card_mood_mix": "मूड के हिसाब से मेरे दिन",
+  "recaps_share_card_most_connected": "सबसे ज़्यादा जुड़े",
+  "recaps_share_card_most_felt": "सबसे ज़्यादा महसूस किया",
+  "recaps_share_card_nights": "मेरी रातें",
+  "recaps_share_card_numbers": "आँकड़ों में मेरा महीना",
+  "recaps_share_card_people_count": {
+    "one": "व्यक्ति से जुड़े",
+    "other": "लोगों से जुड़े"
+  },
+  "recaps_share_card_person_days": "%{name} से जुड़े दिन",
+  "recaps_share_card_photos": {
+    "one": "फ़ोटो",
+    "other": "फ़ोटो"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 फ़ोटो",
+    "other": "{{count}} फ़ोटो"
+  },
+  "recaps_share_card_places": "मैंने कहाँ चेक-इन किया",
+  "recaps_share_card_position": "कार्ड %{index} / %{total}",
+  "recaps_share_card_scenes": "%{month} के दृश्य",
+  "recaps_share_card_second_half": "दूसरा आधा",
+  "recaps_share_card_sleep_mood": "नींद और मूड",
+  "recaps_share_card_sleep_pixels": "%{month} में नींद",
+  "recaps_share_card_slot_afternoon": "ज़्यादातर दोपहर में",
+  "recaps_share_card_slot_evening": "ज़्यादातर शाम को",
+  "recaps_share_card_slot_morning": "ज़्यादातर सुबह",
+  "recaps_share_card_slot_night": "ज़्यादातर रात में",
+  "recaps_share_card_snapshots": "झलकियाँ",
+  "recaps_share_card_streak": {
+    "one": "दिन लगातार",
+    "other": "दिन लगातार"
+  },
+  "recaps_share_card_style": "स्टाइल %{index} / %{total}",
+  "recaps_share_card_tag_count": {
+    "one": "टैग इस्तेमाल हुआ",
+    "other": "टैग इस्तेमाल हुए"
+  },
+  "recaps_share_card_tag_days": "%{tag} वाले दिन",
+  "recaps_share_card_top_tag": "मेरा सबसे ज़्यादा इस्तेमाल टैग",
+  "recaps_share_card_top_tags": "मेरे टॉप टैग",
+  "recaps_share_card_trip": "%{city} की यात्रा पर",
+  "recaps_share_card_week": "मेरा हफ़्ता",
+  "recaps_share_card_weekdays": "सप्ताह के दिन",
+  "recaps_share_card_weekend": "सप्ताहांत",
   "recaps_sleep_chart_title_month": "इस महीने की नींद",
   "recaps_step_turned_on": "आपके चेक-इन में जोड़ा गया",
   "recaps_story_banner_label_month": "महीने का रीकैप",

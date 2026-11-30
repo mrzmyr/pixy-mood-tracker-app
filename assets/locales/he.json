@@ -899,6 +899,84 @@
     "one": "נסיעה אחת מחוץ לבית.",
     "other": "%{count} נסיעות מחוץ לבית."
   },
+  "recaps_share_card_after_good": "אחרי לילות טובים",
+  "recaps_share_card_after_rough": "אחרי לילות קשים",
+  "recaps_share_card_all_felt": "כל מה שהרגשתי",
+  "recaps_share_card_best_weekday": "היום הכי טוב שלי בשבוע",
+  "recaps_share_card_brightest": "הימים הכי מוארים שלי",
+  "recaps_share_card_check_ins": {
+    "one": "רישום",
+    "other": "רישומים"
+  },
+  "recaps_share_card_connected_with": "עם מי הייתי בקשר",
+  "recaps_share_card_day_by_day": "יום אחר יום",
+  "recaps_share_card_days": {
+    "one": "יום",
+    "other": "ימים"
+  },
+  "recaps_share_card_days_checked": "ימים עם רישום",
+  "recaps_share_card_days_left": {
+    "one": "יום שנותר ב-%{year}",
+    "other": "ימים שנותרו ב-%{year}"
+  },
+  "recaps_share_card_felt": "החודש שלי הרגיש",
+  "recaps_share_card_felt_most": "מה שהרגשתי הכי הרבה",
+  "recaps_share_card_filled": "מה שמילא את הימים שלי",
+  "recaps_share_card_first_half": "מחצית ראשונה",
+  "recaps_share_card_good_felt": "בימים טובים הרגשתי",
+  "recaps_share_card_good_nights": {
+    "one": "לילה של שינה טובה",
+    "other": "לילות של שינה טובה"
+  },
+  "recaps_share_card_good_share": "מהימים שלי הרגישו טוב",
+  "recaps_share_card_in_photos": "החודש שלי בתמונות",
+  "recaps_share_card_moments": "רגעים קטנים",
+  "recaps_share_card_moments_moods": "רגעים ומצבי רוח",
+  "recaps_share_card_mood_mix": "הימים שלי לפי מצב רוח",
+  "recaps_share_card_most_connected": "הכי בקשר",
+  "recaps_share_card_most_felt": "הורגש הכי הרבה",
+  "recaps_share_card_nights": "הלילות שלי",
+  "recaps_share_card_numbers": "החודש שלי במספרים",
+  "recaps_share_card_people_count": {
+    "one": "אדם בקשר",
+    "other": "אנשים בקשר"
+  },
+  "recaps_share_card_person_days": "ימים בקשר עם %{name}",
+  "recaps_share_card_photos": {
+    "one": "תמונה",
+    "other": "תמונות"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "תמונה אחת",
+    "other": "{{count}} תמונות"
+  },
+  "recaps_share_card_places": "איפה רשמתי",
+  "recaps_share_card_position": "כרטיס %{index} מתוך %{total}",
+  "recaps_share_card_scenes": "סצנות מ%{month}",
+  "recaps_share_card_second_half": "מחצית שנייה",
+  "recaps_share_card_sleep_mood": "שינה ומצב רוח",
+  "recaps_share_card_sleep_pixels": "שינה ב%{month}",
+  "recaps_share_card_slot_afternoon": "בעיקר אחר הצהריים",
+  "recaps_share_card_slot_evening": "בעיקר בערב",
+  "recaps_share_card_slot_morning": "בעיקר בבוקר",
+  "recaps_share_card_slot_night": "בעיקר בלילה",
+  "recaps_share_card_snapshots": "רגעים מצולמים",
+  "recaps_share_card_streak": {
+    "one": "יום ברצף",
+    "other": "ימים ברצף"
+  },
+  "recaps_share_card_style": "סגנון %{index} מתוך %{total}",
+  "recaps_share_card_tag_count": {
+    "one": "תג בשימוש",
+    "other": "תגים בשימוש"
+  },
+  "recaps_share_card_tag_days": "ימים עם %{tag}",
+  "recaps_share_card_top_tag": "התג הכי נפוץ שלי",
+  "recaps_share_card_top_tags": "התגים המובילים שלי",
+  "recaps_share_card_trip": "בטיול ב%{city}",
+  "recaps_share_card_week": "השבוע שלי",
+  "recaps_share_card_weekdays": "ימי חול",
+  "recaps_share_card_weekend": "סוף שבוע",
   "recaps_sleep_chart_title_month": "שינה החודש",
   "recaps_step_turned_on": "נוסף לתיעוד שלך",
   "recaps_story_banner_label_month": "סיכום חודשי",

@@ -899,6 +899,84 @@
     "one": "1 viagem fora de casa.",
     "other": "%{count} viagens fora de casa."
   },
+  "recaps_share_card_after_good": "Após noites boas",
+  "recaps_share_card_after_rough": "Após noites difíceis",
+  "recaps_share_card_all_felt": "Tudo o que senti",
+  "recaps_share_card_best_weekday": "Meu melhor dia da semana",
+  "recaps_share_card_brightest": "Meus dias mais brilhantes",
+  "recaps_share_card_check_ins": {
+    "one": "Registro",
+    "other": "Registros"
+  },
+  "recaps_share_card_connected_with": "Com quem me conectei",
+  "recaps_share_card_day_by_day": "Dia a dia",
+  "recaps_share_card_days": {
+    "one": "Dia",
+    "other": "Dias"
+  },
+  "recaps_share_card_days_checked": "Dias com registro",
+  "recaps_share_card_days_left": {
+    "one": "Dia restante em %{year}",
+    "other": "Dias restantes em %{year}"
+  },
+  "recaps_share_card_felt": "Meu mês foi",
+  "recaps_share_card_felt_most": "O que mais senti",
+  "recaps_share_card_filled": "O que encheu meus dias",
+  "recaps_share_card_first_half": "Primeira metade",
+  "recaps_share_card_good_felt": "Nos dias bons, senti",
+  "recaps_share_card_good_nights": {
+    "one": "Noite de bom sono",
+    "other": "Noites de bom sono"
+  },
+  "recaps_share_card_good_share": "dos meus dias foram bons",
+  "recaps_share_card_in_photos": "Meu mês em fotos",
+  "recaps_share_card_moments": "Pequenos momentos",
+  "recaps_share_card_moments_moods": "Momentos e humores",
+  "recaps_share_card_mood_mix": "Meus dias por humor",
+  "recaps_share_card_most_connected": "Mais conectado",
+  "recaps_share_card_most_felt": "Sentido com mais frequência",
+  "recaps_share_card_nights": "Minhas noites",
+  "recaps_share_card_numbers": "Meu mês em números",
+  "recaps_share_card_people_count": {
+    "one": "Pessoa conectada",
+    "other": "Pessoas conectadas"
+  },
+  "recaps_share_card_person_days": "Dias conectado com %{name}",
+  "recaps_share_card_photos": {
+    "one": "Foto",
+    "other": "Fotos"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 foto",
+    "other": "{{count}} fotos"
+  },
+  "recaps_share_card_places": "Onde fiz registros",
+  "recaps_share_card_position": "Cartão %{index} de %{total}",
+  "recaps_share_card_scenes": "Cenas de %{month}",
+  "recaps_share_card_second_half": "Segunda metade",
+  "recaps_share_card_sleep_mood": "Sono e humor",
+  "recaps_share_card_sleep_pixels": "Sono em %{month}",
+  "recaps_share_card_slot_afternoon": "Principalmente à tarde",
+  "recaps_share_card_slot_evening": "Principalmente à noite",
+  "recaps_share_card_slot_morning": "Principalmente de manhã",
+  "recaps_share_card_slot_night": "Principalmente de madrugada",
+  "recaps_share_card_snapshots": "Instantâneos",
+  "recaps_share_card_streak": {
+    "one": "Dia seguido",
+    "other": "Dias seguidos"
+  },
+  "recaps_share_card_style": "Estilo %{index} de %{total}",
+  "recaps_share_card_tag_count": {
+    "one": "Tag usada",
+    "other": "Tags usadas"
+  },
+  "recaps_share_card_tag_days": "Dias com %{tag}",
+  "recaps_share_card_top_tag": "Minha tag mais usada",
+  "recaps_share_card_top_tags": "Minhas principais tags",
+  "recaps_share_card_trip": "Viajando em %{city}",
+  "recaps_share_card_week": "Minha semana",
+  "recaps_share_card_weekdays": "Dias úteis",
+  "recaps_share_card_weekend": "Fim de semana",
   "recaps_sleep_chart_title_month": "Sono este mês",
   "recaps_step_turned_on": "Adicionado ao seu registro",
   "recaps_story_banner_label_month": "Resumo do mês",

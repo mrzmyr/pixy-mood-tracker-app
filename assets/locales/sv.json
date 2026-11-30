@@ -899,6 +899,84 @@
     "one": "1 resa hemifrån.",
     "other": "%{count} resor hemifrån."
   },
+  "recaps_share_card_after_good": "Efter goda nätter",
+  "recaps_share_card_after_rough": "Efter tuffa nätter",
+  "recaps_share_card_all_felt": "Allt jag kände",
+  "recaps_share_card_best_weekday": "Min bästa veckodag",
+  "recaps_share_card_brightest": "Mina ljusaste dagar",
+  "recaps_share_card_check_ins": {
+    "one": "Incheckning",
+    "other": "Incheckningar"
+  },
+  "recaps_share_card_connected_with": "Vem jag hade kontakt med",
+  "recaps_share_card_day_by_day": "Dag för dag",
+  "recaps_share_card_days": {
+    "one": "Dag",
+    "other": "Dagar"
+  },
+  "recaps_share_card_days_checked": "Dagar med incheckning",
+  "recaps_share_card_days_left": {
+    "one": "Dag kvar av %{year}",
+    "other": "Dagar kvar av %{year}"
+  },
+  "recaps_share_card_felt": "Min månad kändes",
+  "recaps_share_card_felt_most": "Det jag kände mest",
+  "recaps_share_card_filled": "Det som fyllde mina dagar",
+  "recaps_share_card_first_half": "Första halvan",
+  "recaps_share_card_good_felt": "Under bra dagar kände jag",
+  "recaps_share_card_good_nights": {
+    "one": "Natt med god sömn",
+    "other": "Nätter med god sömn"
+  },
+  "recaps_share_card_good_share": "av mina dagar kändes bra",
+  "recaps_share_card_in_photos": "Min månad i bilder",
+  "recaps_share_card_moments": "Små stunder",
+  "recaps_share_card_moments_moods": "Stunder och humör",
+  "recaps_share_card_mood_mix": "Mina dagar efter humör",
+  "recaps_share_card_most_connected": "Mest kontakt",
+  "recaps_share_card_most_felt": "Känt oftast",
+  "recaps_share_card_nights": "Mina nätter",
+  "recaps_share_card_numbers": "Min månad i siffror",
+  "recaps_share_card_people_count": {
+    "one": "Person i kontakt",
+    "other": "Personer i kontakt"
+  },
+  "recaps_share_card_person_days": "Dagar i kontakt med %{name}",
+  "recaps_share_card_photos": {
+    "one": "Foto",
+    "other": "Foton"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 foto",
+    "other": "{{count}} foton"
+  },
+  "recaps_share_card_places": "Var jag checkade in",
+  "recaps_share_card_position": "Kort %{index} av %{total}",
+  "recaps_share_card_scenes": "Scener från %{month}",
+  "recaps_share_card_second_half": "Andra halvan",
+  "recaps_share_card_sleep_mood": "Sömn och humör",
+  "recaps_share_card_sleep_pixels": "Sömn i %{month}",
+  "recaps_share_card_slot_afternoon": "Mest på eftermiddagen",
+  "recaps_share_card_slot_evening": "Mest på kvällen",
+  "recaps_share_card_slot_morning": "Mest på morgonen",
+  "recaps_share_card_slot_night": "Mest på natten",
+  "recaps_share_card_snapshots": "Ögonblicksbilder",
+  "recaps_share_card_streak": {
+    "one": "Dag i rad",
+    "other": "Dagar i rad"
+  },
+  "recaps_share_card_style": "Stil %{index} av %{total}",
+  "recaps_share_card_tag_count": {
+    "one": "Tagg använd",
+    "other": "Taggar använda"
+  },
+  "recaps_share_card_tag_days": "Dagar med %{tag}",
+  "recaps_share_card_top_tag": "Min mest använda tagg",
+  "recaps_share_card_top_tags": "Mina topptaggar",
+  "recaps_share_card_trip": "Borta i %{city}",
+  "recaps_share_card_week": "Min vecka",
+  "recaps_share_card_weekdays": "Vardagar",
+  "recaps_share_card_weekend": "Helg",
   "recaps_sleep_chart_title_month": "Sömn den här månaden",
   "recaps_step_turned_on": "Tillagt i din incheckning",
   "recaps_story_banner_label_month": "Månadens tillbakablick",

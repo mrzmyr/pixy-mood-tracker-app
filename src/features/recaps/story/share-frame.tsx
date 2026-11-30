@@ -1,7 +1,6 @@
 import dayjs from "dayjs";
-import { use, useLayoutEffect, useRef } from "react";
-import { Image, Text, useWindowDimensions, View } from "react-native";
-import type { ImageSourcePropType, View as ViewType } from "react-native";
+import { Text, useWindowDimensions, View } from "react-native";
+import type { View as ViewType } from "react-native";
 import { getAvatarUri, getInitials } from "@/features/people";
 import type { Person } from "@/features/people";
 import { getPhotoFile } from "@/features/photos";
@@ -13,10 +12,14 @@ import type { Period } from "../types";
 import { monthName, monthYear, weekdayDay } from "./format";
 import { firstName, ORBIT_SIZE, placePlanets } from "./orbit-layout";
 import { MonthGrid, Pixel, TagDot, useDayColors } from "./parts";
+import { FrameImage } from "./frame-image";
 import { ImageGateContext } from "./image-gate";
 import type { ImageGate } from "./image-gate";
 import type { SlideContext } from "./slides";
 import { STORY_CARD_RADIUS, STORY_MAX_FONT_SCALE, STORY_TYPE } from "./theme";
+import { ShareCardView } from "./share-cards/registry";
+import type { ShareCardItem } from "./share-cards/data";
+import type { ShareCardStyle } from "./share-cards/styles";
 import type { StoryPhoto, StorySlide } from "./types";
 
 /** Space between the screen edge and the card, so it reads as a card. */
@@ -39,53 +42,6 @@ const FRAME = {
 };
 
 type FrameColors = typeof FRAME;
-
-/**
- * React Native `Image`, as the logo: Android Glide in expo-image can decode
- * to hardware bitmaps, which react-native-view-shot rejects. Holds the
- * capture until it loaded or failed.
- */
-const FrameImage = ({
-  uri,
-  source,
-  size,
-  radius,
-  background,
-}: {
-  uri?: string;
-  /** Bundled image, for example the app icon. Wins over `uri`. */
-  source?: ImageSourcePropType;
-  size: number;
-  radius: number;
-  background: string;
-}) => {
-  const gate = use(ImageGateContext);
-  const isDone = useRef(false);
-  // Before the frame's first layout event, so the capture waits.
-  useLayoutEffect(() => {
-    gate?.add();
-  }, [gate]);
-  const done = () => {
-    if (!isDone.current) {
-      isDone.current = true;
-      gate?.done();
-    }
-  };
-  return (
-    <Image
-      source={source ?? { uri }}
-      resizeMode="cover"
-      onLoadEnd={done}
-      onError={done}
-      style={{
-        width: size,
-        height: size,
-        borderRadius: radius,
-        backgroundColor: background,
-      }}
-    />
-  );
-};
 
 const FrameText = ({
   kind,
@@ -518,13 +474,11 @@ const headingOf = (slide: StorySlide, period: Period) => {
 const FrameContent = ({
   slide,
   ctx,
-  photos,
   width,
   colors,
 }: {
   slide: StorySlide;
   ctx: SlideContext;
-  photos: StoryPhoto[];
   width: number;
   colors: FrameColors;
 }) => {
@@ -561,51 +515,36 @@ const FrameContent = ({
         <FrameBestDay slide={slide} ctx={ctx} width={width} colors={colors} />
       );
     }
-    case "share": {
-      const size = Math.floor((width - GAP * 2) / 3);
-      return (
-        <View style={{ gap: 16 }}>
-          <FrameMonth ctx={ctx} width={width} colors={colors} />
-          {photos.length > 0 && (
-            <View style={{ flexDirection: "row", gap: GAP }}>
-              {photos.map((photo) => (
-                <FrameImage
-                  key={photo.photo.id}
-                  uri={getPhotoFile(photo.photo).uri}
-                  size={size}
-                  radius={RADIUS.md}
-                  background={colors.empty}
-                />
-              ))}
-            </View>
-          )}
-        </View>
-      );
-    }
     default: {
       return null;
     }
   }
 };
 
+/** Share card of the last slide in its style, as the carousel shows it. */
+export interface SharedCard {
+  item: ShareCardItem;
+  look: ShareCardStyle;
+}
+
 /**
  * Image the Share button sends: a white card with a light outline, the
  * heading on top, the slide's content, and the app in the bottom left. As
- * tall as its content, like the card on the last slide. Drawn
- * behind the story only while it is captured, never on screen. Calls
- * `gate` once laid out and every image loaded.
+ * tall as its content. The last slide sends `card` instead: the picked
+ * share card in its style. Drawn behind the story only while it is
+ * captured, never on screen. Calls `gate` once laid out and every image
+ * loaded.
  */
 export const ShareFrame = ({
   slide,
   ctx,
-  photos,
+  card,
   frameRef,
   gate,
 }: {
   slide: StorySlide;
   ctx: SlideContext;
-  /** Photos of the last slide's card. */
-  photos: StoryPhoto[];
+  card: SharedCard | null;
   frameRef: React.Ref<ViewType>;
   /** From `createImageGate`: starts the capture once the frame is ready. */
   gate: ImageGate;
@@ -615,6 +554,27 @@ export const ShareFrame = ({
   const cardWidth = width - MARGIN * 2;
   const inner = cardWidth - PADDING * 2;
   const handleLayout = () => gate.laidOut();
+  if (card) {
+    return (
+      <ImageGateContext value={gate}>
+        <View
+          ref={frameRef}
+          collapsable={false}
+          testID="recap-story-share-frame"
+          onLayout={handleLayout}
+          // Corners stay see-through in the image.
+          style={{ borderRadius: STORY_CARD_RADIUS, overflow: "hidden" }}
+        >
+          <ShareCardView
+            item={card.item}
+            look={card.look}
+            width={cardWidth}
+            ctx={ctx}
+          />
+        </View>
+      </ImageGateContext>
+    );
+  }
   const label =
     slide.type === "coming-up" ? String(slide.year) : periodLabel(ctx.period);
   return (
@@ -650,7 +610,6 @@ export const ShareFrame = ({
             <FrameContent
               slide={slide}
               ctx={ctx}
-              photos={photos}
               width={inner}
               colors={colors}
             />

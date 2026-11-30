@@ -899,6 +899,84 @@
     "one": "1 putovanje izvan doma.",
     "other": "%{count} putovanja izvan doma."
   },
+  "recaps_share_card_after_good": "Nakon dobrih noći",
+  "recaps_share_card_after_rough": "Nakon teških noći",
+  "recaps_share_card_all_felt": "Sve što sam osjećao",
+  "recaps_share_card_best_weekday": "Moj najbolji dan u tjednu",
+  "recaps_share_card_brightest": "Moji najsvjetliji dani",
+  "recaps_share_card_check_ins": {
+    "one": "Unos",
+    "other": "Unosi"
+  },
+  "recaps_share_card_connected_with": "S kim sam bio u kontaktu",
+  "recaps_share_card_day_by_day": "Dan po dan",
+  "recaps_share_card_days": {
+    "one": "Dan",
+    "other": "Dani"
+  },
+  "recaps_share_card_days_checked": "Dani s unosom",
+  "recaps_share_card_days_left": {
+    "one": "Dan do kraja %{year}.",
+    "other": "Dana do kraja %{year}."
+  },
+  "recaps_share_card_felt": "Moj mjesec bio je",
+  "recaps_share_card_felt_most": "Što sam najviše osjećao",
+  "recaps_share_card_filled": "Što je ispunilo moje dane",
+  "recaps_share_card_first_half": "Prva polovica",
+  "recaps_share_card_good_felt": "U dobrim danima osjećao sam",
+  "recaps_share_card_good_nights": {
+    "one": "Noć dobrog sna",
+    "other": "Noći dobrog sna"
+  },
+  "recaps_share_card_good_share": "mojih dana bilo je dobro",
+  "recaps_share_card_in_photos": "Moj mjesec u fotografijama",
+  "recaps_share_card_moments": "Mali trenuci",
+  "recaps_share_card_moments_moods": "Trenuci i raspoloženja",
+  "recaps_share_card_mood_mix": "Moji dani po raspoloženju",
+  "recaps_share_card_most_connected": "Najviše u kontaktu",
+  "recaps_share_card_most_felt": "Najčešće osjećano",
+  "recaps_share_card_nights": "Moje noći",
+  "recaps_share_card_numbers": "Moj mjesec u brojkama",
+  "recaps_share_card_people_count": {
+    "one": "Osoba u kontaktu",
+    "other": "Osoba u kontaktu"
+  },
+  "recaps_share_card_person_days": "Dani u kontaktu: %{name}",
+  "recaps_share_card_photos": {
+    "one": "Fotografija",
+    "other": "Fotografije"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 fotografija",
+    "other": "Fotografija: {{count}}"
+  },
+  "recaps_share_card_places": "Gdje sam unosio",
+  "recaps_share_card_position": "Kartica %{index} od %{total}",
+  "recaps_share_card_scenes": "Prizori: %{month}",
+  "recaps_share_card_second_half": "Druga polovica",
+  "recaps_share_card_sleep_mood": "San i raspoloženje",
+  "recaps_share_card_sleep_pixels": "San: %{month}",
+  "recaps_share_card_slot_afternoon": "Uglavnom poslijepodne",
+  "recaps_share_card_slot_evening": "Uglavnom navečer",
+  "recaps_share_card_slot_morning": "Uglavnom ujutro",
+  "recaps_share_card_slot_night": "Uglavnom noću",
+  "recaps_share_card_snapshots": "Trenutačne snimke",
+  "recaps_share_card_streak": {
+    "one": "Dan zaredom",
+    "other": "Dana zaredom"
+  },
+  "recaps_share_card_style": "Stil %{index} od %{total}",
+  "recaps_share_card_tag_count": {
+    "one": "Korištena oznaka",
+    "other": "Korištene oznake"
+  },
+  "recaps_share_card_tag_days": "Dani s oznakom %{tag}",
+  "recaps_share_card_top_tag": "Moja najkorištenija oznaka",
+  "recaps_share_card_top_tags": "Moje glavne oznake",
+  "recaps_share_card_trip": "Na putu: %{city}",
+  "recaps_share_card_week": "Moj tjedan",
+  "recaps_share_card_weekdays": "Radni dani",
+  "recaps_share_card_weekend": "Vikend",
   "recaps_sleep_chart_title_month": "San ovaj mjesec",
   "recaps_step_turned_on": "Dodano u unos",
   "recaps_story_banner_label_month": "Osvrt na mjesec",

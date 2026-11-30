@@ -899,6 +899,84 @@
     "one": "1 voyage loin de chez toi.",
     "other": "%{count} voyages loin de chez toi."
   },
+  "recaps_share_card_after_good": "Après les bonnes nuits",
+  "recaps_share_card_after_rough": "Après les nuits difficiles",
+  "recaps_share_card_all_felt": "Tout ce que j’ai ressenti",
+  "recaps_share_card_best_weekday": "Mon meilleur jour de la semaine",
+  "recaps_share_card_brightest": "Mes plus beaux jours",
+  "recaps_share_card_check_ins": {
+    "one": "Check-in",
+    "other": "Check-ins"
+  },
+  "recaps_share_card_connected_with": "Avec qui j’ai été en lien",
+  "recaps_share_card_day_by_day": "Jour après jour",
+  "recaps_share_card_days": {
+    "one": "Jour",
+    "other": "Jours"
+  },
+  "recaps_share_card_days_checked": "Jours avec un check-in",
+  "recaps_share_card_days_left": {
+    "one": "Jour restant en %{year}",
+    "other": "Jours restants en %{year}"
+  },
+  "recaps_share_card_felt": "Mon mois a été",
+  "recaps_share_card_felt_most": "Ce que j’ai le plus ressenti",
+  "recaps_share_card_filled": "Ce qui a rempli mes jours",
+  "recaps_share_card_first_half": "Première moitié",
+  "recaps_share_card_good_felt": "Les bons jours, j’ai ressenti",
+  "recaps_share_card_good_nights": {
+    "one": "Nuit de bon sommeil",
+    "other": "Nuits de bon sommeil"
+  },
+  "recaps_share_card_good_share": "de mes jours ont été bons",
+  "recaps_share_card_in_photos": "Mon mois en photos",
+  "recaps_share_card_moments": "Petits moments",
+  "recaps_share_card_moments_moods": "Moments et humeurs",
+  "recaps_share_card_mood_mix": "Mes jours par humeur",
+  "recaps_share_card_most_connected": "Le plus de liens",
+  "recaps_share_card_most_felt": "Ressenti le plus souvent",
+  "recaps_share_card_nights": "Mes nuits",
+  "recaps_share_card_numbers": "Mon mois en chiffres",
+  "recaps_share_card_people_count": {
+    "one": "Personne en lien",
+    "other": "Personnes en lien"
+  },
+  "recaps_share_card_person_days": "Jours en lien avec %{name}",
+  "recaps_share_card_photos": {
+    "one": "Photo",
+    "other": "Photos"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 photo",
+    "other": "{{count}} photos"
+  },
+  "recaps_share_card_places": "Où j’ai fait mes check-ins",
+  "recaps_share_card_position": "Carte %{index} sur %{total}",
+  "recaps_share_card_scenes": "Scènes de %{month}",
+  "recaps_share_card_second_half": "Seconde moitié",
+  "recaps_share_card_sleep_mood": "Sommeil et humeur",
+  "recaps_share_card_sleep_pixels": "Sommeil en %{month}",
+  "recaps_share_card_slot_afternoon": "Surtout l’après-midi",
+  "recaps_share_card_slot_evening": "Surtout le soir",
+  "recaps_share_card_slot_morning": "Surtout le matin",
+  "recaps_share_card_slot_night": "Surtout la nuit",
+  "recaps_share_card_snapshots": "Instantanés",
+  "recaps_share_card_streak": {
+    "one": "Jour d’affilée",
+    "other": "Jours d’affilée"
+  },
+  "recaps_share_card_style": "Style %{index} sur %{total}",
+  "recaps_share_card_tag_count": {
+    "one": "Mot clé utilisé",
+    "other": "Mots clés utilisés"
+  },
+  "recaps_share_card_tag_days": "Jours avec %{tag}",
+  "recaps_share_card_top_tag": "Mon mot clé le plus utilisé",
+  "recaps_share_card_top_tags": "Mes mots clés favoris",
+  "recaps_share_card_trip": "En voyage à %{city}",
+  "recaps_share_card_week": "Ma semaine",
+  "recaps_share_card_weekdays": "En semaine",
+  "recaps_share_card_weekend": "Week-end",
   "recaps_sleep_chart_title_month": "Sommeil ce mois-ci",
   "recaps_step_turned_on": "Ajouté à votre check-in",
   "recaps_story_banner_label_month": "Bilan du mois",

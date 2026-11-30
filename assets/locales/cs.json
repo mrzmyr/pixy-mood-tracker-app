@@ -899,6 +899,84 @@
     "one": "1 výlet mimo domov.",
     "other": "Výlety mimo domov: %{count}."
   },
+  "recaps_share_card_after_good": "Po dobrých nocích",
+  "recaps_share_card_after_rough": "Po těžkých nocích",
+  "recaps_share_card_all_felt": "Vše, co jsem cítil",
+  "recaps_share_card_best_weekday": "Můj nejlepší den v týdnu",
+  "recaps_share_card_brightest": "Moje nejjasnější dny",
+  "recaps_share_card_check_ins": {
+    "one": "Záznam",
+    "other": "Záznamy"
+  },
+  "recaps_share_card_connected_with": "S kým jsem byl v kontaktu",
+  "recaps_share_card_day_by_day": "Den po dni",
+  "recaps_share_card_days": {
+    "one": "Den",
+    "other": "Dny"
+  },
+  "recaps_share_card_days_checked": "Dny se záznamem",
+  "recaps_share_card_days_left": {
+    "one": "Den do konce %{year}",
+    "other": "Dny do konce %{year}"
+  },
+  "recaps_share_card_felt": "Můj měsíc byl",
+  "recaps_share_card_felt_most": "Co jsem cítil nejvíc",
+  "recaps_share_card_filled": "Co plnilo mé dny",
+  "recaps_share_card_first_half": "První polovina",
+  "recaps_share_card_good_felt": "V dobré dny jsem cítil",
+  "recaps_share_card_good_nights": {
+    "one": "Noc dobrého spánku",
+    "other": "Noci dobrého spánku"
+  },
+  "recaps_share_card_good_share": "mých dnů bylo dobrých",
+  "recaps_share_card_in_photos": "Můj měsíc ve fotkách",
+  "recaps_share_card_moments": "Malé chvíle",
+  "recaps_share_card_moments_moods": "Chvíle a nálady",
+  "recaps_share_card_mood_mix": "Moje dny podle nálady",
+  "recaps_share_card_most_connected": "Nejvíc v kontaktu",
+  "recaps_share_card_most_felt": "Cítil jsem nejčastěji",
+  "recaps_share_card_nights": "Moje noci",
+  "recaps_share_card_numbers": "Můj měsíc v číslech",
+  "recaps_share_card_people_count": {
+    "one": "Osoba v kontaktu",
+    "other": "Osoby v kontaktu"
+  },
+  "recaps_share_card_person_days": "Dny v kontaktu: %{name}",
+  "recaps_share_card_photos": {
+    "one": "Fotka",
+    "other": "Fotky"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 fotka",
+    "other": "Fotky: {{count}}"
+  },
+  "recaps_share_card_places": "Kde jsem zapisoval",
+  "recaps_share_card_position": "Karta %{index} z %{total}",
+  "recaps_share_card_scenes": "Scény: %{month}",
+  "recaps_share_card_second_half": "Druhá polovina",
+  "recaps_share_card_sleep_mood": "Spánek a nálada",
+  "recaps_share_card_sleep_pixels": "Spánek: %{month}",
+  "recaps_share_card_slot_afternoon": "Hlavně odpoledne",
+  "recaps_share_card_slot_evening": "Hlavně večer",
+  "recaps_share_card_slot_morning": "Hlavně ráno",
+  "recaps_share_card_slot_night": "Hlavně v noci",
+  "recaps_share_card_snapshots": "Momentky",
+  "recaps_share_card_streak": {
+    "one": "Den v řadě",
+    "other": "Dny v řadě"
+  },
+  "recaps_share_card_style": "Styl %{index} z %{total}",
+  "recaps_share_card_tag_count": {
+    "one": "Použitý tag",
+    "other": "Použité tagy"
+  },
+  "recaps_share_card_tag_days": "Dny s tagem %{tag}",
+  "recaps_share_card_top_tag": "Můj nejpoužívanější tag",
+  "recaps_share_card_top_tags": "Moje top tagy",
+  "recaps_share_card_trip": "Na cestách: %{city}",
+  "recaps_share_card_week": "Můj týden",
+  "recaps_share_card_weekdays": "Všední dny",
+  "recaps_share_card_weekend": "Víkend",
   "recaps_sleep_chart_title_month": "Spánek tento měsíc",
   "recaps_step_turned_on": "Přidáno k záznamu",
   "recaps_story_banner_label_month": "Ohlédnutí za měsícem",

@@ -899,6 +899,84 @@
     "one": "1 matka poissa kotoa.",
     "other": "%{count} matkaa poissa kotoa."
   },
+  "recaps_share_card_after_good": "Hyvien öiden jälkeen",
+  "recaps_share_card_after_rough": "Vaikeiden öiden jälkeen",
+  "recaps_share_card_all_felt": "Kaikki, mitä tunsin",
+  "recaps_share_card_best_weekday": "Paras viikonpäiväni",
+  "recaps_share_card_brightest": "Valoisimmat päiväni",
+  "recaps_share_card_check_ins": {
+    "one": "Kirjaus",
+    "other": "Kirjausta"
+  },
+  "recaps_share_card_connected_with": "Kenen kanssa olin yhteydessä",
+  "recaps_share_card_day_by_day": "Päivä päivältä",
+  "recaps_share_card_days": {
+    "one": "Päivä",
+    "other": "Päivää"
+  },
+  "recaps_share_card_days_checked": "Päivää kirjauksella",
+  "recaps_share_card_days_left": {
+    "one": "Päivä jäljellä vuotta %{year}",
+    "other": "Päivää jäljellä vuotta %{year}"
+  },
+  "recaps_share_card_felt": "Kuukauteni tuntui",
+  "recaps_share_card_felt_most": "Mitä tunsin eniten",
+  "recaps_share_card_filled": "Mikä täytti päiväni",
+  "recaps_share_card_first_half": "Ensimmäinen puolisko",
+  "recaps_share_card_good_felt": "Hyvinä päivinä tunsin",
+  "recaps_share_card_good_nights": {
+    "one": "Hyvin nukuttu yö",
+    "other": "Hyvin nukuttua yötä"
+  },
+  "recaps_share_card_good_share": "päivistäni tuntui hyvältä",
+  "recaps_share_card_in_photos": "Kuukauteni kuvina",
+  "recaps_share_card_moments": "Pieniä hetkiä",
+  "recaps_share_card_moments_moods": "Hetkiä ja tunnelmia",
+  "recaps_share_card_mood_mix": "Päiväni mielialan mukaan",
+  "recaps_share_card_most_connected": "Eniten yhteydessä",
+  "recaps_share_card_most_felt": "Tunsin useimmin",
+  "recaps_share_card_nights": "Yöni",
+  "recaps_share_card_numbers": "Kuukauteni numeroina",
+  "recaps_share_card_people_count": {
+    "one": "Henkilö yhteydessä",
+    "other": "Henkilöä yhteydessä"
+  },
+  "recaps_share_card_person_days": "Päivät yhteydessä: %{name}",
+  "recaps_share_card_photos": {
+    "one": "Kuva",
+    "other": "Kuvaa"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 kuva",
+    "other": "{{count}} kuvaa"
+  },
+  "recaps_share_card_places": "Missä kirjasin",
+  "recaps_share_card_position": "Kortti %{index}/%{total}",
+  "recaps_share_card_scenes": "Kohtauksia: %{month}",
+  "recaps_share_card_second_half": "Toinen puolisko",
+  "recaps_share_card_sleep_mood": "Uni ja mieliala",
+  "recaps_share_card_sleep_pixels": "Uni: %{month}",
+  "recaps_share_card_slot_afternoon": "Useimmiten iltapäivällä",
+  "recaps_share_card_slot_evening": "Useimmiten illalla",
+  "recaps_share_card_slot_morning": "Useimmiten aamulla",
+  "recaps_share_card_slot_night": "Useimmiten yöllä",
+  "recaps_share_card_snapshots": "Tilannekuvia",
+  "recaps_share_card_streak": {
+    "one": "Päivä putkeen",
+    "other": "Päivää putkeen"
+  },
+  "recaps_share_card_style": "Tyyli %{index}/%{total}",
+  "recaps_share_card_tag_count": {
+    "one": "Tunniste käytössä",
+    "other": "Tunnistetta käytössä"
+  },
+  "recaps_share_card_tag_days": "Päivät tunnisteella %{tag}",
+  "recaps_share_card_top_tag": "Käytetyin tunnisteeni",
+  "recaps_share_card_top_tags": "Suosituimmat tunnisteeni",
+  "recaps_share_card_trip": "Matkalla: %{city}",
+  "recaps_share_card_week": "Viikkoni",
+  "recaps_share_card_weekdays": "Arkipäivät",
+  "recaps_share_card_weekend": "Viikonloppu",
   "recaps_sleep_chart_title_month": "Uni tässä kuussa",
   "recaps_step_turned_on": "Lisätty kirjaukseesi",
   "recaps_story_banner_label_month": "Kuukauden katsaus",

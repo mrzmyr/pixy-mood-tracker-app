@@ -1,4 +1,5 @@
 import { addDays, daysBetween } from "../days";
+import type { ShareCardItem } from "./share-cards/data";
 import type { DateKey, Period } from "../types";
 import type {
   PlacesTrip,
@@ -28,6 +29,8 @@ export interface CaseKit {
   crowdIds: string[];
   /** Best day of the month, as the month story picks it. */
   bestDate: DateKey;
+  /** Share cards of the month, as the month story builds them. */
+  shareCards: ShareCardItem[];
 }
 
 /** One state of a slide: typical data, or an edge like one row or long names. */
@@ -367,12 +370,20 @@ export const SLIDE_CASES: Record<StorySlideType, SlideCase[]> = {
   ],
   share: [
     {
-      name: "Shuffle photos",
-      build: (kit) => ({ type: "share", photos: kit.photos }),
+      name: "Every card with data",
+      build: (kit) => ({
+        type: "share",
+        photos: kit.photos,
+        cards: kit.shareCards,
+      }),
     },
     {
-      name: "No photos",
-      build: () => ({ type: "share", photos: [] }),
+      name: "Pixel card only",
+      build: () => ({
+        type: "share",
+        photos: [],
+        cards: [{ id: "pixels", data: {} }],
+      }),
     },
   ],
   sleep: [

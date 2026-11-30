@@ -1,5 +1,6 @@
 import type { LogPhoto } from "@/types";
 import type { DateKey } from "../types";
+import type { ShareCardItem } from "./share-cards/data";
 
 /** Photo of a story slide and the day it comes from. */
 export interface StoryPhoto {
@@ -125,13 +126,14 @@ export interface ComingUpSlide {
 }
 
 /**
- * Last slide, on the sky: thanks for looking back, and a card to send to
- * someone close, with the period's days and 3 photos when it has 3+ bright
- * photo days. `photos` is the shuffle pool, brightest first.
+ * Last slide, on the sky: share cards to swipe through, each in one of the
+ * card styles. `cards` holds only cards with data, the pixel card first.
+ * `photos`: bright photos, one per file, brightest day first.
  */
 export interface ShareSlide {
   type: "share";
   photos: StoryPhoto[];
+  cards: ShareCardItem[];
 }
 
 /** Sleep of one night, stored on the next morning's entries. */

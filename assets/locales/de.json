@@ -899,6 +899,84 @@
     "one": "1 Reise weg von zu Hause.",
     "other": "%{count} Reisen weg von zu Hause."
   },
+  "recaps_share_card_after_good": "Nach guten Nächten",
+  "recaps_share_card_after_rough": "Nach schlechten Nächten",
+  "recaps_share_card_all_felt": "Alles, was ich fühlte",
+  "recaps_share_card_best_weekday": "Mein bester Wochentag",
+  "recaps_share_card_brightest": "Meine hellsten Tage",
+  "recaps_share_card_check_ins": {
+    "one": "Check-in",
+    "other": "Check-ins"
+  },
+  "recaps_share_card_connected_with": "Mit wem ich verbunden war",
+  "recaps_share_card_day_by_day": "Tag für Tag",
+  "recaps_share_card_days": {
+    "one": "Tag",
+    "other": "Tage"
+  },
+  "recaps_share_card_days_checked": "Tage mit Check-in",
+  "recaps_share_card_days_left": {
+    "one": "Tag übrig in %{year}",
+    "other": "Tage übrig in %{year}"
+  },
+  "recaps_share_card_felt": "Mein Monat fühlte sich an",
+  "recaps_share_card_felt_most": "Was ich am meisten fühlte",
+  "recaps_share_card_filled": "Was meine Tage füllte",
+  "recaps_share_card_first_half": "Erste Hälfte",
+  "recaps_share_card_good_felt": "An guten Tagen fühlte ich",
+  "recaps_share_card_good_nights": {
+    "one": "Nacht mit gutem Schlaf",
+    "other": "Nächte mit gutem Schlaf"
+  },
+  "recaps_share_card_good_share": "meiner Tage fühlten sich gut an",
+  "recaps_share_card_in_photos": "Mein Monat in Fotos",
+  "recaps_share_card_moments": "Kleine Momente",
+  "recaps_share_card_moments_moods": "Momente und Stimmungen",
+  "recaps_share_card_mood_mix": "Meine Tage nach Stimmung",
+  "recaps_share_card_most_connected": "Am meisten verbunden",
+  "recaps_share_card_most_felt": "Am häufigsten gefühlt",
+  "recaps_share_card_nights": "Meine Nächte",
+  "recaps_share_card_numbers": "Mein Monat in Zahlen",
+  "recaps_share_card_people_count": {
+    "one": "Person verbunden",
+    "other": "Personen verbunden"
+  },
+  "recaps_share_card_person_days": "Tage verbunden mit %{name}",
+  "recaps_share_card_photos": {
+    "one": "Foto",
+    "other": "Fotos"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 Foto",
+    "other": "{{count}} Fotos"
+  },
+  "recaps_share_card_places": "Wo ich eingecheckt habe",
+  "recaps_share_card_position": "Karte %{index} von %{total}",
+  "recaps_share_card_scenes": "Szenen aus dem %{month}",
+  "recaps_share_card_second_half": "Zweite Hälfte",
+  "recaps_share_card_sleep_mood": "Schlaf und Stimmung",
+  "recaps_share_card_sleep_pixels": "Schlaf im %{month}",
+  "recaps_share_card_slot_afternoon": "Meist am Nachmittag",
+  "recaps_share_card_slot_evening": "Meist am Abend",
+  "recaps_share_card_slot_morning": "Meist am Morgen",
+  "recaps_share_card_slot_night": "Meist nachts",
+  "recaps_share_card_snapshots": "Schnappschüsse",
+  "recaps_share_card_streak": {
+    "one": "Tag am Stück",
+    "other": "Tage am Stück"
+  },
+  "recaps_share_card_style": "Stil %{index} von %{total}",
+  "recaps_share_card_tag_count": {
+    "one": "Tag genutzt",
+    "other": "Tags genutzt"
+  },
+  "recaps_share_card_tag_days": "Tage mit %{tag}",
+  "recaps_share_card_top_tag": "Mein meistgenutzter Tag",
+  "recaps_share_card_top_tags": "Meine Top-Tags",
+  "recaps_share_card_trip": "Unterwegs in %{city}",
+  "recaps_share_card_week": "Meine Woche",
+  "recaps_share_card_weekdays": "Wochentage",
+  "recaps_share_card_weekend": "Wochenende",
   "recaps_sleep_chart_title_month": "Schlaf diesen Monat",
   "recaps_step_turned_on": "Zum Check-in hinzugefügt",
   "recaps_story_banner_label_month": "Monatsrückblick",

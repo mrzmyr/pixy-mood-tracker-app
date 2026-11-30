@@ -899,6 +899,84 @@
     "one": "เดินทางไปนอกบ้าน 1 ครั้ง",
     "other": "เดินทางไปนอกบ้าน %{count} ครั้ง"
   },
+  "recaps_share_card_after_good": "หลังคืนที่นอนดี",
+  "recaps_share_card_after_rough": "หลังคืนที่นอนยาก",
+  "recaps_share_card_all_felt": "ทุกอย่างที่ฉันรู้สึก",
+  "recaps_share_card_best_weekday": "วันที่ดีที่สุดของสัปดาห์",
+  "recaps_share_card_brightest": "วันที่สดใสที่สุดของฉัน",
+  "recaps_share_card_check_ins": {
+    "one": "การบันทึก",
+    "other": "การบันทึก"
+  },
+  "recaps_share_card_connected_with": "คนที่ฉันได้ติดต่อ",
+  "recaps_share_card_day_by_day": "วันต่อวัน",
+  "recaps_share_card_days": {
+    "one": "วัน",
+    "other": "วัน"
+  },
+  "recaps_share_card_days_checked": "วันที่มีการบันทึก",
+  "recaps_share_card_days_left": {
+    "one": "วันที่เหลือในปี %{year}",
+    "other": "วันที่เหลือในปี %{year}"
+  },
+  "recaps_share_card_felt": "เดือนของฉันรู้สึก",
+  "recaps_share_card_felt_most": "สิ่งที่ฉันรู้สึกมากที่สุด",
+  "recaps_share_card_filled": "สิ่งที่เติมเต็มวันของฉัน",
+  "recaps_share_card_first_half": "ครึ่งแรก",
+  "recaps_share_card_good_felt": "ในวันดีๆ ฉันรู้สึก",
+  "recaps_share_card_good_nights": {
+    "one": "คืนที่นอนหลับดี",
+    "other": "คืนที่นอนหลับดี"
+  },
+  "recaps_share_card_good_share": "ของวันฉันรู้สึกดี",
+  "recaps_share_card_in_photos": "เดือนของฉันผ่านภาพถ่าย",
+  "recaps_share_card_moments": "ช่วงเวลาเล็กๆ",
+  "recaps_share_card_moments_moods": "ช่วงเวลาและอารมณ์",
+  "recaps_share_card_mood_mix": "วันของฉันตามอารมณ์",
+  "recaps_share_card_most_connected": "ติดต่อมากที่สุด",
+  "recaps_share_card_most_felt": "รู้สึกบ่อยที่สุด",
+  "recaps_share_card_nights": "คืนของฉัน",
+  "recaps_share_card_numbers": "เดือนของฉันเป็นตัวเลข",
+  "recaps_share_card_people_count": {
+    "one": "คนที่ติดต่อ",
+    "other": "คนที่ติดต่อ"
+  },
+  "recaps_share_card_person_days": "วันที่ติดต่อกับ %{name}",
+  "recaps_share_card_photos": {
+    "one": "รูป",
+    "other": "รูป"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 รูป",
+    "other": "{{count}} รูป"
+  },
+  "recaps_share_card_places": "ที่ที่ฉันบันทึก",
+  "recaps_share_card_position": "การ์ด %{index} จาก %{total}",
+  "recaps_share_card_scenes": "ฉากจาก %{month}",
+  "recaps_share_card_second_half": "ครึ่งหลัง",
+  "recaps_share_card_sleep_mood": "การนอนและอารมณ์",
+  "recaps_share_card_sleep_pixels": "การนอนใน %{month}",
+  "recaps_share_card_slot_afternoon": "ส่วนใหญ่ช่วงบ่าย",
+  "recaps_share_card_slot_evening": "ส่วนใหญ่ช่วงเย็น",
+  "recaps_share_card_slot_morning": "ส่วนใหญ่ช่วงเช้า",
+  "recaps_share_card_slot_night": "ส่วนใหญ่ช่วงกลางคืน",
+  "recaps_share_card_snapshots": "ภาพเล็กๆ",
+  "recaps_share_card_streak": {
+    "one": "วันติดต่อกัน",
+    "other": "วันติดต่อกัน"
+  },
+  "recaps_share_card_style": "สไตล์ %{index} จาก %{total}",
+  "recaps_share_card_tag_count": {
+    "one": "แท็กที่ใช้",
+    "other": "แท็กที่ใช้"
+  },
+  "recaps_share_card_tag_days": "วันที่มี %{tag}",
+  "recaps_share_card_top_tag": "แท็กที่ฉันใช้บ่อยที่สุด",
+  "recaps_share_card_top_tags": "แท็กยอดนิยมของฉัน",
+  "recaps_share_card_trip": "เดินทางที่ %{city}",
+  "recaps_share_card_week": "สัปดาห์ของฉัน",
+  "recaps_share_card_weekdays": "วันธรรมดา",
+  "recaps_share_card_weekend": "วันหยุดสุดสัปดาห์",
   "recaps_sleep_chart_title_month": "การนอนเดือนนี้",
   "recaps_step_turned_on": "เพิ่มในการบันทึกแล้ว",
   "recaps_story_banner_label_month": "สรุปย้อนหลังประจำเดือน",

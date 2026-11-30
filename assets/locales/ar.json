@@ -899,6 +899,84 @@
     "one": "رحلة واحدة بعيدًا عن المنزل.",
     "other": "%{count} رحلات بعيدًا عن المنزل."
   },
+  "recaps_share_card_after_good": "بعد الليالي الجيدة",
+  "recaps_share_card_after_rough": "بعد الليالي الصعبة",
+  "recaps_share_card_all_felt": "كل ما شعرت به",
+  "recaps_share_card_best_weekday": "أفضل أيام أسبوعي",
+  "recaps_share_card_brightest": "أكثر أيامي إشراقًا",
+  "recaps_share_card_check_ins": {
+    "one": "تسجيل",
+    "other": "تسجيلات"
+  },
+  "recaps_share_card_connected_with": "من تواصلت معهم",
+  "recaps_share_card_day_by_day": "يومًا بيوم",
+  "recaps_share_card_days": {
+    "one": "يوم",
+    "other": "أيام"
+  },
+  "recaps_share_card_days_checked": "أيام فيها تسجيل",
+  "recaps_share_card_days_left": {
+    "one": "يوم متبقٍ في %{year}",
+    "other": "أيام متبقية في %{year}"
+  },
+  "recaps_share_card_felt": "شهري كان",
+  "recaps_share_card_felt_most": "ما شعرت به أكثر",
+  "recaps_share_card_filled": "ما ملأ أيامي",
+  "recaps_share_card_first_half": "النصف الأول",
+  "recaps_share_card_good_felt": "في الأيام الجيدة شعرت بـ",
+  "recaps_share_card_good_nights": {
+    "one": "ليلة نوم جيد",
+    "other": "ليالٍ من النوم الجيد"
+  },
+  "recaps_share_card_good_share": "من أيامي كانت جيدة",
+  "recaps_share_card_in_photos": "شهري بالصور",
+  "recaps_share_card_moments": "لحظات صغيرة",
+  "recaps_share_card_moments_moods": "لحظات ومزاج",
+  "recaps_share_card_mood_mix": "أيامي حسب المزاج",
+  "recaps_share_card_most_connected": "الأكثر تواصلًا",
+  "recaps_share_card_most_felt": "الأكثر شعورًا",
+  "recaps_share_card_nights": "لياليّ",
+  "recaps_share_card_numbers": "شهري بالأرقام",
+  "recaps_share_card_people_count": {
+    "one": "شخص تواصلت معه",
+    "other": "أشخاص تواصلت معهم"
+  },
+  "recaps_share_card_person_days": "أيام التواصل مع %{name}",
+  "recaps_share_card_photos": {
+    "one": "صورة",
+    "other": "صور"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "صورة واحدة",
+    "other": "الصور: {{count}}"
+  },
+  "recaps_share_card_places": "أين سجّلت",
+  "recaps_share_card_position": "البطاقة %{index} من %{total}",
+  "recaps_share_card_scenes": "مشاهد من %{month}",
+  "recaps_share_card_second_half": "النصف الثاني",
+  "recaps_share_card_sleep_mood": "النوم والمزاج",
+  "recaps_share_card_sleep_pixels": "النوم في %{month}",
+  "recaps_share_card_slot_afternoon": "غالبًا بعد الظهر",
+  "recaps_share_card_slot_evening": "غالبًا في المساء",
+  "recaps_share_card_slot_morning": "غالبًا في الصباح",
+  "recaps_share_card_slot_night": "غالبًا في الليل",
+  "recaps_share_card_snapshots": "لقطات",
+  "recaps_share_card_streak": {
+    "one": "يوم متتالٍ",
+    "other": "أيام متتالية"
+  },
+  "recaps_share_card_style": "النمط %{index} من %{total}",
+  "recaps_share_card_tag_count": {
+    "one": "علامة مستخدمة",
+    "other": "علامات مستخدمة"
+  },
+  "recaps_share_card_tag_days": "أيام مع %{tag}",
+  "recaps_share_card_top_tag": "علامتي الأكثر استخدامًا",
+  "recaps_share_card_top_tags": "أهم علاماتي",
+  "recaps_share_card_trip": "في رحلة إلى %{city}",
+  "recaps_share_card_week": "أسبوعي",
+  "recaps_share_card_weekdays": "أيام الأسبوع",
+  "recaps_share_card_weekend": "عطلة نهاية الأسبوع",
   "recaps_sleep_chart_title_month": "النوم هذا الشهر",
   "recaps_step_turned_on": "أُضيف إلى تسجيلك",
   "recaps_story_banner_label_month": "ملخص الشهر",

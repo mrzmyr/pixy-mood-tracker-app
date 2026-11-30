@@ -899,6 +899,84 @@
     "one": "1 поїздка поза домом.",
     "other": "Поїздок поза домом: %{count}."
   },
+  "recaps_share_card_after_good": "Після добрих ночей",
+  "recaps_share_card_after_rough": "Після важких ночей",
+  "recaps_share_card_all_felt": "Усе, що я відчував",
+  "recaps_share_card_best_weekday": "Мій найкращий день тижня",
+  "recaps_share_card_brightest": "Мої найсвітліші дні",
+  "recaps_share_card_check_ins": {
+    "one": "Запис",
+    "other": "Записи"
+  },
+  "recaps_share_card_connected_with": "З ким я був на зв’язку",
+  "recaps_share_card_day_by_day": "День за днем",
+  "recaps_share_card_days": {
+    "one": "День",
+    "other": "Дні"
+  },
+  "recaps_share_card_days_checked": "Дні із записом",
+  "recaps_share_card_days_left": {
+    "one": "День до кінця %{year}",
+    "other": "Днів до кінця %{year}"
+  },
+  "recaps_share_card_felt": "Мій місяць був",
+  "recaps_share_card_felt_most": "Що я відчував найчастіше",
+  "recaps_share_card_filled": "Чим були наповнені мої дні",
+  "recaps_share_card_first_half": "Перша половина",
+  "recaps_share_card_good_felt": "У добрі дні я відчував",
+  "recaps_share_card_good_nights": {
+    "one": "Ніч доброго сну",
+    "other": "Ночей доброго сну"
+  },
+  "recaps_share_card_good_share": "моїх днів були добрими",
+  "recaps_share_card_in_photos": "Мій місяць у фото",
+  "recaps_share_card_moments": "Маленькі моменти",
+  "recaps_share_card_moments_moods": "Моменти й настрої",
+  "recaps_share_card_mood_mix": "Мої дні за настроєм",
+  "recaps_share_card_most_connected": "Найбільше на зв’язку",
+  "recaps_share_card_most_felt": "Найчастіше",
+  "recaps_share_card_nights": "Мої ночі",
+  "recaps_share_card_numbers": "Мій місяць у цифрах",
+  "recaps_share_card_people_count": {
+    "one": "Людина на зв’язку",
+    "other": "Людей на зв’язку"
+  },
+  "recaps_share_card_person_days": "Дні на зв’язку: %{name}",
+  "recaps_share_card_photos": {
+    "one": "Фото",
+    "other": "Фото"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 фото",
+    "other": "Фото: {{count}}"
+  },
+  "recaps_share_card_places": "Де я робив записи",
+  "recaps_share_card_position": "Картка %{index} з %{total}",
+  "recaps_share_card_scenes": "Сцени: %{month}",
+  "recaps_share_card_second_half": "Друга половина",
+  "recaps_share_card_sleep_mood": "Сон і настрій",
+  "recaps_share_card_sleep_pixels": "Сон: %{month}",
+  "recaps_share_card_slot_afternoon": "Найчастіше вдень",
+  "recaps_share_card_slot_evening": "Найчастіше ввечері",
+  "recaps_share_card_slot_morning": "Найчастіше вранці",
+  "recaps_share_card_slot_night": "Найчастіше вночі",
+  "recaps_share_card_snapshots": "Знімки",
+  "recaps_share_card_streak": {
+    "one": "День поспіль",
+    "other": "Днів поспіль"
+  },
+  "recaps_share_card_style": "Стиль %{index} з %{total}",
+  "recaps_share_card_tag_count": {
+    "one": "Тег",
+    "other": "Тегів"
+  },
+  "recaps_share_card_tag_days": "Дні з %{tag}",
+  "recaps_share_card_top_tag": "Мій найчастіший тег",
+  "recaps_share_card_top_tags": "Мої головні теги",
+  "recaps_share_card_trip": "У поїздці: %{city}",
+  "recaps_share_card_week": "Мій тиждень",
+  "recaps_share_card_weekdays": "Будні",
+  "recaps_share_card_weekend": "Вихідні",
   "recaps_sleep_chart_title_month": "Сон цього місяця",
   "recaps_step_turned_on": "Додано до відмітки",
   "recaps_story_banner_label_month": "Підсумки місяця",

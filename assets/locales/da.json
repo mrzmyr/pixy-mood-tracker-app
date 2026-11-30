@@ -899,6 +899,84 @@
     "one": "1 tur væk hjemmefra.",
     "other": "%{count} ture væk hjemmefra."
   },
+  "recaps_share_card_after_good": "Efter gode nætter",
+  "recaps_share_card_after_rough": "Efter hårde nætter",
+  "recaps_share_card_all_felt": "Alt det, jeg følte",
+  "recaps_share_card_best_weekday": "Min bedste ugedag",
+  "recaps_share_card_brightest": "Mine lyseste dage",
+  "recaps_share_card_check_ins": {
+    "one": "Check-in",
+    "other": "Check-ins"
+  },
+  "recaps_share_card_connected_with": "Hvem jeg var i kontakt med",
+  "recaps_share_card_day_by_day": "Dag for dag",
+  "recaps_share_card_days": {
+    "one": "Dag",
+    "other": "Dage"
+  },
+  "recaps_share_card_days_checked": "Dage med check-in",
+  "recaps_share_card_days_left": {
+    "one": "Dag tilbage i %{year}",
+    "other": "Dage tilbage i %{year}"
+  },
+  "recaps_share_card_felt": "Min måned føltes",
+  "recaps_share_card_felt_most": "Det, jeg følte mest",
+  "recaps_share_card_filled": "Det, der fyldte mine dage",
+  "recaps_share_card_first_half": "Første halvdel",
+  "recaps_share_card_good_felt": "På gode dage følte jeg",
+  "recaps_share_card_good_nights": {
+    "one": "Nat med god søvn",
+    "other": "Nætter med god søvn"
+  },
+  "recaps_share_card_good_share": "af mine dage føltes gode",
+  "recaps_share_card_in_photos": "Min måned i billeder",
+  "recaps_share_card_moments": "Små øjeblikke",
+  "recaps_share_card_moments_moods": "Øjeblikke og humør",
+  "recaps_share_card_mood_mix": "Mine dage efter humør",
+  "recaps_share_card_most_connected": "Mest i kontakt",
+  "recaps_share_card_most_felt": "Følt oftest",
+  "recaps_share_card_nights": "Mine nætter",
+  "recaps_share_card_numbers": "Min måned i tal",
+  "recaps_share_card_people_count": {
+    "one": "Person i kontakt",
+    "other": "Personer i kontakt"
+  },
+  "recaps_share_card_person_days": "Dage i kontakt med %{name}",
+  "recaps_share_card_photos": {
+    "one": "Foto",
+    "other": "Fotos"
+  },
+  "recaps_share_card_photos_count": {
+    "one": "1 foto",
+    "other": "{{count}} fotos"
+  },
+  "recaps_share_card_places": "Hvor jeg tjekkede ind",
+  "recaps_share_card_position": "Kort %{index} af %{total}",
+  "recaps_share_card_scenes": "Scener fra %{month}",
+  "recaps_share_card_second_half": "Anden halvdel",
+  "recaps_share_card_sleep_mood": "Søvn og humør",
+  "recaps_share_card_sleep_pixels": "Søvn i %{month}",
+  "recaps_share_card_slot_afternoon": "Mest om eftermiddagen",
+  "recaps_share_card_slot_evening": "Mest om aftenen",
+  "recaps_share_card_slot_morning": "Mest om morgenen",
+  "recaps_share_card_slot_night": "Mest om natten",
+  "recaps_share_card_snapshots": "Øjebliksbilleder",
+  "recaps_share_card_streak": {
+    "one": "Dag i træk",
+    "other": "Dage i træk"
+  },
+  "recaps_share_card_style": "Stil %{index} af %{total}",
+  "recaps_share_card_tag_count": {
+    "one": "Tag brugt",
+    "other": "Tags brugt"
+  },
+  "recaps_share_card_tag_days": "Dage med %{tag}",
+  "recaps_share_card_top_tag": "Mit mest brugte tag",
+  "recaps_share_card_top_tags": "Mine toptags",
+  "recaps_share_card_trip": "Ude i %{city}",
+  "recaps_share_card_week": "Min uge",
+  "recaps_share_card_weekdays": "Hverdage",
+  "recaps_share_card_weekend": "Weekend",
   "recaps_sleep_chart_title_month": "Søvn denne måned",
   "recaps_step_turned_on": "Tilføjet til dit check-in",
   "recaps_story_banner_label_month": "Månedens tilbageblik",
