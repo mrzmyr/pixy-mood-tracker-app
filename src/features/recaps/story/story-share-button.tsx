@@ -1,16 +1,17 @@
 import ShareIcon from "lucide-react-native/icons/share";
 import { Pressable } from "react-native";
+import Button from "@/components/button";
+import { ButtonIcon, ButtonText } from "@/components/button-content";
 import { RADIUS } from "@/constants/radius";
 import { t } from "@/lib/translation";
 import { StoryText } from "./parts";
-import { STORY_PALETTE, storyButtonTint } from "./theme";
+import { STORY_PALETTE } from "./theme";
 import type { StoryTheme } from "./theme";
 
 /**
- * Share pill under every story slide. Secondary: a light tint of the slide
- * color, so it sits next to Helpful / Not Helpful instead of shouting.
- * `prominent`: full-width filled button for the last slide, whose card is
- * made to be shared.
+ * Share button under every story slide: compact `glass` button, the same
+ * button as Helpful and Not Helpful next to it. `prominent`: full-width
+ * filled button for the last slide, whose card is made to be shared.
  */
 export const StoryShareButton = ({
   theme,
@@ -23,9 +24,23 @@ export const StoryShareButton = ({
   prominent?: boolean;
   onPress: () => void;
 }) => {
+  if (!prominent) {
+    return (
+      <Button
+        type="glass"
+        size="compact"
+        disabled={disabled}
+        onPress={onPress}
+        testID="recap-story-share"
+      >
+        <ButtonIcon icon={ShareIcon} />
+        <ButtonText>{t("recaps_story_share")}</ButtonText>
+      </Button>
+    );
+  }
   const palette = STORY_PALETTE[theme];
-  // Prominent: filled with the text color, label in the slide color.
-  const ink = prominent ? palette.background : palette.text;
+  // Filled with the text color, label in the slide color.
+  const ink = palette.background;
   return (
     <Pressable
       accessibilityRole="button"
@@ -37,28 +52,20 @@ export const StoryShareButton = ({
         alignItems: "center",
         justifyContent: "center",
         gap: 8,
-        minHeight: prominent ? 52 : 44,
+        minHeight: 52,
         paddingHorizontal: 16,
-        alignSelf: prominent ? "stretch" : "auto",
-        flexGrow: prominent ? 1 : 0,
+        alignSelf: "stretch",
+        flexGrow: 1,
         borderRadius: RADIUS.full,
-        backgroundColor: prominent ? palette.text : storyButtonTint(theme),
+        backgroundColor: palette.text,
         opacity: pressed || disabled ? 0.6 : 1,
       })}
     >
-      <ShareIcon
-        width={prominent ? 18 : 16}
-        height={prominent ? 18 : 16}
-        color={ink}
-      />
+      <ShareIcon width={18} height={18} color={ink} />
       <StoryText
         kind="label"
         theme={theme}
-        style={{
-          fontSize: prominent ? 17 : 15,
-          fontWeight: prominent ? "600" : undefined,
-          color: ink,
-        }}
+        style={{ fontSize: 17, fontWeight: "600", color: ink }}
       >
         {t("recaps_story_share")}
       </StoryText>

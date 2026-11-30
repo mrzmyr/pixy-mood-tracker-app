@@ -10,6 +10,8 @@ interface ButtonContextValue {
   disabled: boolean;
   /** Label style of the button kind, for example `fontWeight`. */
   textStyle: TextStyle;
+  /** Default `ButtonIcon` size of the button size. */
+  iconSize?: number;
 }
 
 const ButtonContext = createContext<ButtonContextValue>({
@@ -71,19 +73,21 @@ type IconComponent = ComponentType<{
 /** Icon in the button's color. Feather and Lucide icons fit. */
 export const ButtonIcon = ({
   icon: Icon,
-  size = 20,
+  size,
   strokeWidth,
 }: {
   icon: IconComponent;
+  /** Defaults to the button size's icon size: 20, compact 16. */
   size?: number;
   strokeWidth?: number;
 }) => {
-  const { color } = useContext(ButtonContext);
+  const { color, iconSize = 20 } = useContext(ButtonContext);
+  const resolvedSize = size ?? iconSize;
 
   return (
     <Icon
-      width={size}
-      height={size}
+      width={resolvedSize}
+      height={resolvedSize}
       color={color}
       // Feather icons spread props over their defaults: never pass undefined.
       {...(strokeWidth === undefined ? null : { strokeWidth })}

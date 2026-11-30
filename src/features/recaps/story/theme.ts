@@ -66,10 +66,6 @@ export const chipInset = (isSmall: boolean, isPerson: boolean) => {
   return isSmall ? 10 : 14;
 };
 
-/** Light tint of the slide color behind story buttons: Share, Shuffle. */
-export const storyButtonTint = (theme: StoryTheme) =>
-  theme === "paper" ? "rgba(10,10,10,0.06)" : "rgba(255,255,255,0.14)";
-
 /** Theme of every slide: text on the sky follows the app's light or dark mode. */
 export const getStoryTheme = (isDark: boolean): StoryTheme =>
   isDark ? "night" : "paper";

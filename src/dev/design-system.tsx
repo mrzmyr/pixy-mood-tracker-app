@@ -1,6 +1,10 @@
 import type { ReactNode } from "react";
 import { ScrollView, View } from "react-native";
+import Share from "lucide-react-native/icons/share";
+import ThumbsDown from "lucide-react-native/icons/thumbs-down";
+import ThumbsUp from "lucide-react-native/icons/thumbs-up";
 import Button from "@/components/button";
+import { ButtonIcon, ButtonText } from "@/components/button-content";
 import { InlineAlert } from "@/components/inline-alert";
 import type { InlineAlertVariant } from "@/components/inline-alert";
 import MenuListHeadline from "@/components/menu-list-headline";
@@ -163,6 +167,35 @@ export const DevDesignSystemScreen = () => {
           <Button type="primary" style={{ flex: 1 }}>
             primary
           </Button>
+        </View>
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            padding: 16,
+            borderRadius: RADIUS.md,
+            borderCurve: "continuous",
+            backgroundColor: colors.tint,
+          }}
+        >
+          <Button type="glass" size="compact">
+            <ButtonIcon icon={Share} />
+            <ButtonText>compact</ButtonText>
+          </Button>
+          <View style={{ flexDirection: "row", gap: 8 }}>
+            <Button type="glass" size="compact">
+              <ButtonIcon icon={ThumbsUp} />
+              <ButtonText>compact</ButtonText>
+            </Button>
+            <Button
+              type="glass"
+              size="compact"
+              iconOnly
+              accessibilityLabel="icon only"
+            >
+              <ButtonIcon icon={ThumbsDown} />
+            </Button>
+          </View>
         </View>
       </Section>
 

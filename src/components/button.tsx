@@ -5,9 +5,16 @@ import useColors from "@/hooks/use-colors";
 import { PressableScale } from "@/components/pressable-scale";
 import { RADIUS } from "@/constants/radius";
 import { SPACE } from "@/constants/space";
+import { getTextStyle } from "@/components/typography";
 
 const DEFAULT_STYLE = {};
 const TEXT_STYLE = { fontWeight: "600" } as const;
+const COMPACT_TEXT_STYLE = {
+  ...getTextStyle("label", 14, { strong: true }),
+  ...TEXT_STYLE,
+};
+/** Compact height: the minimum touch target. */
+const COMPACT_HEIGHT = 44;
 
 interface Palette {
   background: string;
@@ -26,6 +33,8 @@ interface Palette {
  */
 const Button = ({
   type = "primary",
+  size = "regular",
+  iconOnly = false,
   testID,
   accessibilityLabel,
   onPress,
@@ -39,6 +48,14 @@ const Button = ({
    * opaque white on the light sky, so it is a plain see-through fill.
    */
   type?: "primary" | "secondary" | "contrast" | "danger" | "tertiary" | "glass";
+  /**
+   * `compact`: 44 pt high, Label 14, 16 pt icons. For a row of small
+   * actions, such as the recap story footer. Every button in one row uses
+   * the same size.
+   */
+  size?: "regular" | "compact";
+  /** Circle that holds only a `ButtonIcon`. Needs `accessibilityLabel`. */
+  iconOnly?: boolean;
   testID?: string;
   /** Name for icon-only buttons. */
   accessibilityLabel?: string;
@@ -92,23 +109,40 @@ const Button = ({
     },
   }[type];
 
+  const isCompact = size === "compact";
+  const sizeStyle: ViewStyle = isCompact
+    ? {
+        height: COMPACT_HEIGHT,
+        paddingVertical: 0,
+        paddingHorizontal: iconOnly ? 0 : SPACE.lg,
+        gap: SPACE.xs,
+        ...(iconOnly ? { width: COMPACT_HEIGHT } : null),
+      }
+    : {
+        padding: SPACE.lg,
+        gap: SPACE.sm,
+        ...(iconOnly ? { aspectRatio: 1 } : null),
+      };
+
   const textColor = disabled
     ? (buttonColors.disabledText ?? buttonColors.text)
     : buttonColors.text;
 
   return (
     <ButtonProvider
-      value={{ color: textColor, disabled, textStyle: TEXT_STYLE }}
+      value={{
+        color: textColor,
+        disabled,
+        textStyle: isCompact ? COMPACT_TEXT_STYLE : TEXT_STYLE,
+        iconSize: isCompact ? 16 : 20,
+      }}
     >
       <PressableScale
         style={{
-          padding: SPACE.lg,
-          paddingRight: SPACE.lg,
-          paddingLeft: SPACE.lg,
+          ...sizeStyle,
           alignItems: "center",
           justifyContent: "center",
           flexDirection: "row",
-          gap: SPACE.sm,
           borderRadius: RADIUS.full,
           opacity: disabled ? 0.5 : 1,
           backgroundColor: disabled

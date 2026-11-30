@@ -1,51 +1,18 @@
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 import ThumbsDown from "lucide-react-native/icons/thumbs-down";
 import ThumbsUp from "lucide-react-native/icons/thumbs-up";
+import Button from "@/components/button";
+import { ButtonIcon, ButtonText } from "@/components/button-content";
+import { SPACE } from "@/constants/space";
 import { t } from "@/lib/translation";
 import { StoryText } from "./parts";
-import { STORY_PALETTE } from "./theme";
 import type { StoryTheme } from "./theme";
-
-/** Pressable padding around each answer. The row pulls it back at the right
- * edge, so the last label ends on the content edge. */
-const ANSWER_PADDING = 8;
-
-const Answer = ({
-  label,
-  icon,
-  onPress,
-  theme,
-  testID,
-}: {
-  label: string;
-  icon: React.ReactNode;
-  onPress: () => void;
-  theme: StoryTheme;
-  testID: string;
-}) => (
-  <Pressable
-    accessibilityRole="button"
-    onPress={onPress}
-    testID={testID}
-    style={({ pressed }) => ({
-      flexDirection: "row",
-      alignItems: "center",
-      gap: 6,
-      minHeight: 44,
-      paddingHorizontal: ANSWER_PADDING,
-      opacity: pressed ? 0.6 : 1,
-    })}
-  >
-    {icon}
-    <StoryText kind="label" theme={theme} tone="muted" numberOfLines={1}>
-      {label}
-    </StoryText>
-  </Pressable>
-);
 
 /**
  * Helpful / Not Helpful for the current slide, same labels as recap cards.
- * After an answer it thanks the user and offers nothing else.
+ * Compact `glass` buttons, like Share: Helpful with its label, Not Helpful a
+ * thumbs-down circle. After an answer it thanks the user and offers nothing
+ * else.
  */
 export const StoryFeedback = ({
   theme,
@@ -58,17 +25,9 @@ export const StoryFeedback = ({
   onHelpful: () => void;
   onNotHelpful: () => void;
 }) => {
-  const color = STORY_PALETTE[theme].muted;
   if (isAnswered) {
     return (
-      <View
-        style={{
-          minHeight: 44,
-          justifyContent: "center",
-          paddingHorizontal: ANSWER_PADDING,
-          marginRight: -ANSWER_PADDING,
-        }}
-      >
+      <View style={{ minHeight: 44, justifyContent: "center" }}>
         <StoryText
           kind="label"
           theme={theme}
@@ -81,30 +40,26 @@ export const StoryFeedback = ({
     );
   }
   return (
-    <View
-      style={{
-        flexDirection: "row",
-        alignItems: "center",
-        marginRight: -ANSWER_PADDING,
-      }}
-    >
-      <Answer
-        label={t("recaps_feedback_helpful")}
-        icon={<ThumbsUp width={16} height={16} color={color} />}
+    <View style={{ flexDirection: "row", alignItems: "center", gap: SPACE.sm }}>
+      <Button
+        type="glass"
+        size="compact"
         onPress={onHelpful}
-        theme={theme}
         testID="recap-story-feedback-helpful"
-      />
-      <View
-        style={{ width: 1, height: 16, backgroundColor: color, opacity: 0.4 }}
-      />
-      <Answer
-        label={t("recaps_feedback_not_helpful")}
-        icon={<ThumbsDown width={16} height={16} color={color} />}
+      >
+        <ButtonIcon icon={ThumbsUp} />
+        <ButtonText>{t("recaps_feedback_helpful")}</ButtonText>
+      </Button>
+      <Button
+        type="glass"
+        size="compact"
+        iconOnly
+        accessibilityLabel={t("recaps_feedback_not_helpful")}
         onPress={onNotHelpful}
-        theme={theme}
         testID="recap-story-feedback-not-helpful"
-      />
+      >
+        <ButtonIcon icon={ThumbsDown} />
+      </Button>
     </View>
   );
 };
