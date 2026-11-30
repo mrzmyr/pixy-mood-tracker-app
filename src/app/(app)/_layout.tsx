@@ -387,11 +387,7 @@ const AppLayout = () => {
           />
           <Stack.Screen
             name="settings/steps/tags/index"
-            options={{
-              ...settingsFormOptions,
-              title: t("tags"),
-              ...largeTitleOptions(colors.background),
-            }}
+            options={{ ...settingsFormOptions, title: t("tags") }}
           />
           <Stack.Screen
             name="settings/steps/tags/categories"
@@ -403,11 +399,7 @@ const AppLayout = () => {
           />
           <Stack.Screen
             name="settings/steps/people/index"
-            options={{
-              ...settingsFormOptions,
-              title: t("people"),
-              ...largeTitleOptions(colors.background),
-            }}
+            options={{ ...settingsFormOptions, title: t("people") }}
           />
           <Stack.Screen
             name="settings/steps/sleep/index"

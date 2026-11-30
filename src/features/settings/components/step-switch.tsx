@@ -2,7 +2,6 @@ import { View } from "react-native";
 import Toggle from "@/components/toggle";
 import MenuList from "@/components/menu-list";
 import MenuListItem from "@/components/menu-list-item";
-import TextInfo from "@/components/text-info";
 import { t } from "@/lib/translation";
 import { useStepEnabled } from "../use-step-enabled";
 
@@ -28,9 +27,6 @@ export const StepSwitch = ({ step }: { step: "tags" | "people" | "sleep" }) => {
           }
         />
       </MenuList>
-      <TextInfo style={{ marginTop: 8 }}>
-        {t("step_track_description")}
-      </TextInfo>
     </View>
   );
 };
