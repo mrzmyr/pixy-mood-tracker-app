@@ -43,7 +43,7 @@ interface EasProfile {
 }
 
 /** Env of one eas.json build profile, `extends` chain included. */
-export const readProfileEnv = (profile: ReleaseProfile) => {
+const readProfileEnv = (profile: ReleaseProfile) => {
   const eas = readJson<{ build?: Record<string, EasProfile> }>(
     path.join(REPO_ROOT, "eas.json")
   );
@@ -141,20 +141,15 @@ const runLogged = async (
 
 /**
  * Export the iOS release JS bundle with the env of the eas.json profile.
- * `extraEnv` adds bundle-time values, for example the sitemap capture switch.
  */
-export const exportBundle = async (
-  profile: ReleaseProfile,
-  workDir: string,
-  extraEnv: Record<string, string> = {}
-) => {
+const exportBundle = async (profile: ReleaseProfile, workDir: string) => {
   step("Export JS");
   const outDir = path.join(workDir, "export");
   // Fresh Metro cache: metro.config.js keys its cache on the app variant
   // only, so a shared cache can hide a bundler flag change.
   const tmpDir = path.join(workDir, "tmp");
   fs.mkdirSync(tmpDir);
-  const profileEnv = { ...readProfileEnv(profile), ...extraEnv };
+  const profileEnv = readProfileEnv(profile);
   note(
     `Profile ${profile}: ${Object.entries(profileEnv)
       .map(([key, value]) => `${key}=${value}`)
@@ -192,7 +187,7 @@ const plistValue = (app: string, key: string) =>
   ).trim();
 
 /** Copy the native shell, swap in the exported JS, re-sign ad hoc. */
-export const patchApp = (
+const patchApp = (
   shell: string,
   exported: { bundle: string; assets: string },
   workDir: string
