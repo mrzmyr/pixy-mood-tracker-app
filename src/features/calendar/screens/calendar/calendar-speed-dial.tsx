@@ -13,7 +13,7 @@ import Animated, {
 } from "react-native-reanimated";
 import type { SharedValue } from "react-native-reanimated";
 import Mic from "lucide-react-native/icons/mic";
-import SquarePen from "lucide-react-native/icons/square-pen";
+import Rainbow from "lucide-react-native/icons/rainbow";
 import Zap from "lucide-react-native/icons/zap";
 import { Label } from "@/components/typography";
 import useColors from "@/hooks/use-colors";
@@ -270,7 +270,7 @@ export const CalendarSpeedDial = ({
   // Nearest to the add button first.
   const actions = [
     {
-      icon: SquarePen,
+      icon: Rainbow,
       label: t("calendar_dial_reflect"),
       accessibilityLabel: t("add_today_entry"),
       testID: "calendar-dial-entry",
