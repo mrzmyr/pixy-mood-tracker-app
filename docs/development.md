@@ -159,27 +159,6 @@ bun app install --platform=ios
 bun app open --target=pixel-8-09yw
 ```
 
-### Sitemap
-
-- `bun sitemap capture|check|prune`: screenshot of every screen and state in [`states.ts`](../scripts/sitemap/states.ts), flags off and on, in 4 variants (iOS and Android, light and dark), as a static site in [`apps/sitemap`](../apps/sitemap). `--help` lists options, output lines, and errors.
-- **Every PR keeps `apps/sitemap/sitemap.json` fresh.** Before you push, run `bun sitemap capture` on your Mac with `BLOB_READ_WRITE_TOKEN` set, then commit `sitemap.json` with the code. Capture reads the working tree and captures only state variants whose inputs changed. Nothing changed: no device, done in seconds. `--platform=ios|android` splits a long run; the PR is green only when every variant is fresh.
-- CI runs `bun sitemap check` on every PR and push to main. It recomputes every input hash and fails when `sitemap.json` is stale, has a failed capture, or shows an image Blob lacks. CI never captures.
-- `sitemap.json` conflict after a rebase: take either side, run `bun sitemap capture`, commit. Blob already holds both sides, so only states changed by both PRs capture again.
-- Capture app, preview JS with `EXPO_PUBLIC_SITEMAP_CAPTURE=1`. iOS: cached Release shell plus `expo export`. Android: incremental Gradle release build in `android/` (a JS swap into an APK cannot add image resources); the first build is cold. No Metro, no LogBox, no network, no telemetry, no keyboard, reduced motion ([`sitemap-capture.tsx`](../src/shell/sitemap-capture.tsx)). Clock starts at 2026-03-18 09:41 Europe/Berlin on every launch ([polyfill](../scripts/sitemap/capture-polyfill.js)).
-- Device profile is part of every input hash ([`profile.ts`](../scripts/sitemap/profile.ts)). Other runtime, other pixels: preflight fails.
-- Capture simulator runs with iOS Reduce Motion and Reduce Transparency on; the emulator with animations off. Screens with a sky or glass look calmer than on a phone.
-- New screen: add it to `states.ts`. Wait for a testID; tap testIDs; label only for native header items. `bun run test:cli` checks ids, routes, fixtures, and strings.
-- **Coverage:** `bun run test:cli` fails when a route file under `src/app` is neither in `states.ts` nor in `NOT_CAPTURED` with a reason, and when a screen with `userData: true` lacks an `empty` state or a full-data state. Screens on one platform only set `platforms`.
-- Flagged UI: elements in the flags-on tree that the flags-off tree lacks. Capture finds the flag by turning halves of the overridable flags on.
-- **Input hash counts only what a state can show.** It follows imports per name and per top-level statement, like tree shaking: a barrel import counts only the file that defines the name, a shared module only the declarations the screen reads. Layouts count only the `<Stack.Screen>` of routes on screen. Translations count per key, in English only. Flags count when the reached code names them. `package.json` and `bun.lock` count only runtime packages; the release version never counts, so Settings shows the version of its last capture. Comments and types never count ([`import-graph.ts`](../scripts/sitemap/import-graph.ts), [`inputs.ts`](../scripts/sitemap/inputs.ts)).
-- Stale lines name the changed files since `origin/main` that reach the state.
-- UI no captured state can show, but that would put a large dependency into every hash, gets a capture-only stub in [`capture-stubs.cjs`](../scripts/sitemap/capture-stubs.cjs). Metro and the hash both follow it. Example: the feedback modal of the storage error screen.
-- Code that only checks for developer tools reads `HAS_DEV_TOOLS`, not `DEV_TOOLS`: `DEV_TOOLS` reaches every developer screen and fixture, so every state would depend on them.
-- Equal input hash reuses the cached PNG. `--verify=<n>` captures cached states again. Native glass buttons differ by a few color levels per launch: within the [noise budget](../scripts/sitemap/noise.ts) the cached PNG stays, beyond it the run fails with `nondeterministic`. Never delete a cache entry to hide it.
-- Cache entries and images live in Vercel Blob, named by hash. Capture downloads misses and uploads new captures. Get the token with `bunx vercel@60.1.3 env pull` in a checkout linked to the `pixy-mood-tracker-sitemap` project.
-- Vercel deploys `apps/sitemap` from main when that folder changes, behind Vercel Authentication. On every push to main, [`sitemap.yml`](../.github/workflows/sitemap.yml) prunes Blob files older than 30 days that main does not use.
-- Never edit `sitemap.json` by hand.
-
 ### Phones
 
 - Phones sit on a [simlock](https://github.com/callstackincubator/simlock) fleet. A phone can be connected to another Mac. The CLI never runs `devicectl` or `adb` on a phone.
