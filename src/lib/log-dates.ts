@@ -31,9 +31,10 @@ type Timed = Pick<LogItem, "dateTime" | "utcOffset">;
  */
 const toWallClock = ({ dateTime, utcOffset }: Timed): Date | undefined => {
   const time = dayjs(dateTime);
-  // Stored data is unvalidated JSON: the offset can be missing or `null`.
+  // Stored data is unvalidated JSON: the offset can be missing, `null`, or
+  // no real offset, which would give an invalid date.
   const shift = (utcOffset ?? Number.NaN) - time.utcOffset();
-  return Number.isFinite(shift) && shift !== 0
+  return Number.isFinite(shift) && shift !== 0 && Math.abs(shift) < 2 * 1440
     ? new Date(time.valueOf() + (utcOffset ?? 0) * 60_000)
     : undefined;
 };

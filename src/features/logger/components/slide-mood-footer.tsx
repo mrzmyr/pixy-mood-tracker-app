@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 import { FLOAT_BUTTON_SIZE } from "@/constants/float-button";
 import {
   LocationPicker,
@@ -11,6 +12,7 @@ import { getShortItemDateTitle } from "@/lib/utils";
 import { useState } from "react";
 import { View } from "react-native";
 import MapPin from "lucide-react-native/icons/map-pin";
+import { clampToNow } from "../entry-time";
 import { useEntryTimePicker } from "../hooks/use-entry-time-picker";
 import { useLogDraft } from "../log-draft";
 import { EntryTimeMenu } from "./entry-time-menu";
@@ -75,10 +77,11 @@ export const SlideMoodFooter = ({
     value: dateTime ? new Date(dateTime) : fallbackDateTime,
     onChange: (date) => {
       // Confirming the shown time of an entry from another time zone must
-      // not move its stored instant.
+      // not move its stored instant. The pickers clamp to now: a shown time
+      // later than now comes back as now.
       if (
         shownTime.isSame(draft.dateTime) ||
-        !shownTime.isSame(date, "minute")
+        !dayjs(clampToNow(shownTime.toDate())).isSame(date, "minute")
       ) {
         setDateTime(date.toISOString());
       }

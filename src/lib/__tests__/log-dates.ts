@@ -52,6 +52,14 @@ describe("logDates", () => {
     expect(getItemShownTime(item)).toBe(getItemTime(item));
   });
 
+  it("ignores an offset that is no real offset", () => {
+    const dateTime = "2027-01-02T11:00:00.000Z";
+    const item = _generateItem({ dateTime, utcOffset: 1e15 });
+
+    expect(getItemDate(item)).toBe(dayjs(dateTime).format(DATE_FORMAT));
+    expect(getItemShownTime(item)).toBe(getItemTime(item));
+  });
+
   it("keeps the instant of an entry logged in the current time zone", () => {
     const dateTime = "2027-06-15T12:00:00.000Z";
 
