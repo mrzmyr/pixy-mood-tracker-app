@@ -223,6 +223,7 @@ export const VoiceTranscript = ({
   placeholder,
   topInset,
   bottomInset,
+  footerHeight,
 }: {
   text: string;
   terms: VoiceTerm[];
@@ -233,8 +234,10 @@ export const VoiceTranscript = ({
   placeholder?: string;
   /** Space the header covers at the top. */
   topInset: number;
-  /** Space under the newest line: controls plus the gap a new line rises from. */
+  /** Gap under the newest line. A new line rises from it; scrolled text fades out in it. */
   bottomInset: number;
+  /** Height of the controls under the transcript. Text never shows behind them. */
+  footerHeight: number;
 }) => {
   const colors = useColors();
   const isReducedMotion = useReducedMotion();
@@ -274,7 +277,7 @@ export const VoiceTranscript = ({
   };
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, marginBottom: footerHeight }}>
       <ScrollView
         ref={scroll}
         testID="voice-transcript-scroll"
@@ -330,6 +333,14 @@ export const VoiceTranscript = ({
         style={[
           StyleSheet.absoluteFill,
           { bottom: undefined, height: topInset + FADE_HEIGHT },
+        ]}
+      />
+      <LinearGradient
+        pointerEvents="none"
+        colors={[fade.alpha(0).css(), fade.css()]}
+        style={[
+          StyleSheet.absoluteFill,
+          { top: undefined, height: bottomInset },
         ]}
       />
     </View>
