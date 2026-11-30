@@ -906,13 +906,9 @@
   "recaps_story_best_day_ask": "Unlock to see your best day of the month",
   "recaps_story_best_day_show": "Show your best day",
   "recaps_story_best_day_slide": "Slide to unlock",
-  "recaps_story_coming_text": {
-    "one": "1 more pixel is waiting for you. One day at a time.",
-    "other": "{{count}} more pixels are waiting for you. One day at a time."
-  },
   "recaps_story_coming_title": {
-    "one": "1 Day of %{year} Still Ahead",
-    "other": "{{count}} Days of %{year} Still Ahead"
+    "one": "1 day left in %{year}",
+    "other": "{{count}} days left in %{year}"
   },
   "recaps_story_cover_note_1": {
     "one": "1 pixel filled. That is a real achievement.",

@@ -906,10 +906,6 @@
   "recaps_story_best_day_ask": "ปลดล็อกเพื่อดูวันที่ดีที่สุดของเดือน",
   "recaps_story_best_day_show": "แสดงวันที่ดีที่สุดของคุณ",
   "recaps_story_best_day_slide": "เลื่อนเพื่อปลดล็อก",
-  "recaps_story_coming_text": {
-    "one": "ยังมีอีก 1 พิกเซลรอคุณอยู่ ทีละวัน",
-    "other": "ยังมีอีก {{count}} พิกเซลรอคุณอยู่ ทีละวัน"
-  },
   "recaps_story_coming_title": {
     "one": "ปี %{year} ยังเหลืออีก 1 วัน",
     "other": "ปี %{year} ยังเหลืออีก {{count}} วัน"

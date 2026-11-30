@@ -906,10 +906,6 @@
   "recaps_story_best_day_ask": "Desbloquea para ver tu mejor día del mes",
   "recaps_story_best_day_show": "Mostrar tu mejor día",
   "recaps_story_best_day_slide": "Desliza para desbloquear",
-  "recaps_story_coming_text": {
-    "one": "Te espera 1 píxel más. Un día a la vez.",
-    "other": "Te esperan {{count}} píxeles más. Un día a la vez."
-  },
   "recaps_story_coming_title": {
     "one": "Aún queda 1 día de %{year}",
     "other": "Aún quedan {{count}} días de %{year}"

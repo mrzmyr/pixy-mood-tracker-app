@@ -906,10 +906,6 @@
   "recaps_story_best_day_ask": "Buka untuk melihat hari terbaikmu bulan ini",
   "recaps_story_best_day_show": "Tampilkan hari terbaikmu",
   "recaps_story_best_day_slide": "Geser untuk membuka",
-  "recaps_story_coming_text": {
-    "one": "1 piksel lagi menunggumu. Satu hari demi satu hari.",
-    "other": "{{count}} piksel lagi menunggumu. Satu hari demi satu hari."
-  },
   "recaps_story_coming_title": {
     "one": "1 Hari Lagi di %{year}",
     "other": "{{count}} Hari Lagi di %{year}"

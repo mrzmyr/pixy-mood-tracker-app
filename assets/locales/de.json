@@ -906,10 +906,6 @@
   "recaps_story_best_day_ask": "Entsperre, um deinen besten Tag des Monats zu sehen",
   "recaps_story_best_day_show": "Deinen besten Tag zeigen",
   "recaps_story_best_day_slide": "Zum Entsperren schieben",
-  "recaps_story_coming_text": {
-    "one": "Noch 1 Pixel wartet auf dich. Ein Tag nach dem anderen.",
-    "other": "Noch {{count}} Pixel warten auf dich. Ein Tag nach dem anderen."
-  },
   "recaps_story_coming_title": {
     "one": "Noch 1 Tag in %{year}",
     "other": "Noch {{count}} Tage in %{year}"

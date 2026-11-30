@@ -1,4 +1,3 @@
-import chroma from "chroma-js";
 import dayjs from "dayjs";
 import noop from "lodash/noop";
 import { use } from "react";
@@ -7,7 +6,7 @@ import type { Person } from "@/features/people";
 import type { Tag } from "@/features/tags";
 import useColors from "@/hooks/use-colors";
 import { t } from "@/lib/translation";
-import { daysBetween } from "../days";
+import { addDays, daysBetween } from "../days";
 import type { DateKey, Period, RecapDay } from "../types";
 import { monthName } from "./format";
 import {
@@ -281,13 +280,35 @@ const MONTHS = Array.from({ length: 12 }, (_, index) => index);
 /** Time between two months of the build-up. */
 const MONTH_STEP_MS = 90;
 
-/** Fill of a day with a check-in: one neutral tone, the mood stays private. */
-const loggedFill = (theme: StoryTheme) =>
-  chroma(STORY_PALETTE[theme].text).alpha(0.55).css();
+/**
+ * Pixel fills of the year so far, without outlines: a light ring around a
+ * dark pixel looks cut out on the sky. Days to come are brightest, so the
+ * rest of the year reads as open.
+ */
+const YEAR_FILLS: Record<
+  StoryTheme,
+  { logged: string; missed: string; ahead: string }
+> = {
+  paper: {
+    logged: "rgba(10,10,10,0.32)",
+    missed: "rgba(10,10,10,0.07)",
+    ahead: "rgba(255,255,255,0.7)",
+  },
+  night: {
+    logged: "rgba(255,255,255,0.32)",
+    missed: "rgba(255,255,255,0.08)",
+    ahead: "rgba(255,255,255,0.7)",
+  },
+  photo: {
+    logged: "rgba(255,255,255,0.32)",
+    missed: "rgba(255,255,255,0.08)",
+    ahead: "rgba(255,255,255,0.7)",
+  },
+};
 
 /**
  * The year so far: days with a check-in in one neutral tone, days without
- * as empty glass, days to come as dots. No mood colors and no count of
+ * as a faint tint, days to come in light. No mood colors and no count of
  * missed days: the slide looks ahead, kindly.
  */
 const ComingUp = ({
@@ -298,44 +319,27 @@ const ComingUp = ({
   ctx: SlideContext;
 }) => {
   const theme = getStoryTheme(ctx.isDark);
-  const palette = STORY_PALETTE[theme];
+  const fills = YEAR_FILLS[theme];
   const { year } = slide;
-  const fill = loggedFill(theme);
-  const logged = new Map<DateKey, string>();
+  const days = new Map<DateKey, string>();
   for (const day of ctx.history) {
-    if (day.date.startsWith(`${year}-`)) {
-      logged.set(day.date, fill);
+    if (day.date.startsWith(`${year}-`) && day.date <= ctx.today) {
+      days.set(day.date, fills.logged);
     }
   }
-  const size = 9;
-  const pending = (date: DateKey) =>
-    date > ctx.today ? (
-      <View
-        style={{
-          width: size,
-          height: size,
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <View
-          style={{
-            width: 3,
-            height: 3,
-            borderRadius: 2,
-            backgroundColor: palette.muted,
-            opacity: 0.6,
-          }}
-        />
-      </View>
-    ) : null;
+  for (
+    let date = addDays(ctx.today, 1);
+    date.startsWith(`${year}-`);
+    date = addDays(date, 1)
+  ) {
+    days.set(date, fills.ahead);
+  }
   const title = t("recaps_story_coming_title", { count: slide.left, year });
   const start = titleRevealEnd(title);
-  const noteAt = start + MONTHS.length * MONTH_STEP_MS + 200;
   return (
     <>
       <SlideHeader theme={theme} title={title} />
-      <SlideCard style={{ gap: STORY_BLOCK_GAP }}>
+      <SlideCard>
         <View
           style={{
             flexDirection: "row",
@@ -367,24 +371,15 @@ const ComingUp = ({
                 </StoryText>
                 <MonthGrid
                   period={period}
-                  dayColors={logged}
-                  size={size}
+                  dayColors={days}
+                  size={9}
                   gap={2}
-                  empty={palette.glass}
-                  emptyOutline={palette.glassBorder}
-                  render={pending}
+                  empty={fills.missed}
                 />
               </Reveal>
             );
           })}
         </View>
-        <RevealText
-          text={t("recaps_story_coming_text", { count: slide.left })}
-          at={noteAt}
-          kind="body"
-          theme={theme}
-          style={{ fontSize: 17, lineHeight: 24 }}
-        />
       </SlideCard>
     </>
   );

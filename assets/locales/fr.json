@@ -906,10 +906,6 @@
   "recaps_story_best_day_ask": "Déverrouille pour voir ton meilleur jour du mois",
   "recaps_story_best_day_show": "Afficher ta meilleure journée",
   "recaps_story_best_day_slide": "Glisse pour déverrouiller",
-  "recaps_story_coming_text": {
-    "one": "Encore 1 pixel vous attend. Un jour à la fois.",
-    "other": "Encore {{count}} pixels vous attendent. Un jour à la fois."
-  },
   "recaps_story_coming_title": {
     "one": "Encore 1 jour en %{year}",
     "other": "Encore {{count}} jours en %{year}"

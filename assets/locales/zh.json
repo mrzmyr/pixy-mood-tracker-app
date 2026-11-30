@@ -906,10 +906,6 @@
   "recaps_story_best_day_ask": "解锁，看看本月最好的一天",
   "recaps_story_best_day_show": "显示你最棒的一天",
   "recaps_story_best_day_slide": "滑动来解锁",
-  "recaps_story_coming_text": {
-    "one": "还有 1 个像素在等你。一天一天来。",
-    "other": "还有 {{count}} 个像素在等你。一天一天来。"
-  },
   "recaps_story_coming_title": {
     "one": "%{year} 年还剩 1 天",
     "other": "%{year} 年还剩 {{count}} 天"

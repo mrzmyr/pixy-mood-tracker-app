@@ -906,10 +906,6 @@
   "recaps_story_best_day_ask": "Розблокуйте, щоб побачити найкращий день місяця",
   "recaps_story_best_day_show": "Показати найкращий день",
   "recaps_story_best_day_slide": "Посунь, щоб розблокувати",
-  "recaps_story_coming_text": {
-    "one": "На Вас чекає ще 1 піксель. День за днем.",
-    "other": "Пікселів, які ще чекають на Вас: {{count}}. День за днем."
-  },
   "recaps_story_coming_title": {
     "one": "До кінця %{year} ще 1 день",
     "other": "До кінця %{year} ще днів: {{count}}"

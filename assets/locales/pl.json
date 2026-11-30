@@ -906,10 +906,6 @@
   "recaps_story_best_day_ask": "Odblokuj, aby zobaczyć swój najlepszy dzień miesiąca",
   "recaps_story_best_day_show": "Pokaż najlepszy dzień",
   "recaps_story_best_day_slide": "Przesuń, aby odblokować",
-  "recaps_story_coming_text": {
-    "one": "Czeka na Ciebie jeszcze 1 piksel. Dzień po dniu.",
-    "other": "Piksele, które jeszcze na Ciebie czekają: {{count}}. Dzień po dniu."
-  },
   "recaps_story_coming_title": {
     "one": "1 dzień do końca %{year}",
     "other": "Dni do końca %{year}: {{count}}"

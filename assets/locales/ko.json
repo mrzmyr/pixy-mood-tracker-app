@@ -906,10 +906,6 @@
   "recaps_story_best_day_ask": "잠금을 풀고 이번 달 최고의 날을 확인하세요",
   "recaps_story_best_day_show": "최고의 하루 보기",
   "recaps_story_best_day_slide": "밀어서 잠금 해제",
-  "recaps_story_coming_text": {
-    "one": "아직 픽셀 1개가 기다리고 있어요. 하루씩 천천히.",
-    "other": "아직 픽셀 {{count}}개가 기다리고 있어요. 하루씩 천천히."
-  },
   "recaps_story_coming_title": {
     "one": "%{year}년이 1일 남았어요",
     "other": "%{year}년이 {{count}}일 남았어요"

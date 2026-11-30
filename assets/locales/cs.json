@@ -906,10 +906,6 @@
   "recaps_story_best_day_ask": "Odemkni a uvidíš svůj nejlepší den měsíce",
   "recaps_story_best_day_show": "Zobrazit nejlepší den",
   "recaps_story_best_day_slide": "Přejeď a odemkni",
-  "recaps_story_coming_text": {
-    "one": "Čeká na tebe ještě 1 pixel. Den po dni.",
-    "other": "Pixely, které na tebe ještě čekají: {{count}}. Den po dni."
-  },
   "recaps_story_coming_title": {
     "one": "Z roku %{year} zbývá ještě 1 den",
     "other": "Zbývající dny roku %{year}: {{count}}"

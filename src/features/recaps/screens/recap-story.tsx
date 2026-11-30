@@ -46,14 +46,19 @@ const SOURCES: StorySource[] = ["recaps", "calendar", "notification"];
 const isSource = (value: unknown): value is StorySource =>
   SOURCES.some((source) => source === value);
 
-/** Rough-night slides hold hard evenings: never shared as an image. */
-const isPrivate = (slide: StorySlide | undefined) =>
-  slide?.type === "rough-night" || slide?.type === "rough-nights-all";
+/**
+ * Slides without Share. Rough nights hold hard evenings: never shared as an
+ * image.
+ */
+const isUnshared = (slide: StorySlide | undefined) =>
+  slide?.type === "rough-night" ||
+  slide?.type === "rough-nights-all" ||
+  slide?.type === "coming-up";
 
 /**
  * Share bottom left; Helpful and Not Helpful bottom right. The last slide
  * has only a full-width Share. Share and feedback pause the story first.
- * No Share on `isPrivate` slides.
+ * No Share on `isUnshared` slides.
  */
 const StoryActions = ({
   theme,
@@ -380,7 +385,7 @@ const RecapStory = () => {
                 theme={theme}
                 isSharing={isSharing}
                 isAnswered={answers.has(index)}
-                canShare={!isPrivate(slideOf(index))}
+                canShare={!isUnshared(slideOf(index))}
                 pause={controls.pause}
                 onShare={() => share(index)}
                 isFinale={slideOf(index)?.type === "share"}
