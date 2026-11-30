@@ -125,6 +125,7 @@ const Surface = ({
 const DialAction = ({
   icon: Icon,
   label,
+  accessibilityLabel,
   testID,
   index,
   isOpen,
@@ -132,6 +133,8 @@ const DialAction = ({
 }: {
   icon: ComponentType<{ width: number; height: number; color: string }>;
   label: string;
+  /** Full name of the action. The visible label is one word. */
+  accessibilityLabel: string;
   testID: string;
   /** 0 sits right above the add button. */
   index: number;
@@ -167,7 +170,7 @@ const DialAction = ({
       <Pressable
         testID={testID}
         accessibilityRole="button"
-        accessibilityLabel={label}
+        accessibilityLabel={accessibilityLabel}
         onPress={onPress}
         style={({ pressed }) => [styles.action, { opacity: pressed ? 0.7 : 1 }]}
       >
@@ -268,13 +271,15 @@ export const CalendarSpeedDial = ({
   const actions = [
     {
       icon: SquarePen,
-      label: t("add_today_entry"),
+      label: t("calendar_dial_reflect"),
+      accessibilityLabel: t("add_today_entry"),
       testID: "calendar-dial-entry",
       onPress: onAddEntry,
     },
     showVoice && {
       icon: Mic,
-      label: t("voice_mode_open"),
+      label: t("calendar_dial_speak"),
+      accessibilityLabel: t("voice_mode_open"),
       testID: "calendar-voice-entry",
       onPress: () => {
         analytics.track("calendar:voice_tapped", {
@@ -285,7 +290,8 @@ export const CalendarSpeedDial = ({
     },
     showCheckIn && {
       icon: Zap,
-      label: t("quick_check_in_setting"),
+      label: t("calendar_dial_quick"),
+      accessibilityLabel: t("quick_check_in_setting"),
       testID: "calendar-quick-check-in",
       onPress: () => {
         analytics.track("calendar:check_in_tapped", {
@@ -313,6 +319,7 @@ export const CalendarSpeedDial = ({
             key={action.testID}
             icon={action.icon}
             label={action.label}
+            accessibilityLabel={action.accessibilityLabel}
             testID={action.testID}
             index={index}
             isOpen={isOpen}
