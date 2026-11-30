@@ -27,7 +27,7 @@ const ICON_SIZE = 22;
 const MORPH_MS = 300;
 // Pause and play icons turn into each other.
 const ICON_SWAP = {
-  transitionProperty: ["opacity", "transform"],
+  transitionProperty: ["opacity" as const, "transform" as const],
   transitionDuration: MORPH_MS,
   transitionTimingFunction: "ease-out" as const,
 };
