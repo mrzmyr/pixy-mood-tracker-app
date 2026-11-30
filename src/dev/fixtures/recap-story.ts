@@ -2,16 +2,34 @@ import dayjs from "dayjs";
 import type { ExportPerson, ImportData } from "@/features/datagate";
 import type { LogItem } from "@/features/logs";
 import type { Tag } from "@/features/tags";
+import { KLARA_AVATARS } from "@/dev/fixtures/klara-avatars";
 
+// Oma Hilde and Tobi show initials, like in the demo character sheet.
 const PEOPLE: ExportPerson[] = [
-  { id: "5a0e1c2d-0001-4b3e-9f6e-1a0000000001", name: "Ada" },
-  { id: "5a0e1c2d-0002-4b3e-9f6e-1a0000000002", name: "Chuky" },
-  { id: "5a0e1c2d-0003-4b3e-9f6e-1a0000000003", name: "Jen" },
-  { id: "5a0e1c2d-0005-4b3e-9f6e-1a0000000005", name: "Oma Hilde" },
-  { id: "5a0e1c2d-0006-4b3e-9f6e-1a0000000006", name: "Tobi" },
-].map((person) => ({
+  {
+    id: "5a0e1c2d-0001-4b3e-9f6e-1a0000000001",
+    name: "Ada",
+    photo: KLARA_AVATARS.ada,
+  },
+  {
+    id: "5a0e1c2d-0002-4b3e-9f6e-1a0000000002",
+    name: "Chuky",
+    photo: KLARA_AVATARS.chuky,
+  },
+  {
+    id: "5a0e1c2d-0003-4b3e-9f6e-1a0000000003",
+    name: "Jen",
+    photo: KLARA_AVATARS.jen,
+  },
+  {
+    id: "5a0e1c2d-0005-4b3e-9f6e-1a0000000005",
+    name: "Oma Hilde",
+    photo: null,
+  },
+  { id: "5a0e1c2d-0006-4b3e-9f6e-1a0000000006", name: "Tobi", photo: null },
+].map(({ photo, ...person }) => ({
   ...person,
-  avatar: null,
+  avatar: photo ? { base64: photo, mime: "image/jpeg" as const } : null,
   createdAt: "2026-01-01T09:00:00.000Z",
 }));
 const [ADA, CHUKY, JEN, HILDE, TOBI] = PEOPLE.map((person) => person.id);

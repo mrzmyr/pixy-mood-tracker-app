@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Button from "@/components/button";
 import RouteModalHeader from "@/components/route-modal-header";
 import { Body, Headline } from "@/components/type";
+import { askToCancel } from "@/lib/prompts";
 import { SPACE } from "@/constants/space";
 import { encodeLoggerPrefill } from "@/features/logger";
 import type { LoggerPrefill } from "@/features/logger";
@@ -16,6 +17,7 @@ import useColors from "@/hooks/use-colors";
 import useHaptics from "@/hooks/use-haptics";
 import { t } from "@/lib/translation";
 import { useAnalytics } from "@/state/analytics";
+import { VoiceGlow } from "../components/voice-glow";
 import { VoiceInputPill } from "../components/voice-input-pill";
 import { VoiceTranscript } from "../components/voice-transcript";
 import { matchTranscript } from "../match-transcript";
@@ -34,11 +36,18 @@ const TRANSPARENT_BAR_OPTIONS = {
   headerStyle: { backgroundColor: "transparent" },
 };
 
-// Listening and paused have no label: the waveform and the resume icon
-// show them.
-const STATUS_LABEL: Partial<Record<VoiceStatus, () => string>> = {
+// Shown in place of the transcript until the first word. Later the glow
+// and the controls show the state.
+const PLACEHOLDER: Partial<Record<VoiceStatus, () => string>> = {
+  requesting: () => t("voice_preparing"),
   preparing: () => t("voice_preparing"),
+  listening: () => t("voice_listening"),
 };
+
+/** Height of `VoiceInputPill`. */
+const PILL_HEIGHT = 64;
+/** Gap between the newest line and the controls: a new line rises from it. */
+const LINE_GAP = SPACE.xxxl + SPACE.md;
 
 // Prefill list each match kind goes to.
 const PREFILL_LIST = {
@@ -75,15 +84,18 @@ export const VoiceMode = () => {
   });
   const hasText = voice.text.trim() !== "";
 
+  const cancel = () => {
+    voice.pause();
+    analytics.track("voice:flow_cancelled", {
+      duration_ms: Date.now() - startedAt.current,
+      transcript_length: voice.text.length,
+    });
+  };
+  // iOS: only the close button asks. A guard would also ask when the user
+  // pulls the sheet down, although the sheet cannot close that way.
   const { allowLeave } = useDiscardGuard({
-    isDirty: hasText,
-    onDiscard: () => {
-      voice.pause();
-      analytics.track("voice:flow_cancelled", {
-        duration_ms: Date.now() - startedAt.current,
-        transcript_length: voice.text.length,
-      });
-    },
+    isDirty: hasText && Platform.OS !== "ios",
+    onDiscard: cancel,
   });
 
   const { start } = voice;
@@ -98,15 +110,19 @@ export const VoiceMode = () => {
     start();
   }, [analytics, start]);
 
-  const close = () => {
-    if (!hasText) {
-      voice.pause();
-      analytics.track("voice:flow_cancelled", {
-        duration_ms: Date.now() - startedAt.current,
-        transcript_length: 0,
-      });
+  const close = async () => {
+    if (hasText && Platform.OS === "ios") {
+      try {
+        await askToCancel();
+      } catch {
+        // Keep talking when the user dismisses the prompt.
+        return;
+      }
     }
-    // With text, the discard guard asks first.
+    if (!hasText || Platform.OS === "ios") {
+      cancel();
+    }
+    // Android with text: the discard guard asks first.
     router.back();
   };
 
@@ -149,7 +165,7 @@ export const VoiceMode = () => {
   const isRunning = isListening || voice.status === "preparing";
   const isBlocked = voice.status === "denied" || voice.status === "failed";
   const blocked = blockedCopy(voice.status, voice.error?.status);
-  const statusLabel = STATUS_LABEL[voice.status]?.();
+  const controlsBottom = insets.bottom + SPACE.sm;
 
   // White like a sheet, not the grouped page gray.
   const background = colors.menuListItemBackground;
@@ -161,20 +177,25 @@ export const VoiceMode = () => {
         <Stack.Screen options={TRANSPARENT_BAR_OPTIONS} />
       )}
 
-      <View
-        style={{
-          flex: 1,
-          // iOS: the transparent bar overlaps the screen top.
-          paddingTop: Platform.OS === "ios" ? headerHeight : 0,
-        }}
-      >
-        <VoiceTranscript
-          text={voice.text}
-          terms={terms}
-          triggers={moodTriggers}
-          background={background}
+      {!isBlocked && (
+        <VoiceGlow
+          level={voice.level}
+          isPaused={voice.status === "paused"}
+          isPreparing={voice.status === "preparing"}
         />
-      </View>
+      )}
+      <VoiceTranscript
+        text={voice.text}
+        terms={terms}
+        triggers={moodTriggers}
+        background={background}
+        placeholder={PLACEHOLDER[voice.status]?.()}
+        // iOS: the transparent bar overlaps the screen top.
+        topInset={Platform.OS === "ios" ? headerHeight : 0}
+        bottomInset={
+          isBlocked ? SPACE.lg : controlsBottom + PILL_HEIGHT + LINE_GAP
+        }
+      />
 
       {isBlocked ? (
         <View
@@ -205,26 +226,19 @@ export const VoiceMode = () => {
       ) : (
         <View
           style={{
-            paddingHorizontal: SPACE.lg,
-            paddingBottom: insets.bottom + SPACE.sm,
-            gap: SPACE.lg,
+            position: "absolute",
+            left: SPACE.lg,
+            right: SPACE.lg,
+            bottom: controlsBottom,
           }}
         >
-          {statusLabel && (
-            <Headline
-              accessibilityRole="header"
-              testID="voice-status"
-              style={{ paddingHorizontal: SPACE.xs }}
-            >
-              {statusLabel}
-            </Headline>
-          )}
           <VoiceInputPill
             isRunning={isRunning}
             canResume={voice.status === "paused"}
             isListening={isListening}
             hasText={hasText}
             level={voice.level}
+            hasWaveform={false}
             onPause={handlePause}
             onResume={handleResume}
             onDone={finish}
