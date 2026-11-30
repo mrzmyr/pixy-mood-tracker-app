@@ -12,6 +12,7 @@ import Plus from "lucide-react-native/icons/plus";
 import Button from "@/components/button";
 import { SkyFlightZone } from "@/components/sky-flight-zone";
 import { RADIUS } from "@/constants/radius";
+import { SPACE } from "@/constants/space";
 import {
   EmotionIndicator,
   EMOTIONS,
@@ -146,11 +147,6 @@ export const SleepCalendar = ({
   return (
     <View style={{ flex: 1 }}>
       <SlideHeader theme={theme} title={title} />
-      <Reveal at={revealAt} style={{ marginTop: 8 }}>
-        <StoryText kind="body" theme={theme} tone="muted">
-          {t("recaps_story_sleep_hint")}
-        </StoryText>
-      </Reveal>
       <View style={{ marginTop: STORY_BLOCK_GAP }}>
         <MonthGrid
           period={ctx.period}
@@ -211,8 +207,12 @@ export const SleepCalendar = ({
       </View>
       <SkyFlightZone style={{ flex: 1, marginTop: STORY_BLOCK_GAP }} />
       {isAsking && (
-        <Reveal at={revealEnd + 400} style={{ gap: 16 }}>
-          <StoryText kind="label" theme={theme} style={{ fontSize: 17 }}>
+        <Reveal at={revealEnd + 400} style={{ gap: SPACE.xxl }}>
+          <StoryText
+            kind="label"
+            theme={theme}
+            style={{ fontSize: 20, lineHeight: 26 }}
+          >
             {t("recaps_story_sleep_ask", { count: roughCount })}
           </StoryText>
           <AskButtons onSkip={onSkip} onLook={onLook} />

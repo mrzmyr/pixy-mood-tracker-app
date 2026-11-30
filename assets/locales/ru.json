@@ -1030,8 +1030,7 @@
     "one": "1 ночь была трудной. Посмотреть внимательнее?",
     "other": "Трудных ночей: {{count}}. Посмотреть внимательнее?"
   },
-  "recaps_story_sleep_hint": "Полнее столбик, лучше сон.",
-  "recaps_story_sleep_look": "Посмотрим",
+  "recaps_story_sleep_look": "Разобраться",
   "recaps_story_sleep_skip": "Пропустить",
   "recaps_story_sleep_title": "Твои ночи: %{month}",
   "recaps_tag_back_text": {

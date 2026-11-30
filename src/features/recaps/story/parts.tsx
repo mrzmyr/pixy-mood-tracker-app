@@ -316,6 +316,12 @@ export const useMonthLead = (start: DateKey) => {
   return daysBetween(weekStart.format("YYYY-MM-DD"), start);
 };
 
+/** Fade of one grid cell, `offset` after the grid's `revealAt`. */
+const revealEntering = (revealAt: number | undefined, offset: number) =>
+  revealAt === undefined
+    ? undefined
+    : FadeIn.delay(revealAt + offset).duration(350);
+
 /**
  * Month as a 7-column calendar of pixels. `render` can replace a day's
  * pixel, for example with a photo. `isWeekColumns` turns it: one column
@@ -353,7 +359,10 @@ export const MonthGrid = ({
   gap?: number;
   empty: string;
   render?: (date: DateKey) => React.ReactNode | null;
-  /** Shows weekday initials above the grid in this color. */
+  /**
+   * Shows weekday initials above the grid in this color. With `revealAt`,
+   * each fades in with the first day below it.
+   */
   weekdayColor?: string;
 }) => {
   const lead = useMonthLead(period.start);
@@ -373,21 +382,25 @@ export const MonthGrid = ({
     >
       {weekdayColor !== undefined &&
         !isWeekColumns &&
-        cells.slice(0, 7).map((date) => (
-          <Text
+        cells.slice(0, 7).map((date, column) => (
+          <Animated.View
             key={`weekday-${date}`}
-            maxFontSizeMultiplier={STORY_MAX_FONT_SCALE}
-            accessible={false}
-            style={{
-              width: size,
-              textAlign: "center",
-              fontSize: 12,
-              fontWeight: "600",
-              color: weekdayColor,
-            }}
+            entering={revealEntering(revealAt, column * revealStepMs)}
           >
-            {dayjs(date).format("dd").slice(0, 1)}
-          </Text>
+            <Text
+              maxFontSizeMultiplier={STORY_MAX_FONT_SCALE}
+              accessible={false}
+              style={{
+                width: size,
+                textAlign: "center",
+                fontSize: 12,
+                fontWeight: "600",
+                color: weekdayColor,
+              }}
+            >
+              {dayjs(date).format("dd").slice(0, 1)}
+            </Text>
+          </Animated.View>
         ))}
       {cells.map((date) =>
         date < period.start ? (
@@ -395,13 +408,10 @@ export const MonthGrid = ({
         ) : (
           <Animated.View
             key={date}
-            entering={
-              revealAt === undefined
-                ? undefined
-                : FadeIn.delay(
-                    revealAt + daysBetween(period.start, date) * revealStepMs
-                  ).duration(350)
-            }
+            entering={revealEntering(
+              revealAt,
+              daysBetween(period.start, date) * revealStepMs
+            )}
           >
             {render?.(date) ?? (
               <Pixel

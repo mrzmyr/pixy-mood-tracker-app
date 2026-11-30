@@ -1030,9 +1030,8 @@
     "one": "1 रात मुश्किल रही। करीब से देखें?",
     "other": "{{count}} रातें मुश्किल रहीं। करीब से देखें?"
   },
-  "recaps_story_sleep_hint": "जितनी भरी पट्टी, उतनी अच्छी नींद।",
-  "recaps_story_sleep_look": "चलिए देखें",
-  "recaps_story_sleep_skip": "अभी छोड़ें",
+  "recaps_story_sleep_look": "गहराई से देखें",
+  "recaps_story_sleep_skip": "छोड़ें",
   "recaps_story_sleep_title": "%{month} में आपकी रातें",
   "recaps_tag_back_text": {
     "one": "एक दिन, %{weeks} हफ़्तों बाद।",

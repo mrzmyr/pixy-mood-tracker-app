@@ -1030,9 +1030,8 @@
     "one": "1 malam terasa berat. Lihat lebih dekat?",
     "other": "{{count}} malam terasa berat. Lihat lebih dekat?"
   },
-  "recaps_story_sleep_hint": "Bilah makin penuh, tidur makin nyenyak.",
-  "recaps_story_sleep_look": "Ayo Lihat",
-  "recaps_story_sleep_skip": "Lewati Dulu",
+  "recaps_story_sleep_look": "Gali Lebih Dalam",
+  "recaps_story_sleep_skip": "Lewati",
   "recaps_story_sleep_title": "Malam-malammu di %{month}",
   "recaps_tag_back_text": {
     "one": "Pada satu hari, setelah %{weeks} minggu tanpa.",

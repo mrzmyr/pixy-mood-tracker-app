@@ -1030,9 +1030,8 @@
     "one": "有 1 个夜晚比较难熬。仔细看看？",
     "other": "有 {{count}} 个夜晚比较难熬。仔细看看？"
   },
-  "recaps_story_sleep_hint": "条越满，睡得越好。",
-  "recaps_story_sleep_look": "看看吧",
-  "recaps_story_sleep_skip": "暂时跳过",
+  "recaps_story_sleep_look": "深入看看",
+  "recaps_story_sleep_skip": "跳过",
   "recaps_story_sleep_title": "你在%{month}的夜晚",
   "recaps_tag_back_text": {
     "one": "隔了 %{weeks} 周后出现 1 天。",

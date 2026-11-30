@@ -1030,9 +1030,8 @@
     "one": "1 malam terasa sukar. Lihat lebih dekat?",
     "other": "{{count}} malam terasa sukar. Lihat lebih dekat?"
   },
-  "recaps_story_sleep_hint": "Bar lebih penuh, tidur lebih lena.",
-  "recaps_story_sleep_look": "Jom Lihat",
-  "recaps_story_sleep_skip": "Langkau Dahulu",
+  "recaps_story_sleep_look": "Selami Lebih Dalam",
+  "recaps_story_sleep_skip": "Langkau",
   "recaps_story_sleep_title": "Malam-malam Anda pada %{month}",
   "recaps_tag_back_text": {
     "one": "Pada satu hari, selepas %{weeks} minggu tanpanya.",

@@ -1030,9 +1030,8 @@
     "one": "1 gece zordu. Daha yakından bakalım mı?",
     "other": "{{count}} gece zordu. Daha yakından bakalım mı?"
   },
-  "recaps_story_sleep_hint": "Bar ne kadar doluysa uyku o kadar iyi.",
-  "recaps_story_sleep_look": "Bakalım",
-  "recaps_story_sleep_skip": "Şimdilik Atla",
+  "recaps_story_sleep_look": "Derine İn",
+  "recaps_story_sleep_skip": "Atla",
   "recaps_story_sleep_title": "%{month} Ayındaki Gecelerin",
   "recaps_tag_back_text": {
     "one": "Bir gün, %{weeks} haftalık aradan sonra.",

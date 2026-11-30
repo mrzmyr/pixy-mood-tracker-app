@@ -1030,9 +1030,8 @@
     "one": "1 νύχτα ήταν δύσκολη. Να δούμε πιο κοντά;",
     "other": "{{count}} νύχτες ήταν δύσκολες. Να δούμε πιο κοντά;"
   },
-  "recaps_story_sleep_hint": "Πιο γεμάτη μπάρα, καλύτερος ύπνος.",
-  "recaps_story_sleep_look": "Ας δούμε",
-  "recaps_story_sleep_skip": "Όχι τώρα",
+  "recaps_story_sleep_look": "Δες πιο βαθιά",
+  "recaps_story_sleep_skip": "Παράλειψη",
   "recaps_story_sleep_title": "Οι νύχτες σου τον %{month}",
   "recaps_tag_back_text": {
     "one": "Μία μέρα, μετά από %{weeks} εβδομάδες χωρίς.",

@@ -1030,9 +1030,8 @@
     "one": "1 noche fue difícil. ¿Miramos más de cerca?",
     "other": "{{count}} noches fueron difíciles. ¿Miramos más de cerca?"
   },
-  "recaps_story_sleep_hint": "Barra más llena, mejor sueño.",
-  "recaps_story_sleep_look": "Veamos",
-  "recaps_story_sleep_skip": "Ahora no",
+  "recaps_story_sleep_look": "Profundizar",
+  "recaps_story_sleep_skip": "Omitir",
   "recaps_story_sleep_title": "Tus noches de %{month}",
   "recaps_tag_back_text": {
     "one": "Un día, tras %{weeks} semanas sin.",

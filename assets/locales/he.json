@@ -1030,9 +1030,8 @@
     "one": "לילה אחד היה קשה. להסתכל מקרוב?",
     "other": "{{count}} לילות היו קשים. להסתכל מקרוב?"
   },
-  "recaps_story_sleep_hint": "פס מלא יותר, שינה טובה יותר.",
-  "recaps_story_sleep_look": "בואו נסתכל",
-  "recaps_story_sleep_skip": "לא עכשיו",
+  "recaps_story_sleep_look": "להעמיק",
+  "recaps_story_sleep_skip": "דילוג",
   "recaps_story_sleep_title": "הלילות שלך ב%{month}",
   "recaps_tag_back_text": {
     "one": "ביום אחד, אחרי %{weeks} שבועות בלי.",

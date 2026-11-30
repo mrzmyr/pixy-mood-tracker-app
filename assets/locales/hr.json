@@ -1030,9 +1030,8 @@
     "one": "1 noć bila je teška. Pogledati pobliže?",
     "other": "Teških noći: {{count}}. Pogledati pobliže?"
   },
-  "recaps_story_sleep_hint": "Puniji stupac, bolji san.",
-  "recaps_story_sleep_look": "Pogledajmo",
-  "recaps_story_sleep_skip": "Ne sada",
+  "recaps_story_sleep_look": "Istraži dublje",
+  "recaps_story_sleep_skip": "Preskoči",
   "recaps_story_sleep_title": "Tvoje noći: %{month}",
   "recaps_tag_back_text": {
     "one": "Jedan dan, nakon %{weeks} tjedana bez.",

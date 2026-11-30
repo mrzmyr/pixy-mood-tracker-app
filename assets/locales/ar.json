@@ -1030,9 +1030,8 @@
     "one": "كانت ليلة واحدة صعبة. نلقي نظرة أقرب؟",
     "other": "كانت {{count}} ليالٍ صعبة. نلقي نظرة أقرب؟"
   },
-  "recaps_story_sleep_hint": "شريط أملأ، نوم أفضل.",
-  "recaps_story_sleep_look": "لنلقِ نظرة",
-  "recaps_story_sleep_skip": "ليس الآن",
+  "recaps_story_sleep_look": "تعمَّق أكثر",
+  "recaps_story_sleep_skip": "تخطَّ",
   "recaps_story_sleep_title": "لياليك في %{month}",
   "recaps_tag_back_text": {
     "one": "في يوم واحد، بعد %{weeks} أسابيع من دونه.",

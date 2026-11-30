@@ -1030,9 +1030,8 @@
     "one": "1 noc bola ťažká. Pozrieť sa bližšie?",
     "other": "Ťažké noci: {{count}}. Pozrieť sa bližšie?"
   },
-  "recaps_story_sleep_hint": "Plnší stĺpec, lepší spánok.",
-  "recaps_story_sleep_look": "Pozrime sa",
-  "recaps_story_sleep_skip": "Teraz nie",
+  "recaps_story_sleep_look": "Ísť do hĺbky",
+  "recaps_story_sleep_skip": "Preskočiť",
   "recaps_story_sleep_title": "Tvoje noci: %{month}",
   "recaps_tag_back_text": {
     "one": "Jeden deň, po %{weeks} týždňoch bez.",
