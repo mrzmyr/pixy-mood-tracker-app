@@ -914,19 +914,6 @@
     "one": "1 dzień do końca %{year}",
     "other": "Dni do końca %{year}: {{count}}"
   },
-  "recaps_story_cover_note_1": {
-    "one": "1 wypełniony piksel. To prawdziwe osiągnięcie.",
-    "other": "Wypełnione piksele: {{count}}. To prawdziwe osiągnięcie."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Raz zatrzymałeś się, by poczuć, jak się masz. To się liczy.",
-    "other": "Ile razy zatrzymałeś się, by poczuć, jak się masz: {{count}}. To się liczy."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "Przez 1 dzień znalazłeś czas dla siebie. Bądź z tego dumny.",
-    "other": "Dni, w które znalazłeś czas dla siebie: {{count}}. Bądź z tego dumny."
-  },
-  "recaps_story_cover_note_full": "Każdy dzień (%{month}) ma swój piksel. To prawdziwe osiągnięcie.",
   "recaps_story_cover_pixels_title": "%{month} w pikselach",
   "recaps_story_days": {
     "one": "1 dzień",

@@ -914,19 +914,6 @@
     "one": "Noch 1 Tag in %{year}",
     "other": "Noch {{count}} Tage in %{year}"
   },
-  "recaps_story_cover_note_1": {
-    "one": "1 Pixel gefüllt. Das ist eine echte Leistung.",
-    "other": "{{count}} Pixel gefüllt. Das ist eine echte Leistung."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Einmal hast du innegehalten und gespürt, wie es dir geht. Das zählt.",
-    "other": "{{count}}-mal hast du innegehalten und gespürt, wie es dir geht. Das zählt."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "An 1 Tag hast du dir Zeit für dich genommen. Darauf kannst du stolz sein.",
-    "other": "An {{count}} Tagen hast du dir Zeit für dich genommen. Darauf kannst du stolz sein."
-  },
-  "recaps_story_cover_note_full": "Jeder Tag im %{month} hat sein Pixel. Das ist eine echte Leistung.",
   "recaps_story_cover_pixels_title": "Pixel im %{month}",
   "recaps_story_days": {
     "one": "1 Tag",

@@ -914,19 +914,6 @@
     "one": "Z roku %{year} zbývá ještě 1 den",
     "other": "Zbývající dny roku %{year}: {{count}}"
   },
-  "recaps_story_cover_note_1": {
-    "one": "1 vyplněný pixel. To je skutečný úspěch.",
-    "other": "Vyplněné pixely: {{count}}. To je skutečný úspěch."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Jednou ses zastavil a všiml si, jak se cítíš. To se počítá.",
-    "other": "Kolikrát ses zastavil a všiml si, jak se cítíš: {{count}}. To se počítá."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "1 den sis udělal čas sám pro sebe. Buď na to hrdý.",
-    "other": "Dny, kdy sis udělal čas sám pro sebe: {{count}}. Buď na to hrdý."
-  },
-  "recaps_story_cover_note_full": "Každý den (%{month}) má svůj pixel. To je skutečný úspěch.",
   "recaps_story_cover_pixels_title": "%{month} v pixelech",
   "recaps_story_days": {
     "one": "1 den",

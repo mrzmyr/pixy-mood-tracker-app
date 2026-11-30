@@ -914,19 +914,6 @@
     "one": "1 dag kvar av %{year}",
     "other": "{{count}} dagar kvar av %{year}"
   },
-  "recaps_story_cover_note_1": {
-    "one": "1 pixel ifylld. Det är en riktig bedrift.",
-    "other": "{{count}} pixlar ifyllda. Det är en riktig bedrift."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "En gång stannade du upp och kände efter hur du mår. Det räknas.",
-    "other": "{{count}} gånger stannade du upp och kände efter hur du mår. Det räknas."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "1 dag tog du dig tid för dig själv. Var stolt över det.",
-    "other": "{{count}} dagar tog du dig tid för dig själv. Var stolt över det."
-  },
-  "recaps_story_cover_note_full": "Varje dag i %{month} har sin pixel. Det är en riktig bedrift.",
   "recaps_story_cover_pixels_title": "pixlar i %{month}",
   "recaps_story_days": {
     "one": "1 dag",

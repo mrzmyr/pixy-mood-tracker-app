@@ -914,19 +914,6 @@
     "one": "يوم واحد متبقٍ من %{year}",
     "other": "{{count}} أيام متبقية من %{year}"
   },
-  "recaps_story_cover_note_1": {
-    "one": "بكسل واحد مكتمل. هذا إنجاز حقيقي.",
-    "other": "البكسلات المكتملة: {{count}}. هذا إنجاز حقيقي."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "توقفت مرة واحدة لتلاحظ شعورك. هذا مهم.",
-    "other": "عدد المرات التي توقفت فيها لتلاحظ شعورك: {{count}}. هذا مهم."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "يوم واحد خصصت فيه وقتًا لنفسك. افخر بذلك.",
-    "other": "الأيام التي خصصت فيها وقتًا لنفسك: {{count}}. افخر بذلك."
-  },
-  "recaps_story_cover_note_full": "لكل يوم من %{month} بكسل خاص به. هذا إنجاز حقيقي.",
   "recaps_story_cover_pixels_title": "بكسل في %{month}",
   "recaps_story_days": {
     "one": "يوم واحد",

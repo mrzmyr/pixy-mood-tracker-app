@@ -914,19 +914,6 @@
     "one": "%{year} 年还剩 1 天",
     "other": "%{year} 年还剩 {{count}} 天"
   },
-  "recaps_story_cover_note_1": {
-    "one": "填满了 1 个像素。这是真正的成就。",
-    "other": "填满了 {{count}} 个像素。这是真正的成就。"
-  },
-  "recaps_story_cover_note_2": {
-    "one": "你停下来留意自己的感受 1 次。这很重要。",
-    "other": "你停下来留意自己的感受 {{count}} 次。这很重要。"
-  },
-  "recaps_story_cover_note_3": {
-    "one": "有 1 天你为自己留出了时间。为此骄傲吧。",
-    "other": "有 {{count}} 天你为自己留出了时间。为此骄傲吧。"
-  },
-  "recaps_story_cover_note_full": "%{month}的每一天都有它的像素。这是真正的成就。",
   "recaps_story_cover_pixels_title": "%{month}的像素",
   "recaps_story_days": {
     "one": "1 天",

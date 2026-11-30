@@ -914,19 +914,6 @@
     "one": "Encore 1 jour en %{year}",
     "other": "Encore {{count}} jours en %{year}"
   },
-  "recaps_story_cover_note_1": {
-    "one": "1 pixel rempli. C’est une vraie réussite.",
-    "other": "{{count}} pixels remplis. C’est une vraie réussite."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Une fois, vous avez pris le temps de sentir comment vous allez. Ça compte.",
-    "other": "{{count}} fois, vous avez pris le temps de sentir comment vous allez. Ça compte."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "1 jour, vous avez pris du temps pour vous. Soyez-en fier.",
-    "other": "{{count}} jours, vous avez pris du temps pour vous. Soyez-en fier."
-  },
-  "recaps_story_cover_note_full": "Chaque jour de %{month} a son pixel. C’est une vraie réussite.",
   "recaps_story_cover_pixels_title": "pixels en %{month}",
   "recaps_story_days": {
     "one": "1 jour",

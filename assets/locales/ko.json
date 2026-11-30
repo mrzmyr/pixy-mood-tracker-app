@@ -914,19 +914,6 @@
     "one": "%{year}년이 1일 남았어요",
     "other": "%{year}년이 {{count}}일 남았어요"
   },
-  "recaps_story_cover_note_1": {
-    "one": "픽셀 1개를 채웠어요. 정말 대단한 일이에요.",
-    "other": "픽셀 {{count}}개를 채웠어요. 정말 대단한 일이에요."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "1번 멈춰서 내 기분을 살폈어요. 그건 의미 있는 일이에요.",
-    "other": "{{count}}번 멈춰서 내 기분을 살폈어요. 그건 의미 있는 일이에요."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "나를 위해 시간을 낸 날이 1일이에요. 스스로 자랑스러워해도 돼요.",
-    "other": "나를 위해 시간을 낸 날이 {{count}}일이에요. 스스로 자랑스러워해도 돼요."
-  },
-  "recaps_story_cover_note_full": "%{month}의 모든 날에 픽셀이 있어요. 정말 대단한 일이에요.",
   "recaps_story_cover_pixels_title": "%{month}의 픽셀",
   "recaps_story_days": {
     "one": "1일",

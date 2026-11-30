@@ -914,19 +914,6 @@
     "one": "Vuotta %{year} on vielä 1 päivä jäljellä",
     "other": "Vuotta %{year} on vielä {{count}} päivää jäljellä"
   },
-  "recaps_story_cover_note_1": {
-    "one": "1 pikseli täytetty. Se on todellinen saavutus.",
-    "other": "{{count}} pikseliä täytetty. Se on todellinen saavutus."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Kerran pysähdyit tuntemaan, miltä sinusta tuntuu. Sillä on merkitystä.",
-    "other": "{{count}} kertaa pysähdyit tuntemaan, miltä sinusta tuntuu. Sillä on merkitystä."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "1 päivänä otit aikaa itsellesi. Ole siitä ylpeä.",
-    "other": "{{count}} päivänä otit aikaa itsellesi. Ole siitä ylpeä."
-  },
-  "recaps_story_cover_note_full": "Jokaisella päivällä (%{month}) on pikselinsä. Se on todellinen saavutus.",
   "recaps_story_cover_pixels_title": "pikseliä · %{month}",
   "recaps_story_days": {
     "one": "1 päivä",

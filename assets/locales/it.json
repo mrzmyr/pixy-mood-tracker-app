@@ -914,19 +914,6 @@
     "one": "Ancora 1 giorno del %{year}",
     "other": "Ancora {{count}} giorni del %{year}"
   },
-  "recaps_story_cover_note_1": {
-    "one": "1 pixel riempito. È un vero traguardo.",
-    "other": "{{count}} pixel riempiti. È un vero traguardo."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Una volta ti sei fermato ad ascoltare come stai. Conta.",
-    "other": "{{count}} volte ti sei fermato ad ascoltare come stai. Conta."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "1 giorno ti sei preso del tempo per te. Siine fiero.",
-    "other": "{{count}} giorni ti sei preso del tempo per te. Siine fiero."
-  },
-  "recaps_story_cover_note_full": "Ogni giorno di %{month} ha il suo pixel. È un vero traguardo.",
   "recaps_story_cover_pixels_title": "pixel di %{month}",
   "recaps_story_days": {
     "one": "1 giorno",

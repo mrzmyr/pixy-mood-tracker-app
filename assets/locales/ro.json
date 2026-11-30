@@ -914,19 +914,6 @@
     "one": "Mai urmează 1 zi din %{year}",
     "other": "Mai urmează {{count}} zile din %{year}"
   },
-  "recaps_story_cover_note_1": {
-    "one": "1 pixel completat. Este o reușită adevărată.",
-    "other": "Pixeli completați: {{count}}. Este o reușită adevărată."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "O dată te-ai oprit să simți cum te simți. Contează.",
-    "other": "De câte ori te-ai oprit să simți cum te simți: {{count}}. Contează."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "O zi ți-ai făcut timp pentru tine. Fii mândru de asta.",
-    "other": "Zile în care ți-ai făcut timp pentru tine: {{count}}. Fii mândru de asta."
-  },
-  "recaps_story_cover_note_full": "Fiecare zi din %{month} are pixelul ei. Este o reușită adevărată.",
   "recaps_story_cover_pixels_title": "pixeli în %{month}",
   "recaps_story_days": {
     "one": "1 zi",

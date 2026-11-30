@@ -914,19 +914,6 @@
     "one": "Još 1 dan u %{year}.",
     "other": "Još {{count}} dana u %{year}."
   },
-  "recaps_story_cover_note_1": {
-    "one": "1 ispunjen piksel. To je pravo postignuće.",
-    "other": "Ispunjeni pikseli: {{count}}. To je pravo postignuće."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Jednom si zastao i osjetio kako se osjećaš. To se računa.",
-    "other": "Koliko si puta zastao i osjetio kako se osjećaš: {{count}}. To se računa."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "1 dan si odvojio vrijeme za sebe. Budi ponosan na to.",
-    "other": "Dani kad si odvojio vrijeme za sebe: {{count}}. Budi ponosan na to."
-  },
-  "recaps_story_cover_note_full": "Svaki dan (%{month}) ima svoj piksel. To je pravo postignuće.",
   "recaps_story_cover_pixels_title": "%{month} u pikselima",
   "recaps_story_days": {
     "one": "1 dan",

@@ -7,7 +7,6 @@ import type { Person } from "@/features/people";
 import type { Tag } from "@/features/tags";
 import useColors from "@/hooks/use-colors";
 import { t } from "@/lib/translation";
-import { daysBetween } from "../days";
 import type { DateKey, Period, RecapDay } from "../types";
 import { monthName } from "./format";
 import {
@@ -79,48 +78,6 @@ const COVER_STEP_MS = 30;
 
 const coverTitle = (period: Period) =>
   t("recaps_story_cover_pixels_title", { month: monthName(period.start) });
-
-/**
- * Kind words under the cover. A month with every day checked in says so;
- * other months rotate through 3 sentences by month, so two months in a row
- * read differently.
- */
-const coverNote = (slide: CoverSlide, period: Period) => {
-  const count = slide.checkIns;
-  if (count >= daysBetween(period.start, period.end) + 1) {
-    return t("recaps_story_cover_note_full", {
-      month: monthName(period.start),
-    });
-  }
-  const notes = [
-    t("recaps_story_cover_note_1", { count }),
-    t("recaps_story_cover_note_2", { count }),
-    t("recaps_story_cover_note_3", { count }),
-  ];
-  return notes[dayjs(period.start).month() % notes.length] ?? notes[0];
-};
-
-/** Kind words at the bottom of the cover, once the grid stands. */
-const CoverNote = ({
-  slide,
-  ctx,
-}: {
-  slide: CoverSlide;
-  ctx: SlideContext;
-}) => {
-  const days = daysBetween(ctx.period.start, ctx.period.end) + 1;
-  const at =
-    titleRevealEnd(coverTitle(ctx.period)) + days * COVER_STEP_MS + 350;
-  return (
-    <RevealText
-      text={coverNote(slide, ctx.period)}
-      at={at}
-      kind="body"
-      theme={getStoryTheme(ctx.isDark)}
-      style={{ fontSize: 17, lineHeight: 24 }}
-    />
-  );
-};
 
 const Cover = ({ slide, ctx }: { slide: CoverSlide; ctx: SlideContext }) => {
   const theme = getStoryTheme(ctx.isDark);
@@ -575,7 +532,6 @@ export const SlideContent = ({
       {slide.type !== "best-day" && (
         <SkyFlightZone style={{ flex: 1, marginTop: STORY_BLOCK_GAP }} />
       )}
-      {slide.type === "cover" && <CoverNote slide={slide} ctx={ctx} />}
     </View>
   );
 };

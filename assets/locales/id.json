@@ -914,19 +914,6 @@
     "one": "1 Hari Lagi di %{year}",
     "other": "{{count}} Hari Lagi di %{year}"
   },
-  "recaps_story_cover_note_1": {
-    "one": "1 piksel terisi. Itu pencapaian nyata.",
-    "other": "{{count}} piksel terisi. Itu pencapaian nyata."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Sekali kamu berhenti untuk menyadari perasaanmu. Itu berarti.",
-    "other": "{{count}} kali kamu berhenti untuk menyadari perasaanmu. Itu berarti."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "1 hari kamu meluangkan waktu untuk dirimu. Banggalah.",
-    "other": "{{count}} hari kamu meluangkan waktu untuk dirimu. Banggalah."
-  },
-  "recaps_story_cover_note_full": "Setiap hari di %{month} punya pikselnya. Itu pencapaian nyata.",
   "recaps_story_cover_pixels_title": "piksel di %{month}",
   "recaps_story_days": {
     "one": "1 hari",
