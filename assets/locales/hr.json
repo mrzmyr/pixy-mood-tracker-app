@@ -802,6 +802,7 @@
   "profile_add_name_hint": "Ime i fotografija, samo za tebe",
   "profile_logging_since": "Bilježiš od {{date}}",
   "profile_private_note": "Tvoje ime i fotografija ostaju na ovom uređaju.",
+  "profile_row_hint": "Otvara tvoj profil.",
   "quick_check_in_again": "Ponovno zabilježi",
   "quick_check_in_all": "Sve",
   "quick_check_in_all_people": "Sve osobe",

@@ -802,6 +802,7 @@
   "profile_add_name_hint": "Nimi ja kuva, vain sinulle",
   "profile_logging_since": "Kirjannut {{date}} alkaen",
   "profile_private_note": "Nimesi ja kuvasi pysyvät tällä laitteella.",
+  "profile_row_hint": "Avaa profiilisi.",
   "quick_check_in_again": "Kirjaa uudelleen",
   "quick_check_in_all": "Kaikki",
   "quick_check_in_all_people": "Kaikki ihmiset",

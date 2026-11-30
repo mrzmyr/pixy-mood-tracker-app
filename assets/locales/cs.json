@@ -802,6 +802,7 @@
   "profile_add_name_hint": "Jméno a fotka, jen pro vás",
   "profile_logging_since": "Zaznamenáváte od {{date}}",
   "profile_private_note": "Vaše jméno a fotka zůstanou v tomto zařízení.",
+  "profile_row_hint": "Otevře tvůj profil.",
   "quick_check_in_again": "Zapsat znovu",
   "quick_check_in_all": "Vše",
   "quick_check_in_all_people": "Všichni lidé",

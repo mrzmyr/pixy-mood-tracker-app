@@ -802,6 +802,7 @@
   "profile_add_name_hint": "Ad ve fotoğraf, yalnızca senin için",
   "profile_logging_since": "{{date}} tarihinden beri kayıt tutuyorsun",
   "profile_private_note": "Adın ve fotoğrafın bu cihazda kalır.",
+  "profile_row_hint": "Profilini açar.",
   "quick_check_in_again": "Yeniden kaydet",
   "quick_check_in_all": "Tümü",
   "quick_check_in_all_people": "Tüm kişiler",

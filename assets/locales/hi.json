@@ -802,6 +802,7 @@
   "profile_add_name_hint": "नाम और फ़ोटो, सिर्फ़ आपके लिए",
   "profile_logging_since": "{{date}} से दर्ज कर रहे हैं",
   "profile_private_note": "आपका नाम और फ़ोटो इसी डिवाइस पर रहते हैं।",
+  "profile_row_hint": "आपकी प्रोफ़ाइल खोलता है।",
   "quick_check_in_again": "फिर से चेक-इन करें",
   "quick_check_in_all": "सभी",
   "quick_check_in_all_people": "सभी लोग",

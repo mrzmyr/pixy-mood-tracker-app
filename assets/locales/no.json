@@ -802,6 +802,7 @@
   "profile_add_name_hint": "Navn og bilde, bare for deg",
   "profile_logging_since": "Logger siden {{date}}",
   "profile_private_note": "Navnet og bildet ditt blir på denne enheten.",
+  "profile_row_hint": "Åpner profilen din.",
   "quick_check_in_again": "Sjekk inn igjen",
   "quick_check_in_all": "Alle",
   "quick_check_in_all_people": "Alle personer",
