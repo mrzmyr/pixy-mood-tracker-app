@@ -1,37 +1,43 @@
 import {
-  InAppIdsSchema,
-  getAnnouncementId,
+  ChangelogPostsSchema,
   getWhatsNewAction,
   isReviewStepDue,
-  parseChangelogFeed,
   pickWhatsNewPost,
 } from "../changelog";
 import type { ChangelogPost } from "../changelog";
 
-const FEED = `<?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0"><channel><title>Pixy - Changelog</title>
-<item>
-  <title><![CDATA[New Version coming: want to test it? 🤗]]></title>
-  <link>https://pixy.featureos.app/changelog/new-version</link>
-  <guid>https://pixy.featureos.app/changelog/new-version</guid>
-  <pubDate>Tue, 29 Sep 2026 10:45:16 GMT</pubDate>
-  <description><![CDATA[<p>A new version is <strong>ready</strong> &amp; waiting.</p><p><strong>How to join</strong></p><ul><li><p>Email us</p></li><li><p>Tell me your platform:</p><ul><li><p><strong>iPhone:</strong> include your Apple ID.</p></li></ul></li></ul><p>ty &#128156; Moritz</p>]]></description>
-</item>
-<item>
-  <title><![CDATA[Emotion Icons are here!]]></title>
-  <link>https://pixy.featureos.app/changelog/emotion-icons</link>
-  <pubDate>Fri, 16 Oct 2026 10:37:24 GMT</pubDate>
-  <description><![CDATA[<p><img src="https://vault.featureos.app/a.png" alt="Emotion icons: Every emotion now has its own icon."></p><p>Every emotion now has its own icon.</p>]]></description>
-</item>
-<item>
-  <title><![CDATA[Broken date]]></title>
-  <link>https://pixy.featureos.app/changelog/broken</link>
-  <pubDate>soon</pubDate>
-</item>
-</channel></rss>`;
+const ANNOUNCEMENTS = [
+  {
+    id: "changelog-new-version",
+    title: { en: "New Version coming: want to test it?" },
+    url: "https://pixy.day/changelog/new-version",
+    date: "2026-09-29T10:45:16.000Z",
+    html: `<p>A new version is <strong>ready</strong> &amp; waiting.</p><p><strong>How to join</strong></p><ul><li><p>Email us</p></li><li><p>Tell me your platform:</p><ul><li><p><strong>iPhone:</strong> include your Apple ID.</p></li></ul></li></ul><p>ty &#128156; Moritz</p>`,
+  },
+  {
+    id: "changelog-emotion-icons",
+    title: { en: "Emotion Icons are here!" },
+    url: "https://pixy.day/changelog/emotion-icons",
+    date: "2026-10-16T10:37:24.000Z",
+    html: `<p><img src="https://pixy.day/changelog/emotion-icons/cover.png" alt="Emotion icons: Every emotion now has its own icon."></p><p>Every emotion now has its own icon.</p>`,
+  },
+  {
+    id: "spring-survey",
+    title: { en: "Card only" },
+    url: "https://pixy.day/survey",
+    date: "2026-10-18T00:00:00.000Z",
+  },
+  {
+    id: "broken-date",
+    title: { en: "Broken" },
+    date: "soon",
+    html: "<p>x</p>",
+  },
+  null,
+];
 
 const post = (overrides: Partial<ChangelogPost>): ChangelogPost => ({
-  id: "https://pixy.featureos.app/changelog/post",
+  id: "changelog-post",
   title: "Post",
   publishedAt: "2026-10-16T10:00:00.000Z",
   imageUrl: null,
@@ -40,12 +46,13 @@ const post = (overrides: Partial<ChangelogPost>): ChangelogPost => ({
   ...overrides,
 });
 
-describe("parseChangelogFeed", () => {
+describe("ChangelogPostsSchema", () => {
   it("reads posts with image, paragraphs, and list items as plain text", () => {
-    const [testers, icons, ...rest] = parseChangelogFeed(FEED);
+    const [testers, icons, ...rest] = ChangelogPostsSchema.parse(ANNOUNCEMENTS);
 
     expect(rest).toHaveLength(0);
-    expect(testers.id).toBe("https://pixy.featureos.app/changelog/new-version");
+    expect(testers.id).toBe("changelog-new-version");
+    expect(testers.title).toBe("New Version coming: want to test it?");
     expect(testers.publishedAt).toBe("2026-09-29T10:45:16.000Z");
     expect(testers.imageUrl).toBeNull();
     expect(testers.blocks).toEqual([
@@ -56,8 +63,9 @@ describe("parseChangelogFeed", () => {
       { text: "iPhone: include your Apple ID.", isListItem: true },
       { text: "ty 💜 Moritz", isListItem: false },
     ]);
-    expect(icons.id).toBe("https://pixy.featureos.app/changelog/emotion-icons");
-    expect(icons.imageUrl).toBe("https://vault.featureos.app/a.png");
+    expect(icons.imageUrl).toBe(
+      "https://pixy.day/changelog/emotion-icons/cover.png"
+    );
     expect(icons.imageAlt).toBe(
       "Emotion icons: Every emotion now has its own icon."
     );
@@ -66,30 +74,10 @@ describe("parseChangelogFeed", () => {
     ]);
   });
 
-  it("returns no posts for a body that is no feed", () => {
-    expect(parseChangelogFeed("<html>Service unavailable</html>")).toEqual([]);
-  });
-});
-
-describe("InAppIdsSchema", () => {
-  it("keeps FeatureOS posts only; manual cards have no post to show", () => {
-    expect(
-      InAppIdsSchema.parse([
-        { id: "featureos-emotion-icons", title: { en: "Emotion Icons" } },
-        { id: "spring-survey", title: { en: "Survey" } },
-        { title: { en: "No id" } },
-        null,
-      ])
-    ).toEqual(new Set(["featureos-emotion-icons"]));
-    expect(InAppIdsSchema.safeParse({ error: "down" }).success).toBe(false);
-  });
-
-  it("matches the card id the website builds from the post slug", () => {
-    expect(
-      getAnnouncementId(
-        post({ id: "https://pixy.featureos.app/changelog/emotion-icons" })
-      )
-    ).toBe("featureos-emotion-icons");
+  it("fails for a body that is no array, so the launch does nothing", () => {
+    expect(ChangelogPostsSchema.safeParse({ error: "down" }).success).toBe(
+      false
+    );
   });
 });
 
@@ -102,7 +90,6 @@ describe("pickWhatsNewPost", () => {
   });
   const input = {
     posts: [older, newest],
-    inAppIds: new Set([getAnnouncementId(older), getAnnouncementId(newest)]),
     doneActions: new Set<string>(),
     firstEntryDate: "2026-09-01",
     now,
@@ -121,21 +108,11 @@ describe("pickWhatsNewPost", () => {
     ).toBeNull();
   });
 
-  it("picks the newest post with label In-app, never one without", () => {
-    expect(
-      pickWhatsNewPost({
-        ...input,
-        inAppIds: new Set([getAnnouncementId(older)]),
-      })
-    ).toBe(older);
-    expect(pickWhatsNewPost({ ...input, inAppIds: new Set() })).toBeNull();
-  });
-
   it("skips a post whose calendar card the user dismissed", () => {
     expect(
       pickWhatsNewPost({
         ...input,
-        doneActions: new Set([getAnnouncementId(newest)]),
+        doneActions: new Set([newest.id]),
       })
     ).toBeNull();
   });

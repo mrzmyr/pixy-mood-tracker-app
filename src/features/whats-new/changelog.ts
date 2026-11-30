@@ -1,12 +1,5 @@
 import { z } from "zod";
 
-/**
- * FeatureOS changelog feed: title, image, and text of the posts. Only posts
- * with label `In-app` open What's New ({@link InAppIdsSchema}).
- */
-export const CHANGELOG_FEED_URL =
-  "https://pixy.featureos.app/rss/changelog.xml";
-
 /** Posts older than this never open What's New. */
 export const WHATS_NEW_MAX_AGE_DAYS = 30;
 
@@ -27,9 +20,9 @@ export interface ChangelogBlock {
   isListItem: boolean;
 }
 
-/** One FeatureOS changelog post, English only. */
+/** One changelog post with `inApp` on the website, English only. */
 export interface ChangelogPost {
-  /** Post URL. Stable per post. */
+  /** Announcement id, also the dismiss key of its calendar card. */
   id: string;
   title: string;
   /** ISO 8601. */
@@ -68,18 +61,6 @@ const toPlainText = (html: string) =>
   decodeEntities(html.replaceAll(/<[^>]*>/gu, " "))
     .replaceAll(/\s+/gu, " ")
     .trim();
-
-/** Text of `<name>`, with or without CDATA. */
-const readTag = (xml: string, name: string): string | null => {
-  const groups = new RegExp(
-    `<${name}>(?:<!\\[CDATA\\[(?<cdata>[\\s\\S]*?)\\]\\]>|(?<plain>[\\s\\S]*?))</${name}>`,
-    "u"
-  ).exec(xml)?.groups;
-  if (!groups) {
-    return null;
-  }
-  return (groups.cdata ?? groups.plain ?? "").trim();
-};
 
 const readAttribute = (tag: string, name: string): string | null => {
   const value = new RegExp(`\\s${name}="(?<value>[^"]*)"`, "u").exec(tag)
@@ -129,99 +110,66 @@ export const parsePostBody = (
   };
 };
 
-/**
- * Posts of the FeatureOS RSS feed, in feed order. Items without link,
- * title, or a valid date are dropped.
- */
-export const parseChangelogFeed = (xml: string): ChangelogPost[] => {
-  const posts: ChangelogPost[] = [];
-  const itemPattern = /<item>(?<item>[\s\S]*?)<\/item>/gu;
+const PostSchema = z.object({
+  id: z.string(),
+  title: z.looseObject({ en: z.string() }),
+  date: z.iso.datetime({ offset: true }),
+  html: z.string(),
+});
 
-  for (
-    let match = itemPattern.exec(xml);
-    match !== null;
-    match = itemPattern.exec(xml)
-  ) {
-    const item = match.groups?.item ?? "";
-    const id = readTag(item, "guid") || readTag(item, "link");
-    const title = readTag(item, "title");
-    const date = new Date(readTag(item, "pubDate") ?? "");
-    if (!id || !title || Number.isNaN(date.getTime())) {
-      continue;
+/**
+ * Posts in the response of `ANNOUNCEMENTS_URL`: the announcements with
+ * `html`. Other announcements are calendar cards only. A body that is no
+ * array fails.
+ */
+export const ChangelogPostsSchema = z.array(z.unknown()).transform((items) =>
+  items.flatMap((item): ChangelogPost[] => {
+    const parsed = PostSchema.safeParse(item);
+    if (!parsed.success) {
+      return [];
     }
-    posts.push({
-      id,
-      title: decodeEntities(title),
-      publishedAt: date.toISOString(),
-      ...parsePostBody(readTag(item, "description") ?? ""),
-    });
-  }
-
-  return posts;
-};
-
-/** Announcement id prefix of FeatureOS posts with label `In-app`. */
-const IN_APP_ID_PREFIX = "featureos-";
-
-const AnnouncementIdSchema = z.object({ id: z.string() });
-
-/**
- * Ids of the FeatureOS posts with label `In-app` in the response of
- * `ANNOUNCEMENTS_URL`, like `featureos-emotion-icons`. Manual announcements
- * have no post to show and are skipped. A body that is no array fails.
- */
-export const InAppIdsSchema = z.array(z.unknown()).transform(
-  (items) =>
-    new Set(
-      items.flatMap((item) => {
-        const parsed = AnnouncementIdSchema.safeParse(item);
-        return parsed.success && parsed.data.id.startsWith(IN_APP_ID_PREFIX)
-          ? [parsed.data.id]
-          : [];
-      })
-    )
+    const { id, title, date, html } = parsed.data;
+    return [
+      {
+        id,
+        title: title.en,
+        publishedAt: new Date(date).toISOString(),
+        ...parsePostBody(html),
+      },
+    ];
+  })
 );
-
-/**
- * Id of the calendar card for `post`. The website builds it from the post
- * slug, the last segment of the post URL.
- */
-export const getAnnouncementId = (post: ChangelogPost) =>
-  `${IN_APP_ID_PREFIX}${post.id.split("/").findLast(Boolean) ?? ""}`;
 
 /** Done action that marks `post` as shown. */
 export const getWhatsNewAction = (post: ChangelogPost) =>
   `whats_new:${post.id}`;
 
 /**
- * Post for the What's New screen, or `null`. Only the newest post with label
- * `In-app` counts: not shown before, its calendar card not dismissed,
- * published in the last {@link WHATS_NEW_MAX_AGE_DAYS} days, and the user
- * has an entry from before that day. A fresh install has none, so it never
+ * Post for the What's New screen, or `null`. Only the newest post counts:
+ * not shown before, its calendar card not dismissed, published in the last
+ * {@link WHATS_NEW_MAX_AGE_DAYS} days, and the user has an entry from before
+ * that day. A fresh install has none, so it never
  * sees news from before it existed.
  */
 export const pickWhatsNewPost = ({
   posts,
-  inAppIds,
   doneActions,
   firstEntryDate,
   now,
 }: {
   posts: ChangelogPost[];
-  /** From {@link InAppIdsSchema}. */
-  inAppIds: Set<string>;
   doneActions: Set<string>;
   /** Local day of the oldest entry, `YYYY-MM-DD`. `null` without entries. */
   firstEntryDate: string | null;
   now: Date;
 }): ChangelogPost | null => {
-  const [newest] = posts
-    .filter((post) => inAppIds.has(getAnnouncementId(post)))
-    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+  const [newest] = [...posts].sort(
+    (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)
+  );
   if (
     !newest ||
     doneActions.has(getWhatsNewAction(newest)) ||
-    doneActions.has(getAnnouncementId(newest))
+    doneActions.has(newest.id)
   ) {
     return null;
   }

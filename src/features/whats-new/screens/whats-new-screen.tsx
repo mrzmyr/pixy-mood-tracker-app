@@ -12,6 +12,7 @@ import LinkButton from "@/components/link-button";
 import { SFIcon } from "@/components/sf-icon";
 import { SteppedSky } from "@/components/stepped-sky";
 import { Copy, Heading, Label } from "@/components/typography";
+import { ANNOUNCEMENTS_URL } from "@/constants/api";
 import { DURATION, getEasing } from "@/constants/motion";
 import { RADIUS } from "@/constants/radius";
 import { SPACE } from "@/constants/space";
@@ -22,11 +23,7 @@ import { t } from "@/lib/translation";
 import { useAnalytics } from "@/state/analytics";
 import { useSettings } from "@/state/settings";
 import pkg from "../../../../package.json";
-import {
-  CHANGELOG_FEED_URL,
-  REVIEW_RATED_ACTION,
-  parseChangelogFeed,
-} from "../changelog";
+import { ChangelogPostsSchema, REVIEW_RATED_ACTION } from "../changelog";
 import type { ChangelogPost } from "../changelog";
 import { REVIEW_STAR_COLOR, ReviewMarquee } from "../components/review-marquee";
 import { getPendingWhatsNew } from "../use-whats-new-launch";
@@ -215,7 +212,7 @@ const ReviewActions = ({
 );
 
 /**
- * What's New route (`/whats-new`). Step 1 shows the FeatureOS post that
+ * What's New route (`/whats-new`). Step 1 shows the changelog post that
  * `useWhatsNewLaunch` picked. Step 2 asks for a store rating with quotes of
  * public reviews, unless the user rated from here in the last year. Without
  * a post (deep link), it opens on step 2.
@@ -248,10 +245,10 @@ export const WhatsNewScreen = () => {
     const controller = new AbortController();
     void (async () => {
       try {
-        const response = await fetch(CHANGELOG_FEED_URL, {
+        const response = await fetch(ANNOUNCEMENTS_URL, {
           signal: controller.signal,
         });
-        const [newest] = parseChangelogFeed(await response.text()).sort(
+        const [newest] = ChangelogPostsSchema.parse(await response.json()).sort(
           (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)
         );
         if (newest) {
