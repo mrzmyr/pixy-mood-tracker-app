@@ -344,6 +344,8 @@ const RecapStory = () => {
       durationMs: duration ?? undefined,
       isHeld: duration === null,
       hasOwnButtons: rough.hasOwnButtons(slide),
+      // Share and feedback rise in once the day shows.
+      isBottomHidden: slide.type === "best-day" && !isBestDayUnlocked,
       content: contentOf(slide, index),
     };
   });

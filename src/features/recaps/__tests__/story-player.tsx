@@ -115,6 +115,24 @@ describe("story player", () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  test("slide that hides the bottom shows it again on the next slide", async () => {
+    await renderPlayer([
+      {
+        key: "locked",
+        theme: "night",
+        content: <Text>Locked</Text>,
+        isBottomHidden: true,
+      },
+      ...SLIDES,
+    ]);
+
+    expect(screen.queryByText("bottom 0")).toBeNull();
+
+    await tap(300);
+
+    expect(screen.getByText("bottom 1")).toBeTruthy();
+  });
+
   test("close button closes the story", async () => {
     const { onClose } = await renderPlayer();
 

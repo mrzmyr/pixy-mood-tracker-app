@@ -23,6 +23,7 @@ import type { PixyGuide } from "@/components/pixy-guide-context";
 import { SkyPixy } from "@/components/sky-pixy";
 import type { FlightZone } from "@/components/sky-pixy";
 import { SteppedSky } from "@/components/stepped-sky";
+import { DURATION, getEasing } from "@/constants/motion";
 import { RADIUS } from "@/constants/radius";
 import { usePixyIdle } from "@/features/logger";
 import { t } from "@/lib/translation";
@@ -50,6 +51,11 @@ export interface PlayerSlide {
    * feedback sit on other slides. `renderBottom` draws nothing for it.
    */
   hasOwnButtons?: boolean;
+  /**
+   * Slide hides what `renderBottom` draws, for example until the user
+   * unlocks it. Once shown again, the bottom rises in.
+   */
+  isBottomHidden?: boolean;
 }
 
 /** Pixy waits for the first slide to settle, then glides in this long. */
@@ -185,6 +191,39 @@ const ENTERING = FadeInDown.duration(240);
 
 /** Holding hides bars and buttons this fast, so the slide shows at once. */
 const CHROME_FADE_MS = 80;
+
+/** A hidden bottom waits this long before it rises in: the unlock track fades first. */
+const BOTTOM_REVEAL_DELAY_MS = 250;
+
+/**
+ * Bottom of the story: Share and feedback. Shows at once when the story
+ * opens; after a slide hid it, it fades in while it rises.
+ */
+const StoryBottom = ({
+  isHidden,
+  children,
+}: {
+  isHidden: boolean;
+  children: React.ReactNode;
+}) => {
+  const [wasHidden, setWasHidden] = useState(isHidden);
+  if (isHidden && !wasHidden) {
+    setWasHidden(true);
+  }
+  if (isHidden) {
+    return null;
+  }
+  const entering = wasHidden
+    ? FadeInDown.duration(DURATION.slow)
+        .delay(BOTTOM_REVEAL_DELAY_MS)
+        .easing(getEasing("out"))
+    : undefined;
+  return (
+    <Animated.View entering={entering} pointerEvents="box-none">
+      {children}
+    </Animated.View>
+  );
+};
 
 /**
  * `next` for slide buttons. A button that also changes `slides`, for
@@ -493,7 +532,9 @@ export const StoryPlayer = ({
           chrome,
         ]}
       >
-        {renderBottom(index, theme, controls)}
+        <StoryBottom isHidden={slide?.isBottomHidden ?? false}>
+          {renderBottom(index, theme, controls)}
+        </StoryBottom>
       </Animated.View>
 
       {/* Screen readers move by button, not by tap zones. */}
