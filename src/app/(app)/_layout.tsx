@@ -161,6 +161,21 @@ const getCalendarOptions = (textColor: string, backgroundColor: string) => ({
     : { headerStyle: { backgroundColor } }),
 });
 
+/**
+ * Modal route whose form scrolls under the bar. iOS 26+: transparent bar with
+ * the soft scroll edge effect, like the day view. The screen's scroll view
+ * needs `contentInsetAdjustmentBehavior="automatic"`. Elsewhere `options`.
+ */
+const scrollEdgeModalOptions = <T extends object>(options: T) =>
+  HAS_FLOATING_HEADER
+    ? {
+        ...options,
+        headerTransparent: true,
+        headerStyle: undefined,
+        scrollEdgeEffects: { top: "soft" as const },
+      }
+    : options;
+
 /** Root app stack keeps prior modal presentation and header titles. */
 const AppLayout = () => {
   const colors = useColors();
@@ -180,14 +195,14 @@ const AppLayout = () => {
     textColor: colors.text,
     backgroundColor: colors.background,
   });
+  const tagFormOptions = scrollEdgeModalOptions(modalRouteOptions);
   // Editing an entry: swipe down closes it. With unsaved changes, the
   // logger's discard guard stops the swipe and asks first.
   const logModalOptions = getModalRouteOptions({
     textColor: colors.text,
     backgroundColor: colors.logBackground,
   });
-  // New entries: no swipe down, so a half-done flow only
-  // closes through the close button.
+  // New entries: no swipe down, only the close button ends the flow.
   const flowModalOptions = { ...logModalOptions, gestureEnabled: false };
   // iOS and Android render the native back button. Web has none.
   const pageOptions =
@@ -276,8 +291,8 @@ const AppLayout = () => {
             }}
           />
           <Stack.Screen name="tags/index" options={modalRouteOptions} />
-          <Stack.Screen name="tags/create" options={modalRouteOptions} />
-          <Stack.Screen name="tags/[id]" options={modalRouteOptions} />
+          <Stack.Screen name="tags/create" options={tagFormOptions} />
+          <Stack.Screen name="tags/[id]" options={tagFormOptions} />
           <Stack.Screen
             name="tags/icon"
             // Native sheet: half height, drag up for full height. A picker
