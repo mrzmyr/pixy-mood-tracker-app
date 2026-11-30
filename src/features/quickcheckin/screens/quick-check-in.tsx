@@ -360,19 +360,6 @@ export const QuickCheckIn = () => {
                   opacity: isListening ? 0 : 1,
                 }}
               >
-                <QuickCheckInSection
-                  section="emotions"
-                  title={t("emotions")}
-                  contentStyle={SELF_PADDED}
-                >
-                  <QuickCheckInEmotions
-                    picked={emotions}
-                    rating={rating}
-                    items={items}
-                    onToggle={toggleEmotion}
-                    onPagingChange={setIsEmotionPaging}
-                  />
-                </QuickCheckInSection>
                 {sections.people.length > 0 && (
                   <QuickCheckInSection
                     section="people"
@@ -404,6 +391,19 @@ export const QuickCheckIn = () => {
                   title={t("logger_step_photos")}
                 >
                   <QuickCheckInPhotos draft={draftPhotos} />
+                </QuickCheckInSection>
+                <QuickCheckInSection
+                  section="emotions"
+                  title={t("emotions")}
+                  contentStyle={SELF_PADDED}
+                >
+                  <QuickCheckInEmotions
+                    picked={emotions}
+                    rating={rating}
+                    items={items}
+                    onToggle={toggleEmotion}
+                    onPagingChange={setIsEmotionPaging}
+                  />
                 </QuickCheckInSection>
               </FocusView>
             </ScrollView>
