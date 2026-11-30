@@ -20,6 +20,7 @@ import useColors from "@/hooks/use-colors";
 import { t } from "@/lib/translation";
 import { formatLocalizedDay } from "@/lib/utils";
 import { SlideHeadline } from "../components/slide-headline";
+import { getDraftDate } from "../finalize-draft";
 import { useLogDraft } from "../log-draft";
 import { Footer } from "./footer";
 import { PhotosDayState } from "./photos-day-state";
@@ -82,7 +83,7 @@ export const SlidePhotos = ({
   const insets = useSafeAreaInsets();
   const marginTop = useSlideMarginTop();
   const { draft: logDraft, setPhotos } = useLogDraft();
-  const { date } = logDraft;
+  const date = getDraftDate(logDraft);
   const dayTitle = formatDayLabel({ date, isTitleCase: true });
   const draft = useDraftPhotos({
     date,

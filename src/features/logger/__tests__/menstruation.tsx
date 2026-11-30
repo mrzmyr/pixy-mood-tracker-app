@@ -192,6 +192,25 @@ test("date changes and overlapping creates cannot overwrite another daily value"
       items: [stored],
     })
   ).toBeNull();
+  // Logged a day ahead in another time zone: the entry shows on its `date`.
+  expect(
+    getMenstruationConflict({
+      draft: {
+        ...draft,
+        date: "2027-01-03",
+        dateTime: "2027-01-02T17:00:00",
+        createdAt: "2027-01-02T17:00:00",
+      },
+      items: [
+        {
+          ...stored,
+          date: "2027-01-03",
+          dateTime: "2027-01-03T09:00:00",
+          createdAt: "2027-01-03T09:00:00",
+        },
+      ],
+    })
+  ).not.toBeNull();
   expect(getMenstruationConflict({ draft: item, items: [stored] })).toBeNull();
   expect(
     getMenstruationConflict({ draft, items: [{ ...stored, id: draft.id }] })

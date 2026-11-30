@@ -12,6 +12,7 @@ import { useState } from "react";
 import { View } from "react-native";
 import MapPin from "lucide-react-native/icons/map-pin";
 import { useEntryTimePicker } from "../hooks/use-entry-time-picker";
+import { getDraftDate } from "../finalize-draft";
 import { useLogDraft } from "../log-draft";
 import { EntryTimeMenu } from "./entry-time-menu";
 import { PILL_HEIGHT, Pill } from "./pill";
@@ -66,12 +67,19 @@ export const SlideMoodFooter = ({
   const [fallbackDateTime, setFallbackDateTime] = useState(() => new Date());
   // Label, presets, and picker work on the entry's day. A time change then
   // keeps an entry from another time zone on that day.
-  const dateTime = draft.dateTime
-    ? toShownTime(draft.date, draft.dateTime).toISOString()
-    : null;
+  const shownTime = toShownTime(getDraftDate(draft), draft.dateTime);
+  // Unvalidated imports can hold a `dateTime` that is no date.
+  const dateTime = shownTime.isValid()
+    ? shownTime.toISOString()
+    : draft.dateTime;
   const entryTimePicker = useEntryTimePicker({
     value: dateTime ? new Date(dateTime) : fallbackDateTime,
-    onChange: (date) => setDateTime(date.toISOString()),
+    onChange: (date) => {
+      // Confirming the shown time must not move the stored instant.
+      if (!shownTime.isSame(date, "minute")) {
+        setDateTime(date.toISOString());
+      }
+    },
   });
   const [isLocationPickerVisible, setIsLocationPickerVisible] = useState(false);
 

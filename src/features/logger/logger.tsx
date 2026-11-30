@@ -12,7 +12,7 @@ import { useFeatureFlag } from "@/state/feature-flags";
 import { useAnalytics } from "@/state/analytics";
 import { useHealthSleepSetting } from "@/features/health";
 import { LogDraftProvider, useLogDraft } from "./log-draft";
-import { finalizeDraft } from "./finalize-draft";
+import { finalizeDraft, getDraftDate } from "./finalize-draft";
 import type { LogDraft } from "./finalize-draft";
 import { getItemDate, toLogDate } from "@/lib/log-dates";
 
@@ -246,7 +246,7 @@ const getSlideKeys = ({
       return (
         hasStep(key) &&
         (draft.menstruation !== undefined ||
-          !hasMenstruationOnDate(items, draft.date))
+          !hasMenstruationOnDate(items, getDraftDate(draft)))
       );
     }
     return (
@@ -754,17 +754,9 @@ export const LoggerEdit = ({
     );
   }
 
-  // The draft starts on the day the entry is shown on, which is not the
-  // stored `date` of every entry (see `getItemDate`). A recovered draft
-  // with the stored time can still hold the stored `date`.
-  const date = getItemDate(storedItem);
-  const draft =
-    restoredDraft?.dateTime === storedItem.dateTime
-      ? { ...restoredDraft, date }
-      : restoredDraft;
-  const initialItem = draft
-    ? finalizeDraft(draft, logState.items).item
-    : { ...storedItem, date };
+  const initialItem = restoredDraft
+    ? finalizeDraft(restoredDraft, logState.items).item
+    : storedItem;
 
   const avaliableSteps = getAvailableStepsForEdit({
     item: initialItem,
@@ -776,7 +768,7 @@ export const LoggerEdit = ({
   return (
     <Logger
       mode="edit"
-      initialItem={draft ?? initialItem}
+      initialItem={restoredDraft ?? initialItem}
       isPrefilled={!!restoredDraft}
       initialStep={initialStep}
       avaliableSteps={avaliableSteps}

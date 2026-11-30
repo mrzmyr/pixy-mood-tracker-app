@@ -13,6 +13,14 @@ export type LogDraft = Omit<LogItem, "rating" | "sleep"> & {
   };
 };
 
+/**
+ * Day the draft's entry shows on once saved. Not always `draft.date`: see
+ * `getItemDate`.
+ */
+export const getDraftDate = (draft: LogDraft): string =>
+  // SAFETY: getItemDate reads only `date`, `dateTime`, and `createdAt`, which a draft holds like an entry.
+  getItemDate(draft as LogItem);
+
 /** Where the create logger closes to after the confirmation. */
 export type LoggerCloseTarget = "calendar" | "back";
 
@@ -45,14 +53,7 @@ export const finalizeDraft = (
   if (item.menstruation === undefined) {
     delete item.menstruation;
   }
-  // An edit draft starts on the day the entry is shown on, which is not the
-  // stored `date` of every entry (see `getItemDate`). Only a time change
-  // stores a new day.
-  const stored = existingItems.find((existing) => existing.id === draft.id);
-  if (stored?.dateTime === draft.dateTime) {
-    item.date = stored.date;
-  }
-  const { date: day } = draft;
+  const day = getDraftDate(draft);
   const otherItemsOnDay = existingItems.filter(
     (existing) => existing.id !== draft.id && getItemDate(existing) === day
   );
@@ -88,7 +89,7 @@ export const getMenstruationConflict = ({
       (item) =>
         item.id !== draft.id &&
         item.menstruation !== undefined &&
-        getItemDate(item) === draft.date
+        getItemDate(item) === getDraftDate(draft)
     )
   ) {
     return null;
