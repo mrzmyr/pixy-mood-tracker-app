@@ -216,6 +216,8 @@ const light = {
   textInputBackground: fieldColors.light.background,
   textInputText: fieldColors.light.text,
   textInputPlaceholder: fieldColors.light.placeholder,
+  /** Avatar without photo. Field fill, so it reads on page and row. */
+  avatarBackground: fieldColors.light.background,
 
   checkboxBackground: colors.neutral[100],
   checkboxBorder: colors.neutral[300],
@@ -470,6 +472,7 @@ const dark: IColors & {
   textInputBackground: fieldColors.dark.background,
   textInputText: fieldColors.dark.text,
   textInputPlaceholder: fieldColors.dark.placeholder,
+  avatarBackground: fieldColors.dark.background,
 
   checkboxBackground: colors.neutral[800],
   checkboxBorder: colors.neutral[700],
