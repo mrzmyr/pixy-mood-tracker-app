@@ -201,7 +201,7 @@
   "health_sleep_duration": "{{hours}} h {{minutes}} min",
   "health_sleep_minutes": "{{minutes}} min",
   "health_sleep_setting": "Autocompletar",
-  "health_sleep_setting_description": "Pixy puntúa la noche anterior según cuánto dormiste, tu hora habitual de dormir y los despertares, y elige la calidad del sueño. Los registros se saltan el paso de sueño. Edita la entrada para cambiar la calidad del sueño. Pixy solo lee datos de sueño. Se quedan en este iPhone.",
+  "health_sleep_setting_description": "Rellena la calidad del sueño desde Apple Health, así los registros se saltan el paso de sueño. Los datos de sueño se quedan en este iPhone.",
   "health_sleep_total_asleep": "{{duration}} de sueño",
   "health_sleep_total_in_bed": "{{duration}} en cama",
   "health_stage_asleep": "Dormido",

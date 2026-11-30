@@ -201,7 +201,7 @@
   "health_sleep_duration": "{{hours}} ó {{minutes}} p",
   "health_sleep_minutes": "{{minutes}} p",
   "health_sleep_setting": "Automatikus kitöltés",
-  "health_sleep_setting_description": "A Pixy az alvás hossza, a szokásos lefekvési idő és az ébredések alapján értékeli az elmúlt éjszakát, és kiválasztja az alvás minőségét. A bejegyzések kihagyják az alvás lépést. Az alvás minőségét a bejegyzés szerkesztésével módosíthatod. A Pixy csak olvassa az alvási adatokat. Ezen az iPhone-on maradnak.",
+  "health_sleep_setting_description": "Kitölti az alvásminőséget az Apple Health alapján, így a bejegyzések kihagyják az alvás lépést. Az alvásadatok ezen az iPhone-on maradnak.",
   "health_sleep_total_asleep": "{{duration}} alvás",
   "health_sleep_total_in_bed": "{{duration}} ágyban",
   "health_stage_asleep": "Alvás",

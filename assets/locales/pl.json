@@ -201,7 +201,7 @@
   "health_sleep_duration": "{{hours}} godz. {{minutes}} min",
   "health_sleep_minutes": "{{minutes}} min",
   "health_sleep_setting": "Autouzupełnianie",
-  "health_sleep_setting_description": "Pixy ocenia ostatnią noc na podstawie długości snu, zwykłej pory zasypiania i przebudzeń, a potem wybiera jakość snu. Wpisy pomijają wtedy krok snu. Edytuj wpis, aby zmienić jakość snu. Pixy tylko odczytuje dane o śnie. Zostają na tym iPhonie.",
+  "health_sleep_setting_description": "Uzupełnia jakość snu z Apple Health, więc wpisy pomijają krok snu. Dane o śnie zostają na tym iPhonie.",
   "health_sleep_total_asleep": "{{duration}} snu",
   "health_sleep_total_in_bed": "{{duration}} w łóżku",
   "health_stage_asleep": "Sen",

@@ -201,7 +201,7 @@
   "health_sleep_duration": "{{hours}} ώ {{minutes}} λ",
   "health_sleep_minutes": "{{minutes}} λ",
   "health_sleep_setting": "Αυτόματη συμπλήρωση",
-  "health_sleep_setting_description": "Το Pixy βαθμολογεί την προηγούμενη νύχτα με βάση τη διάρκεια ύπνου, τη συνηθισμένη ώρα ύπνου και τα ξυπνήματα, και επιλέγει την ποιότητα ύπνου. Οι καταγραφές παραλείπουν το βήμα ύπνου. Επεξεργάσου την καταχώριση για να αλλάξεις την ποιότητα ύπνου. Το Pixy διαβάζει μόνο δεδομένα ύπνου. Μένουν σε αυτό το iPhone.",
+  "health_sleep_setting_description": "Συμπληρώνει την ποιότητα ύπνου από το Apple Health, έτσι οι καταγραφές παραλείπουν το βήμα ύπνου. Τα δεδομένα ύπνου μένουν σε αυτό το iPhone.",
   "health_sleep_total_asleep": "{{duration}} ύπνος",
   "health_sleep_total_in_bed": "{{duration}} στο κρεβάτι",
   "health_stage_asleep": "Ύπνος",

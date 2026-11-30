@@ -201,7 +201,7 @@
   "health_sleep_duration": "{{hours}} h {{minutes}} min",
   "health_sleep_minutes": "{{minutes}} min",
   "health_sleep_setting": "Remplissage auto",
-  "health_sleep_setting_description": "Pixy note ta nuit selon la durée de sommeil, ton heure de coucher habituelle et tes réveils, puis choisit la qualité du sommeil. Les check-ins sautent alors l'étape sommeil. Modifie l'entrée pour changer la qualité du sommeil. Pixy lit seulement les données de sommeil. Elles restent sur cet iPhone.",
+  "health_sleep_setting_description": "Remplit la qualité du sommeil depuis Apple Health, les check-ins sautent donc l’étape sommeil. Les données de sommeil restent sur cet iPhone.",
   "health_sleep_total_asleep": "{{duration}} de sommeil",
   "health_sleep_total_in_bed": "{{duration}} au lit",
   "health_stage_asleep": "Endormi",

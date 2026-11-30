@@ -201,7 +201,7 @@
   "health_sleep_duration": "{{hours}} Std. {{minutes}} Min.",
   "health_sleep_minutes": "{{minutes}} Min.",
   "health_sleep_setting": "Automatisch ausfüllen",
-  "health_sleep_setting_description": "Pixy bewertet die letzte Nacht nach Schlafdauer, gewohnter Schlafenszeit und Wachphasen und wählt die Schlafqualität vor. Check-ins überspringen dann den Schritt Schlaf. Bearbeite den Eintrag, um die Schlafqualität zu ändern. Pixy liest nur Schlafdaten. Sie bleiben auf diesem iPhone.",
+  "health_sleep_setting_description": "Übernimmt die Schlafqualität aus Apple Health, Check-ins überspringen dann den Schritt Schlaf. Schlafdaten bleiben auf diesem iPhone.",
   "health_sleep_total_asleep": "{{duration}} Schlaf",
   "health_sleep_total_in_bed": "{{duration}} im Bett",
   "health_stage_asleep": "Schlaf",

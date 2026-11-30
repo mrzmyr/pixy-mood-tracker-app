@@ -201,7 +201,7 @@
   "health_sleep_duration": "{{hours}} घं {{minutes}} मि",
   "health_sleep_minutes": "{{minutes}} मि",
   "health_sleep_setting": "स्वतः भरें",
-  "health_sleep_setting_description": "Pixy पिछली रात को आपकी नींद की अवधि, सोने के सामान्य समय और जागने के आधार पर स्कोर करता है और नींद की गुणवत्ता चुनता है। चेक-इन में नींद वाला चरण नहीं आता। नींद की गुणवत्ता बदलने के लिए एंट्री एडिट करें। Pixy केवल नींद का डेटा पढ़ता है। यह इसी iPhone पर रहता है।",
+  "health_sleep_setting_description": "Apple Health से नींद की गुणवत्ता भरता है, इसलिए चेक-इन नींद वाला चरण छोड़ देते हैं। नींद का डेटा इसी iPhone पर रहता है।",
   "health_sleep_total_asleep": "{{duration}} नींद",
   "health_sleep_total_in_bed": "{{duration}} बिस्तर में",
   "health_stage_asleep": "नींद",

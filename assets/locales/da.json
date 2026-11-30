@@ -201,7 +201,7 @@
   "health_sleep_duration": "{{hours}} t {{minutes}} min",
   "health_sleep_minutes": "{{minutes}} min",
   "health_sleep_setting": "Udfyld automatisk",
-  "health_sleep_setting_description": "Pixy vurderer sidste nat ud fra, hvor længe du sov, din normale sengetid og opvågninger, og vælger søvnkvaliteten. Indtjekninger springer søvntrinnet over. Rediger indlægget for at ændre søvnkvaliteten. Pixy læser kun søvndata. De bliver på denne iPhone.",
+  "health_sleep_setting_description": "Udfylder søvnkvalitet fra Apple Health, så indtjekninger springer søvntrinnet over. Søvndata bliver på denne iPhone.",
   "health_sleep_total_asleep": "{{duration}} søvn",
   "health_sleep_total_in_bed": "{{duration}} i seng",
   "health_stage_asleep": "Sover",

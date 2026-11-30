@@ -201,7 +201,7 @@
   "health_sleep_duration": "{{hours}} h {{minutes}} min",
   "health_sleep_minutes": "{{minutes}} min",
   "health_sleep_setting": "Fyll i automatiskt",
-  "health_sleep_setting_description": "Pixy betygsätter natten utifrån hur länge du sov, din vanliga läggtid och uppvaknanden, och väljer sömnkvaliteten. Incheckningar hoppar över sömnsteget. Redigera inlägget för att ändra sömnkvaliteten. Pixy läser bara sömndata. Den stannar på den här iPhonen.",
+  "health_sleep_setting_description": "Fyller i sömnkvalitet från Apple Hälsa, så incheckningar hoppar över sömnsteget. Sömndata stannar på den här iPhonen.",
   "health_sleep_total_asleep": "{{duration}} sömn",
   "health_sleep_total_in_bed": "{{duration}} i sängen",
   "health_stage_asleep": "Sover",

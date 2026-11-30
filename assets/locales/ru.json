@@ -201,7 +201,7 @@
   "health_sleep_duration": "{{hours}} ч {{minutes}} мин",
   "health_sleep_minutes": "{{minutes}} мин",
   "health_sleep_setting": "Автозаполнение",
-  "health_sleep_setting_description": "Pixy оценивает прошлую ночь по длительности сна, обычному времени отхода ко сну и пробуждениям и выбирает качество сна. Записи пропускают шаг сна. Чтобы изменить качество сна, отредактируйте запись. Pixy только читает данные о сне. Они остаются на этом iPhone.",
+  "health_sleep_setting_description": "Заполняет качество сна из Apple Health, поэтому отметки пропускают шаг сна. Данные о сне остаются на этом iPhone.",
   "health_sleep_total_asleep": "сон {{duration}}",
   "health_sleep_total_in_bed": "{{duration}} в кровати",
   "health_stage_asleep": "Сон",

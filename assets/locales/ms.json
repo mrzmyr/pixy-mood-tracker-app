@@ -201,7 +201,7 @@
   "health_sleep_duration": "{{hours}} j {{minutes}} m",
   "health_sleep_minutes": "{{minutes}} m",
   "health_sleep_setting": "Isi Auto",
-  "health_sleep_setting_description": "Pixy menilai malam tadi berdasarkan tempoh tidur, waktu tidur biasa anda dan kekerapan terjaga, kemudian memilih kualiti tidur. Daftar masuk melangkau langkah tidur. Edit entri untuk menukar kualiti tidur. Pixy hanya membaca data tidur. Data kekal pada iPhone ini.",
+  "health_sleep_setting_description": "Mengisi kualiti tidur daripada Apple Health, jadi daftar masuk melangkau langkah tidur. Data tidur kekal pada iPhone ini.",
   "health_sleep_total_asleep": "tidur {{duration}}",
   "health_sleep_total_in_bed": "{{duration}} di katil",
   "health_stage_asleep": "Tidur",
