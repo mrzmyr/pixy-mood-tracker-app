@@ -9,6 +9,7 @@ import {
   useTagsState,
 } from "@/features/tags";
 import { SFIcon } from "@/components/sf-icon";
+import { ScrollEdge } from "@/components/scroll-edge";
 import { TagCategories } from "@/features/tags/routes";
 import type { Tag } from "@/features/tags";
 import useColors from "@/hooks/use-colors";
@@ -44,58 +45,60 @@ const SearchableTagList = () => {
 
   return (
     <>
-      <TagCategoryList
-        query={query}
-        hasBottomBar={!IS_IOS}
-        header={
-          <>
-            <StepSwitch step="tags" />
-            {IS_IOS && !canCreate && (
-              <View style={{ marginTop: 16, marginHorizontal: 16 }}>
-                <TagLimitNotice tags={tags} />
+      <ScrollEdge style={{ flex: 1 }}>
+        <TagCategoryList
+          query={query}
+          hasBottomBar={!IS_IOS}
+          header={
+            <>
+              <StepSwitch step="tags" />
+              {IS_IOS && !canCreate && (
+                <View style={{ marginTop: 16, marginHorizontal: 16 }}>
+                  <TagLimitNotice tags={tags} />
+                </View>
+              )}
+              <View
+                style={{
+                  marginTop: 16,
+                  marginHorizontal: 16,
+                }}
+              >
+                <MenuList>
+                  <MenuListItem
+                    testID="tag-categories-link"
+                    title={t("tag_categories")}
+                    iconLeft={
+                      <SFIcon
+                        name="folder"
+                        color={colors.text}
+                        fallback={<Folder size={20} color={colors.text} />}
+                      />
+                    }
+                    isLink
+                    onPress={() => {
+                      router.push("/settings/steps/tags/categories");
+                    }}
+                  />
+                  <MenuListItem
+                    title={t("archive_tag")}
+                    iconLeft={
+                      <SFIcon
+                        name="archivebox"
+                        color={colors.text}
+                        fallback={<Archive size={20} color={colors.text} />}
+                      />
+                    }
+                    isLink
+                    onPress={() => {
+                      router.push("/settings/steps/tags/archive");
+                    }}
+                  />
+                </MenuList>
               </View>
-            )}
-            <View
-              style={{
-                marginTop: 16,
-                marginHorizontal: 16,
-              }}
-            >
-              <MenuList>
-                <MenuListItem
-                  testID="tag-categories-link"
-                  title={t("tag_categories")}
-                  iconLeft={
-                    <SFIcon
-                      name="folder"
-                      color={colors.text}
-                      fallback={<Folder size={20} color={colors.text} />}
-                    />
-                  }
-                  isLink
-                  onPress={() => {
-                    router.push("/settings/steps/tags/categories");
-                  }}
-                />
-                <MenuListItem
-                  title={t("archive_tag")}
-                  iconLeft={
-                    <SFIcon
-                      name="archivebox"
-                      color={colors.text}
-                      fallback={<Archive size={20} color={colors.text} />}
-                    />
-                  }
-                  isLink
-                  onPress={() => {
-                    router.push("/settings/steps/tags/archive");
-                  }}
-                />
-              </MenuList>
-            </View>
-          </>
-        }
-      />
+            </>
+          }
+        />
+      </ScrollEdge>
       {/* Header items after the list: iOS tracks the first subview for the
           large title and search bar, so the list must come first. */}
       <Stack.Screen

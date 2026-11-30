@@ -132,6 +132,42 @@ const formHeaderOptions = <T extends object>(
   headerShadowVisible: false,
 });
 
+/**
+ * Settings pages on iOS: native bar without divider line. iOS 26+: transparent
+ * bar with the soft scroll edge effect, like the calendar. The screen's scroll
+ * view must start under the bar: `contentInsetAdjustmentBehavior="automatic"`,
+ * or `ScrollEdge` around an `@expo/ui` `Host`. Android and web keep `options`.
+ */
+const settingsHeaderOptions = <T extends object>(
+  options: T,
+  backgroundColor: string
+) =>
+  Platform.OS === "ios"
+    ? {
+        ...options,
+        headerShadowVisible: false,
+        ...(HAS_FLOATING_HEADER
+          ? {
+              headerTransparent: true,
+              headerStyle: undefined,
+              scrollEdgeEffects: { top: "soft" as const },
+            }
+          : { headerStyle: { backgroundColor } }),
+      }
+    : options;
+
+/** Stack options of settings pages: plain (`page`) and native list (`form`). */
+const getSettingsOptions = <T extends object>(
+  pageOptions: T,
+  backgroundColor: string
+) => ({
+  page: settingsHeaderOptions(pageOptions, backgroundColor),
+  form: settingsHeaderOptions(
+    formHeaderOptions(pageOptions, backgroundColor),
+    backgroundColor
+  ),
+});
+
 /** Native back button without title, bar in the screen background. */
 const getDefaultOptions = (textColor: string, backgroundColor: string) => ({
   headerTintColor: textColor,
@@ -195,8 +231,8 @@ const AppLayout = () => {
       ? { ...defaultOptions, headerLeft: renderHeaderLeft }
       : defaultOptions;
 
-  const settingsFormOptions = formHeaderOptions(pageOptions, colors.background);
-  const orbitOptions = { ...settingsFormOptions, title: t("orbit") };
+  const settings = getSettingsOptions(pageOptions, colors.background);
+  const orbitOptions = { ...settings.form, title: t("orbit") };
 
   return (
     <StorageLoadGate>
@@ -221,7 +257,7 @@ const AppLayout = () => {
           />
           <Stack.Screen
             name="settings/index"
-            options={{ ...settingsFormOptions, title: t("settings") }}
+            options={{ ...settings.form, title: t("settings") }}
           />
           <Stack.Screen
             name="onboarding"
@@ -348,85 +384,85 @@ const AppLayout = () => {
           <Stack.Screen name="settings/orbit" options={orbitOptions} />
           <Stack.Screen
             name="settings/colors"
-            options={{ ...pageOptions, title: t("colors") }}
+            options={{ ...settings.page, title: t("colors") }}
           />
           <Stack.Screen
             name="settings/app-lock"
-            options={{ ...settingsFormOptions, title: t("app_lock") }}
+            options={{ ...settings.form, title: t("app_lock") }}
           />
           <Stack.Screen
             name="settings/app-icon"
-            options={{ ...pageOptions, title: t("app_icon") }}
+            options={{ ...settings.page, title: t("app_icon") }}
           />
           <Stack.Screen
             name="settings/licenses"
-            options={{ ...pageOptions, title: t("licenses") }}
+            options={{ ...settings.page, title: t("licenses") }}
           />
           <Stack.Screen
             name="settings/steps/index"
-            options={{ ...settingsFormOptions, title: t("steps") }}
+            options={{ ...settings.form, title: t("steps") }}
           />
           <Stack.Screen
             name="settings/data"
-            options={{ ...pageOptions, title: t("data") }}
+            options={{ ...settings.page, title: t("data") }}
           />
           <Stack.Screen
             name="settings/reminder"
-            options={{ ...settingsFormOptions, title: t("reminders") }}
+            options={{ ...settings.form, title: t("reminders") }}
           />
           <Stack.Screen
             name="settings/privacy"
-            options={{ ...pageOptions, title: t("privacy") }}
+            options={{ ...settings.page, title: t("privacy") }}
           />
           <Stack.Screen
             name="settings/development-tools"
             options={{
-              ...pageOptions,
+              ...settings.page,
               title: t("settings_development_statistics"),
             }}
           />
           <Stack.Screen
             name="settings/steps/tags/index"
             options={{
-              ...settingsFormOptions,
+              ...settings.form,
               title: t("tags"),
               ...largeTitleOptions(colors.background),
             }}
           />
           <Stack.Screen
             name="settings/steps/tags/categories"
-            options={{ ...settingsFormOptions, title: t("tag_categories") }}
+            options={{ ...settings.form, title: t("tag_categories") }}
           />
           <Stack.Screen
             name="settings/steps/tags/archive"
-            options={{ ...pageOptions, title: t("archive_tag") }}
+            options={{ ...settings.page, title: t("archive_tag") }}
           />
           <Stack.Screen
             name="settings/steps/people/index"
             options={{
-              ...settingsFormOptions,
+              ...settings.form,
               title: t("people"),
               ...largeTitleOptions(colors.background),
             }}
           />
           <Stack.Screen
             name="settings/steps/sleep/index"
-            options={{ ...pageOptions, title: t("logger_step_sleep") }}
+            options={{ ...settings.page, title: t("logger_step_sleep") }}
           />
           <Stack.Screen
             name="settings/steps/people/archive"
-            options={{ ...pageOptions, title: t("people_archive") }}
+            options={{ ...settings.page, title: t("people_archive") }}
           />
           <Stack.Protected guard={canOverrideFeatureFlags}>
             <Stack.Screen
               name="settings/feature-flags"
-              options={{ ...pageOptions, title: "Feature flags" }}
+              options={{ ...settings.page, title: "Feature flags" }}
             />
           </Stack.Protected>
           <Stack.Protected guard={HAS_DEV_TOOLS}>
             <Stack.Screen
               name="dev/fixtures"
-              options={{ ...pageOptions, title: "Test data" }}
+              options={{ ...settings.page, title: "Test data" }}
             />
             <Stack.Screen
               name="dev/fixture"
@@ -446,11 +482,11 @@ const AppLayout = () => {
             />
             <Stack.Screen
               name="dev/playground/index"
-              options={{ ...pageOptions, title: "Playground" }}
+              options={{ ...settings.page, title: "Playground" }}
             />
             <Stack.Screen
               name="dev/playground/design-system"
-              options={{ ...pageOptions, title: "Design System" }}
+              options={{ ...settings.page, title: "Design System" }}
             />
             <Stack.Screen
               name="dev/playground/recap-story"
