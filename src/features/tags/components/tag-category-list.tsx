@@ -32,6 +32,13 @@ import { SPACE } from "@/constants/space";
 
 const IS_IOS = Platform.OS === "ios";
 
+/** Rows of one native list section above the tags. iOS only. */
+export interface TagListSection {
+  key: string;
+  children: React.ReactNode;
+  footer?: React.ReactNode;
+}
+
 const isCategoryChanged = (tags: Tag[], arrangement: TagArrangement[]) => {
   const categoryById = new Map(tags.map((tag) => [tag.id, tag.categoryId]));
   return arrangement.some(({ categoryId, tagIds }) =>
@@ -56,6 +63,11 @@ export const TagCategoryList = ({
 }: {
   /** Rendered above the first category, inside the scroll view. */
   header?: React.ReactElement;
+  /**
+   * iOS: native sections in place of `header`
+   * ([tag-category-list.ios.tsx](./tag-category-list.ios.tsx)). Ignored here.
+   */
+  sections?: TagListSection[];
   /** Search text from the header search bar. */
   query?: string;
   /** Leave room for a bottom bar, for example `CreateTagAction`. */
