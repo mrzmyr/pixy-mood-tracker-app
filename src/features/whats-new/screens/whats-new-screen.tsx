@@ -1,34 +1,26 @@
-import { ThemeProvider, useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { Image } from "expo-image";
-import { LinearGradient } from "expo-linear-gradient";
 import * as StoreReview from "expo-store-review";
 import Star from "lucide-react-native/icons/star";
 import X from "lucide-react-native/icons/x";
 import { useEffect, useEffectEvent, useState } from "react";
-import {
-  Linking,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-} from "react-native";
-import Animated, { FadeIn } from "react-native-reanimated";
+import { Linking, Platform, Pressable, ScrollView, View } from "react-native";
+import Animated, { FadeIn, useSharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Button from "@/components/button";
 import LinkButton from "@/components/link-button";
 import { SFIcon } from "@/components/sf-icon";
+import { SteppedSky } from "@/components/stepped-sky";
 import { Copy, Heading, Label } from "@/components/typography";
 import { DURATION, getEasing } from "@/constants/motion";
 import { RADIUS } from "@/constants/radius";
 import { SPACE } from "@/constants/space";
+import useColors from "@/hooks/use-colors";
 import { createStructuredError } from "@/lib/errors";
 import { reportError } from "@/lib/report-error";
 import { t } from "@/lib/translation";
 import { useAnalytics } from "@/state/analytics";
 import { useSettings } from "@/state/settings";
-import { getNavigationTheme } from "@/shell/navigation-theme";
 import pkg from "../../../../package.json";
 import {
   CHANGELOG_FEED_URL,
@@ -36,30 +28,11 @@ import {
   parseChangelogFeed,
 } from "../changelog";
 import type { ChangelogPost } from "../changelog";
-import { REVIEW_QUOTES } from "../reviews";
+import { REVIEW_STAR_COLOR, ReviewMarquee } from "../components/review-marquee";
 import { getPendingWhatsNew } from "../use-whats-new-launch";
-
-/**
- * Fixed colors: the screen is a dark canvas in light and dark mode, like a
- * stage for the news. The mint glow is the Pixy marketing accent.
- */
-const PALETTE = {
-  background: "#0A0A0A",
-  text: "#FFFFFF",
-  muted: "#A3A3A3",
-  accent: "#34D399",
-  star: "#FBBF24",
-  card: "rgba(255,255,255,0.08)",
-  cardBorder: "rgba(255,255,255,0.10)",
-  glow: ["rgba(52,211,153,0)", "rgba(52,211,153,0.22)"],
-} as const;
-
-// Dark app colors below the screen, so `Button type="contrast"` is white.
-const DARK_THEME = getNavigationTheme("dark");
 
 const STAR_SIZE = 28;
 const LAUREL_SIZE = 44;
-const CARD_WIDTH_SHARE = 0.74;
 const DEFAULT_IMAGE_RATIO = 16 / 9;
 
 type Step = "news" | "review";
@@ -87,6 +60,7 @@ const openWriteReview = async () => {
 };
 
 const NewsStep = ({ post }: { post: ChangelogPost }) => {
+  const colors = useColors();
   const [imageRatio, setImageRatio] = useState(DEFAULT_IMAGE_RATIO);
 
   return (
@@ -97,10 +71,14 @@ const NewsStep = ({ post }: { post: ChangelogPost }) => {
         gap: SPACE.lg,
       }}
     >
-      <Label size={14} strong style={{ color: PALETTE.accent }}>
+      <Label size={14} strong style={{ color: colors.onboardingBody }}>
         {t("whats_new_eyebrow")}
       </Label>
-      <Heading size={32} accessibilityRole="header">
+      <Heading
+        size={32}
+        accessibilityRole="header"
+        style={{ color: colors.onboardingTitle }}
+      >
         {post.title}
       </Heading>
       {post.imageUrl !== null && (
@@ -117,12 +95,16 @@ const NewsStep = ({ post }: { post: ChangelogPost }) => {
             width: "100%",
             aspectRatio: imageRatio,
             borderRadius: RADIUS.lg,
-            backgroundColor: PALETTE.card,
+            backgroundColor: colors.onboardingControlBackground,
           }}
         />
       )}
       {post.blocks.map((block) => (
-        <Copy key={block.text} size={16} style={{ color: PALETTE.muted }}>
+        <Copy
+          key={block.text}
+          size={16}
+          style={{ color: colors.onboardingBody }}
+        >
           {block.isListItem ? `•  ${block.text}` : block.text}
         </Copy>
       ))}
@@ -131,8 +113,7 @@ const NewsStep = ({ post }: { post: ChangelogPost }) => {
 };
 
 const ReviewStep = () => {
-  const { width } = useWindowDimensions();
-  const cardWidth = Math.round(width * CARD_WIDTH_SHARE);
+  const colors = useColors();
 
   return (
     <ScrollView
@@ -156,7 +137,7 @@ const ReviewStep = () => {
         >
           <SFIcon
             name="laurel.leading"
-            color={PALETTE.text}
+            color={colors.onboardingTitle}
             size={LAUREL_SIZE}
             fallback={<View />}
           />
@@ -166,88 +147,33 @@ const ReviewStep = () => {
                 key={index}
                 width={STAR_SIZE}
                 height={STAR_SIZE}
-                color={PALETTE.star}
-                fill={PALETTE.star}
+                color={REVIEW_STAR_COLOR}
+                fill={REVIEW_STAR_COLOR}
               />
             ))}
           </View>
           <SFIcon
             name="laurel.trailing"
-            color={PALETTE.text}
+            color={colors.onboardingTitle}
             size={LAUREL_SIZE}
             fallback={<View />}
           />
         </View>
-        <Heading size={32} accessibilityRole="header">
+        <Heading
+          size={32}
+          accessibilityRole="header"
+          style={{ color: colors.onboardingTitle }}
+        >
           {t("whats_new_review_title")}
         </Heading>
-        <Copy size={16} style={{ color: PALETTE.muted, textAlign: "center" }}>
+        <Copy
+          size={16}
+          style={{ color: colors.onboardingBody, textAlign: "center" }}
+        >
           {t("whats_new_review_body")}
         </Copy>
       </View>
-      <ScrollView
-        horizontal
-        // Height of the tallest card, not of the screen.
-        style={{ flexGrow: 0 }}
-        showsHorizontalScrollIndicator={false}
-        decelerationRate="fast"
-        snapToInterval={cardWidth + SPACE.md}
-        contentContainerStyle={{ paddingHorizontal: SPACE.xxl, gap: SPACE.md }}
-        testID="whats-new-reviews"
-      >
-        {REVIEW_QUOTES.map((quote) => (
-          <View
-            key={quote.author}
-            accessible
-            style={{
-              width: cardWidth,
-              padding: SPACE.lg,
-              gap: SPACE.sm,
-              borderRadius: RADIUS.lg,
-              borderWidth: StyleSheet.hairlineWidth,
-              borderColor: PALETTE.cardBorder,
-              backgroundColor: PALETTE.card,
-            }}
-          >
-            <View style={{ flexDirection: "row", gap: 2 }}>
-              {[0, 1, 2, 3, 4].map((index) => (
-                <Star
-                  key={index}
-                  width={14}
-                  height={14}
-                  color={PALETTE.star}
-                  fill={PALETTE.star}
-                />
-              ))}
-            </View>
-            <Label size={14} strong numberOfLines={1}>
-              {quote.title}
-            </Label>
-            <Copy size={14} style={{ color: PALETTE.muted }}>
-              {quote.body}
-            </Copy>
-            <View
-              style={{
-                flexDirection: "row",
-                justifyContent: "space-between",
-                gap: SPACE.sm,
-                marginTop: "auto",
-              }}
-            >
-              <Label
-                size={13}
-                numberOfLines={1}
-                style={{ color: PALETTE.muted, flexShrink: 1 }}
-              >
-                {quote.author}
-              </Label>
-              <Label size={13} style={{ color: PALETTE.muted }}>
-                App Store
-              </Label>
-            </View>
-          </View>
-        ))}
-      </ScrollView>
+      <ReviewMarquee />
     </ScrollView>
   );
 };
@@ -267,14 +193,14 @@ const ReviewActions = ({
   <>
     {hasRated ? (
       <Button
-        type="contrast"
+        type="primary"
         testID="whats-new-write-review"
         onPress={onWriteReview}
       >
         {t("whats_new_review_write")}
       </Button>
     ) : (
-      <Button type="contrast" testID="whats-new-rate" onPress={onRate}>
+      <Button type="primary" testID="whats-new-rate" onPress={onRate}>
         {t("whats_new_review_rate")}
       </Button>
     )}
@@ -300,7 +226,9 @@ const ReviewActions = ({
  */
 export const WhatsNewScreen = () => {
   const router = useRouter();
+  const colors = useColors();
   const insets = useSafeAreaInsets();
+  const skyBoost = useSharedValue(0);
   const analytics = useAnalytics();
   const { setSettings } = useSettings();
   const { preview } = useLocalSearchParams<{ preview?: string }>();
@@ -402,90 +330,78 @@ export const WhatsNewScreen = () => {
   const isLoading = step === "news" && post === null;
 
   return (
-    <ThemeProvider value={DARK_THEME}>
+    <View
+      testID="whats-new-screen"
+      style={{ flex: 1, backgroundColor: colors.onboardingSkyBackground }}
+    >
+      <SteppedSky step={step === "news" ? 0 : 1} boost={skyBoost} />
       <View
-        testID="whats-new-screen"
-        style={{ flex: 1, backgroundColor: PALETTE.background }}
+        style={{
+          flexDirection: "row",
+          justifyContent: "flex-end",
+          padding: SPACE.lg,
+          paddingTop: Platform.OS === "ios" ? SPACE.lg : insets.top,
+        }}
       >
-        <LinearGradient
-          colors={PALETTE.glow}
-          pointerEvents="none"
-          style={{
-            position: "absolute",
-            left: 0,
-            right: 0,
-            bottom: 0,
-            height: "55%",
-          }}
-        />
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "flex-end",
-            padding: SPACE.lg,
-            paddingTop: Platform.OS === "ios" ? SPACE.lg : insets.top,
-          }}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t("close")}
+          hitSlop={SPACE.sm}
+          onPress={close}
+          testID="whats-new-close"
+          style={({ pressed }) => ({
+            width: 32,
+            height: 32,
+            borderRadius: RADIUS.full,
+            alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: colors.onboardingControlBackground,
+            opacity: pressed ? 0.7 : 1,
+          })}
         >
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t("close")}
-            hitSlop={SPACE.sm}
-            onPress={close}
-            testID="whats-new-close"
-            style={({ pressed }) => ({
-              width: 32,
-              height: 32,
-              borderRadius: RADIUS.full,
-              alignItems: "center",
-              justifyContent: "center",
-              backgroundColor: PALETTE.card,
-              opacity: pressed ? 0.7 : 1,
-            })}
-          >
-            <X width={18} height={18} color={PALETTE.muted} />
-          </Pressable>
-        </View>
-        <Animated.View
-          key={step}
-          entering={FadeIn.duration(DURATION.slow).easing(getEasing("out"))}
-          style={{ flex: 1 }}
-        >
-          {isNews && <NewsStep post={post} />}
-          {!isNews && !isLoading && <ReviewStep />}
-        </Animated.View>
-        <View
-          style={{
-            paddingHorizontal: SPACE.xxl,
-            paddingTop: SPACE.lg,
-            paddingBottom: insets.bottom + SPACE.lg,
-            gap: SPACE.md,
-          }}
-        >
-          {isNews && (
-            <Button
-              type="contrast"
-              testID="whats-new-continue"
-              onPress={() => (hasReviewStep ? setStep("review") : close())}
-            >
-              {t(hasReviewStep ? "whats_new_continue" : "done")}
-            </Button>
-          )}
-          {!isNews && !isLoading && (
-            <ReviewActions
-              hasRated={hasRated}
-              onRate={rate}
-              onWriteReview={writeReview}
-              onFeedback={() => {
-                analytics.track("whats_new:feedback_tapped");
-                router.push({
-                  pathname: "/feedback",
-                  params: { type: "other" },
-                });
-              }}
-            />
-          )}
-        </View>
+          <X width={18} height={18} color={colors.onboardingTitle} />
+        </Pressable>
       </View>
-    </ThemeProvider>
+      <Animated.View
+        key={step}
+        entering={FadeIn.duration(DURATION.slow).easing(getEasing("out"))}
+        style={{ flex: 1 }}
+      >
+        {isNews && <NewsStep post={post} />}
+        {!isNews && !isLoading && <ReviewStep />}
+      </Animated.View>
+      <View
+        style={{
+          paddingHorizontal: SPACE.xxl,
+          paddingTop: SPACE.lg,
+          paddingBottom: insets.bottom + SPACE.lg,
+          gap: SPACE.md,
+        }}
+      >
+        {isNews && (
+          <Button
+            type="primary"
+            testID="whats-new-continue"
+            onPress={() => (hasReviewStep ? setStep("review") : close())}
+          >
+            {t(hasReviewStep ? "whats_new_continue" : "done")}
+          </Button>
+        )}
+        {!isNews && !isLoading && (
+          <ReviewActions
+            hasRated={hasRated}
+            onRate={rate}
+            onWriteReview={writeReview}
+            onFeedback={() => {
+              analytics.track("whats_new:feedback_tapped");
+              router.push({
+                pathname: "/feedback",
+                params: { type: "other" },
+              });
+            }}
+          />
+        )}
+      </View>
+    </View>
   );
 };
