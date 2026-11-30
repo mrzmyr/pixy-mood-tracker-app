@@ -5,6 +5,7 @@ import {
   TagCategoryList,
   TagLimitNotice,
   TagList,
+  hasTagCategories,
   useCanCreateTag,
   useTagsState,
 } from "@/features/tags";
@@ -38,7 +39,7 @@ const TagScrollView = IS_IOS ? View : ScrollView;
 const SearchableTagList = () => {
   const router = useRouter();
   const colors = useColors();
-  const { tags } = useTagsState();
+  const { tags, categories } = useTagsState();
   const [query, setQuery] = useState("");
   const canCreate = useCanCreateTag(tags);
 
@@ -62,21 +63,23 @@ const SearchableTagList = () => {
               }}
             >
               <MenuList>
-                <MenuListItem
-                  testID="tag-categories-link"
-                  title={t("tag_categories")}
-                  iconLeft={
-                    <SFIcon
-                      name="folder"
-                      color={colors.text}
-                      fallback={<Folder size={20} color={colors.text} />}
-                    />
-                  }
-                  isLink
-                  onPress={() => {
-                    router.push("/settings/steps/tags/categories");
-                  }}
-                />
+                {hasTagCategories(categories) && (
+                  <MenuListItem
+                    testID="tag-categories-link"
+                    title={t("tag_categories")}
+                    iconLeft={
+                      <SFIcon
+                        name="folder"
+                        color={colors.text}
+                        fallback={<Folder size={20} color={colors.text} />}
+                      />
+                    }
+                    isLink
+                    onPress={() => {
+                      router.push("/settings/steps/tags/categories");
+                    }}
+                  />
+                )}
                 <MenuListItem
                   title={t("archive_tag")}
                   iconLeft={

@@ -15,6 +15,7 @@ import { useAnalytics } from "@/state/analytics";
 import {
   GENERAL_CATEGORY_ID,
   groupTagsByCategory,
+  hasTagCategories,
   moveTag,
   searchTagSections,
   toTagArrangement,
@@ -27,6 +28,7 @@ import { cardCorners } from "@/components/sortable/card-corners";
 import { ReorderHandle } from "@/components/sortable/reorder-handle";
 import { TagRow } from "./tag-row";
 import { Copy } from "@/components/typography";
+import { SPACE } from "@/constants/space";
 
 const IS_IOS = Platform.OS === "ios";
 
@@ -69,8 +71,16 @@ export const TagCategoryList = ({
 
   const activeTags = tags.filter((tag) => !tag.isArchived);
   const sections = groupTagsByCategory(activeTags, categories);
-  const rows = toTagCategoryRows(sections);
+  const allRows = toTagCategoryRows(sections);
   const isSearching = query.trim() !== "";
+  const showsCategories = hasTagCategories(categories);
+  // General alone: no header row. A drag still needs it to read the result.
+  const hiddenHeaders = showsCategories
+    ? []
+    : allRows.filter((row) => row.type === "category");
+  const rows = showsCategories
+    ? allRows
+    : allRows.filter((row) => row.type !== "category");
 
   const arrange = (
     arrangement: TagArrangement[],
@@ -91,12 +101,12 @@ export const TagCategoryList = ({
     toIndex,
   }: SortableGridDragEndParams<TagCategoryRow>) => {
     if (fromIndex !== toIndex) {
-      arrange(toTagArrangement(data), "drag");
+      arrange(toTagArrangement([...hiddenHeaders, ...data]), "drag");
     }
   };
 
   const onMove = (tagId: Tag["id"], offset: -1 | 1) => {
-    const arrangement = moveTag(toTagArrangement(rows), tagId, offset);
+    const arrangement = moveTag(toTagArrangement(allRows), tagId, offset);
     if (arrangement) {
       arrange(arrangement, "accessibility_action");
     }
@@ -161,7 +171,7 @@ export const TagCategoryList = ({
           }}
         >
           <Copy size={14} style={{ color: colors.textSecondary }}>
-            {t("tag_category_empty")}
+            {showsCategories ? t("tag_category_empty") : t("tags_empty")}
           </Copy>
         </View>
       );
@@ -205,7 +215,9 @@ export const TagCategoryList = ({
     renderRow(item);
 
   const searchRows = isSearching
-    ? toTagCategoryRows(searchTagSections(sections, query))
+    ? toTagCategoryRows(searchTagSections(sections, query)).filter(
+        (row) => showsCategories || row.type !== "category"
+      )
     : [];
 
   return (
@@ -225,7 +237,12 @@ export const TagCategoryList = ({
     >
       {!isSearching && header}
       {/* Android lists run full width (Material); iOS groups are inset. */}
-      <View style={{ paddingHorizontal: IS_IOS ? 16 : 0 }}>
+      <View
+        style={{
+          paddingHorizontal: IS_IOS ? 16 : 0,
+          paddingTop: showsCategories ? 0 : SPACE.xxl,
+        }}
+      >
         {isSearching ? (
           <View testID="tag-search-results">
             {searchRows.map((row) => (
