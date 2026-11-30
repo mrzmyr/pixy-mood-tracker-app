@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 import { DATE_FORMAT } from "@/constants/config";
-import { getItemDate, getItemTime } from "@/lib/log-dates";
+import { getItemDate, getItemTime, toShownTime } from "@/lib/log-dates";
 import { _generateItem } from "@/testing/log-item";
 
 describe("logDates", () => {
@@ -17,22 +17,44 @@ describe("logDates", () => {
   });
 
   it("uses the local day of dateTime for entries created before date sync", () => {
-    // Moved from Jan 3 to Jan 1 in a version that kept the old `date`.
-    const dateTime = "2026-01-01T12:00:00.000Z";
+    // Moved from Jan 2 to Jan 1 in a version that kept the old `date`.
+    const dateTime = "2026-01-01T12:00:00";
     const item = _generateItem({
-      date: "2026-01-03",
+      date: "2026-01-02",
       dateTime,
-      createdAt: "2026-01-03T12:00:00.000Z",
+      createdAt: "2026-01-02T12:00:00.000Z",
     });
+
+    expect(getItemDate(item)).toBe("2026-01-01");
+  });
+
+  it("uses the local day of dateTime when a time zone change cannot explain the date", () => {
+    // An older version, still in use, moved the entry by a week.
+    const item = _generateItem({
+      date: "2027-01-10",
+      dateTime: "2027-01-03T12:00:00",
+      createdAt: "2027-01-10T12:00:00.000Z",
+    });
+
+    expect(getItemDate(item)).toBe("2027-01-03");
+  });
+
+  it("falls back to the local day of dateTime without a valid date", () => {
+    const dateTime = "2027-06-15T12:00:00.000Z";
+    const item = { ..._generateItem({ dateTime }), date: "" };
 
     expect(getItemDate(item)).toBe(dayjs(dateTime).format(DATE_FORMAT));
   });
 
-  it("falls back to the local day of dateTime without a valid date", () => {
-    const dateTime = "2022-06-15T12:00:00.000Z";
-    const item = { ..._generateItem({ dateTime }), date: "" };
-
-    expect(getItemDate(item)).toBe(dayjs(dateTime).format(DATE_FORMAT));
+  it("shows the time of day on the entry's day", () => {
+    expect(
+      toShownTime("2027-01-03", "2027-01-02T17:30:00").format(
+        "YYYY-MM-DDTHH:mm"
+      )
+    ).toBe("2027-01-03T17:30");
+    expect(toShownTime("2027-01-02", "2027-01-02T17:30:00").toISOString()).toBe(
+      dayjs("2027-01-02T17:30:00").toISOString()
+    );
   });
 
   it("returns the epoch time of dateTime", () => {
@@ -51,7 +73,7 @@ describe("logDates", () => {
 
     expect(getItemDate(item)).toBe(first);
 
-    const edited = { ...item, date: "2027-02-02" };
+    const edited = { ...item, dateTime: "2027-02-02T12:00:00" };
     expect(getItemDate(edited)).toBe("2027-02-02");
     expect(getItemDate(item)).toBe(first);
   });

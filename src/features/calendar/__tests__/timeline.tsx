@@ -134,4 +134,26 @@ describe("getTimelineRows", () => {
       earlySeptember.id,
     ]);
   });
+
+  it("keeps a month in one run when an entry's time falls in another month", () => {
+    // Logged on Feb 1 in a time zone ahead: Jan 31 at 17:00 here.
+    const february = _generateItem({
+      date: "2027-02-01",
+      dateTime: "2027-01-31T17:00:00",
+    });
+    const laterFebruary = _generateItem({ dateTime: "2027-02-02T09:00:00" });
+    const january = _generateItem({ dateTime: "2027-01-31T20:00:00" });
+
+    const rows = getTimelineRows([january, february, laterFebruary]);
+
+    expect(
+      rows.map((row) => (row.type === "month" ? row.month : row.item.id))
+    ).toEqual([
+      "2027-02",
+      laterFebruary.id,
+      february.id,
+      "2027-01",
+      january.id,
+    ]);
+  });
 });

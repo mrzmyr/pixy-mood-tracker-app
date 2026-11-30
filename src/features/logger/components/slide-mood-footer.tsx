@@ -4,6 +4,7 @@ import {
   MapPinOff,
   getLocationLabel,
 } from "@/features/location";
+import { toShownTime } from "@/lib/log-dates";
 import { t } from "@/lib/translation";
 import useColors from "@/hooks/use-colors";
 import { getShortItemDateTitle } from "@/lib/utils";
@@ -63,14 +64,19 @@ export const SlideMoodFooter = ({
   const colors = useColors();
   const { draft, setDateTime, setLocation } = useLogDraft();
   const [fallbackDateTime, setFallbackDateTime] = useState(() => new Date());
+  // Label, presets, and picker work on the entry's day. A time change then
+  // keeps an entry from another time zone on that day.
+  const dateTime = draft.dateTime
+    ? toShownTime(draft.date, draft.dateTime).toISOString()
+    : null;
   const entryTimePicker = useEntryTimePicker({
-    value: draft.dateTime ? new Date(draft.dateTime) : fallbackDateTime,
+    value: dateTime ? new Date(dateTime) : fallbackDateTime,
     onChange: (date) => setDateTime(date.toISOString()),
   });
   const [isLocationPickerVisible, setIsLocationPickerVisible] = useState(false);
 
   const dateTimeTitle =
-    draft.dateTime === null ? "?" : getShortItemDateTitle(draft.dateTime);
+    dateTime === null ? "?" : getShortItemDateTitle(dateTime);
   const locationText = getLocationText({
     location: draft.location,
     isLocating,
@@ -92,8 +98,7 @@ export const SlideMoodFooter = ({
     >
       <EntryTimeMenu
         testID="logger-date"
-        dateTime={draft.dateTime ?? fallbackDateTime.toISOString()}
-        date={draft.date}
+        dateTime={dateTime ?? fallbackDateTime.toISOString()}
         label={dateTimeTitle}
         onChange={setDateTime}
         onChoose={() => {

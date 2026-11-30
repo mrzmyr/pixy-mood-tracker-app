@@ -25,7 +25,6 @@ import { useStoreReviewPrompt } from "@/features/review";
 import { useTagsState } from "@/features/tags";
 import useColors from "@/hooks/use-colors";
 import { useScrollBottomPadding } from "@/hooks/use-scroll-bottom-padding";
-import { isDateKey } from "@/lib/log-dates";
 import { t } from "@/lib/translation";
 import type { TranslationKey } from "@/lib/translation";
 import { useAnalytics } from "@/state/analytics";
@@ -72,6 +71,11 @@ const PERIOD_ICON =
 
 const isPeriodKind = (value: unknown): value is PeriodKind =>
   KINDS.some(({ kind }) => kind === value);
+
+const isDateKey = (value: unknown): value is string =>
+  typeof value === "string" &&
+  /^\d{4}-\d{2}-\d{2}$/u.test(value) &&
+  dayjs(value).isValid();
 
 const PERIOD_LABELS: Record<PeriodKind, (period: Period) => string> = {
   month: ({ start }) => dayjs(start).format("MMMM YYYY"),

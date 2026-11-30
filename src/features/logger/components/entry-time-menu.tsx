@@ -20,7 +20,6 @@ const INPUT_FORMAT = "YYYY-MM-DDTHH:mm";
  */
 export const EntryTimeMenu = ({
   dateTime,
-  date,
   label,
   testID,
   onChange,
@@ -56,7 +55,7 @@ export const EntryTimeMenu = ({
             backgroundColor: colors.bottomSheetBackground,
           }}
         >
-          {getEntryTimeMenuPresets(dateTime, date).map((preset) => (
+          {getEntryTimeMenuPresets(dateTime).map((preset) => (
             <Pressable
               key={preset.id}
               accessibilityRole="menuitem"

@@ -1,4 +1,3 @@
-import dayjs from "dayjs";
 import keyBy from "lodash/keyBy";
 import { memo } from "react";
 import type { ReactElement } from "react";
@@ -12,7 +11,7 @@ import { PersonChip, usePeopleState } from "@/features/people";
 import { PhotoThumbnail } from "@/features/photos";
 import { TagComponent, useTagsState } from "@/features/tags";
 import useColors from "@/hooks/use-colors";
-import { getItemDate } from "@/lib/log-dates";
+import { getItemDate, toShownTime } from "@/lib/log-dates";
 import { EmotionItem } from "../../../emotion-item";
 import { RatingDot } from "../../log-list/rating-dot";
 import { ChipRow } from "./chip-row";
@@ -124,13 +123,9 @@ const TimelineEntryComponent = ({
   );
   const open = () => onPress(item);
   const message = item.message.trim();
-  // Day from the stored `date`: an entry logged in another time zone stays
-  // on its day, even when its `dateTime` falls on another local day here.
-  const time = dayjs(item.dateTime);
-  const dateLabel = dayjs(getItemDate(item))
-    .hour(time.hour())
-    .minute(time.minute())
-    .format("llll");
+  const dateLabel = toShownTime(getItemDate(item), item.dateTime).format(
+    "llll"
+  );
   const hasChips =
     emotionChips.length > 0 || tagChips.length > 0 || personChips.length > 0;
   const hasBody = message !== "" || hasChips;

@@ -6,8 +6,6 @@ import { ENTRY_TIME_PRESETS, getPresetDateTime } from "../entry-time";
 export interface EntryTimeMenuProps {
   /** Entry time, local ISO string. */
   dateTime: string;
-  /** Entry day (`DATE_FORMAT`) the presets apply to. */
-  date?: string;
   /** Pill text and spoken name of the trigger. */
   label: string;
   testID: string;
@@ -26,11 +24,10 @@ export interface EntryTimeMenuPreset {
 
 /** Morning, Afternoon, Evening rows for `dateTime`. Future times are disabled. */
 export const getEntryTimeMenuPresets = (
-  dateTime: string,
-  date?: string
+  dateTime: string
 ): EntryTimeMenuPreset[] =>
   ENTRY_TIME_PRESETS.map(([id, hour]) => ({
     id,
     title: t(id),
-    dateTime: getPresetDateTime({ dateTime, date, hour }),
+    dateTime: getPresetDateTime({ dateTime, hour }),
   }));

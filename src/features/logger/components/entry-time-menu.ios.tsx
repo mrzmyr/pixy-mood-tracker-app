@@ -30,7 +30,6 @@ const PRESET_SYMBOLS = {
  */
 export const EntryTimeMenu = ({
   dateTime,
-  date,
   label,
   testID,
   onChange,
@@ -58,7 +57,7 @@ export const EntryTimeMenu = ({
           accessibilityIdentifier(testID),
         ]}
       >
-        {getEntryTimeMenuPresets(dateTime, date).map((preset) => (
+        {getEntryTimeMenuPresets(dateTime).map((preset) => (
           <Button
             key={preset.id}
             label={preset.title}

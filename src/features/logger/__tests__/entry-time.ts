@@ -43,18 +43,6 @@ describe("getPresetDateTime", () => {
 
     expect(result).toBe(dayjs("2026-03-12T13:00").toISOString());
   });
-
-  test("a preset keeps the entry's day when its time falls on another local day", () => {
-    // Logged at 01:00 on Mar 11 in Kiribati (UTC+14): Mar 10 in most zones.
-    const result = getPresetDateTime({
-      dateTime: "2026-03-10T11:00:00.000Z",
-      date: "2026-03-11",
-      hour: 8,
-      now: at("2026-03-12T10:00"),
-    });
-
-    expect(result).toBe(dayjs("2026-03-11T08:00").toISOString());
-  });
 });
 
 describe("clampToNow", () => {

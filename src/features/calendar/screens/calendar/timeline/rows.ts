@@ -11,7 +11,13 @@ export type TimelineRow =
  * the first entry of each month.
  */
 export const getTimelineRows = (items: LogItem[]): TimelineRow[] => {
-  const sorted = [...items].sort((a, b) => getItemTime(b) - getItemTime(a));
+  // Day first: an entry logged in another time zone can hold a `dateTime`
+  // outside its day, and month rows need each month in one run.
+  const sorted = [...items].sort(
+    (a, b) =>
+      getItemDate(b).localeCompare(getItemDate(a)) ||
+      getItemTime(b) - getItemTime(a)
+  );
   const rows: TimelineRow[] = [];
   let month: string | null = null;
 
