@@ -283,7 +283,13 @@ export const QuickCheckIn = () => {
     // completes it, so it still counts as a new check-in.
     const isNew = !items.some((item) => item.id === id);
     if (isNew) {
-      logUpdater.addLog(createQuickEntry(uuidv4(), dayjs(), changes));
+      const savedAt = dayjs();
+      logUpdater.addLog({
+        ...createQuickEntry(uuidv4(), savedAt, changes),
+        // Not in `createQuickEntry`: a notification tap is imported later,
+        // maybe in another time zone.
+        utcOffset: savedAt.utcOffset(),
+      });
       analytics.track("quick_check_in:entry_saved", { source: "app" });
     } else {
       logUpdater.editLog({ id, ...changes });

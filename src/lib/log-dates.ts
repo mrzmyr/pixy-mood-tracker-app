@@ -13,9 +13,14 @@ const shownTimes = new WeakMap<LogItem, number>();
 export const toLogDate = (dateTime: string): string =>
   dayjs(dateTime).format(DATE_FORMAT);
 
-/** UTC offset in minutes of the current time zone at `dateTime`. */
-export const toUtcOffset = (dateTime: string): number =>
-  dayjs(dateTime).utcOffset();
+/**
+ * UTC offset in minutes of the current time zone at `dateTime`. `undefined`
+ * when `dateTime` is no date: `NaN` would be stored as `null`.
+ */
+export const toUtcOffset = (dateTime: string): number | undefined => {
+  const utcOffset = dayjs(dateTime).utcOffset();
+  return Number.isFinite(utcOffset) ? utcOffset : undefined;
+};
 
 /**
  * Entry time as shown: the wall-clock time where the entry was logged, read
@@ -33,7 +38,23 @@ export const toShownTime = ({
   const time = dayjs(dateTime);
   // Stored data is unvalidated JSON: the offset can be missing or `null`.
   const shift = (utcOffset ?? Number.NaN) - time.utcOffset();
-  return Number.isFinite(shift) ? time.add(shift, "minute") : time;
+  if (!Number.isFinite(shift) || shift === 0) {
+    return time;
+  }
+  // Wall-clock fields of the logging zone, rebuilt as a local time. Adding
+  // `shift` to the instant fails when a clock change here lies in between.
+  const wall = new Date(time.valueOf() + (utcOffset ?? 0) * 60_000);
+  return dayjs(
+    new Date(
+      wall.getUTCFullYear(),
+      wall.getUTCMonth(),
+      wall.getUTCDate(),
+      wall.getUTCHours(),
+      wall.getUTCMinutes(),
+      wall.getUTCSeconds(),
+      wall.getUTCMilliseconds()
+    )
+  );
 };
 
 /**

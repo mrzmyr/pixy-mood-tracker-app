@@ -72,7 +72,11 @@ export const hasDraftContent = (draft: LogDraft): boolean =>
   !!draft.sleep?.quality ||
   draft.menstruation !== undefined;
 
-/** Date edits and overlapping check-ins must never replace another daily value. */
+/**
+ * Date edits and overlapping check-ins must never replace another daily
+ * value. An edit that changes neither the time nor the value never
+ * conflicts: it must not fail on a clash it did not create.
+ */
 export const getMenstruationConflict = ({
   draft,
   items,
@@ -80,8 +84,11 @@ export const getMenstruationConflict = ({
   draft: LogDraft;
   items: LogItem[];
 }) => {
+  const stored = items.find((item) => item.id === draft.id);
   if (
     draft.menstruation === undefined ||
+    (stored?.dateTime === draft.dateTime &&
+      stored.menstruation?.flow === draft.menstruation.flow) ||
     !items.some(
       (item) =>
         item.id !== draft.id &&

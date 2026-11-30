@@ -209,6 +209,14 @@ test("date changes and overlapping creates cannot overwrite another daily value"
       ],
     })
   ).not.toBeNull();
+  // An edit that keeps time and value never fails on an existing clash.
+  expect(getMenstruationConflict({ draft, items: [draft, stored] })).toBeNull();
+  expect(
+    getMenstruationConflict({
+      draft: { ...draft, menstruation: { flow: "heavy" } },
+      items: [draft, stored],
+    })
+  ).not.toBeNull();
   expect(getMenstruationConflict({ draft: item, items: [stored] })).toBeNull();
   expect(
     getMenstruationConflict({ draft, items: [{ ...stored, id: draft.id }] })

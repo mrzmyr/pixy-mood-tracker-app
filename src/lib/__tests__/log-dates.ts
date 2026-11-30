@@ -23,6 +23,16 @@ describe("logDates", () => {
     );
   });
 
+  it("keeps the logged day when a clock change here lies in between", () => {
+    // 00:30 on Sep 7 in Puerto Rico. Santiago skips that hour.
+    const item = _generateItem({
+      dateTime: "2025-09-07T04:30:00.000Z",
+      utcOffset: -4 * 60,
+    });
+
+    expect(getItemDate(item)).toBe("2025-09-07");
+  });
+
   it("shows the local day and time of dateTime without a stored offset", () => {
     const dateTime = "2027-01-02T11:00:00.000Z";
     // A stored `date` alone moves nothing: older versions left it stale.
