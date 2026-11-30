@@ -10,14 +10,16 @@ export interface WordSegment {
 /** One word of the live transcript, as it animates in. */
 export interface TranscriptWord {
   segments: WordSegment[];
-  /** Person whose name starts in this word: shows their avatar first. */
-  personId?: string;
+  /** Item whose name starts in this word: shows its icon first. */
+  mark?: { kind: HighlightKind; id: string };
+  /** Place of this word in a highlight that runs over several words. */
+  join?: "start" | "middle" | "end";
 }
 
 /**
  * Words of `text` with their highlighted parts. Punctuation next to a
  * highlighted name stays plain ("Alex." gives "Alex" + "."). A name over
- * several words highlights each word; its avatar goes before the first.
+ * several words highlights each word; its icon goes before the first.
  */
 export const getTranscriptWords = (
   text: string,
@@ -42,10 +44,21 @@ export const getTranscriptWords = (
     if (cursor < end) {
       segments.push({ text: text.slice(cursor, end), isHighlight: false });
     }
-    const person = inside.find(
-      (span) => span.kind === "person" && span.start >= start
-    );
-    words.push(person ? { segments, personId: person.id } : { segments });
+    const word: TranscriptWord = { segments };
+    const first = inside.find((span) => span.start >= start);
+    if (first) {
+      word.mark = { kind: first.kind, id: first.id };
+    }
+    const [span] = inside;
+    if (span && (span.start < start || span.end > end)) {
+      word.join = "middle";
+      if (span.start >= start) {
+        word.join = "start";
+      } else if (span.end <= end) {
+        word.join = "end";
+      }
+    }
+    words.push(word);
   }
   return words;
 };

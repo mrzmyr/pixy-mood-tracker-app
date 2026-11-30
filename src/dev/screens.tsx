@@ -28,6 +28,8 @@ import {
 import { addFakeContacts, removeFakeContacts } from "@/dev/fake-contacts";
 import { setPeopleSourcesOverride } from "@/features/people";
 import { setHealthSourceOverride } from "@/features/health";
+import { setSpeechModuleOverride } from "@/features/voice";
+import { createFakeSpeech, isFakeSpeechScript } from "@/dev/fake-speech";
 import { fakeHealthSource } from "@/dev/fake-health-source";
 import { isOverride, setOverrides } from "@/state/feature-flags/overrides";
 import { FEATURE_FLAGS, isFeatureFlag } from "@/state/feature-flags/keys";
@@ -191,7 +193,10 @@ export const DevFixtureLinkScreen = () => {
  */
 export const DevFakeFilesLinkScreen = () => {
   const router = useRouter();
-  const { contacts } = useLocalSearchParams<{ contacts?: string }>();
+  const { contacts, voice } = useLocalSearchParams<{
+    contacts?: string;
+    voice?: string;
+  }>();
   useEffect(() => {
     setFileTransferOverride(fakeFileTransfer);
     setPeopleSourcesOverride(
@@ -201,9 +206,12 @@ export const DevFakeFilesLinkScreen = () => {
     );
     setPhotoSourceOverride(fakePhotoSource);
     setHealthSourceOverride(fakeHealthSource);
+    setSpeechModuleOverride(
+      createFakeSpeech(isFakeSpeechScript(voice) ? voice : undefined)
+    );
     router.dismissAll();
     router.replace("/calendar");
-  }, [router, contacts]);
+  }, [router, contacts, voice]);
 
   return <ActivityIndicator testID="dev-fake-files-link" />;
 };

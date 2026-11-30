@@ -1,11 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { Platform, Pressable, StyleSheet, View } from "react-native";
 import { GlassView, isGlassEffectAPIAvailable } from "expo-glass-effect";
+import Animated, {
+  FadeIn,
+  FadeOut,
+  LinearTransition,
+} from "react-native-reanimated";
 import type { SharedValue } from "react-native-reanimated";
 import Check from "lucide-react-native/icons/check";
-import Mic from "lucide-react-native/icons/mic";
 import Pause from "lucide-react-native/icons/pause";
+import Play from "lucide-react-native/icons/play";
 import { Label } from "@/components/typography";
+import { DURATION, getEasing } from "@/constants/motion";
 import { RADIUS } from "@/constants/radius";
 import { SHADOW } from "@/constants/shadow";
 import { SPACE } from "@/constants/space";
@@ -16,6 +22,15 @@ import { VoiceWaveform } from "./voice-waveform";
 const PILL_HEIGHT = 64;
 const BUTTON_SIZE = 48;
 const TICK_MS = 250;
+const ICON_SIZE = 22;
+/** Pause button grows into the resume button, and back. */
+const MORPH_MS = 300;
+// Pause and play icons turn into each other.
+const ICON_SWAP = {
+  transitionProperty: ["opacity" as const, "transform" as const],
+  transitionDuration: MORPH_MS,
+  transitionTimingFunction: "ease-out" as const,
+};
 // iOS 26+: Liquid Glass capsule, like the float buttons. Elsewhere a plain
 // fill with the float shadow.
 const HAS_GLASS = Platform.OS === "ios" && isGlassEffectAPIAvailable();
@@ -48,8 +63,9 @@ const useElapsed = (isListening: boolean) => {
 };
 
 /**
- * Voice mode controls in one capsule, like a chat voice input: pause or
- * resume left, scrolling waveform and listening time, done right. Waveform
+ * Voice mode controls in one capsule, like a chat voice input: pause left,
+ * scrolling waveform and listening time, done right in the tint color.
+ * Paused: the left button grows into a labeled resume button. Waveform
  * scrolls in from the right; silence shows as dots.
  */
 export const VoiceInputPill = ({
@@ -59,6 +75,7 @@ export const VoiceInputPill = ({
   hasText,
   level,
   doneLabel = t("voice_done"),
+  hasWaveform = true,
   onPause,
   onResume,
   onDone,
@@ -72,13 +89,14 @@ export const VoiceInputPill = ({
   level: SharedValue<number>;
   /** Accessibility label of the check. */
   doneLabel?: string;
+  /** False where something else shows the voice, such as a glow. */
+  hasWaveform?: boolean;
   onPause: () => void;
   onResume: () => void;
   onDone: () => void;
 }) => {
   const colors = useColors();
   const elapsed = useElapsed(isListening);
-  const buttonFill = colors.menuListItemBackground;
 
   return (
     <View
@@ -106,34 +124,85 @@ export const VoiceInputPill = ({
         testID="voice-pause"
         disabled={!isRunning && !canResume}
         onPress={isRunning ? onPause : onResume}
-        style={({ pressed }) => ({
-          width: BUTTON_SIZE,
-          height: BUTTON_SIZE,
-          borderRadius: RADIUS.full,
-          alignItems: "center",
-          justifyContent: "center",
-          // On glass the icon sits on the capsule, like a toolbar button.
-          backgroundColor: HAS_GLASS ? undefined : buttonFill,
-          opacity: pressed ? 0.7 : 1,
-        })}
+        style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
       >
-        {isRunning ? (
-          <Pause
-            width={22}
-            height={22}
-            color={colors.text}
-            fill={colors.text}
-          />
-        ) : (
-          <Mic width={22} height={22} color={colors.text} />
-        )}
+        <Animated.View
+          layout={LinearTransition.duration(MORPH_MS).easing(getEasing("move"))}
+          style={{
+            minWidth: BUTTON_SIZE,
+            height: BUTTON_SIZE,
+            borderRadius: RADIUS.full,
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: SPACE.xs,
+            paddingHorizontal: isRunning ? 0 : SPACE.lg,
+            // See-through system fill: reads on glass and on the plain capsule.
+            backgroundColor: colors.textInputBackground,
+          }}
+        >
+          <View style={{ width: ICON_SIZE, height: ICON_SIZE }}>
+            <Animated.View
+              style={[
+                StyleSheet.absoluteFill,
+                ICON_SWAP,
+                {
+                  opacity: isRunning ? 1 : 0,
+                  transform: [
+                    { scale: isRunning ? 1 : 0.5 },
+                    { rotate: isRunning ? "0deg" : "60deg" },
+                  ],
+                },
+              ]}
+            >
+              <Pause
+                width={ICON_SIZE}
+                height={ICON_SIZE}
+                color={colors.text}
+                fill={colors.text}
+              />
+            </Animated.View>
+            <Animated.View
+              style={[
+                StyleSheet.absoluteFill,
+                ICON_SWAP,
+                {
+                  opacity: isRunning ? 0 : 1,
+                  transform: [
+                    { scale: isRunning ? 0.5 : 1 },
+                    { rotate: isRunning ? "-60deg" : "0deg" },
+                  ],
+                },
+              ]}
+            >
+              <Play
+                width={ICON_SIZE}
+                height={ICON_SIZE}
+                color={colors.text}
+                fill={colors.text}
+              />
+            </Animated.View>
+          </View>
+          {!isRunning && (
+            <Animated.View
+              entering={FadeIn.duration(DURATION.base).delay(DURATION.press)}
+              exiting={FadeOut.duration(DURATION.press)}
+            >
+              <Label size={16} style={{ color: colors.text }}>
+                {t("voice_resume")}
+              </Label>
+            </Animated.View>
+          )}
+        </Animated.View>
       </Pressable>
       <View style={{ flex: 1, overflow: "hidden", alignItems: "flex-end" }}>
-        <VoiceWaveform
-          level={level}
-          isActive={isListening}
-          color={colors.text}
-        />
+        {hasWaveform && (
+          <VoiceWaveform
+            level={level}
+            isActive={isListening}
+            color={colors.text}
+          />
+        )}
       </View>
       <Label
         size={14}
@@ -158,12 +227,21 @@ export const VoiceInputPill = ({
           alignItems: "center",
           justifyContent: "center",
           backgroundColor: hasText
-            ? colors.text
+            ? colors.primaryButtonBackground
             : colors.primaryButtonBackgroundDisabled,
           opacity: pressed ? 0.8 : 1,
         })}
       >
-        <Check width={24} height={24} color={buttonFill} strokeWidth={2.5} />
+        <Check
+          width={24}
+          height={24}
+          color={
+            hasText
+              ? colors.primaryButtonText
+              : colors.primaryButtonTextDisabled
+          }
+          strokeWidth={2.5}
+        />
       </Pressable>
     </View>
   );

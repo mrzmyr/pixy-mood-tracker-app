@@ -15,8 +15,8 @@ const span = (
 // Words as "plain[hit]" strings, with "@id " before a person's first word.
 const render = (text: string, spans: VoiceSpan<HighlightKind>[]) =>
   getTranscriptWords(text, spans).map(
-    ({ segments, personId }) =>
-      (personId ? `@${personId} ` : "") +
+    ({ segments, mark }) =>
+      (mark?.kind === "person" ? `@${mark.id} ` : "") +
       segments
         .map(({ text: part, isHighlight }) =>
           isHighlight ? `[${part}]` : part
