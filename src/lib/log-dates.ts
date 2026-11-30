@@ -13,36 +13,31 @@ const shownTimes = new WeakMap<LogItem, number>();
 export const toLogDate = (dateTime: string): string =>
   dayjs(dateTime).format(DATE_FORMAT);
 
-/**
- * Release (v1.92.0) from which a time change also updates `date`. Before it,
- * moving an entry to another day kept the old `date`, so older entries can
- * hold a stale one.
- */
-const DATE_SYNCED_SINCE = Date.parse("2026-10-06T00:00:00.000Z");
+/** UTC offset in minutes of the current time zone at `dateTime`. */
+export const toUtcOffset = (dateTime: string): number =>
+  dayjs(dateTime).utcOffset();
 
 /**
- * Entry time as shown: the time of day of `dateTime` in the current time
- * zone, on the entry's day `date` (`DATE_FORMAT`). Equal to `dateTime`
- * unless the entry was logged in another time zone.
+ * Entry time as shown: the wall-clock time where the entry was logged, read
+ * as a time in the current time zone.
+ *
+ * `dateTime` is an absolute instant. Its local day and time change with the
+ * device time zone and would move entries after travel. `utcOffset` holds
+ * the zone of logging and undoes that. Entries without it, logged before it
+ * existed, show the local time of `dateTime`.
  */
-export const toShownTime = (date: string, dateTime: string): dayjs.Dayjs => {
+export const toShownTime = ({
+  dateTime,
+  utcOffset,
+}: Pick<LogItem, "dateTime" | "utcOffset">): dayjs.Dayjs => {
   const time = dayjs(dateTime);
-  // Rounded: a day with a clock change is not 24 hours long.
-  const days = Math.round(dayjs(date).diff(time.startOf("day"), "day", true));
-  return days === 0 ? time : time.add(days, "day");
+  // Stored data is unvalidated JSON: the offset can be missing or `null`.
+  const shift = (utcOffset ?? Number.NaN) - time.utcOffset();
+  return Number.isFinite(shift) ? time.add(shift, "minute") : time;
 };
 
 /**
- * Calendar day of the entry in `DATE_FORMAT`.
- *
- * It is the stored `date`, the local day where the entry was logged.
- * `dateTime` is an absolute instant: its local day changes with the device
- * time zone and would move entries to other days after travel.
- *
- * A `date` that differs from the local day of `dateTime` counts only when a
- * time zone change can explain it: the entry is from
- * {@link DATE_SYNCED_SINCE} or later and the days are neighbors. Otherwise
- * the `date` is stale or invalid, and the local day of `dateTime` applies.
+ * Calendar day of the entry in `DATE_FORMAT`: the day of {@link toShownTime}.
  *
  * Cached per entry: screens scan every entry on each render, and parsing
  * thousands of dates with dayjs blocks the JS thread for hundreds of ms.
@@ -50,18 +45,10 @@ export const toShownTime = (date: string, dateTime: string): dayjs.Dayjs => {
 export const getItemDate = (item: LogItem): string => {
   let date = localDates.get(item);
   if (date === undefined) {
-    date = toLogDate(item.dateTime);
-    if (item.date !== date && Date.parse(item.createdAt) >= DATE_SYNCED_SINCE) {
-      const day = dayjs(item.date);
-      if (
-        day.format(DATE_FORMAT) === item.date &&
-        Math.abs(Math.round(day.diff(date, "day", true))) === 1
-      ) {
-        ({ date } = item);
-        shownTimes.set(item, toShownTime(date, item.dateTime).valueOf());
-      }
-    }
+    const time = toShownTime(item);
+    date = time.format(DATE_FORMAT);
     localDates.set(item, date);
+    shownTimes.set(item, time.valueOf());
   }
   return date;
 };
@@ -83,5 +70,6 @@ export const getItemTime = (item: LogItem): number => {
  */
 export const getItemShownTime = (item: LogItem): number => {
   getItemDate(item);
-  return shownTimes.get(item) ?? getItemTime(item);
+  // SAFETY: getItemDate fills both caches.
+  return shownTimes.get(item) as number;
 };

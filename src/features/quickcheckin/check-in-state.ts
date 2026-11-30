@@ -39,6 +39,7 @@ export const createQuickEntry = (
     id,
     date: toLogDate(dateTime),
     dateTime,
+    utcOffset: now.utcOffset(),
     createdAt: dateTime,
     message: "",
     emotions: [],

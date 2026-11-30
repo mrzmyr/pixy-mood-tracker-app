@@ -188,25 +188,23 @@ test("date changes and overlapping creates cannot overwrite another daily value"
   });
   expect(
     getMenstruationConflict({
-      draft: { ...draft, date: "2026-10-12", dateTime: "2026-10-12T12:00:00" },
+      draft: { ...draft, dateTime: "2026-10-12T12:00:00" },
       items: [stored],
     })
   ).toBeNull();
-  // Logged a day ahead in another time zone: the entry shows on its `date`.
+  // Logged at 01:00 on Jan 3 in Kiribati (UTC+14): the entry shows there.
   expect(
     getMenstruationConflict({
       draft: {
         ...draft,
-        date: "2027-01-03",
-        dateTime: "2027-01-02T17:00:00",
-        createdAt: "2027-01-02T17:00:00",
+        dateTime: "2027-01-02T11:00:00.000Z",
+        utcOffset: 14 * 60,
       },
       items: [
         {
           ...stored,
-          date: "2027-01-03",
-          dateTime: "2027-01-03T09:00:00",
-          createdAt: "2027-01-03T09:00:00",
+          dateTime: "2027-01-02T20:00:00.000Z",
+          utcOffset: 14 * 60,
         },
       ],
     })

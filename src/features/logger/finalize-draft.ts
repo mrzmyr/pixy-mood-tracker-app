@@ -1,6 +1,7 @@
 import { createStructuredError } from "@/lib/errors";
 import type { LogItem } from "@/features/logs";
-import { getItemDate } from "@/lib/log-dates";
+import { DATE_FORMAT } from "@/constants/config";
+import { getItemDate, toShownTime } from "@/lib/log-dates";
 
 /**
  * Entry being created or edited. `rating` and sleep `quality` are `null`
@@ -13,13 +14,9 @@ export type LogDraft = Omit<LogItem, "rating" | "sleep"> & {
   };
 };
 
-/**
- * Day the draft's entry shows on once saved. Not always `draft.date`: see
- * `getItemDate`.
- */
+/** Day the draft's entry shows on once saved. See `getItemDate`. */
 export const getDraftDate = (draft: LogDraft): string =>
-  // SAFETY: getItemDate reads only `date`, `dateTime`, and `createdAt`, which a draft holds like an entry.
-  getItemDate(draft as LogItem);
+  toShownTime(draft).format(DATE_FORMAT);
 
 /** Where the create logger closes to after the confirmation. */
 export type LoggerCloseTarget = "calendar" | "back";

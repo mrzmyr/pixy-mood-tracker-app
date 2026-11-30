@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 import { act, renderHook } from "@testing-library/react-native";
 import { _generateItem } from "@/testing/log-item";
 import type { LogItem } from "@/features/logs";
@@ -96,6 +97,7 @@ describe("useLogDraft()", () => {
       expect.objectContaining({
         dateTime: "2026-09-30T23:30:00",
         date: "2026-09-30",
+        utcOffset: dayjs("2026-09-30T23:30:00").utcOffset(),
       })
     );
   });
