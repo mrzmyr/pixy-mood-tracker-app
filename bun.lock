@@ -71,7 +71,7 @@
         "react-native-markdown-display": "^7.0.2",
         "react-native-nitro-modules": "^0.37.1",
         "react-native-reanimated": "4.5.1",
-        "react-native-reanimated-carousel": "^5.0.0",
+        "react-native-reanimated-carousel": "^5.2.2",
         "react-native-safe-area-context": "~5.7.0",
         "react-native-screens": "~4.27.0",
         "react-native-sortables": "^1.10.1",
@@ -2170,7 +2170,7 @@
 
     "react-native-reanimated": ["react-native-reanimated@4.5.1", "", { "dependencies": { "react-native-is-edge-to-edge": "^1.3.1", "semver": "^7.7.3" }, "peerDependencies": { "react": "*", "react-native": "0.83 - 0.86", "react-native-worklets": "0.10.x" } }, "sha512-RnMvtDuR+68ig864gAvZCOdZehqhC5rFmMo0kn+ARfgVSTvFeF6IFLBVgMPUu0KwihaapEyW24WRi6nEyy1kSA=="],
 
-    "react-native-reanimated-carousel": ["react-native-reanimated-carousel@5.1.1", "", { "peerDependencies": { "react": ">=18.0.0", "react-native": ">=0.80.0", "react-native-gesture-handler": ">=2.9.0 <4.0.0", "react-native-reanimated": ">=4.1.0", "react-native-worklets": ">=0.5.0" }, "bin": { "rnrc-v5-codemod": "scripts/codemods/v5.mjs" } }, "sha512-PDt//04VF3PXUlHT9+l1LvBX11srYcdzqE33SPd+nZUvoID2o9jvn7eNBEQHgSYfl1/4KWP5KJdib0LMEUT8wA=="],
+    "react-native-reanimated-carousel": ["react-native-reanimated-carousel@5.2.2", "", { "peerDependencies": { "react": ">=18.0.0", "react-native": ">=0.80.0", "react-native-gesture-handler": ">=2.9.0 <4.0.0", "react-native-reanimated": ">=4.1.0", "react-native-worklets": ">=0.5.0" }, "bin": { "rnrc-v5-codemod": "scripts/codemods/v5.mjs" } }, "sha512-1Cxj3Opg0aBekmkdHwvNqngT1GHB6kaTeiWTRwWZ48m4BBSc5JT1slVm0WfXZLvquRPX0TnTnRWsQUhJEY5w6A=="],
 
     "react-native-safe-area-context": ["react-native-safe-area-context@5.7.0", "", { "peerDependencies": { "react": "*", "react-native": "*" } }, "sha512-/9/MtQz8ODphjsLdZ+GZAIcC/RtoqW9EeShf7Uvnfgm/pzYrJ75y3PV/J1wuAV1T5Dye5ygq4EAW20RoBq0ABQ=="],
 
