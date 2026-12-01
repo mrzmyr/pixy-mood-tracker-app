@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useEffectEvent, useMemo } from "react";
 import { View } from "react-native";
 import Animated, {
   Easing,
@@ -7,11 +7,12 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import type { SharedValue } from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
 
 // Physics of canvas-confetti (github.com/catdad/canvas-confetti), solved in
 // closed form so one clock drives every piece. Units: points and 60 Hz frames.
 const FRAME_MS = 1000 / 60;
-/** Frames until a piece is gone. */
+/** Frames until a piece is gone, unless a kind sets its own. */
 const TICKS = 170;
 /** Share of velocity kept per frame: air drag. */
 const DECAY = 0.9;
@@ -30,6 +31,8 @@ interface ConfettiKind {
   /** Every nth piece is a round puff instead of paper. */
   roundEvery: number;
   colors: string[];
+  /** Frames until a piece is gone. Default `TICKS`. */
+  ticks?: number;
 }
 
 const PARTY: ConfettiKind = {
@@ -59,7 +62,21 @@ const SKY: ConfettiKind = {
   colors: ["#8ECDFF", "#BFE3FF", "#FFD66B", "#FFB4A2", "#DDE9F7"],
 };
 
-const KINDS: Record<"party" | "sky", ConfettiKind> = { party: PARTY, sky: SKY };
+/** A short pop in party colors: few pieces, gone in about a second. */
+const POP: ConfettiKind = {
+  ...PARTY,
+  count: 18,
+  spread: 80,
+  velocity: 18,
+  size: [5, 7],
+  ticks: 70,
+};
+
+const KINDS: Record<"party" | "sky" | "pop", ConfettiKind> = {
+  party: PARTY,
+  sky: SKY,
+  pop: POP,
+};
 
 interface Piece {
   id: number;
@@ -104,9 +121,11 @@ const makePieces = (kind: ConfettiKind): Piece[] =>
 const ConfettiPiece = ({
   piece,
   ms,
+  ticks,
 }: {
   piece: Piece;
   ms: SharedValue<number>;
+  ticks: number;
 }) => {
   const style = useAnimatedStyle(() => {
     const frame = ms.get() / FRAME_MS;
@@ -121,7 +140,7 @@ const ConfettiPiece = ({
       Math.sin(piece.angle) * travel +
       GRAVITY * frame +
       WOBBLE * Math.sin(wobble);
-    const life = Math.min(1, frame / TICKS);
+    const life = Math.min(1, frame / ticks);
     return {
       opacity: life < 0.7 ? 1 : 1 - (life - 0.7) / 0.3,
       transform: [
@@ -157,34 +176,44 @@ const ConfettiPiece = ({
  * in a cone, slow down in the air, flutter, and drift down while they fade.
  * Plays once on mount. Mount a new one per burst. Callers skip it with
  * reduced motion. `kind` picks the look: party colors by default.
+ * `onEnd` runs once the last piece is gone.
  */
 export const TapConfetti = ({
   x,
   y,
   kind = "party",
+  onEnd,
 }: {
   x: number;
   y: number;
   kind?: keyof typeof KINDS;
+  onEnd?: () => void;
 }) => {
   // New random pieces per burst.
   const pieces = useMemo(() => makePieces(KINDS[kind]), [kind]);
+  const ticks = KINDS[kind].ticks ?? TICKS;
   const ms = useSharedValue(0);
+  const end = useEffectEvent(() => onEnd?.());
   useEffect(() => {
     ms.set(
-      withTiming(TICKS * FRAME_MS, {
-        duration: TICKS * FRAME_MS,
-        easing: Easing.linear,
-      })
+      withTiming(
+        ticks * FRAME_MS,
+        { duration: ticks * FRAME_MS, easing: Easing.linear },
+        (isFinished) => {
+          if (isFinished) {
+            scheduleOnRN(end);
+          }
+        }
+      )
     );
-  }, [ms]);
+  }, [ms, ticks]);
   return (
     <View
       pointerEvents="none"
       style={{ position: "absolute", left: x, top: y }}
     >
       {pieces.map((piece) => (
-        <ConfettiPiece key={piece.id} piece={piece} ms={ms} />
+        <ConfettiPiece key={piece.id} piece={piece} ms={ms} ticks={ticks} />
       ))}
     </View>
   );

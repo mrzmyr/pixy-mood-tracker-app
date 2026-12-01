@@ -77,7 +77,7 @@ const dragFrame = (
  * Without `origin` (notification taps) or with Reduce Motion, the story
  * fades. `isOpen` turns true when the open ends; start the timer then.
  * `close` measures the card again (`cardKey`) and calls `onClosed` when
- * the story is gone. A card that left the screen: fade and scale down.
+ * the story is gone, with the card it shrank into or `null`. A card that left the screen: fade and scale down.
  */
 export const useStoryTransition = ({
   origin,
@@ -86,7 +86,7 @@ export const useStoryTransition = ({
 }: {
   origin: Frame | null;
   cardKey: string;
-  onClosed: () => void;
+  onClosed: (card: Frame | null) => void;
 }) => {
   const { width, height } = useWindowDimensions();
   const isReducedMotion = useReducedMotion();
@@ -99,6 +99,8 @@ export const useStoryTransition = ({
   const backdrop = useSharedValue(0);
   const isClosing = useSharedValue(false);
   const hasClosed = useRef(false);
+  const landing = useRef<Frame | null>(null);
+  const finish = () => onClosed(landing.current);
   const [isOpen, setIsOpen] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -133,7 +135,7 @@ export const useStoryTransition = ({
   const onDone = (isFinished?: boolean) => {
     "worklet";
     if (isFinished) {
-      scheduleOnRN(onClosed);
+      scheduleOnRN(finish);
     }
   };
 
@@ -159,6 +161,7 @@ export const useStoryTransition = ({
       withTiming(0, { duration: CLOSE_FADE_MS })
     );
     if (card) {
+      landing.current = card;
       backdrop.set(fade);
       opacity.set(fade);
       frame.set(

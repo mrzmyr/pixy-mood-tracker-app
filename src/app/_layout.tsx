@@ -37,6 +37,7 @@ import {
   useReminderTapTracking,
 } from "@/features/notifications";
 import {
+  RecapCloseConfettiHost,
   useRecapNotificationSync,
   useRecapNotificationTaps,
 } from "@/features/recaps";
@@ -113,6 +114,7 @@ const RootLayout = () => {
         <Providers>
           <AppShell key={languageTag} />
           <ToastHost />
+          <RecapCloseConfettiHost />
           <StatusBar />
           <LaunchSplash />
           <AppLockScreen />

@@ -2,7 +2,13 @@ import dayjs from "dayjs";
 import noop from "lodash/noop";
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { BackHandler, useColorScheme, View } from "react-native";
+import {
+  BackHandler,
+  useColorScheme,
+  useWindowDimensions,
+  View,
+} from "react-native";
+import { useReducedMotion } from "react-native-reanimated";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { setStatusBarHidden } from "expo-status-bar";
 import { useFeedback } from "@/features/feedback";
@@ -35,6 +41,7 @@ import { StoryFinale } from "../story/story-finale";
 import { getSlideDuration } from "../story/timing";
 import { StoryShareButton } from "../story/story-share-button";
 import { useShareFrame } from "../story/use-share-frame";
+import { celebrateRecapClose } from "../story/close-confetti";
 import { getStoryCardKey, parseStoryOrigin } from "../story/story-motion";
 import {
   StoryTransitionView,
@@ -162,10 +169,23 @@ const RecapStory = () => {
   const lastShown = useRef(0);
   // The best day slide waits for the swipe; once open it stays open.
   const [isBestDayUnlocked, setIsBestDayUnlocked] = useState(false);
+  const count = story?.length ?? 0;
+  const screen = useWindowDimensions();
+  const isReducedMotion = useReducedMotion();
   const transition = useStoryTransition({
     origin: parseStoryOrigin(params.origin),
     cardKey: getStoryCardKey({ source, date: period.start }),
-    onClosed: () => router.back(),
+    onClosed: (card) => {
+      // A finished story pops from the card it shrank into.
+      if (lastShown.current === count - 1 && !isReducedMotion) {
+        celebrateRecapClose(
+          card
+            ? { x: card.x + card.width / 2, y: card.y + card.height / 2 }
+            : { x: screen.width / 2, y: screen.height / 2 }
+        );
+      }
+      router.back();
+    },
   });
 
   const ctx: SlideContext = {
@@ -178,7 +198,6 @@ const RecapStory = () => {
     isDark: colorScheme === "dark",
   };
 
-  const count = story?.length ?? 0;
   const onOpen = useEffectEvent(() => {
     if (story) {
       analytics.track("recaps:story_opened", {
