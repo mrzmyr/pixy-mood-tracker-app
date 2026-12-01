@@ -331,7 +331,8 @@ const runCommand = async ({
     ])
   ) as Record<string, string | undefined>;
   if (spec.positional) {
-    [values[spec.positional.name]] = parsed.positionals;
+    const [positional] = parsed.positionals;
+    values[spec.positional.name] = positional;
   }
   validateTokens({
     noun,

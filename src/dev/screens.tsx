@@ -130,22 +130,29 @@ export const DevFixtureLinkScreen = () => {
     }
     isLoaded.current = true;
     if (storageFixture) {
+      let isCancelled = false;
       const write = async () => {
+        let result: string;
         try {
           await writeStorageFixture(storageFixture);
-          setMessage("Storage written. Restart Pixy to load it.");
+          result = "Storage written. Restart Pixy to load it.";
         } catch (error) {
-          setMessage(
-            [
-              "fixture_storage_failed: Could not write storage fixture",
-              `why: ${error instanceof Error ? error.message : String(error)}`,
-              "fix: Restart Pixy, then open the link again.",
-            ].join("\n")
-          );
+          result = [
+            "fixture_storage_failed: Could not write storage fixture",
+            `why: ${error instanceof Error ? error.message : String(error)}`,
+            "fix: Restart Pixy, then open the link again.",
+          ].join("\n");
+        }
+        if (!isCancelled) {
+          setMessage(result);
         }
       };
-      write();
-      return;
+      void write();
+      return () => {
+        // Rerun writes again; the write is idempotent.
+        isCancelled = true;
+        isLoaded.current = false;
+      };
     }
     if (fixture) {
       load(fixture);

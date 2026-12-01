@@ -86,15 +86,15 @@ export const FeedbackScreen = () => {
 
   // Focus once the sheet finished sliding in: `autoFocus` during the
   // presentation animation is flaky on iOS.
-  useEffect(
-    () =>
-      navigation.addListener("transitionEnd", (event) => {
-        if (!event.data.closing) {
-          messageRef.current?.focus();
-        }
-      }),
-    [navigation]
-  );
+  useEffect(() => {
+    const onTransitionEnd = (event: { data: { closing: boolean } }) => {
+      if (!event.data.closing) {
+        messageRef.current?.focus();
+      }
+    };
+    navigation.addListener("transitionEnd", onTransitionEnd);
+    return () => navigation.removeListener("transitionEnd", onTransitionEnd);
+  }, [navigation]);
 
   const send = async () => {
     const isSent = await form.send();
