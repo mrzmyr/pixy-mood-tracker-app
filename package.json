@@ -152,7 +152,7 @@
     "storybook": "10.6.6",
     "test-renderer": "^1.3.0",
     "typescript": "~7.0.2",
-    "ultracite": "8.0.2",
+    "ultracite": "8.3.1",
     "vite": "^8"
   },
   "overrides": {
