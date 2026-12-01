@@ -5,6 +5,8 @@ import { GlassView, isGlassEffectAPIAvailable } from "expo-glass-effect";
 import * as Linking from "expo-linking";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, {
+  FadeIn,
+  FadeOut,
   KeyboardState,
   useAnimatedKeyboard,
   useAnimatedStyle,
@@ -25,6 +27,7 @@ import { t } from "@/lib/translation";
 import { useAnalytics } from "@/state/analytics";
 import { blockedCopy } from "../blocked-copy";
 import { useVoiceTranscription } from "../use-voice-transcription";
+import { VoiceGlow } from "./voice-glow";
 import { VoiceInputPill } from "./voice-input-pill";
 
 const HAS_GLASS = Platform.OS === "ios" && isGlassEffectAPIAvailable();
@@ -64,7 +67,8 @@ const joinNote = (note: string, spoken: string) => {
 
 /**
  * Mic button above the logger save button. Tap: the voice input pill slides
- * up from the bottom and the spoken words join the note, live. The pill
+ * up from the bottom over the voice glow, and the spoken words join the
+ * note, live. The pill
  * pauses, resumes, and ends with its check, then slides back down. The
  * parent shows `onText` text in the note input and hides its save button
  * while the pill shows.
@@ -257,7 +261,6 @@ export const VoiceNoteButton = ({
         canResume={voice.status === "paused"}
         isListening={voice.status === "listening"}
         hasText={note.trim() !== ""}
-        level={voice.level}
         doneLabel={t("done")}
         onPause={() => {
           haptics.selection();
@@ -272,12 +275,36 @@ export const VoiceNoteButton = ({
     </Animated.View>
   );
 
+  // Under the pill, over the note: shows the voice level.
+  const glow = isOpen && (
+    <Animated.View
+      pointerEvents="none"
+      entering={FadeIn.duration(DURATION.base)}
+      exiting={FadeOut.duration(DURATION.fast)}
+      style={[StyleSheet.absoluteFill, { zIndex: 998 }]}
+    >
+      <VoiceGlow
+        level={voice.level}
+        isPaused={voice.status === "paused"}
+        isPreparing={
+          voice.status === "requesting" || voice.status === "preparing"
+        }
+      />
+    </Animated.View>
+  );
+
   if (!hasButton) {
-    return pill;
+    return (
+      <>
+        {glow}
+        {pill}
+      </>
+    );
   }
 
   return (
     <>
+      {glow}
       {pill}
       <Animated.View
         pointerEvents={isOpen ? "none" : "auto"}

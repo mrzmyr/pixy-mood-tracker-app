@@ -237,8 +237,6 @@ export const VoiceMode = () => {
             canResume={voice.status === "paused"}
             isListening={isListening}
             hasText={hasText}
-            level={voice.level}
-            hasWaveform={false}
             onPause={handlePause}
             onResume={handleResume}
             onDone={finish}

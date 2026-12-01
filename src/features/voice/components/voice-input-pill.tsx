@@ -6,7 +6,6 @@ import Animated, {
   FadeOut,
   LinearTransition,
 } from "react-native-reanimated";
-import type { SharedValue } from "react-native-reanimated";
 import Check from "lucide-react-native/icons/check";
 import Pause from "lucide-react-native/icons/pause";
 import Play from "lucide-react-native/icons/play";
@@ -17,7 +16,6 @@ import { SHADOW } from "@/constants/shadow";
 import { SPACE } from "@/constants/space";
 import useColors from "@/hooks/use-colors";
 import { t } from "@/lib/translation";
-import { VoiceWaveform } from "./voice-waveform";
 
 const PILL_HEIGHT = 64;
 const BUTTON_SIZE = 48;
@@ -63,19 +61,16 @@ const useElapsed = (isListening: boolean) => {
 };
 
 /**
- * Voice mode controls in one capsule, like a chat voice input: pause left,
- * scrolling waveform and listening time, done right in the tint color.
- * Paused: the left button grows into a labeled resume button. Waveform
- * scrolls in from the right; silence shows as dots.
+ * Voice controls in one capsule, like a chat voice input: pause left,
+ * listening time and done right in the tint color. Paused: the left button
+ * grows into a labeled resume button. `VoiceGlow` behind shows the voice.
  */
 export const VoiceInputPill = ({
   isRunning,
   canResume,
   isListening,
   hasText,
-  level,
   doneLabel = t("voice_done"),
-  hasWaveform = true,
   onPause,
   onResume,
   onDone,
@@ -86,11 +81,8 @@ export const VoiceInputPill = ({
   canResume: boolean;
   isListening: boolean;
   hasText: boolean;
-  level: SharedValue<number>;
   /** Accessibility label of the check. */
   doneLabel?: string;
-  /** False where something else shows the voice, such as a glow. */
-  hasWaveform?: boolean;
   onPause: () => void;
   onResume: () => void;
   onDone: () => void;
@@ -195,15 +187,7 @@ export const VoiceInputPill = ({
           )}
         </Animated.View>
       </Pressable>
-      <View style={{ flex: 1, overflow: "hidden", alignItems: "flex-end" }}>
-        {hasWaveform && (
-          <VoiceWaveform
-            level={level}
-            isActive={isListening}
-            color={colors.text}
-          />
-        )}
-      </View>
+      <View style={{ flex: 1 }} />
       <Label
         size={14}
         style={{ color: colors.textSecondary, fontVariant: ["tabular-nums"] }}
