@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useImperativeHandle, useRef, useState } from "react";
+import type { Ref } from "react";
 import { Platform, Pressable, StyleSheet, View } from "react-native";
 import { GlassView, isGlassEffectAPIAvailable } from "expo-glass-effect";
 import * as Linking from "expo-linking";
@@ -46,6 +47,11 @@ export const VOICE_NOTE_BUTTON_TEST_ID = "logger-voice-note";
 /** Test ID of the voice input pill, for `TextWrap` and e2e flows. */
 export const VOICE_NOTE_PILL_TEST_ID = "logger-voice-note-pill";
 
+/** Opens the pill from a mic button of the parent. */
+export interface VoiceNoteHandle {
+  start: () => void;
+}
+
 const joinNote = (note: string, spoken: string) => {
   if (spoken === "") {
     return note;
@@ -64,11 +70,16 @@ const joinNote = (note: string, spoken: string) => {
  * while the pill shows.
  */
 export const VoiceNoteButton = ({
+  ref,
+  hasButton = true,
   getNote,
   onStart,
   onText,
   onStop,
 }: {
+  ref?: Ref<VoiceNoteHandle>;
+  /** `false`: no mic button. The parent has its own and calls `start`. */
+  hasButton?: boolean;
   /** Current note text, read when listening starts. */
   getNote: () => string;
   /** The pill opens. Dismiss the keyboard and hide the save button here. */
@@ -187,6 +198,8 @@ export const VoiceNoteButton = ({
     }
   };
 
+  useImperativeHandle(ref, () => ({ start }));
+
   const finish = () => {
     const text = voice.stop();
     const sessionSpoken = text.slice(session.spokenOffset).trim();
@@ -258,6 +271,10 @@ export const VoiceNoteButton = ({
       />
     </Animated.View>
   );
+
+  if (!hasButton) {
+    return pill;
+  }
 
   return (
     <>
