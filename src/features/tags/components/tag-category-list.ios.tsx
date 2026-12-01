@@ -36,6 +36,7 @@ import {
   tint,
 } from "@expo/ui/swift-ui/modifiers";
 import { RADIUS } from "@/constants/radius";
+import { SPACE } from "@/constants/space";
 import useColors from "@/hooks/use-colors";
 import { t } from "@/lib/translation";
 import { useAnalytics } from "@/state/analytics";
@@ -43,6 +44,7 @@ import { useFeatureFlag } from "@/state/feature-flags";
 import {
   GENERAL_CATEGORY_ID,
   groupTagsByCategory,
+  hasTagCategories,
   moveRows,
   searchTagSections,
   toTagArrangement,
@@ -98,14 +100,23 @@ export const TagCategoryList = ({
   const activeTags = tags.filter((tag) => !tag.isArchived);
   const sections = groupTagsByCategory(activeTags, categories);
   const isSearching = query.trim() !== "";
-  const rows = toTagCategoryRows(
+  const allRows = toTagCategoryRows(
     isSearching ? searchTagSections(sections, query) : sections
   );
+  const showsCategories = hasTagCategories(categories);
+  // General alone: no header row. A drag still needs it to read the result.
+  const hiddenHeaders = showsCategories
+    ? []
+    : allRows.filter((row) => row.type === "category");
+  const rows = showsCategories
+    ? allRows
+    : allRows.filter((row) => row.type !== "category");
 
   const onMove = (sourceIndices: number[], destination: number) => {
-    const arrangement = toTagArrangement(
-      moveRows(rows, sourceIndices, destination)
-    );
+    const arrangement = toTagArrangement([
+      ...hiddenHeaders,
+      ...moveRows(rows, sourceIndices, destination),
+    ]);
     analytics.track("tags:tags_arranged", {
       tags_count: activeTags.length,
       categories_count: categories.length,
@@ -205,7 +216,7 @@ export const TagCategoryList = ({
               padding({ horizontal: 16 }),
             ]}
           >
-            {t("tag_category_empty")}
+            {showsCategories ? t("tag_category_empty") : t("tags_empty")}
           </Text>
           {card(true, true)}
         </Background>
@@ -314,7 +325,14 @@ export const TagCategoryList = ({
         ]}
       >
         {!isSearching && header && (
-          <VStack modifiers={[...ROW_MODIFIERS, moveDisabled()]}>
+          <VStack
+            modifiers={[
+              ...ROW_MODIFIERS,
+              moveDisabled(),
+              // Stands in for the category header gap.
+              padding({ bottom: showsCategories ? 0 : SPACE.xxl }),
+            ]}
+          >
             <RNHostView matchContents={{ vertical: true }}>
               <View collapsable={false}>{header}</View>
             </RNHostView>
