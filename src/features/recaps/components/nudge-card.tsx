@@ -118,7 +118,12 @@ export const NudgeCard = ({
   // `onTurnOn` reports its own failures and never rejects.
   const turnOn = async () => {
     setIsBusy(true);
-    await onTurnOn();
+    try {
+      await onTurnOn();
+    } catch (error) {
+      setIsBusy(false);
+      throw error;
+    }
     setIsBusy(false);
   };
 

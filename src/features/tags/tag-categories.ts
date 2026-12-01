@@ -288,7 +288,8 @@ export const moveTag = (
   const target = index + offset;
 
   if (target >= 0 && target < tagIds.length) {
-    [tagIds[index], tagIds[target]] = [tagIds[target], tagIds[index]];
+    tagIds.splice(index, 1);
+    tagIds.splice(target, 0, tagId);
     return next;
   }
 

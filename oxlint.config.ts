@@ -160,6 +160,10 @@ export default defineConfig({
     ],
     // React Native has no CSS classes; inline style objects are standard.
     "react-doctor/no-inline-exhaustive-style": "off",
+    // SSR rule: the app has no server render, so module-scope values are per app run.
+    "react-doctor/no-impure-call-at-module-scope": "off",
+    // Targets CSS `var(--x)` colors. React Native has none; chroma-js only reads hex constants.
+    "react-doctor/no-unguarded-throwing-parse-call": "off",
     // Alphabetical order hides ordinal data such as rating scales.
     "sort-keys": "off",
     // React Native loads assets with require(); Metro, Babel, and scripts are CommonJS.
