@@ -76,11 +76,21 @@ Three variants install side by side, each with its own name, icon, bundle ID, an
 ### Announcements
 
 - Calendar card from `https://pixy.day/api/announcements`. App picks the newest one matching version, platform, dates, and flag that the user has not dismissed ([`announcements.ts`](../src/features/calendar/screens/calendar/announcements.ts))
-- Show a FeatureOS changelog post: add label `In-app` to it. Remove the label to hide the card. Website refreshes every 5 minutes
+- Show a changelog post: set `inApp: true` on it in the website repo (`src/data/changelog.json`). Goes live with the next website deploy
 - Target by app version, platform, end date, or PostHog flag: add an entry to the manual list in the website repo (`src/lib/announcements.ts`)
 - `flag` cards reach only users with analytics consent ([feature flags](#feature-flags))
 - Never reuse an id: users who dismissed it skip the new card
 - Builds before the announcements endpoint show the newest FeatureOS RSS post. Unpublish it in FeatureOS to hide it there
+
+### What's New
+
+- Flag `whats-new`. On Calendar launch, the newest changelog post with `inApp` opens What's New once ([`changelog.ts`](../src/features/whats-new/changelog.ts)). Label only big releases, a few times a year
+- Title, image, and text from the announcement `html`. Only the announcements endpoint, no other source
+- Shown → its calendar card is dismissed too. Card dismissed first → What's New skips the post
+- Only users with an entry before the post day see it, and only for 30 days after publishing. Fresh installs never see it; they get the card
+- Dev builds read announcements from the website dev server (port 3000). Without it, What's New never opens on launch
+- A rating step follows the post. Rate Pixy requests the system prompt and starts a 365-day cooldown for the step. Quotes: [`reviews.ts`](../src/features/whats-new/reviews.ts)
+- Open the rating step alone: `pixy-dev://whats-new`. Preview the newest `inApp` post, any age: `pixy-dev://whats-new?preview=latest`
 
 ### Photos
 

@@ -213,6 +213,14 @@ export interface AnalyticsEvents {
   "calendar:layout_changed": { layout: CalendarLayout };
   "calendar:promo_tapped": { card: "changelog" };
 
+  /** What's New opened. `has_post`: false when opened by deep link. */
+  "whats_new:screen_opened": { has_post: boolean; has_review_step: boolean };
+  /** Close button or sheet swipe. `step` the user left from. */
+  "whats_new:screen_closed": { step: "news" | "review"; has_rated: boolean };
+  "whats_new:rate_tapped": undefined;
+  "whats_new:write_review_tapped": undefined;
+  "whats_new:feedback_tapped": undefined;
+
   "statistics:highlights_viewed": {
     items_count: number;
     mood_avg_show: boolean;
