@@ -1,3 +1,4 @@
+import { toShownTime } from "@/lib/log-dates";
 import dayjs from "dayjs";
 import { useEffect, useEffectEvent, useState } from "react";
 import { getCurrentPlace, useLocationSetting } from "@/features/location";
@@ -17,7 +18,7 @@ import type { LoggerMode } from "../logger";
 export const usePassiveLocation = ({ mode }: { mode: LoggerMode }) => {
   const { isEnabled } = useLocationSetting();
   const { draft, prefillLocation, dropPrefilledLocation } = useLogDraft();
-  const isToday = dayjs(draft.dateTime).isSame(dayjs(), "day");
+  const isToday = toShownTime(draft).isSame(dayjs(), "day");
   const isActive = mode === "create" && isEnabled && isToday;
   const [isLocating, setIsLocating] = useState(isActive);
 

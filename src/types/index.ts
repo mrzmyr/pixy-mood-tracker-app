@@ -126,6 +126,11 @@ export const LogItemSchema = z.object({
   id: z.uuid(),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
   dateTime: z.string().refine((value) => isISODate(value)),
+  /**
+   * UTC offset in minutes of the time zone where `dateTime` was set. Missing
+   * on entries from versions that did not store it. See `toShownTime`.
+   */
+  utcOffset: z.number().optional(),
   rating: z.enum([
     "extremely_good",
     "very_good",

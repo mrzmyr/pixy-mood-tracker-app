@@ -1,15 +1,18 @@
+import dayjs from "dayjs";
 import { FLOAT_BUTTON_SIZE } from "@/constants/float-button";
 import {
   LocationPicker,
   MapPinOff,
   getLocationLabel,
 } from "@/features/location";
+import { toShownTime } from "@/lib/log-dates";
 import { t } from "@/lib/translation";
 import useColors from "@/hooks/use-colors";
 import { getShortItemDateTitle } from "@/lib/utils";
 import { useState } from "react";
 import { View } from "react-native";
 import MapPin from "lucide-react-native/icons/map-pin";
+import { clampToNow } from "../entry-time";
 import { useEntryTimePicker } from "../hooks/use-entry-time-picker";
 import { useLogDraft } from "../log-draft";
 import { EntryTimeMenu } from "./entry-time-menu";
@@ -63,14 +66,31 @@ export const SlideMoodFooter = ({
   const colors = useColors();
   const { draft, setDateTime, setLocation } = useLogDraft();
   const [fallbackDateTime, setFallbackDateTime] = useState(() => new Date());
+  // Label, presets, and picker work on the entry's day. A time change then
+  // keeps an entry from another time zone on that day.
+  const shownTime = toShownTime(draft);
+  // Unvalidated imports can hold a `dateTime` that is no date.
+  const dateTime = shownTime.isValid()
+    ? shownTime.toISOString()
+    : draft.dateTime;
   const entryTimePicker = useEntryTimePicker({
-    value: draft.dateTime ? new Date(draft.dateTime) : fallbackDateTime,
-    onChange: (date) => setDateTime(date.toISOString()),
+    value: dateTime ? new Date(dateTime) : fallbackDateTime,
+    onChange: (date) => {
+      // Confirming the shown time of an entry from another time zone must
+      // not move its stored instant. The pickers clamp to now: a shown time
+      // later than now comes back as now.
+      if (
+        shownTime.isSame(draft.dateTime) ||
+        !dayjs(clampToNow(shownTime.toDate())).isSame(date, "minute")
+      ) {
+        setDateTime(date.toISOString());
+      }
+    },
   });
   const [isLocationPickerVisible, setIsLocationPickerVisible] = useState(false);
 
   const dateTimeTitle =
-    draft.dateTime === null ? "?" : getShortItemDateTitle(draft.dateTime);
+    dateTime === null ? "?" : getShortItemDateTitle(dateTime);
   const locationText = getLocationText({
     location: draft.location,
     isLocating,
@@ -92,7 +112,7 @@ export const SlideMoodFooter = ({
     >
       <EntryTimeMenu
         testID="logger-date"
-        dateTime={draft.dateTime ?? fallbackDateTime.toISOString()}
+        dateTime={dateTime ?? fallbackDateTime.toISOString()}
         label={dateTimeTitle}
         onChange={setDateTime}
         onChoose={() => {
