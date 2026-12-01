@@ -105,6 +105,7 @@ export const DevDesignSystemScreen = () => {
 
   return (
     <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: colors.background, flex: 1 }}
       contentContainerStyle={{ padding: 16, paddingBottom: 64 }}
       testID="design-system"

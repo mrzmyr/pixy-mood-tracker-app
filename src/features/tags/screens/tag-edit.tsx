@@ -138,6 +138,7 @@ export const TagEdit = () => {
       {/* Scrolls once many categories push the form past the screen. */}
       <ScrollView
         style={{ flex: 1 }}
+        contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={{ padding: SPACE.lg, paddingBottom: 40 }}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode={Platform.OS === "ios" ? "interactive" : "on-drag"}
