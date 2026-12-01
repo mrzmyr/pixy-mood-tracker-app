@@ -63,7 +63,9 @@ const FieldRow = ({
     <Icon
       name={affordance}
       size={AFFORDANCE_SIZE}
-      color={colors.menuListItemIcon}
+      color={
+        kind === "external" ? colors.textSecondary : colors.menuListItemIcon
+      }
     />
   ) : null;
 

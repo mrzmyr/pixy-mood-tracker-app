@@ -179,7 +179,7 @@ export const FeedbackScreen = () => {
         />
       )}
       <ScrollView
-        style={{ flex: 1, backgroundColor: colors.feedbackBackground }}
+        style={{ flex: 1, backgroundColor: colors.background }}
         // iOS form sheet header is transparent (app layout), and the automatic
         // content inset does not reach a ScrollView inside the sheet. Offset
         // by the header height.

@@ -22,7 +22,10 @@ export const SettingsSleepScreen = () => {
   const { isAvailable, isEnabled, setEnabled } = useHealthSleepSetting();
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: colors.background }}>
+    <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      style={{ flex: 1, backgroundColor: colors.background }}
+    >
       <StepSwitch step="sleep" />
       {enabled && isAvailable && (
         <View style={{ marginHorizontal: 16 }}>
