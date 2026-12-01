@@ -394,7 +394,7 @@ const AppLayout = () => {
           <Stack.Screen name="settings/orbit" options={orbitOptions} />
           <Stack.Screen
             name="settings/colors"
-            options={{ ...settings.page, title: t("colors") }}
+            options={{ ...settings.form, title: t("colors") }}
           />
           <Stack.Screen
             name="settings/app-lock"

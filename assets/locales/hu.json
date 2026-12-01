@@ -124,6 +124,7 @@
   "colors": "Színek",
   "colors_info": "A színek a hangulat jelzésére szolgálnak a naptárban. Az előző hangulat a kiválasztott színre vált.",
   "colors_reset": "Visszaállítás alapértelmezettre",
+  "colors_scale_label": "Színskála {{number}}",
   "create": "Létrehozás",
   "create_tag": "Címke létrehozása",
   "data": "Adatok",
