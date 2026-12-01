@@ -199,7 +199,7 @@
   "health_sleep_duration": "{{hours}}時間{{minutes}}分",
   "health_sleep_minutes": "{{minutes}}分",
   "health_sleep_setting": "自動入力",
-  "health_sleep_setting_description": "Pixyは睡眠時間、いつもの就寝時刻、目覚めた回数から昨夜の睡眠をスコア化し、睡眠の質を選びます。チェックインでは睡眠のステップを省略します。睡眠の質はエントリーを編集して変更できます。Pixyは睡眠データを読み取るだけです。データはこのiPhoneに残ります。",
+  "health_sleep_setting_description": "Apple Healthから睡眠の質を入力するため、チェックインでは睡眠のステップを省略します。睡眠データはこのiPhoneに保存されます。",
   "health_sleep_total_asleep": "睡眠 {{duration}}",
   "health_sleep_total_in_bed": "ベッド {{duration}}",
   "health_stage_asleep": "睡眠",

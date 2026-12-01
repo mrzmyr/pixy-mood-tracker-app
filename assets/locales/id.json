@@ -199,7 +199,7 @@
   "health_sleep_duration": "{{hours}} j {{minutes}} m",
   "health_sleep_minutes": "{{minutes}} m",
   "health_sleep_setting": "Isi Otomatis",
-  "health_sleep_setting_description": "Pixy menilai tidurmu semalam dari lama tidur, jam tidur biasamu, dan berapa kali terbangun, lalu memilih kualitas tidur. Check-in melewati langkah tidur. Edit entri untuk mengubah kualitas tidur. Pixy hanya membaca data tidur. Data tetap di iPhone ini.",
+  "health_sleep_setting_description": "Mengisi kualitas tidur dari Apple Health, jadi check-in melewati langkah tidur. Data tidur tetap di iPhone ini.",
   "health_sleep_total_asleep": "tidur {{duration}}",
   "health_sleep_total_in_bed": "{{duration}} di tempat tidur",
   "health_stage_asleep": "Tidur",

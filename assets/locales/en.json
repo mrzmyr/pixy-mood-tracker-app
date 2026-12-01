@@ -199,7 +199,7 @@
   "health_sleep_duration": "{{hours}}h {{minutes}}m",
   "health_sleep_minutes": "{{minutes}}m",
   "health_sleep_setting": "Auto Fill",
-  "health_sleep_setting_description": "Pixy scores last night from how long you slept, your usual bedtime, and wake-ups, then picks the sleep quality. Check-ins skip the sleep step. Edit an entry to change its sleep quality. Pixy only reads sleep data. It stays on this iPhone.",
+  "health_sleep_setting_description": "Fills in sleep quality from Apple Health, so check-ins skip the sleep step. Sleep data stays on this iPhone.",
   "health_sleep_total_asleep": "{{duration}} asleep",
   "health_sleep_total_in_bed": "{{duration}} in bed",
   "health_stage_asleep": "Asleep",

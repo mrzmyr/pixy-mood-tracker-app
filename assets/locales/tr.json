@@ -199,7 +199,7 @@
   "health_sleep_duration": "{{hours}} sa {{minutes}} dk",
   "health_sleep_minutes": "{{minutes}} dk",
   "health_sleep_setting": "Otomatik Doldur",
-  "health_sleep_setting_description": "Pixy dün geceyi uyku süresine, alışık olduğun yatma saatine ve uyanmalara göre puanlar ve uyku kalitesini seçer. Kayıtlarda uyku adımı atlanır. Uyku kalitesini değiştirmek için kaydı düzenle. Pixy yalnızca uyku verilerini okur. Veriler bu iPhone'da kalır.",
+  "health_sleep_setting_description": "Uyku kalitesini Apple Sağlık’tan doldurur, böylece kayıtlarda uyku adımı atlanır. Uyku verileri bu iPhone’da kalır.",
   "health_sleep_total_asleep": "{{duration}} uyku",
   "health_sleep_total_in_bed": "{{duration}} yatakta",
   "health_stage_asleep": "Uyku",

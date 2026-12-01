@@ -199,7 +199,7 @@
   "health_sleep_duration": "{{hours}} u {{minutes}} min",
   "health_sleep_minutes": "{{minutes}} min",
   "health_sleep_setting": "Automatisch invullen",
-  "health_sleep_setting_description": "Pixy beoordeelt de afgelopen nacht op slaapduur, je gebruikelijke bedtijd en wakker worden, en kiest de slaapkwaliteit. Check-ins slaan de slaapstap dan over. Bewerk de invoer om de slaapkwaliteit te wijzigen. Pixy leest alleen slaapgegevens. Ze blijven op deze iPhone.",
+  "health_sleep_setting_description": "Vult de slaapkwaliteit in vanuit Apple Health, zodat check-ins de slaapstap overslaan. Slaapgegevens blijven op deze iPhone.",
   "health_sleep_total_asleep": "{{duration}} slaap",
   "health_sleep_total_in_bed": "{{duration}} in bed",
   "health_stage_asleep": "Slapend",

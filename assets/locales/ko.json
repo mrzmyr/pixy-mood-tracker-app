@@ -199,7 +199,7 @@
   "health_sleep_duration": "{{hours}}시간 {{minutes}}분",
   "health_sleep_minutes": "{{minutes}}분",
   "health_sleep_setting": "자동 입력",
-  "health_sleep_setting_description": "Pixy가 수면 시간, 평소 취침 시간, 깬 횟수로 지난밤을 점수화하고 수면의 질을 선택합니다. 기록할 때 수면 단계는 건너뜁니다. 수면의 질은 기록을 편집해 변경할 수 있습니다. Pixy는 수면 데이터를 읽기만 합니다. 데이터는 이 iPhone에 남습니다.",
+  "health_sleep_setting_description": "Apple 건강에서 수면의 질을 채우므로 기록할 때 수면 단계는 건너뜁니다. 수면 데이터는 이 iPhone에 남습니다.",
   "health_sleep_total_asleep": "수면 {{duration}}",
   "health_sleep_total_in_bed": "침대 {{duration}}",
   "health_stage_asleep": "수면",

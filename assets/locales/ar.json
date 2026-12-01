@@ -199,7 +199,7 @@
   "health_sleep_duration": "{{hours}} س {{minutes}} د",
   "health_sleep_minutes": "{{minutes}} د",
   "health_sleep_setting": "تعبئة تلقائية",
-  "health_sleep_setting_description": "يقيّم Pixy ليلتك الماضية حسب مدة نومك ووقت نومك المعتاد ومرات الاستيقاظ، ثم يختار جودة النوم. تتخطى تسجيلات الحالة خطوة النوم. عدّل الإدخال لتغيير جودة النوم. يقرأ Pixy بيانات النوم فقط، وتبقى على هذا الـ iPhone.",
+  "health_sleep_setting_description": "يملأ جودة النوم من Apple Health، فتتخطى تسجيلات الحالة خطوة النوم. تبقى بيانات النوم على هذا iPhone.",
   "health_sleep_total_asleep": "نوم {{duration}}",
   "health_sleep_total_in_bed": "{{duration}} في السرير",
   "health_stage_asleep": "نائم",

@@ -199,7 +199,7 @@
   "health_sleep_duration": "{{hours}} ชม. {{minutes}} นาที",
   "health_sleep_minutes": "{{minutes}} นาที",
   "health_sleep_setting": "เติมอัตโนมัติ",
-  "health_sleep_setting_description": "Pixy ให้คะแนนคืนที่ผ่านมาจากระยะเวลานอน เวลาเข้านอนตามปกติ และการตื่นกลางดึก แล้วเลือกคุณภาพการนอนให้ การบันทึกจะข้ามขั้นตอนการนอน แก้ไขรายการเพื่อเปลี่ยนคุณภาพการนอน Pixy อ่านข้อมูลการนอนเท่านั้น ข้อมูลอยู่ใน iPhone เครื่องนี้",
+  "health_sleep_setting_description": "เติมคุณภาพการนอนจาก Apple Health การบันทึกจึงข้ามขั้นตอนการนอน ข้อมูลการนอนจะอยู่ใน iPhone เครื่องนี้",
   "health_sleep_total_asleep": "นอน {{duration}}",
   "health_sleep_total_in_bed": "บนเตียง {{duration}}",
   "health_stage_asleep": "หลับ",

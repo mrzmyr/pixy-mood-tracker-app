@@ -199,7 +199,7 @@
   "health_sleep_duration": "{{hours}} t {{minutes}} min",
   "health_sleep_minutes": "{{minutes}} min",
   "health_sleep_setting": "Automaattinen täyttö",
-  "health_sleep_setting_description": "Pixy pisteyttää viime yön unen pituuden, tavallisen nukkumaanmenoajan ja heräämisten perusteella ja valitsee unen laadun. Kirjaukset ohittavat univaiheen. Muokkaa merkintää muuttaaksesi unen laatua. Pixy vain lukee unitietoja. Ne pysyvät tässä iPhonessa.",
+  "health_sleep_setting_description": "Täyttää unen laadun Apple Healthista, joten kirjaukset ohittavat univaiheen. Unitiedot pysyvät tässä iPhonessa.",
   "health_sleep_total_asleep": "{{duration}} unta",
   "health_sleep_total_in_bed": "{{duration}} sängyssä",
   "health_stage_asleep": "Unessa",

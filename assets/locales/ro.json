@@ -199,7 +199,7 @@
   "health_sleep_duration": "{{hours}} h {{minutes}} min",
   "health_sleep_minutes": "{{minutes}} min",
   "health_sleep_setting": "Completare automată",
-  "health_sleep_setting_description": "Pixy evaluează noaptea trecută după durata somnului, ora obișnuită de culcare și treziri, apoi alege calitatea somnului. Înregistrările sar peste pasul de somn. Editează înregistrarea ca să schimbi calitatea somnului. Pixy doar citește datele de somn. Ele rămân pe acest iPhone.",
+  "health_sleep_setting_description": "Completează calitatea somnului din Apple Health, așa că înregistrările sar peste pasul de somn. Datele de somn rămân pe acest iPhone.",
   "health_sleep_total_asleep": "{{duration}} de somn",
   "health_sleep_total_in_bed": "{{duration}} în pat",
   "health_stage_asleep": "Somn",

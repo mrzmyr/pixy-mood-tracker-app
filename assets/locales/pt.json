@@ -199,7 +199,7 @@
   "health_sleep_duration": "{{hours}} h {{minutes}} min",
   "health_sleep_minutes": "{{minutes}} min",
   "health_sleep_setting": "Preenchimento automático",
-  "health_sleep_setting_description": "O Pixy avalia a noite passada pela duração do sono, a tua hora habitual de deitar e os despertares, e escolhe a qualidade do sono. Os registos saltam o passo do sono. Edita a entrada para alterar a qualidade do sono. O Pixy só lê dados de sono. Ficam neste iPhone.",
+  "health_sleep_setting_description": "Preenche a qualidade do sono a partir do Apple Health, por isso os registos saltam o passo do sono. Os dados de sono ficam neste iPhone.",
   "health_sleep_total_asleep": "{{duration}} de sono",
   "health_sleep_total_in_bed": "{{duration}} na cama",
   "health_stage_asleep": "A dormir",

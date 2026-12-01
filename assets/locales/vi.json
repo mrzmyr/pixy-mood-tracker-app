@@ -199,7 +199,7 @@
   "health_sleep_duration": "{{hours}} giờ {{minutes}} phút",
   "health_sleep_minutes": "{{minutes}} phút",
   "health_sleep_setting": "Tự động điền",
-  "health_sleep_setting_description": "Pixy chấm điểm đêm qua dựa trên thời gian ngủ, giờ đi ngủ thường lệ và số lần thức giấc, rồi chọn chất lượng giấc ngủ. Khi ghi lại sẽ bỏ qua bước giấc ngủ. Sửa mục ghi để đổi chất lượng giấc ngủ. Pixy chỉ đọc dữ liệu giấc ngủ. Dữ liệu ở lại trên iPhone này.",
+  "health_sleep_setting_description": "Điền chất lượng giấc ngủ từ Apple Health, nên khi ghi lại sẽ bỏ qua bước giấc ngủ. Dữ liệu giấc ngủ được giữ trên iPhone này.",
   "health_sleep_total_asleep": "ngủ {{duration}}",
   "health_sleep_total_in_bed": "{{duration}} trên giường",
   "health_stage_asleep": "Ngủ",

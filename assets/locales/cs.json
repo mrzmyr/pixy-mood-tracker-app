@@ -199,7 +199,7 @@
   "health_sleep_duration": "{{hours}} h {{minutes}} min",
   "health_sleep_minutes": "{{minutes}} min",
   "health_sleep_setting": "Automatické vyplnění",
-  "health_sleep_setting_description": "Pixy ohodnotí minulou noc podle délky spánku, obvyklé doby usínání a probuzení a předvyplní kvalitu spánku. Záznamy pak krok spánku přeskočí. Kvalitu spánku změníš úpravou záznamu. Pixy jen čte údaje o spánku. Zůstávají v tomto iPhonu.",
+  "health_sleep_setting_description": "Vyplní kvalitu spánku z Apple Health, takže záznamy krok spánku přeskočí. Data o spánku zůstávají v tomto iPhonu.",
   "health_sleep_total_asleep": "spánek {{duration}}",
   "health_sleep_total_in_bed": "{{duration}} v posteli",
   "health_stage_asleep": "Spánek",

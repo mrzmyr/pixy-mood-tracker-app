@@ -199,7 +199,7 @@
   "health_sleep_duration": "{{hours}} h {{minutes}} min",
   "health_sleep_minutes": "{{minutes}} min",
   "health_sleep_setting": "Automatsko ispunjavanje",
-  "health_sleep_setting_description": "Pixy ocjenjuje prošlu noć prema trajanju sna, uobičajenom vremenu odlaska na spavanje i buđenjima te bira kvalitetu sna. Unosi tada preskaču korak sna. Uredi unos da promijeniš kvalitetu sna. Pixy samo čita podatke o snu. Ostaju na ovom iPhoneu.",
+  "health_sleep_setting_description": "Ispunjava kvalitetu sna iz Apple Healtha, pa unosi preskaču korak sna. Podaci o snu ostaju na ovom iPhoneu.",
   "health_sleep_total_asleep": "{{duration}} sna",
   "health_sleep_total_in_bed": "{{duration}} u krevetu",
   "health_stage_asleep": "Spavanje",
