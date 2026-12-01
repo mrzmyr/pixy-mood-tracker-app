@@ -205,7 +205,10 @@ export const SettingsPeopleArchive = () => {
       style={{ flex: 1, backgroundColor: colors.background }}
       testID="people-archive"
     >
-      <ScrollView style={{ flex: 1 }}>
+      <ScrollView
+        style={{ flex: 1 }}
+        contentInsetAdjustmentBehavior="automatic"
+      >
         <PeopleList
           people={archived}
           limitReached={false}
