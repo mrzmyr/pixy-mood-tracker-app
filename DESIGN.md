@@ -40,6 +40,7 @@ Pixy-specific design decisions that a model cannot read from the code. For every
   - Selected look is the same for every chip. Category or tag color stays in the icon or dot only.
   - Press scale and color change share one timing. Never animate them apart.
   - Action next to chips, such as Edit: `Chip` with `isToggle={false}`.
+  - Add action in a chip group, such as "I missed a tag": [`AddChip`](src/components/chip.tsx), never a dashed `Chip` or own outline. On the sky: `surface="sky"`.
 - Text input: pick by job. Lint blocks raw `TextInput` in features.
   - Search: [`SearchInput`](src/components/search-input.tsx). iOS screen with native header bar: `headerSearchBarOptions`.
   - One line on its own, like an email: [`TextField`](src/components/text-field.tsx).

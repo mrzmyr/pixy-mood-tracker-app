@@ -8,8 +8,8 @@ import Animated, {
   withDelay,
   withTiming,
 } from "react-native-reanimated";
-import Plus from "lucide-react-native/icons/plus";
 import Button from "@/components/button";
+import { AddChip } from "@/components/chip";
 import { SkyFlightZone } from "@/components/sky-flight-zone";
 import { RADIUS } from "@/constants/radius";
 import {
@@ -721,27 +721,9 @@ export const RoughNightsAll = ({
 
 type Palette = (typeof STORY_PALETTE)[StoryTheme];
 
-const chipFill = (palette: Palette, isSelected: boolean, isDashed: boolean) => {
-  if (isSelected) {
-    return STORY_SELECTED_CHIP.fill;
-  }
-  return isDashed ? "transparent" : palette.glass;
-};
-
-const chipText = (palette: Palette, isSelected: boolean, isDashed: boolean) => {
-  if (isSelected) {
-    return STORY_SELECTED_CHIP.text;
-  }
-  return isDashed ? palette.muted : palette.text;
-};
-
-/** Outline: a dashed chip needs a clearer edge, it has no fill. */
-const chipEdge = (palette: Palette, isSelected: boolean, isDashed: boolean) => {
-  if (isSelected) {
-    return STORY_SELECTED_CHIP.fill;
-  }
-  return isDashed ? palette.glassBorder : palette.chipBorder;
-};
+/** Outline: softer when not selected, so many chips stay calm. */
+const chipEdge = (palette: Palette, isSelected: boolean) =>
+  isSelected ? STORY_SELECTED_CHIP.fill : palette.chipBorder;
 
 /** Count after an item on the question: "most days", or the rough nights. */
 const itemCount = (item: RoughNightItem) =>
@@ -754,7 +736,6 @@ const PickChip = ({
   marker,
   label,
   trailing,
-  isDashed = false,
   isPerson = false,
   testID,
 }: {
@@ -764,15 +745,14 @@ const PickChip = ({
   marker?: React.ReactNode;
   label: string;
   trailing?: string;
-  isDashed?: boolean;
   isPerson?: boolean;
   testID?: string;
 }) => {
   const palette = STORY_PALETTE[theme];
   return (
     <Pressable
-      accessibilityRole={isDashed ? "button" : "checkbox"}
-      accessibilityState={isDashed ? undefined : { checked: isSelected }}
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked: isSelected }}
       accessibilityLabel={trailing ? `${label}, ${trailing}` : label}
       onPress={onPress}
       testID={testID}
@@ -785,9 +765,8 @@ const PickChip = ({
         paddingVertical: 8,
         borderRadius: RADIUS.full,
         borderWidth: 1,
-        borderStyle: isDashed ? "dashed" : "solid",
-        borderColor: chipEdge(palette, isSelected, isDashed),
-        backgroundColor: chipFill(palette, isSelected, isDashed),
+        borderColor: chipEdge(palette, isSelected),
+        backgroundColor: isSelected ? STORY_SELECTED_CHIP.fill : palette.glass,
         boxShadow: isSelected ? STORY_SELECTED_CHIP.shadow : undefined,
         transform: [{ scale: pressed ? 0.97 : 1 }],
       })}
@@ -798,7 +777,7 @@ const PickChip = ({
         theme={theme}
         numberOfLines={1}
         style={{
-          color: chipText(palette, isSelected, isDashed),
+          color: isSelected ? STORY_SELECTED_CHIP.text : palette.text,
         }}
       >
         {label}
@@ -844,7 +823,6 @@ export const RoughNightsAsk = ({
 }) => {
   const press = use(StoryPressContext);
   const theme = getStoryTheme(ctx.isDark);
-  const palette = STORY_PALETTE[theme];
   const title = t("recaps_story_rough_ask_title");
   const at = titleRevealEnd(title);
   const added = answer.added.flatMap(({ tagId }) => ctx.tags.get(tagId) ?? []);
@@ -931,13 +909,11 @@ export const RoughNightsAsk = ({
             label={t("recaps_story_rough_not_sure")}
             testID="recap-rough-not-sure"
           />
-          <PickChip
-            theme={theme}
-            isSelected={false}
+          <AddChip
+            surface="sky"
+            size="small"
             onPress={onMissed}
-            marker={<Plus width={14} height={14} color={palette.muted} />}
             label={t("recaps_story_rough_missed")}
-            isDashed
             testID="recap-rough-missed"
           />
         </Chips>

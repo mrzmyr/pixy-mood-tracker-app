@@ -1,11 +1,14 @@
+import noop from "lodash/noop";
 import type { ReactNode } from "react";
 import { ScrollView, View } from "react-native";
 import Button from "@/components/button";
+import { AddChip, Chip } from "@/components/chip";
 import { InlineAlert } from "@/components/inline-alert";
 import type { InlineAlertVariant } from "@/components/inline-alert";
 import MenuListHeadline from "@/components/menu-list-headline";
 import { Copy, Heading, Label } from "@/components/typography";
 import type { CopySize, HeadingSize, LabelSize } from "@/components/typography";
+import { CHIP_GAP } from "@/constants/chip";
 import { RADIUS } from "@/constants/radius";
 import type { IColors } from "@/constants/colors";
 import useColors from "@/hooks/use-colors";
@@ -163,6 +166,34 @@ export const DevDesignSystemScreen = () => {
           <Button type="primary" style={{ flex: 1 }}>
             primary
           </Button>
+        </View>
+      </Section>
+
+      <Section title="Chip">
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: CHIP_GAP }}>
+          <Chip label="Idle" onPress={noop} />
+          <Chip label="Selected" selected onPress={noop} />
+          <Chip label="Action" isToggle={false} onPress={noop} />
+          <AddChip label="Add tag" onPress={noop} />
+        </View>
+        <View
+          style={{
+            flexDirection: "row",
+            flexWrap: "wrap",
+            gap: CHIP_GAP,
+            padding: 16,
+            borderRadius: RADIUS.md,
+            borderCurve: "continuous",
+            backgroundColor: colors.onboardingSkyBackground,
+          }}
+        >
+          <AddChip label="Add tag" surface="sky" onPress={noop} />
+          <AddChip
+            label="I missed a tag"
+            surface="sky"
+            size="small"
+            onPress={noop}
+          />
         </View>
       </Section>
 

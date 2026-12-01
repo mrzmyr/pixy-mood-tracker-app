@@ -61,3 +61,25 @@ export const CHIP = {
   duration: 160,
   pressedScale: 0.96,
 } as const;
+
+const SMALL_CHIP_LABEL = getTextStyle("label", 13, { strong: true });
+
+/**
+ * Small `AddChip`: same height and type as the recap story chips, so it
+ * lines up with them in one row.
+ */
+export const SMALL_CHIP = {
+  height: 34,
+  paddingLeft: 12,
+  paddingRight: 14,
+  lead: 14,
+  gap: 6,
+  fontSize: SMALL_CHIP_LABEL.fontSize,
+  lineHeight: SMALL_CHIP_LABEL.lineHeight,
+  fontWeight: SMALL_CHIP_LABEL.fontWeight,
+  /** Font scale cap of story slides, so a slide fits one screen. */
+  maxFontScale: 1.3,
+} as const;
+
+/** Outline opacity of `AddChip`: the label color, softened. */
+export const ADD_CHIP_EDGE_ALPHA = 0.32;

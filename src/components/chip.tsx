@@ -1,10 +1,12 @@
+import chroma from "chroma-js";
 import memoize from "lodash/memoize";
+import Plus from "lucide-react-native/icons/plus";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 import type { AccessibilityActionEvent, PressableProps } from "react-native";
 import * as Reanimated from "react-native-reanimated";
-import { CHIP } from "@/constants/chip";
+import { ADD_CHIP_EDGE_ALPHA, CHIP, SMALL_CHIP } from "@/constants/chip";
 import type { ChipStyle } from "@/constants/chip";
 import { RADIUS } from "@/constants/radius";
 import useColors from "@/hooks/use-colors";
@@ -274,6 +276,106 @@ export const Chip = ({
           },
           transitions?.label,
         ]}
+      >
+        {label}
+      </AnimatedText>
+    </AnimatedPressable>
+  );
+};
+
+/**
+ * Chip that adds an item to a chip group: "Add tag", "I missed a tag".
+ * Dashed outline, no fill, plus icon. Outline, icon, and label share one
+ * color, so it reads as an action next to filled chips. Pressing fills it
+ * and scales it with the same timing as `Chip`.
+ *
+ * `surface`: `page` on app screens, `sky` on the onboarding or recap sky,
+ * where the pressed fill is see-through glass. `size`: `small` lines up
+ * with recap story chips.
+ */
+export const AddChip = ({
+  label,
+  surface = "page",
+  size = "regular",
+  onPress,
+  ...a11y
+}: Omit<ChipA11y, "accessibilityActions" | "onAccessibilityAction"> & {
+  label: string;
+  surface?: "page" | "sky";
+  size?: "regular" | "small";
+  onPress: () => void;
+}) => {
+  const colors = useColors();
+  const haptics = useHaptics();
+  const isReducedMotion = useIsReducedMotion();
+  const [isPressed, setIsPressed] = useState(false);
+  const AnimatedPressable = getAnimatedPressable();
+  const AnimatedText = getAnimatedText();
+  const transitions = isReducedMotion ? null : getTransitions();
+  const isSky = surface === "sky";
+  const tone = isSky ? colors.onboardingTitle : colors.chipText;
+  const pressedFill = isSky
+    ? colors.onboardingControlBackground
+    : colors.chipBackground;
+  const isSmall = size === "small";
+  const metrics = isSmall
+    ? SMALL_CHIP
+    : {
+        height: CHIP.height,
+        paddingLeft: CHIP.paddingLeftLead,
+        paddingRight: CHIP.paddingRight,
+        lead: CHIP.lead,
+        gap: CHIP.gap,
+        fontSize: CHIP.fontSize,
+        lineHeight: CHIP.lineHeight,
+        fontWeight: undefined,
+      };
+
+  return (
+    // oxlint-disable-next-line react/static-components -- memoized above, same component on every render.
+    <AnimatedPressable
+      accessibilityRole="button"
+      accessibilityLabel={a11y.accessibilityLabel ?? label}
+      accessibilityHint={a11y.accessibilityHint}
+      testID={a11y.testID}
+      onPressIn={() => setIsPressed(true)}
+      onPressOut={() => setIsPressed(false)}
+      onPress={() => {
+        void haptics.selection();
+        onPress();
+      }}
+      style={[
+        {
+          minHeight: metrics.height,
+          flexDirection: "row",
+          alignItems: "center",
+          alignSelf: "flex-start",
+          gap: metrics.gap,
+          paddingLeft: metrics.paddingLeft,
+          paddingRight: metrics.paddingRight,
+          borderRadius: RADIUS.full,
+          borderWidth: 1,
+          borderStyle: "dashed",
+          borderColor: chroma(tone).alpha(ADD_CHIP_EDGE_ALPHA).hex(),
+          backgroundColor: isPressed ? pressedFill : "transparent",
+          transform: [{ scale: isPressed ? CHIP.pressedScale : 1 }],
+        },
+        transitions?.pill,
+      ]}
+    >
+      <Plus size={metrics.lead} color={tone} strokeWidth={2.25} />
+      {/* oxlint-disable-next-line react/static-components -- memoized above, same component on every render. */}
+      <AnimatedText
+        numberOfLines={1}
+        maxFontSizeMultiplier={isSmall ? SMALL_CHIP.maxFontScale : undefined}
+        style={{
+          flexShrink: 1,
+          fontSize: metrics.fontSize,
+          lineHeight: metrics.lineHeight,
+          fontWeight: metrics.fontWeight,
+          letterSpacing: isSmall ? 0 : CHIP.letterSpacing,
+          color: tone,
+        }}
       >
         {label}
       </AnimatedText>
