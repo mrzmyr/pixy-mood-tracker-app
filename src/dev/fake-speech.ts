@@ -5,7 +5,7 @@ import type {
   PermissionTypes,
 } from "expo-speech-transcriber";
 
-/** Scripted speech with the people and tags of the `recap-story` fixture. */
+/** Scripted speech for voice check-in demos. */
 const SCRIPTS = {
   short: "Feeling good. A bit tired after work.",
   medium:

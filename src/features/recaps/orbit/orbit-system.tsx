@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import Animated, {
   Easing,
   FadeIn,
@@ -15,31 +15,35 @@ import Svg, { Circle } from "react-native-svg";
 import { ProfileAvatar, useProfile } from "@/features/profile";
 import { t } from "@/lib/translation";
 import { RingedAvatar } from "../components/ringed-avatar";
+import type { Person } from "@/features/people";
+import type { DateKey, Period, RecapDay } from "../types";
+import { firstName, ORBIT_SIZE, placePlanets } from "./orbit-layout";
+import type { ConnectedPerson, Planet } from "./orbit-layout";
+import { ORBIT_PALETTE } from "./orbit-palette";
+import type { OrbitScheme } from "./orbit-palette";
+import { OrbitLabel } from "./orbit-parts";
 import { OrbitPersonMonth } from "./orbit-person";
 import type { OrbitOrigin } from "./orbit-person";
-import { SlideCard, SlideHeader, StoryText } from "./parts";
-import {
-  getStoryTheme,
-  STORY_PALETTE,
-  STORY_SCREEN_PADDING,
-  titleRevealEnd,
-} from "./theme";
-import type { StoryTheme } from "./theme";
-import type { OrbitSlide } from "./types";
-import { firstName, ORBIT_SIZE, placePlanets } from "./orbit-layout";
-import type { Planet } from "./orbit-layout";
-import type { SlideContext } from "./slides";
+
+/** Range and data the orbit draws. */
+export interface OrbitContext {
+  period: Period;
+  days: RecapDay[];
+  today: DateKey;
+  people: ReadonlyMap<string, Person>;
+  isDark: boolean;
+}
 
 /** Space between avatar and name, in points. */
 const NAME_GAP = 4;
 /** Extra width a name may use beyond its planet, in points. */
 const NAME_OVERHANG = 24;
 
-/** One full turn of the system, in milliseconds: about 40° per slide. */
+/** One full turn of the system, in milliseconds. */
 const TURN_MS = 60_000;
 /** Extra turn the system eases out of when the slide opens, radians (30°). */
 const SETTLE = Math.PI / 6;
-/** Rings and the user's avatar fade in this long, after the title. */
+/** Rings and the user's avatar fade in this long. */
 const RINGS_MS = 600;
 /** Time to ease out of `SETTLE`, in milliseconds. */
 const SETTLE_MS = 2500;
@@ -99,7 +103,7 @@ const PlanetView = ({
   turn,
   settle,
   float,
-  theme,
+  scheme,
   delay,
   onPress,
 }: {
@@ -109,7 +113,7 @@ const PlanetView = ({
   turn: SharedValue<number>;
   settle: SharedValue<number>;
   float: SharedValue<number>;
-  theme: StoryTheme;
+  scheme: OrbitScheme;
   /** When people start to swing in, in milliseconds. */
   delay: number;
   onPress: () => void;
@@ -142,23 +146,22 @@ const PlanetView = ({
       >
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${planet.person.name}, ${t("recaps_story_people_days", { count: planet.days })}`}
+          accessibilityLabel={`${planet.person.name}, ${t("orbit_people_days", { count: planet.days })}`}
           hitSlop={8}
           onPress={onPress}
-          testID={`recap-story-orbit-${planet.person.id}`}
+          testID={`orbit-planet-${planet.person.id}`}
         >
           <RingedAvatar person={planet.person} size={planet.size} />
         </Pressable>
         <View style={{ position: "absolute", top: planet.size + NAME_GAP }}>
-          <StoryText
-            kind="label"
-            theme={theme}
+          <OrbitLabel
+            scheme={scheme}
             tone="muted"
             numberOfLines={1}
             style={{ maxWidth: width, textAlign: "center" }}
           >
             {firstName(planet.person.name)}
-          </StoryText>
+          </OrbitLabel>
         </View>
       </Animated.View>
     </Animated.View>
@@ -169,11 +172,11 @@ const PlanetView = ({
 const OrbitRings = ({
   planets,
   width,
-  theme,
+  scheme,
 }: {
   planets: Planet[];
   width: number;
-  theme: StoryTheme;
+  scheme: OrbitScheme;
 }) => {
   const radii = [
     ...new Set(planets.map((planet) => Math.round(planet.radius))),
@@ -186,7 +189,7 @@ const OrbitRings = ({
           cx={width / 2}
           cy={width / 2}
           r={radius}
-          stroke={STORY_PALETTE[theme].text}
+          stroke={ORBIT_PALETTE[scheme].text}
           strokeOpacity={0.1}
           strokeWidth={1}
           fill="none"
@@ -210,8 +213,8 @@ export const OrbitSystem = ({
   closeness,
 }: {
   /** First person sits at the top. */
-  people: OrbitSlide["people"];
-  ctx: SlideContext;
+  people: ConnectedPerson[];
+  ctx: OrbitContext;
   width: number;
   /** When the rings and the user's avatar fade in, in milliseconds. */
   delay: number;
@@ -225,7 +228,7 @@ export const OrbitSystem = ({
   } | null>(null);
   const peopleAt = delay + RINGS_MS;
   const { turn, settle, float } = useOrbitMotion(peopleAt);
-  const theme = getStoryTheme(ctx.isDark);
+  const scheme = ctx.isDark ? "dark" : "light";
   const planets = placePlanets(people, ctx.people, width, closeness);
   const self = Math.round(width * ORBIT_SIZE.self);
   return (
@@ -254,7 +257,7 @@ export const OrbitSystem = ({
           entering={FadeIn.delay(delay).duration(RINGS_MS)}
           style={StyleSheet.absoluteFill}
         >
-          <OrbitRings planets={planets} width={width} theme={theme} />
+          <OrbitRings planets={planets} width={width} scheme={scheme} />
         </Animated.View>
         <Animated.View
           entering={FadeIn.delay(delay).duration(RINGS_MS)}
@@ -279,7 +282,7 @@ export const OrbitSystem = ({
             turn={turn}
             settle={settle}
             float={float}
-            theme={theme}
+            scheme={scheme}
             delay={peopleAt}
             onPress={() =>
               setSelected({
@@ -290,35 +293,6 @@ export const OrbitSystem = ({
           />
         ))}
       </View>
-    </>
-  );
-};
-
-/**
- * The month's people in orbit around the user. A tap on a person shows
- * their days in the month and holds the story until the user taps again.
- */
-export const Orbit = ({
-  slide,
-  ctx,
-}: {
-  slide: OrbitSlide;
-  ctx: SlideContext;
-}) => {
-  const { width: screen } = useWindowDimensions();
-  const title = t("recaps_story_orbit_title");
-  return (
-    <>
-      <SlideHeader theme={getStoryTheme(ctx.isDark)} title={title} />
-      <SlideCard>
-        <OrbitSystem
-          people={slide.people}
-          ctx={ctx}
-          width={screen - 2 * STORY_SCREEN_PADDING}
-          // Title first, then you and the rings, then people swing in.
-          delay={titleRevealEnd(title)}
-        />
-      </SlideCard>
     </>
   );
 };

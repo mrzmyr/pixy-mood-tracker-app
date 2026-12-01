@@ -1,5 +1,5 @@
 import type { Person } from "@/features/people";
-import { placePlanets } from "../story/orbit-layout";
+import { placePlanets } from "../orbit/orbit-layout";
 
 const WIDTH = 300;
 

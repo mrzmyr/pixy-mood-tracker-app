@@ -680,6 +680,7 @@
   "onboarding_step_5_title": "Vi tar personvernet på alvor og behandler dataene dine med forsiktighet.",
   "onboarding_tagline": "Se hva som former hvordan du har det.",
   "orbit": "Bane",
+  "orbit_back": "Tilbake til banen",
   "orbit_days_ago": {
     "one": "for 1 dag siden",
     "other": "for {{count}} dager siden"
@@ -688,6 +689,10 @@
   "orbit_months_ago": {
     "one": "for 1 måned siden",
     "other": "for {{count}} måneder siden"
+  },
+  "orbit_people_days": {
+    "one": "1 dag i kontakt",
+    "other": "{{count}} dager i kontakt"
   },
   "orbit_range": "Periode",
   "orbit_range_12_months": "Siste 12 måneder",
@@ -901,139 +906,6 @@
   },
   "recaps_sleep_chart_title_month": "Søvn denne måneden",
   "recaps_step_turned_on": "Lagt til i innsjekkingen",
-  "recaps_story_banner_label_month": "Månedens tilbakeblikk",
-  "recaps_story_banner_title": "Tilbakeblikk: %{month}",
-  "recaps_story_best_day_ask": "Lås opp for å se din beste dag i måneden",
-  "recaps_story_best_day_show": "Vis din beste dag",
-  "recaps_story_best_day_slide": "Skyv for å låse opp",
-  "recaps_story_coming_text": {
-    "one": "1 piksel til venter på deg. Én dag om gangen.",
-    "other": "{{count}} piksler til venter på deg. Én dag om gangen."
-  },
-  "recaps_story_coming_title": {
-    "one": "1 dag igjen av %{year}",
-    "other": "{{count}} dager igjen av %{year}"
-  },
-  "recaps_story_cover_note_1": {
-    "one": "1 piksel fylt. Det er en ekte prestasjon.",
-    "other": "{{count}} piksler fylt. Det er en ekte prestasjon."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Én gang stoppet du opp og kjente etter hvordan du har det. Det teller.",
-    "other": "{{count}} ganger stoppet du opp og kjente etter hvordan du har det. Det teller."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "På 1 dag tok du deg tid til deg selv. Vær stolt av det.",
-    "other": "På {{count}} dager tok du deg tid til deg selv. Vær stolt av det."
-  },
-  "recaps_story_cover_note_full": "Hver dag i %{month} har sin piksel. Det er en ekte prestasjon.",
-  "recaps_story_cover_pixels_title": "piksler i %{month}",
-  "recaps_story_days": {
-    "one": "1 dag",
-    "other": "{{count}} dager"
-  },
-  "recaps_story_hard_title": "%{tag} fulgte dine tyngre dager",
-  "recaps_story_lifted_note": "Sammenlignet med dager uten taggen.",
-  "recaps_story_lifted_title": "Dager med %{tag} føltes lettest",
-  "recaps_story_missed_add": {
-    "one": "Legg til 1 kveld",
-    "other": "Legg til {{count}} kvelder"
-  },
-  "recaps_story_missed_create": "Opprett «{{name}}»",
-  "recaps_story_missed_evenings_hint": "Legg til «%{tag}» på kveldene der det var med. Du kan hoppe over dette.",
-  "recaps_story_missed_evenings_title": "Legg til kvelder",
-  "recaps_story_missed_hint": "Velg en du allerede bruker, eller opprett en ny.",
-  "recaps_story_missed_not_now": "Ikke nå",
-  "recaps_story_missed_search": "Søk eller opprett",
-  "recaps_story_missed_title": "Hvilken tagg mangler?",
-  "recaps_story_new_people_line_1": "Se hvem som fant veien inn i dagene dine.",
-  "recaps_story_new_people_line_10": "Ikke hver måned bringer noen ny. Denne gjorde det.",
-  "recaps_story_new_people_line_11": "Banen din endrer seg, litt om gangen.",
-  "recaps_story_new_people_line_12": "Dette er de første sidene i nye historier.",
-  "recaps_story_new_people_line_2": "Hver historie får nye personer. Her er dine.",
-  "recaps_story_new_people_line_3": "Hver bane vokser ett navn om gangen.",
-  "recaps_story_new_people_line_4": "Nye navn, nye kapitler.",
-  "recaps_story_new_people_line_5": "Dagene dine fikk litt mer plass.",
-  "recaps_story_new_people_line_6": "Hver forbindelse starter med en første dag.",
-  "recaps_story_new_people_line_7": "Verden din ble litt større denne måneden.",
-  "recaps_story_new_people_line_8": "Et første hei kan være starten på noe.",
-  "recaps_story_new_people_line_9": "Her er de som ble en del av historien din.",
-  "recaps_story_new_people_more": {
-    "one": "Og 1 til",
-    "other": "Og {{count}} til"
-  },
-  "recaps_story_new_people_title": "Nye i banen din",
-  "recaps_story_next": "Neste side",
-  "recaps_story_orbit_back": "Tilbake til banen",
-  "recaps_story_orbit_title": "Hvem som var i din bane",
-  "recaps_story_pause": "Pause",
-  "recaps_story_people_days": {
-    "one": "1 dag i kontakt",
-    "other": "{{count}} dager i kontakt"
-  },
-  "recaps_story_places_text": "%{away} borte, %{home} hjemme i %{city}.",
-  "recaps_story_places_text_away": "%{away} borte hjemmefra.",
-  "recaps_story_places_title": "steder i %{month}",
-  "recaps_story_play": "Spill av",
-  "recaps_story_previous": "Forrige side",
-  "recaps_story_quiz_insight_place": {
-    "one": "Dagen du hadde kontakt med %{name} var i %{place}.",
-    "other": "{{count}} av dagene du hadde kontakt med %{name} var i %{place}."
-  },
-  "recaps_story_quiz_insight_tag": {
-    "one": "%{tag} dukket opp den dagen du hadde kontakt med %{name}.",
-    "other": "%{tag} dukket opp på {{count}} av dagene du hadde kontakt med %{name}."
-  },
-  "recaps_story_quiz_right": "Du kjenner folka dine.",
-  "recaps_story_quiz_title": "Gjett hvem som spilte den største rollen",
-  "recaps_story_quiz_wrong": "Nesten. Det var %{name}.",
-  "recaps_story_ready": "Klar til å se",
-  "recaps_story_rough_added": "lagt til",
-  "recaps_story_rough_all_hint": "Ser du noe mer enn én gang?",
-  "recaps_story_rough_all_title": {
-    "one": "1 natt i oversikt",
-    "other": "Alle {{count}} side om side"
-  },
-  "recaps_story_rough_ask_hint": "Velg så mange du vil.",
-  "recaps_story_rough_ask_title": "Hva tror du lå bak?",
-  "recaps_story_rough_back": "Tilbake til tilbakeblikket",
-  "recaps_story_rough_closing_body": "Du kjenner dagene dine best, og hver innsjekking hjelper.",
-  "recaps_story_rough_closing_title": "Å se tilbake slik gjør mønstre tydeligere.",
-  "recaps_story_rough_done": "Ferdig",
-  "recaps_story_rough_evening": "%{weekday} kveld",
-  "recaps_story_rough_eyebrow": "Urolig natt %{position} av %{count}",
-  "recaps_story_rough_felt": "Følte",
-  "recaps_story_rough_missed": "Jeg glemte en tagg",
-  "recaps_story_rough_more": {
-    "one": "+1 til",
-    "other": "+{{count}} til"
-  },
-  "recaps_story_rough_most_days": "de fleste dager",
-  "recaps_story_rough_nights": "Urolige netter",
-  "recaps_story_rough_not_sure": "Vet ikke",
-  "recaps_story_rough_note": "Notat",
-  "recaps_story_rough_nothing": "Ingenting registrert",
-  "recaps_story_rough_people": "I kontakt med",
-  "recaps_story_rough_people_short": "Personer",
-  "recaps_story_rough_tags": "Tagger",
-  "recaps_story_share": "Del",
-  "recaps_story_share_heading_best": "Min beste dag",
-  "recaps_story_share_heading_coming": "Året mitt så langt",
-  "recaps_story_share_heading_cover": "Mine piksler",
-  "recaps_story_share_heading_hard": "Det som tynget meg",
-  "recaps_story_share_heading_lifted": "Det som løftet meg",
-  "recaps_story_share_heading_new": "Nye i min bane",
-  "recaps_story_share_heading_orbit": "Min bane",
-  "recaps_story_share_shuffle": "Stokk bildene",
-  "recaps_story_share_title": "Min %{month}",
-  "recaps_story_sleep_ask": {
-    "one": "1 natt var urolig. Se nærmere?",
-    "other": "{{count}} netter var urolige. Se nærmere?"
-  },
-  "recaps_story_sleep_hint": "Fyldigere stolpe, bedre søvn.",
-  "recaps_story_sleep_look": "La oss se",
-  "recaps_story_sleep_skip": "Ikke nå",
-  "recaps_story_sleep_title": "Nettene dine i %{month}",
   "recaps_tag_back_text": {
     "one": "Én dag, etter %{weeks} uker uten.",
     "other": "{{count}} dager, etter %{weeks} uker uten."

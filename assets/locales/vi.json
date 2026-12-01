@@ -680,6 +680,7 @@
   "onboarding_step_5_title": "Chúng tôi coi trọng quyền riêng tư và xử lý dữ liệu của bạn một cách cẩn thận.",
   "onboarding_tagline": "Xem điều gì định hình cảm xúc của bạn.",
   "orbit": "Quỹ đạo",
+  "orbit_back": "Quay lại quỹ đạo",
   "orbit_days_ago": {
     "one": "1 ngày trước",
     "other": "{{count}} ngày trước"
@@ -688,6 +689,10 @@
   "orbit_months_ago": {
     "one": "1 tháng trước",
     "other": "{{count}} tháng trước"
+  },
+  "orbit_people_days": {
+    "one": "1 ngày kết nối",
+    "other": "{{count}} ngày kết nối"
   },
   "orbit_range": "Khoảng thời gian",
   "orbit_range_12_months": "12 tháng qua",
@@ -901,139 +906,6 @@
   },
   "recaps_sleep_chart_title_month": "Giấc ngủ tháng này",
   "recaps_step_turned_on": "Đã thêm vào ghi chép",
-  "recaps_story_banner_label_month": "Tổng kết tháng",
-  "recaps_story_banner_title": "Tổng kết %{month}",
-  "recaps_story_best_day_ask": "Mở khóa để xem ngày tuyệt nhất trong tháng",
-  "recaps_story_best_day_show": "Hiện ngày tuyệt nhất của bạn",
-  "recaps_story_best_day_slide": "Trượt để mở khóa",
-  "recaps_story_coming_text": {
-    "one": "Còn 1 pixel đang chờ bạn. Từng ngày một.",
-    "other": "Còn {{count}} pixel đang chờ bạn. Từng ngày một."
-  },
-  "recaps_story_coming_title": {
-    "one": "Năm %{year} còn 1 ngày nữa",
-    "other": "Năm %{year} còn {{count}} ngày nữa"
-  },
-  "recaps_story_cover_note_1": {
-    "one": "1 pixel đã được tô. Đó là một thành quả thật sự.",
-    "other": "{{count}} pixel đã được tô. Đó là một thành quả thật sự."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "1 lần bạn dừng lại để lắng nghe cảm xúc của mình. Điều đó có ý nghĩa.",
-    "other": "{{count}} lần bạn dừng lại để lắng nghe cảm xúc của mình. Điều đó có ý nghĩa."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "1 ngày bạn dành thời gian cho chính mình. Hãy tự hào về điều đó.",
-    "other": "{{count}} ngày bạn dành thời gian cho chính mình. Hãy tự hào về điều đó."
-  },
-  "recaps_story_cover_note_full": "Mỗi ngày trong %{month} đều có pixel của nó. Đó là một thành quả thật sự.",
-  "recaps_story_cover_pixels_title": "pixel trong %{month}",
-  "recaps_story_days": {
-    "one": "1 ngày",
-    "other": "{{count}} ngày"
-  },
-  "recaps_story_hard_title": "%{tag} đi cùng những ngày khó khăn hơn của bạn",
-  "recaps_story_lifted_note": "So với những ngày không có thẻ này.",
-  "recaps_story_lifted_title": "Những ngày có %{tag} nhẹ nhàng nhất",
-  "recaps_story_missed_add": {
-    "one": "Thêm vào 1 buổi tối",
-    "other": "Thêm vào {{count}} buổi tối"
-  },
-  "recaps_story_missed_create": "Tạo “{{name}}”",
-  "recaps_story_missed_evenings_hint": "Thêm “%{tag}” vào những buổi tối có nó. Bạn có thể bỏ qua bước này.",
-  "recaps_story_missed_evenings_title": "Thêm vào các buổi tối",
-  "recaps_story_missed_hint": "Chọn thẻ bạn đã dùng hoặc tạo thẻ mới.",
-  "recaps_story_missed_not_now": "Để sau",
-  "recaps_story_missed_search": "Tìm hoặc tạo",
-  "recaps_story_missed_title": "Thiếu thẻ nào?",
-  "recaps_story_new_people_line_1": "Xem ai đã tìm đến những ngày của bạn.",
-  "recaps_story_new_people_line_10": "Không phải tháng nào cũng có người mới. Tháng này thì có.",
-  "recaps_story_new_people_line_11": "Quỹ đạo của bạn đổi thay, từng chút một.",
-  "recaps_story_new_people_line_12": "Đây là những trang đầu của những câu chuyện mới.",
-  "recaps_story_new_people_line_2": "Mỗi câu chuyện đều có nhân vật mới. Đây là của bạn.",
-  "recaps_story_new_people_line_3": "Mỗi quỹ đạo lớn dần từng cái tên.",
-  "recaps_story_new_people_line_4": "Tên mới, chương mới.",
-  "recaps_story_new_people_line_5": "Những ngày của bạn đã dành thêm chút chỗ.",
-  "recaps_story_new_people_line_6": "Mỗi kết nối bắt đầu từ một ngày đầu tiên.",
-  "recaps_story_new_people_line_7": "Thế giới của bạn rộng thêm một chút tháng này.",
-  "recaps_story_new_people_line_8": "Một lời chào đầu tiên có thể là khởi đầu của điều gì đó.",
-  "recaps_story_new_people_line_9": "Đây là những người đã trở thành một phần câu chuyện của bạn.",
-  "recaps_story_new_people_more": {
-    "one": "Và 1 người nữa",
-    "other": "Và {{count}} người nữa"
-  },
-  "recaps_story_new_people_title": "Mới trong quỹ đạo của bạn",
-  "recaps_story_next": "Trang tiếp",
-  "recaps_story_orbit_back": "Quay lại quỹ đạo",
-  "recaps_story_orbit_title": "Ai ở trong quỹ đạo của bạn",
-  "recaps_story_pause": "Tạm dừng",
-  "recaps_story_people_days": {
-    "one": "1 ngày kết nối",
-    "other": "{{count}} ngày kết nối"
-  },
-  "recaps_story_places_text": "%{away} đi xa, %{home} ở nhà tại %{city}.",
-  "recaps_story_places_text_away": "%{away} xa nhà.",
-  "recaps_story_places_title": "nơi chốn trong %{month}",
-  "recaps_story_play": "Phát",
-  "recaps_story_previous": "Trang trước",
-  "recaps_story_quiz_insight_place": {
-    "one": "Ngày bạn kết nối với %{name} là ở %{place}.",
-    "other": "{{count}} trong số những ngày bạn kết nối với %{name} là ở %{place}."
-  },
-  "recaps_story_quiz_insight_tag": {
-    "one": "%{tag} xuất hiện vào ngày bạn kết nối với %{name}.",
-    "other": "%{tag} xuất hiện vào {{count}} trong số những ngày bạn kết nối với %{name}."
-  },
-  "recaps_story_quiz_right": "Bạn hiểu những người của mình.",
-  "recaps_story_quiz_title": "Đoán xem ai giữ vai trò lớn nhất",
-  "recaps_story_quiz_wrong": "Gần đúng rồi. Đó là %{name}.",
-  "recaps_story_ready": "Sẵn sàng để xem",
-  "recaps_story_rough_added": "đã thêm",
-  "recaps_story_rough_all_hint": "Bạn thấy điều gì lặp lại không?",
-  "recaps_story_rough_all_title": {
-    "one": "1 đêm, đặt cạnh nhau",
-    "other": "Cả {{count}} đêm, đặt cạnh nhau"
-  },
-  "recaps_story_rough_ask_hint": "Chọn bao nhiêu tùy bạn.",
-  "recaps_story_rough_ask_title": "Bạn nghĩ điều gì đứng sau những đêm đó?",
-  "recaps_story_rough_back": "Quay lại tổng kết",
-  "recaps_story_rough_closing_body": "Bạn hiểu ngày của mình nhất, và mỗi lần ghi lại đều có ích.",
-  "recaps_story_rough_closing_title": "Nhìn lại như thế này giúp các khuôn mẫu rõ hơn.",
-  "recaps_story_rough_done": "Xong",
-  "recaps_story_rough_evening": "Tối %{weekday}",
-  "recaps_story_rough_eyebrow": "Đêm khó ngủ %{position}/%{count}",
-  "recaps_story_rough_felt": "Cảm thấy",
-  "recaps_story_rough_missed": "Tôi quên một thẻ",
-  "recaps_story_rough_more": {
-    "one": "+1 nữa",
-    "other": "+{{count}} nữa"
-  },
-  "recaps_story_rough_most_days": "hầu hết các ngày",
-  "recaps_story_rough_nights": "Những đêm khó ngủ",
-  "recaps_story_rough_not_sure": "Không chắc",
-  "recaps_story_rough_note": "Ghi chú",
-  "recaps_story_rough_nothing": "Chưa ghi gì",
-  "recaps_story_rough_people": "Đã kết nối với",
-  "recaps_story_rough_people_short": "Mọi người",
-  "recaps_story_rough_tags": "Thẻ",
-  "recaps_story_share": "Chia sẻ",
-  "recaps_story_share_heading_best": "Ngày tuyệt nhất của tôi",
-  "recaps_story_share_heading_coming": "Năm của tôi đến giờ",
-  "recaps_story_share_heading_cover": "Pixel của tôi",
-  "recaps_story_share_heading_hard": "Điều đè nặng lên tôi",
-  "recaps_story_share_heading_lifted": "Điều giúp tôi vui hơn",
-  "recaps_story_share_heading_new": "Mới trong quỹ đạo của tôi",
-  "recaps_story_share_heading_orbit": "Quỹ đạo của tôi",
-  "recaps_story_share_shuffle": "Xáo trộn ảnh",
-  "recaps_story_share_title": "%{month} của tôi",
-  "recaps_story_sleep_ask": {
-    "one": "1 đêm khó ngủ. Xem kỹ hơn?",
-    "other": "{{count}} đêm khó ngủ. Xem kỹ hơn?"
-  },
-  "recaps_story_sleep_hint": "Thanh càng đầy, ngủ càng ngon.",
-  "recaps_story_sleep_look": "Xem nào",
-  "recaps_story_sleep_skip": "Để sau",
-  "recaps_story_sleep_title": "Những đêm của bạn trong %{month}",
   "recaps_tag_back_text": {
     "one": "Một ngày, sau %{weeks} tuần vắng.",
     "other": "{{count}} ngày, sau %{weeks} tuần vắng."

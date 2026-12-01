@@ -57,30 +57,8 @@ export const THRESHOLDS = {
   trendSteadyBelow: 0.25,
   /** Trends: rows at most. */
   trendMaxRows: 5,
-  /** Month story: check-in days needed for a story. */
-  storyMinCheckIns: 10,
-  /** Month story: months back from the current month that keep a story. */
-  storyMaxMonthsBack: 3,
-  /** Story photos and bright days: rating at least this (good). */
-  storyBrightMinRating: 4,
-  /** Story tags that felt lighter or heavier: rows at most. Medium or strong effects only. */
-  storyTagEffectMaxRows: 3,
-  /** Story orbit: people with enough connected days needed. */
-  storyOrbitMinPeople: 3,
-  /** Story orbit: connected days per person, at least. */
-  storyOrbitMinDays: 2,
-  /** Story orbit: people at most. */
-  storyOrbitMaxPeople: 8,
-  /** Quiz insight: a tag on at least this many of the answer's days. */
-  storyQuizInsightMinTagDays: 3,
-  /** Quiz insight: a city on at least this many of the answer's days. */
-  storyQuizInsightMinPlaceDays: 2,
-  /** Quiz insight skips tags and cities on more of the month: everyday things. */
-  storyQuizInsightMaxMonthShare: 0.6,
-  /** Story new people: faces at most. The rest show as a count. */
-  storyNewPeopleMaxFaces: 54,
-  /** Share card: bright photo days needed for photos on the card. */
-  sharePhotos: 1,
+  /** Orbit: people at most. */
+  orbitMaxPeople: 8,
   /** Mood chart: check-in days needed. */
   moodChartMinDays: 4,
   /** Mood count: check-in days needed. */
@@ -93,18 +71,6 @@ export const THRESHOLDS = {
   moodDaysHardMaxRating: 2,
   /** Sleep chart: nights with sleep needed in a month. */
   sleepChartMinNightsMonth: 7,
-  /** Sleep story slide: nights with sleep needed in the month. */
-  storySleepMinNights: 7,
-  /** Rough nights with something logged the evening before, to ask. */
-  roughNightsMin: 2,
-  /** Rough-night slides at most: the roughest, shown oldest first. */
-  roughNightsMax: 7,
-  /** Share of the month's days that makes a tag or person "most days". */
-  roughNightsEverydayShare: 0.7,
-  /** Repeat marker: share on rough nights minus share on all days. */
-  roughNightsMarkMinLift: 0.25,
-  /** Repeat markers at most. */
-  roughNightsMarked: 2,
   /** Most used tags: different tags needed. */
   tagsMinDifferent: 3,
   /** Most used tags: rows at most. */

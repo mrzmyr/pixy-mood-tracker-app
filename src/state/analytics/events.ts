@@ -11,9 +11,6 @@ interface LoggerRecoveryProperties {
   photos_count: number;
 }
 
-/** Where a month story was opened. */
-export type StorySource = "recaps" | "calendar" | "notification";
-
 /**
  * Every analytics event the app sends, keyed by name, with its properties.
  *
@@ -115,12 +112,7 @@ export interface AnalyticsEvents {
     /** `first`: first prompt, `later`: a later one. Never the mood behind it. */
     trigger: "first" | "later";
     /** Moment that asked. Fixed kind, never the mood behind it. */
-    moment:
-      | "entry_saved"
-      | "recap_completed"
-      | "recap_helpful"
-      | "voice_great"
-      | "content_shared";
+    moment: "entry_saved" | "recap_helpful" | "voice_great" | "content_shared";
     entries_count: number;
   };
 
@@ -296,67 +288,6 @@ export interface AnalyticsEvents {
   };
   /** Tap on a recap notification body. Ignored while flag `recaps` is off. */
   "recaps:notification_tapped": { period: "month" | "year" };
-  /** Month story opened. Only with a story: 10+ check-in days. */
-  "recaps:story_opened": {
-    period: "month";
-    source: StorySource;
-    slides_count: number;
-  };
-  /** Slide on screen, once per visit of the slide. Slide type only, never values. */
-  "recaps:story_slide_shown": {
-    slide_type: string;
-    position: number;
-    slides_count: number;
-  };
-  /** Helpful or Not Helpful on a story slide. Same reasons as cards; notes never here. */
-  "recaps:story_feedback_sent": {
-    slide_type: string;
-    position: number;
-    helpful: boolean;
-    reasons: AnalyticsEvents["recaps:card_feedback_sent"]["reasons"];
-    has_note: boolean;
-  };
-  /** People quiz answered. Right or wrong only, never the people. */
-  "recaps:story_quiz_answered": {
-    is_correct: boolean;
-  };
-  /** Share card sent from the share sheet. Never the photos or lines. */
-  /** `slide_type`: the shared slide; `share` is the share card. */
-  "recaps:story_shared": {
-    slide_type: string;
-  };
-  /** Story closed by the user or after the last slide. */
-  "recaps:story_closed": {
-    position: number;
-    slides_count: number;
-    completed: boolean;
-  };
-  /**
-   * Answer to "Look closer?" on the sleep slide. Counts only, never sleep
-   * quality or what the evenings held.
-   */
-  "recaps:rough_nights_opened": {
-    opened: boolean;
-    rough_nights: number;
-  };
-  /**
-   * Done on "What do you think was behind them?". Measures whether the
-   * user's pick matched the item Pixy would suggest. Counts and booleans
-   * only: never tag or person names, emotions, notes, or sleep values.
-   */
-  "recaps:rough_nights_answered": {
-    rough_nights: number;
-    picked_count: number;
-    picked_tags: number;
-    picked_people: number;
-    not_sure: boolean;
-    had_suggestion: boolean;
-    matched_suggestion: boolean;
-    suggestion_kind: "tag" | "person" | null;
-    missed_tag: boolean;
-    missed_tag_created: boolean;
-    missed_tag_evenings: number;
-  };
   "tags:categories_reordered": {
     categories_count: number;
     method: "drag" | "accessibility_action";

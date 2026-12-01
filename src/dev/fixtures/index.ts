@@ -13,7 +13,6 @@ import { withChaos } from "@/dev/fixtures/chaos";
 import { withPersona } from "@/dev/fixtures/personas";
 import { withRecapMoments } from "@/dev/fixtures/recap-moments";
 import { withRecapNudges } from "@/dev/fixtures/recap-nudges";
-import { withRecapStory } from "@/dev/fixtures/recap-story";
 
 type FixtureFile = typeof fresh | typeof empty | typeof seed | typeof year;
 
@@ -273,13 +272,6 @@ export const FIXTURES: Fixture[] = [
       "91 days ending today with every month moment: person back, new person, 25 days connected with Lena, emotion again, tag back, first city (location on).",
     endsToday: true,
     data: withRecapMoments(asExport(empty)),
-  },
-  {
-    id: "recap-story",
-    title: "Recap story",
-    description:
-      "Last month as a full month story: every Saturday swimming, Handover on 2 of 3 harder days, first days at the sea, 10 photo days, Ada and Chuky. Plus 12 check-ins the month before.",
-    data: withRecapStory(asExport(empty)),
   },
 ];
 

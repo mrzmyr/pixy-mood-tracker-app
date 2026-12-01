@@ -680,6 +680,7 @@
   "onboarding_step_5_title": "Traktujemy prywatność poważnie i ostrożnie obchodzimy się z Twoimi danymi.",
   "onboarding_tagline": "Zobacz, co wpływa na to, jak się czujesz.",
   "orbit": "Orbita",
+  "orbit_back": "Wróć do orbity",
   "orbit_days_ago": {
     "one": "1 dz. temu",
     "other": "{{count}} dz. temu"
@@ -688,6 +689,10 @@
   "orbit_months_ago": {
     "one": "1 mies. temu",
     "other": "{{count}} mies. temu"
+  },
+  "orbit_people_days": {
+    "one": "1 dzień w kontakcie",
+    "other": "Dni w kontakcie: {{count}}"
   },
   "orbit_range": "Okres",
   "orbit_range_12_months": "Ostatnie 12 miesięcy",
@@ -901,139 +906,6 @@
   },
   "recaps_sleep_chart_title_month": "Sen w tym miesiącu",
   "recaps_step_turned_on": "Dodano do wpisu",
-  "recaps_story_banner_label_month": "Podsumowanie miesiąca",
-  "recaps_story_banner_title": "Podsumowanie: %{month}",
-  "recaps_story_best_day_ask": "Odblokuj, aby zobaczyć swój najlepszy dzień miesiąca",
-  "recaps_story_best_day_show": "Pokaż najlepszy dzień",
-  "recaps_story_best_day_slide": "Przesuń, aby odblokować",
-  "recaps_story_coming_text": {
-    "one": "Czeka na Ciebie jeszcze 1 piksel. Dzień po dniu.",
-    "other": "Piksele, które jeszcze na Ciebie czekają: {{count}}. Dzień po dniu."
-  },
-  "recaps_story_coming_title": {
-    "one": "1 dzień do końca %{year}",
-    "other": "Dni do końca %{year}: {{count}}"
-  },
-  "recaps_story_cover_note_1": {
-    "one": "1 wypełniony piksel. To prawdziwe osiągnięcie.",
-    "other": "Wypełnione piksele: {{count}}. To prawdziwe osiągnięcie."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Raz zatrzymałeś się, by poczuć, jak się masz. To się liczy.",
-    "other": "Ile razy zatrzymałeś się, by poczuć, jak się masz: {{count}}. To się liczy."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "Przez 1 dzień znalazłeś czas dla siebie. Bądź z tego dumny.",
-    "other": "Dni, w które znalazłeś czas dla siebie: {{count}}. Bądź z tego dumny."
-  },
-  "recaps_story_cover_note_full": "Każdy dzień (%{month}) ma swój piksel. To prawdziwe osiągnięcie.",
-  "recaps_story_cover_pixels_title": "%{month} w pikselach",
-  "recaps_story_days": {
-    "one": "1 dzień",
-    "other": "Dni: {{count}}"
-  },
-  "recaps_story_hard_title": "%{tag}: często w Twoje trudniejsze dni",
-  "recaps_story_lifted_note": "W porównaniu z dniami bez tego tagu.",
-  "recaps_story_lifted_title": "Dni z %{tag} były najlżejsze",
-  "recaps_story_missed_add": {
-    "one": "Dodaj do 1 wieczoru",
-    "other": "Dodaj do wieczorów: {{count}}"
-  },
-  "recaps_story_missed_create": "Utwórz „{{name}}”",
-  "recaps_story_missed_evenings_hint": "Dodaj „%{tag}” do wieczorów, w które był obecny. Możesz to pominąć.",
-  "recaps_story_missed_evenings_title": "Dodaj do wieczorów",
-  "recaps_story_missed_hint": "Wybierz jeden, którego już używasz, albo utwórz nowy.",
-  "recaps_story_missed_not_now": "Nie teraz",
-  "recaps_story_missed_search": "Szukaj lub utwórz",
-  "recaps_story_missed_title": "Którego tagu brakuje?",
-  "recaps_story_new_people_line_1": "Zobacz, kto znalazł drogę do twoich dni.",
-  "recaps_story_new_people_line_10": "Nie każdy miesiąc przynosi kogoś nowego. Ten przyniósł.",
-  "recaps_story_new_people_line_11": "Twoja orbita się zmienia, krok po kroku.",
-  "recaps_story_new_people_line_12": "To pierwsze strony nowych historii.",
-  "recaps_story_new_people_line_2": "Każda historia zyskuje nowe postacie. Oto twoje.",
-  "recaps_story_new_people_line_3": "Każda orbita rośnie po jednym imieniu.",
-  "recaps_story_new_people_line_4": "Nowe imiona, nowe rozdziały.",
-  "recaps_story_new_people_line_5": "Twoje dni zrobiły trochę więcej miejsca.",
-  "recaps_story_new_people_line_6": "Każda więź zaczyna się od pierwszego dnia.",
-  "recaps_story_new_people_line_7": "Twój świat trochę urósł w tym miesiącu.",
-  "recaps_story_new_people_line_8": "Pierwsze cześć może być początkiem czegoś.",
-  "recaps_story_new_people_line_9": "Oto ci, którzy stali się częścią twojej historii.",
-  "recaps_story_new_people_more": {
-    "one": "I 1 więcej",
-    "other": "I więcej: {{count}}"
-  },
-  "recaps_story_new_people_title": "Nowi na twojej orbicie",
-  "recaps_story_next": "Następny slajd",
-  "recaps_story_orbit_back": "Wróć do orbity",
-  "recaps_story_orbit_title": "Kto był na twojej orbicie",
-  "recaps_story_pause": "Wstrzymaj",
-  "recaps_story_people_days": {
-    "one": "1 dzień w kontakcie",
-    "other": "Dni w kontakcie: {{count}}"
-  },
-  "recaps_story_places_text": "%{away} poza domem, %{home} w domu, %{city}.",
-  "recaps_story_places_text_away": "%{away} poza domem.",
-  "recaps_story_places_title": "%{month}: miejsca",
-  "recaps_story_play": "Odtwórz",
-  "recaps_story_previous": "Poprzedni slajd",
-  "recaps_story_quiz_insight_place": {
-    "one": "Dzień kontaktu z: %{name} był w %{place}.",
-    "other": "{{count}} z dni kontaktu z: %{name} było w %{place}."
-  },
-  "recaps_story_quiz_insight_tag": {
-    "one": "%{tag} pojawił się w dniu, w którym miałeś kontakt z: %{name}.",
-    "other": "%{tag} pojawił się w {{count}} z dni, w których miałeś kontakt z: %{name}."
-  },
-  "recaps_story_quiz_right": "Znasz swoich ludzi.",
-  "recaps_story_quiz_title": "Zgadnij, kto odegrał największą rolę",
-  "recaps_story_quiz_wrong": "Prawie. To był(a) %{name}.",
-  "recaps_story_ready": "Gotowe do obejrzenia",
-  "recaps_story_rough_added": "dodano",
-  "recaps_story_rough_all_hint": "Widzisz coś więcej niż raz?",
-  "recaps_story_rough_all_title": {
-    "one": "1 noc w skrócie",
-    "other": "Wszystkie ({{count}}) obok siebie"
-  },
-  "recaps_story_rough_ask_hint": "Wybierz, ile chcesz.",
-  "recaps_story_rough_ask_title": "Co według Ciebie za nimi stało?",
-  "recaps_story_rough_back": "Wróć do podsumowania",
-  "recaps_story_rough_closing_body": "Ty najlepiej znasz swoje dni, a każdy wpis pomaga.",
-  "recaps_story_rough_closing_title": "Takie spojrzenie wstecz sprawia, że wzorce stają się wyraźniejsze.",
-  "recaps_story_rough_done": "Gotowe",
-  "recaps_story_rough_evening": "%{weekday} wieczorem",
-  "recaps_story_rough_eyebrow": "Trudna noc %{position} z %{count}",
-  "recaps_story_rough_felt": "Uczucia",
-  "recaps_story_rough_missed": "Brakuje tagu",
-  "recaps_story_rough_more": {
-    "one": "+1 więcej",
-    "other": "+{{count}} więcej"
-  },
-  "recaps_story_rough_most_days": "większość dni",
-  "recaps_story_rough_nights": "Trudne noce",
-  "recaps_story_rough_not_sure": "Nie wiem",
-  "recaps_story_rough_note": "Notatka",
-  "recaps_story_rough_nothing": "Nic nie zapisano",
-  "recaps_story_rough_people": "W kontakcie z",
-  "recaps_story_rough_people_short": "Osoby",
-  "recaps_story_rough_tags": "Tagi",
-  "recaps_story_share": "Udostępnij",
-  "recaps_story_share_heading_best": "Mój najlepszy dzień",
-  "recaps_story_share_heading_coming": "Mój rok do tej pory",
-  "recaps_story_share_heading_cover": "Moje piksele",
-  "recaps_story_share_heading_hard": "Co mi ciążyło",
-  "recaps_story_share_heading_lifted": "Co mi pomogło",
-  "recaps_story_share_heading_new": "Nowi na mojej orbicie",
-  "recaps_story_share_heading_orbit": "Moja orbita",
-  "recaps_story_share_shuffle": "Losuj zdjęcia",
-  "recaps_story_share_title": "Mój %{month}",
-  "recaps_story_sleep_ask": {
-    "one": "1 noc była trudna. Przyjrzeć się bliżej?",
-    "other": "Trudne noce: {{count}}. Przyjrzeć się bliżej?"
-  },
-  "recaps_story_sleep_hint": "Pełniejszy pasek, lepszy sen.",
-  "recaps_story_sleep_look": "Zobaczmy",
-  "recaps_story_sleep_skip": "Pomiń na razie",
-  "recaps_story_sleep_title": "Twoje noce: %{month}",
   "recaps_tag_back_text": {
     "one": "Jeden dzień, po %{weeks} tygodniach przerwy.",
     "other": "{{count}} dni, po %{weeks} tygodniach przerwy."

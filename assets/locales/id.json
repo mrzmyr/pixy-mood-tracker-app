@@ -680,6 +680,7 @@
   "onboarding_step_5_title": "Kami menganggap serius privasi dan menangani data Anda dengan hati-hati.",
   "onboarding_tagline": "Lihat apa yang membentuk perasaanmu.",
   "orbit": "Orbit",
+  "orbit_back": "Kembali ke orbit",
   "orbit_days_ago": {
     "one": "1 hr lalu",
     "other": "{{count}} hr lalu"
@@ -688,6 +689,10 @@
   "orbit_months_ago": {
     "one": "1 bln lalu",
     "other": "{{count}} bln lalu"
+  },
+  "orbit_people_days": {
+    "one": "1 hari terhubung",
+    "other": "{{count}} hari terhubung"
   },
   "orbit_range": "Rentang waktu",
   "orbit_range_12_months": "12 bulan terakhir",
@@ -901,139 +906,6 @@
   },
   "recaps_sleep_chart_title_month": "Tidur bulan ini",
   "recaps_step_turned_on": "Ditambahkan ke catatanmu",
-  "recaps_story_banner_label_month": "Rekap Bulanan",
-  "recaps_story_banner_title": "Rekap %{month}",
-  "recaps_story_best_day_ask": "Buka untuk melihat hari terbaikmu bulan ini",
-  "recaps_story_best_day_show": "Tampilkan hari terbaikmu",
-  "recaps_story_best_day_slide": "Geser untuk membuka",
-  "recaps_story_coming_text": {
-    "one": "1 piksel lagi menunggumu. Satu hari demi satu hari.",
-    "other": "{{count}} piksel lagi menunggumu. Satu hari demi satu hari."
-  },
-  "recaps_story_coming_title": {
-    "one": "1 Hari Lagi di %{year}",
-    "other": "{{count}} Hari Lagi di %{year}"
-  },
-  "recaps_story_cover_note_1": {
-    "one": "1 piksel terisi. Itu pencapaian nyata.",
-    "other": "{{count}} piksel terisi. Itu pencapaian nyata."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Sekali kamu berhenti untuk menyadari perasaanmu. Itu berarti.",
-    "other": "{{count}} kali kamu berhenti untuk menyadari perasaanmu. Itu berarti."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "1 hari kamu meluangkan waktu untuk dirimu. Banggalah.",
-    "other": "{{count}} hari kamu meluangkan waktu untuk dirimu. Banggalah."
-  },
-  "recaps_story_cover_note_full": "Setiap hari di %{month} punya pikselnya. Itu pencapaian nyata.",
-  "recaps_story_cover_pixels_title": "piksel di %{month}",
-  "recaps_story_days": {
-    "one": "1 hari",
-    "other": "{{count}} hari"
-  },
-  "recaps_story_hard_title": "%{tag} menyertai hari-hari beratmu",
-  "recaps_story_lifted_note": "Dibandingkan hari tanpa tag ini.",
-  "recaps_story_lifted_title": "Hari dengan %{tag} terasa paling ringan",
-  "recaps_story_missed_add": {
-    "one": "Tambahkan ke 1 Malam",
-    "other": "Tambahkan ke {{count}} Malam"
-  },
-  "recaps_story_missed_create": "Buat “{{name}}”",
-  "recaps_story_missed_evenings_hint": "Tambahkan “%{tag}” ke malam-malam saat itu ada. Kamu boleh melewati ini.",
-  "recaps_story_missed_evenings_title": "Tambahkan ke Malam",
-  "recaps_story_missed_hint": "Pilih yang sudah kamu pakai atau buat yang baru.",
-  "recaps_story_missed_not_now": "Nanti Saja",
-  "recaps_story_missed_search": "Cari atau buat",
-  "recaps_story_missed_title": "Tag Mana yang Terlewat?",
-  "recaps_story_new_people_line_1": "Lihat siapa yang menemukan jalan ke hari-harimu.",
-  "recaps_story_new_people_line_10": "Tidak setiap bulan membawa orang baru. Bulan ini iya.",
-  "recaps_story_new_people_line_11": "Orbitmu terus berubah, sedikit demi sedikit.",
-  "recaps_story_new_people_line_12": "Ini halaman pertama dari cerita-cerita baru.",
-  "recaps_story_new_people_line_2": "Setiap cerita punya tokoh baru. Ini tokohmu.",
-  "recaps_story_new_people_line_3": "Setiap orbit tumbuh satu nama demi satu nama.",
-  "recaps_story_new_people_line_4": "Nama baru, babak baru.",
-  "recaps_story_new_people_line_5": "Hari-harimu memberi sedikit lebih banyak ruang.",
-  "recaps_story_new_people_line_6": "Setiap hubungan dimulai dengan hari pertama.",
-  "recaps_story_new_people_line_7": "Duniamu sedikit bertambah luas bulan ini.",
-  "recaps_story_new_people_line_8": "Sapaan pertama bisa jadi awal dari sesuatu.",
-  "recaps_story_new_people_line_9": "Inilah mereka yang menjadi bagian dari ceritamu.",
-  "recaps_story_new_people_more": {
-    "one": "Dan 1 lainnya",
-    "other": "Dan {{count}} lainnya"
-  },
-  "recaps_story_new_people_title": "Baru di orbitmu",
-  "recaps_story_next": "Slide berikutnya",
-  "recaps_story_orbit_back": "Kembali ke orbit",
-  "recaps_story_orbit_title": "Siapa saja di orbitmu",
-  "recaps_story_pause": "Jeda",
-  "recaps_story_people_days": {
-    "one": "1 hari terhubung",
-    "other": "{{count}} hari terhubung"
-  },
-  "recaps_story_places_text": "%{away} di luar, %{home} di rumah di %{city}.",
-  "recaps_story_places_text_away": "%{away} jauh dari rumah.",
-  "recaps_story_places_title": "tempat di %{month}",
-  "recaps_story_play": "Putar",
-  "recaps_story_previous": "Slide sebelumnya",
-  "recaps_story_quiz_insight_place": {
-    "one": "Hari kamu terhubung dengan %{name} ada di %{place}.",
-    "other": "{{count}} dari hari-hari kamu terhubung dengan %{name} ada di %{place}."
-  },
-  "recaps_story_quiz_insight_tag": {
-    "one": "%{tag} muncul di hari kamu terhubung dengan %{name}.",
-    "other": "%{tag} muncul di {{count}} dari hari-hari kamu terhubung dengan %{name}."
-  },
-  "recaps_story_quiz_right": "Kamu kenal orang-orangmu.",
-  "recaps_story_quiz_title": "Tebak Siapa yang Paling Berperan",
-  "recaps_story_quiz_wrong": "Hampir. Ternyata %{name}.",
-  "recaps_story_ready": "Siap ditonton",
-  "recaps_story_rough_added": "ditambahkan",
-  "recaps_story_rough_all_hint": "Ada yang muncul lebih dari sekali?",
-  "recaps_story_rough_all_title": {
-    "one": "1 Malam, Berdampingan",
-    "other": "Semua {{count}}, Berdampingan"
-  },
-  "recaps_story_rough_ask_hint": "Pilih sebanyak yang kamu mau.",
-  "recaps_story_rough_ask_title": "Menurutmu Apa yang Ada di Baliknya?",
-  "recaps_story_rough_back": "Kembali ke Rekapmu",
-  "recaps_story_rough_closing_body": "Kamu paling tahu hari-harimu, dan setiap catatan membantu.",
-  "recaps_story_rough_closing_title": "Melihat ke belakang seperti ini membuat pola jadi lebih jelas.",
-  "recaps_story_rough_done": "Selesai",
-  "recaps_story_rough_evening": "%{weekday} malam",
-  "recaps_story_rough_eyebrow": "Malam berat %{position} dari %{count}",
-  "recaps_story_rough_felt": "Dirasakan",
-  "recaps_story_rough_missed": "Ada tag yang terlewat",
-  "recaps_story_rough_more": {
-    "one": "+1 lagi",
-    "other": "+{{count}} lagi"
-  },
-  "recaps_story_rough_most_days": "hampir setiap hari",
-  "recaps_story_rough_nights": "Malam-malam berat",
-  "recaps_story_rough_not_sure": "Tidak yakin",
-  "recaps_story_rough_note": "Catatan",
-  "recaps_story_rough_nothing": "Tidak ada catatan",
-  "recaps_story_rough_people": "Terhubung dengan",
-  "recaps_story_rough_people_short": "Orang",
-  "recaps_story_rough_tags": "Tag",
-  "recaps_story_share": "Bagikan",
-  "recaps_story_share_heading_best": "Hari terbaikku",
-  "recaps_story_share_heading_coming": "Tahunku sejauh ini",
-  "recaps_story_share_heading_cover": "Pikselku",
-  "recaps_story_share_heading_hard": "Yang membebaniku",
-  "recaps_story_share_heading_lifted": "Yang menyemangatiku",
-  "recaps_story_share_heading_new": "Baru di orbitku",
-  "recaps_story_share_heading_orbit": "Orbitku",
-  "recaps_story_share_shuffle": "Acak foto",
-  "recaps_story_share_title": "%{month}-ku",
-  "recaps_story_sleep_ask": {
-    "one": "1 malam terasa berat. Lihat lebih dekat?",
-    "other": "{{count}} malam terasa berat. Lihat lebih dekat?"
-  },
-  "recaps_story_sleep_hint": "Bilah makin penuh, tidur makin nyenyak.",
-  "recaps_story_sleep_look": "Ayo Lihat",
-  "recaps_story_sleep_skip": "Lewati Dulu",
-  "recaps_story_sleep_title": "Malam-malammu di %{month}",
   "recaps_tag_back_text": {
     "one": "Pada satu hari, setelah %{weeks} minggu tanpa.",
     "other": "Pada {{count}} hari, setelah %{weeks} minggu tanpa."
