@@ -10,9 +10,11 @@ import {
 import { Children, isValidElement } from "react";
 import type { ReactElement, ReactNode } from "react";
 import { MATERIAL_SEED_COLOR } from "@/constants/colors";
+import { ScrollEdge } from "@/components/scroll-edge";
 import useColors from "@/hooks/use-colors";
 import NavigationChevron from "./navigation-chevron";
 import {
+  DESTRUCTIVE_ROW_CENTERED,
   formModifiers,
   pressableRowModifiers,
   switchProps,
@@ -74,32 +76,34 @@ export const SettingsForm = ({
   const colorScheme = useHostColorScheme();
 
   return (
-    <Host
-      style={{ flex: 1 }}
-      colorScheme={colorScheme}
-      seedColor={MATERIAL_SEED_COLOR}
-    >
-      <FieldGroup style={{ backgroundColor }} modifiers={formModifiers}>
-        {header ? (
-          <FieldGroup.Section>
-            <FieldGroup.SectionHeader>
-              <RNHostView matchContents={{ vertical: true }}>
-                {header}
-              </RNHostView>
-            </FieldGroup.SectionHeader>
-          </FieldGroup.Section>
-        ) : null}
-        {/* Android groups rows by element type: a wrapper component would
+    <ScrollEdge style={{ flex: 1 }}>
+      <Host
+        style={{ flex: 1 }}
+        colorScheme={colorScheme}
+        seedColor={MATERIAL_SEED_COLOR}
+      >
+        <FieldGroup style={{ backgroundColor }} modifiers={formModifiers}>
+          {header ? (
+            <FieldGroup.Section>
+              <FieldGroup.SectionHeader>
+                <RNHostView matchContents={{ vertical: true }}>
+                  {header}
+                </RNHostView>
+              </FieldGroup.SectionHeader>
+            </FieldGroup.Section>
+          ) : null}
+          {/* Android groups rows by element type: a wrapper component would
             land inside an implicit section, so render sections here. */}
-        {/* oxlint-disable-next-line react/no-react-children -- @expo/ui FieldGroup reads its direct children the same way. */}
-        {Children.map(children, (child) =>
-          isValidElement<SettingsSectionProps>(child) &&
-          child.type === SettingsSection
-            ? renderSection(child.props)
-            : child
-        )}
-      </FieldGroup>
-    </Host>
+          {/* oxlint-disable-next-line react/no-react-children -- @expo/ui FieldGroup reads its direct children the same way. */}
+          {Children.map(children, (child) =>
+            isValidElement<SettingsSectionProps>(child) &&
+            child.type === SettingsSection
+              ? renderSection(child.props)
+              : child
+          )}
+        </FieldGroup>
+      </Host>
+    </ScrollEdge>
   );
 };
 
@@ -145,6 +149,9 @@ export const SettingsRow = ({
   accessory,
 }: SettingsRowProps) => {
   const secondary = useSecondaryText();
+  const { danger } = useColors();
+  const isDestructive = kind === "destructive";
+  const isCentered = isDestructive && DESTRUCTIVE_ROW_CENTERED;
 
   return (
     <Row
@@ -154,8 +161,10 @@ export const SettingsRow = ({
       testID={testID}
       modifiers={onPress ? pressableRowModifiers(kind) : undefined}
     >
-      <RowIcon icon={icon} />
-      <Text>{title}</Text>
+      {isCentered ? <Spacer flexible /> : <RowIcon icon={icon} />}
+      <Text textStyle={isDestructive ? { color: danger } : undefined}>
+        {title}
+      </Text>
       <Spacer flexible />
       {value === undefined ? null : (
         <Text textStyle={secondary.textStyle} modifiers={secondary.modifiers}>

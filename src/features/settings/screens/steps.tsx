@@ -112,13 +112,11 @@ export const StepsScreen = () => {
 
   return (
     <SettingsForm>
-      <SettingsSection title={t("steps_introduction")}>
+      <SettingsSection>
         {options.map((option) => (
           <StepRow key={option} step={option} icon={ICONS_MAP[option]} />
         ))}
-      </SettingsSection>
-      {isLocationAvailable && (
-        <SettingsSection footer={t("location_setting_description")}>
+        {isLocationAvailable && (
           <SettingsSwitch
             label={t("location_setting")}
             icon={<MapPin width={20} height={20} color={colors.text} />}
@@ -126,8 +124,8 @@ export const StepsScreen = () => {
             onValueChange={setLocationEnabled}
             testID="location-enabled"
           />
-        </SettingsSection>
-      )}
+        )}
+      </SettingsSection>
     </SettingsForm>
   );
 };

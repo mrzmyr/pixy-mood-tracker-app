@@ -4,7 +4,11 @@ import colors from "@/constants/colors/tailwind-colors";
 
 import { TAG_COLOR_NAMES } from "@/constants/config";
 import scales from "@/constants/colors/scales";
-import { fieldColors, groupedColors } from "@/constants/colors/grouped";
+import {
+  fieldColors,
+  groupedColors,
+  groupedFieldBackground,
+} from "@/constants/colors/grouped";
 
 type TagColorKey = (typeof TAG_COLOR_NAMES)[number];
 
@@ -214,6 +218,8 @@ const light = {
 
   // Platform field colors (`grouped.ts`). Fields have no border.
   textInputBackground: fieldColors.light.background,
+  /** Field straight on the grouped page `background`. */
+  textInputGroupedBackground: groupedFieldBackground.light,
   textInputText: fieldColors.light.text,
   textInputPlaceholder: fieldColors.light.placeholder,
   /** Avatar without photo. Field fill, so it reads on page and row. */
@@ -470,6 +476,7 @@ const dark: IColors & {
   dangerButtonBorder: colors.neutral[800],
 
   textInputBackground: fieldColors.dark.background,
+  textInputGroupedBackground: groupedFieldBackground.dark,
   textInputText: fieldColors.dark.text,
   textInputPlaceholder: fieldColors.dark.placeholder,
   avatarBackground: fieldColors.dark.background,

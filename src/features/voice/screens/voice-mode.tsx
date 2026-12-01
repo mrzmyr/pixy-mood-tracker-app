@@ -177,13 +177,6 @@ export const VoiceMode = () => {
         <Stack.Screen options={TRANSPARENT_BAR_OPTIONS} />
       )}
 
-      {!isBlocked && (
-        <VoiceGlow
-          level={voice.level}
-          isPaused={voice.status === "paused"}
-          isPreparing={voice.status === "preparing"}
-        />
-      )}
       <VoiceTranscript
         text={voice.text}
         terms={terms}
@@ -192,10 +185,17 @@ export const VoiceMode = () => {
         placeholder={PLACEHOLDER[voice.status]?.()}
         // iOS: the transparent bar overlaps the screen top.
         topInset={Platform.OS === "ios" ? headerHeight : 0}
-        bottomInset={
-          isBlocked ? SPACE.lg : controlsBottom + PILL_HEIGHT + LINE_GAP
-        }
+        bottomInset={isBlocked ? SPACE.lg : LINE_GAP}
+        footerHeight={isBlocked ? 0 : controlsBottom + PILL_HEIGHT}
       />
+      {/* Over the transcript: scrolled text fades out before the glow. */}
+      {!isBlocked && (
+        <VoiceGlow
+          level={voice.level}
+          isPaused={voice.status === "paused"}
+          isPreparing={voice.status === "preparing"}
+        />
+      )}
 
       {isBlocked ? (
         <View

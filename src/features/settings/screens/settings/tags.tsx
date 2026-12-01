@@ -17,6 +17,7 @@ import {
   useTagsState,
 } from "@/features/tags";
 import { SFIcon } from "@/components/sf-icon";
+import { ScrollEdge } from "@/components/scroll-edge";
 import { TagCategories } from "@/features/tags/routes";
 import type { Tag, TagListSection } from "@/features/tags";
 import useColors from "@/hooks/use-colors";
@@ -114,58 +115,60 @@ const SearchableTagList = () => {
 
   return (
     <>
-      <TagCategoryList
-        query={query}
-        hasBottomBar={!IS_IOS}
-        sections={IS_IOS ? sections : undefined}
-        header={
-          <>
-            <StepSwitch step="tags" />
-            <View
-              style={{
-                marginTop: 16,
-                marginHorizontal: 16,
-              }}
-            >
-              <MenuList>
-                {showsCategories && (
+      <ScrollEdge style={{ flex: 1 }}>
+        <TagCategoryList
+          query={query}
+          hasBottomBar={!IS_IOS}
+          sections={IS_IOS ? sections : undefined}
+          header={
+            <>
+              <StepSwitch step="tags" />
+              <View
+                style={{
+                  marginTop: 16,
+                  marginHorizontal: 16,
+                }}
+              >
+                <MenuList>
+                  {showsCategories && (
+                    <MenuListItem
+                      testID="tag-categories-link"
+                      title={t("tag_categories")}
+                      iconLeft={
+                        <SFIcon
+                          name="folder"
+                          color={colors.text}
+                          fallback={<Folder size={20} color={colors.text} />}
+                        />
+                      }
+                      isLink
+                      onPress={() => {
+                        router.push("/settings/steps/tags/categories");
+                      }}
+                    />
+                  )}
                   <MenuListItem
-                    testID="tag-categories-link"
-                    title={t("tag_categories")}
+                    title={t("archive_tag")}
                     iconLeft={
                       <SFIcon
-                        name="folder"
+                        name="archivebox"
                         color={colors.text}
-                        fallback={<Folder size={20} color={colors.text} />}
+                        fallback={<Archive size={20} color={colors.text} />}
                       />
                     }
                     isLink
                     onPress={() => {
-                      router.push("/settings/steps/tags/categories");
+                      router.push("/settings/steps/tags/archive");
                     }}
                   />
-                )}
-                <MenuListItem
-                  title={t("archive_tag")}
-                  iconLeft={
-                    <SFIcon
-                      name="archivebox"
-                      color={colors.text}
-                      fallback={<Archive size={20} color={colors.text} />}
-                    />
-                  }
-                  isLink
-                  onPress={() => {
-                    router.push("/settings/steps/tags/archive");
-                  }}
-                />
-              </MenuList>
-            </View>
-          </>
-        }
-      />
+                </MenuList>
+              </View>
+            </>
+          }
+        />
+      </ScrollEdge>
       {/* Header items after the list: iOS tracks the first subview for the
-          large title and search bar, so the list must come first. */}
+          search bar, so the list must come first. */}
       <Stack.Screen
         options={{
           headerSearchBarOptions: {
@@ -193,6 +196,8 @@ const SearchableTagList = () => {
           <Stack.Toolbar.Button
             icon="plus"
             accessibilityLabel={t("create_tag")}
+            variant="prominent"
+            tintColor={colors.primaryButtonBackground}
             disabled={!canCreate}
             onPress={() => router.push("/tags/create")}
           >
@@ -217,7 +222,7 @@ export const SettingsTags = () => {
   const { enabled } = useStepEnabled("tags");
 
   // No wrapper view: the list must be the screen's first child, else iOS
-  // does not collapse the large title and the search bar on scroll.
+  // does not collapse the search bar on scroll.
   return enabled ? (
     <SearchableTagList />
   ) : (
