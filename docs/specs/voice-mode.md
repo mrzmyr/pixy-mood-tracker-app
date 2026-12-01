@@ -22,7 +22,7 @@ Speak about your day. Pixy transcribes on device, finds known people, tags, and 
 - Empty transcript: check button disabled. No matches: quick check-in opens with note only
 - Permission denied: explanation plus "Open Settings" button
 - Pause stops listening. Resume appends new text to the transcript
-- Waveform shows real input levels from the same mic tap. One mic owner, no `expo-audio`. The library needs a patch anyway (on-device, locale), so the patch also emits levels
+- Glow shows real input levels from the same mic tap. One mic owner, no `expo-audio`. The library needs a patch anyway (on-device, locale), so the patch also emits levels
 - Analytics: counts and duration only. Never transcript text, names, or emotion keys
 
 ## UI
@@ -39,15 +39,16 @@ Reference: screen recording 2026-10-15 (task app voice capture). Same layout, Pi
   - People get their avatar before the name ([`PersonAvatar`](../../src/features/people/components/person-avatar.tsx), 22 pt, inline)
   - Reference: prototype 2026-11-08 (options O5 highlights, O8 input pill). Mobbin: Grok, Manus, ChatGPT voice input
   - Bottom: no hint, no help. Title only for "Getting Ready…"; listening and paused have none. Highlights show what Pixy picks up
-  - Bottom: one capsule, Liquid Glass on iOS 26 ([`VoiceInputPill`](../../src/features/voice/components/voice-input-pill.tsx)): pause/resume button, waveform scrolling in from the right on the UI thread (round bar ends, silence as round dots, one sample per 90 ms), listening time, black check button
+  - Bottom: one capsule, Liquid Glass on iOS 26 ([`VoiceInputPill`](../../src/features/voice/components/voice-input-pill.tsx)): pause/resume button, listening time, black check button
+  - Behind the capsule: [`VoiceGlow`](../../src/features/voice/components/voice-glow.tsx), soft blobs that grow and brighten with the voice level
 - Close with transcript asks to discard ([`useDiscardGuard`](../../src/hooks/useDiscardGuard.ts))
 - Native module missing (web, Jest, old dev client): screen shows the failed state, never throws on import ([`speech-module.ts`](../../src/features/voice/speech-module.ts))
 
 ## Note step
 
 - Mic button above the logger save button, same surface as the calendar mic. Only icon, label "Dictate Note". Same flag and platforms as voice mode
-- Tap: keyboard closes, listening starts. Voice input pill (same as voice mode) slides up from the bottom, mic and save button hide. Words go to the end of the note live
-- Pill: pause/resume left, waveform and listening time, black check right. Check ends it, pill slides back down, save button returns. Check disabled while the note is empty
+- Tap: keyboard closes, listening starts. Voice input pill and glow (same as voice mode) come up from the bottom, mic and save button hide. Words go to the end of the note live
+- Pill: pause/resume left, listening time, black check right. Check ends it, pill slides back down and glow fades, save button returns. Check disabled while the note is empty
 - Typing is blocked while the pill shows
 - No matching: people, tags, emotions, and mood stay as picked
 - Errors show as toast. Denied permission has "Open Settings"
@@ -158,7 +159,7 @@ Clip 1: "Today was a long day at work. In the morning I did some sport. Then I c
 
 - [x] Mic button shows left of "+", hidden with flag off
 - [x] First tap asks speech recognition, then microphone permission. Purpose strings show
-- [x] Waveform moves with clip audio, flat in silence
+- [x] Level moves with clip audio, flat in silence
 - [x] Cards appear live in order of mention: Work, Sport, Sam, Stressed, Grateful, Tired
 - [x] Unknown name (Lisa) and archived person (Mia): no card
 - [x] Pause keeps cards. Resume plus clip 2 appends Family, Calm
