@@ -899,6 +899,7 @@
     "one": "1 voyage loin de chez toi.",
     "other": "%{count} voyages loin de chez toi."
   },
+  "recaps_share_file_name": "Récap Pixy %{period}",
   "recaps_sleep_chart_title_month": "Sommeil ce mois-ci",
   "recaps_step_turned_on": "Ajouté à votre check-in",
   "recaps_story_banner_label_month": "Bilan du mois",

@@ -899,6 +899,7 @@
     "one": "1 út otthonról.",
     "other": "%{count} út otthonról."
   },
+  "recaps_share_file_name": "Pixy összefoglaló %{period}",
   "recaps_sleep_chart_title_month": "Alvás ebben a hónapban",
   "recaps_step_turned_on": "Hozzáadva a bejegyzéshez",
   "recaps_story_banner_label_month": "Havi visszatekintés",

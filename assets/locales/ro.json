@@ -899,6 +899,7 @@
     "one": "1 drum departe de casă.",
     "other": "%{count} drumuri departe de casă."
   },
+  "recaps_share_file_name": "Recapitulare Pixy %{period}",
   "recaps_sleep_chart_title_month": "Somnul luna aceasta",
   "recaps_step_turned_on": "Adăugat în înregistrare",
   "recaps_story_banner_label_month": "Retrospectiva lunii",

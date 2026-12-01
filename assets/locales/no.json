@@ -899,6 +899,7 @@
     "one": "1 tur hjemmefra.",
     "other": "%{count} turer hjemmefra."
   },
+  "recaps_share_file_name": "Pixy-tilbakeblikk %{period}",
   "recaps_sleep_chart_title_month": "Søvn denne måneden",
   "recaps_step_turned_on": "Lagt til i innsjekkingen",
   "recaps_story_banner_label_month": "Månedens tilbakeblikk",

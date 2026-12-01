@@ -899,6 +899,7 @@
     "one": "집을 떠난 여행 1번.",
     "other": "집을 떠난 여행 %{count}번."
   },
+  "recaps_share_file_name": "Pixy 돌아보기 %{period}",
   "recaps_sleep_chart_title_month": "이번 달 수면",
   "recaps_step_turned_on": "기록에 추가되었습니다",
   "recaps_story_banner_label_month": "한 달 돌아보기",

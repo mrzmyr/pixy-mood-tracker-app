@@ -899,6 +899,7 @@
     "one": "1 cesta mimo domova.",
     "other": "Ciest mimo domova: %{count}."
   },
+  "recaps_share_file_name": "Pixy prehľad %{period}",
   "recaps_sleep_chart_title_month": "Spánok tento mesiac",
   "recaps_step_turned_on": "Pridané k záznamu",
   "recaps_story_banner_label_month": "Ohliadnutie za mesiacom",

@@ -899,6 +899,7 @@
     "one": "1 Reise weg von zu Hause.",
     "other": "%{count} Reisen weg von zu Hause."
   },
+  "recaps_share_file_name": "Pixy-Rückblick %{period}",
   "recaps_sleep_chart_title_month": "Schlaf diesen Monat",
   "recaps_step_turned_on": "Zum Check-in hinzugefügt",
   "recaps_story_banner_label_month": "Monatsrückblick",

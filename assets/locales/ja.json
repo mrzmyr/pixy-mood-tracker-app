@@ -899,6 +899,7 @@
     "one": "家を離れた外出が1回。",
     "other": "家を離れた外出が%{count}回。"
   },
+  "recaps_share_file_name": "Pixyふりかえり %{period}",
   "recaps_sleep_chart_title_month": "今月の睡眠",
   "recaps_step_turned_on": "記録に追加しました",
   "recaps_story_banner_label_month": "月の振り返り",

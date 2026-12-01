@@ -899,6 +899,7 @@
     "one": "1 поездка вдали от дома.",
     "other": "Поездок вдали от дома: %{count}."
   },
+  "recaps_share_file_name": "Итоги Pixy %{period}",
   "recaps_sleep_chart_title_month": "Сон в этом месяце",
   "recaps_step_turned_on": "Добавлено в отметку",
   "recaps_story_banner_label_month": "Итоги месяца",

@@ -899,6 +899,7 @@
     "one": "Evden uzakta 1 seyahat.",
     "other": "Evden uzakta %{count} seyahat."
   },
+  "recaps_share_file_name": "Pixy özeti %{period}",
   "recaps_sleep_chart_title_month": "Bu ayki uyku",
   "recaps_step_turned_on": "Kaydına eklendi",
   "recaps_story_banner_label_month": "Ay Özeti",

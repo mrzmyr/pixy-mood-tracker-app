@@ -899,6 +899,7 @@
     "one": "1 perjalanan jauh dari rumah.",
     "other": "%{count} perjalanan jauh dari rumah."
   },
+  "recaps_share_file_name": "Rekap Pixy %{period}",
   "recaps_sleep_chart_title_month": "Tidur bulan ini",
   "recaps_step_turned_on": "Ditambahkan ke catatanmu",
   "recaps_story_banner_label_month": "Rekap Bulanan",

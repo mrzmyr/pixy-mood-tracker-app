@@ -899,6 +899,7 @@
     "one": "घर से दूर 1 यात्रा।",
     "other": "घर से दूर %{count} यात्राएँ।"
   },
+  "recaps_share_file_name": "Pixy सारांश %{period}",
   "recaps_sleep_chart_title_month": "इस महीने की नींद",
   "recaps_step_turned_on": "आपके चेक-इन में जोड़ा गया",
   "recaps_story_banner_label_month": "महीने का रीकैप",

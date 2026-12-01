@@ -899,6 +899,7 @@
     "one": "1 поїздка поза домом.",
     "other": "Поїздок поза домом: %{count}."
   },
+  "recaps_share_file_name": "Підсумки Pixy %{period}",
   "recaps_sleep_chart_title_month": "Сон цього місяця",
   "recaps_step_turned_on": "Додано до відмітки",
   "recaps_story_banner_label_month": "Підсумки місяця",

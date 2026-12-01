@@ -899,6 +899,7 @@
     "one": "1 viaggio lontano da casa.",
     "other": "%{count} viaggi lontano da casa."
   },
+  "recaps_share_file_name": "Riepilogo Pixy %{period}",
   "recaps_sleep_chart_title_month": "Sonno questo mese",
   "recaps_step_turned_on": "Aggiunto al tuo check-in",
   "recaps_story_banner_label_month": "Riepilogo del mese",

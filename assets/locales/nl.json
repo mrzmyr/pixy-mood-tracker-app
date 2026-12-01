@@ -899,6 +899,7 @@
     "one": "1 trip weg van huis.",
     "other": "%{count} trips weg van huis."
   },
+  "recaps_share_file_name": "Pixy-terugblik %{period}",
   "recaps_sleep_chart_title_month": "Slaap deze maand",
   "recaps_step_turned_on": "Toegevoegd aan je check-in",
   "recaps_story_banner_label_month": "Maandterugblik",

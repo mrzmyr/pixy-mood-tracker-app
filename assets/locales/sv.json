@@ -899,6 +899,7 @@
     "one": "1 resa hemifrån.",
     "other": "%{count} resor hemifrån."
   },
+  "recaps_share_file_name": "Pixy-tillbakablick %{period}",
   "recaps_sleep_chart_title_month": "Sömn den här månaden",
   "recaps_step_turned_on": "Tillagt i din incheckning",
   "recaps_story_banner_label_month": "Månadens tillbakablick",

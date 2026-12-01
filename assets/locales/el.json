@@ -899,6 +899,7 @@
     "one": "1 ταξίδι μακριά από το σπίτι.",
     "other": "%{count} ταξίδια μακριά από το σπίτι."
   },
+  "recaps_share_file_name": "Ανασκόπηση Pixy %{period}",
   "recaps_sleep_chart_title_month": "Ύπνος αυτόν τον μήνα",
   "recaps_step_turned_on": "Προστέθηκε στην καταγραφή",
   "recaps_story_banner_label_month": "Ανασκόπηση μήνα",

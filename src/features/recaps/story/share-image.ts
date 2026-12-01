@@ -1,3 +1,4 @@
+import { Directory, File, Paths } from "expo-file-system";
 import * as Sharing from "expo-sharing";
 import type { View } from "react-native";
 import { captureRef } from "react-native-view-shot";
@@ -15,6 +16,25 @@ const nextFrame = () =>
   new Promise<void>((resolve) => {
     requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
   });
+
+/** Characters iOS or Android reject in a file name. */
+const UNSAFE_FILE_NAME = /[/\\:*?"<>|]/gu;
+
+/**
+ * Moves the capture to `<cache>/recap-share/<name>.png`, so the share sheet
+ * shows the name instead of view-shot's UUID. The folder is replaced on
+ * every share, so old captures do not pile up and names never collide.
+ */
+const nameCapture = (uri: string, name: string) => {
+  const directory = new Directory(Paths.cache, "recap-share");
+  directory.create({ intermediates: true, overwrite: true });
+  const target = new File(
+    directory,
+    `${name.replace(UNSAFE_FILE_NAME, "-").trim()}.png`
+  );
+  new File(uri).move(target);
+  return target.uri;
+};
 
 const describeCause = (cause: unknown) =>
   cause instanceof Error ? cause.message : String(cause);
@@ -34,12 +54,15 @@ const report = (error: StructuredError) => {
  */
 export const shareStoryCard = async ({
   view,
+  fileName,
   dialogTitle,
   onCaptured,
   onDone,
   onShared,
 }: {
   view: View | null;
+  /** Shown in the share sheet header, without extension. */
+  fileName: string;
   dialogTitle: string;
   onCaptured: () => void;
   onDone: () => void;
@@ -77,7 +100,24 @@ export const shareStoryCard = async ({
   }
   onCaptured();
   try {
-    await Sharing.shareAsync(uri, { dialogTitle });
+    uri = nameCapture(uri, fileName);
+  } catch (cause) {
+    // The unnamed capture still shares; only the file name is lost.
+    report(
+      createStructuredError({
+        status: "recap_story_file_name_failed",
+        message: "Recap story share card could not be named",
+        why: `expo-file-system failed: ${describeCause(cause)}`,
+        fix: "Share continues with the default file name",
+      })
+    );
+  }
+  try {
+    await Sharing.shareAsync(uri, {
+      dialogTitle,
+      mimeType: "image/png",
+      UTI: "public.png",
+    });
   } catch (cause) {
     onDone();
     report(

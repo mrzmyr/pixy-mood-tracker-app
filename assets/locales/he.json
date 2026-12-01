@@ -899,6 +899,7 @@
     "one": "נסיעה אחת מחוץ לבית.",
     "other": "%{count} נסיעות מחוץ לבית."
   },
+  "recaps_share_file_name": "סיכום Pixy %{period}",
   "recaps_sleep_chart_title_month": "שינה החודש",
   "recaps_step_turned_on": "נוסף לתיעוד שלך",
   "recaps_story_banner_label_month": "סיכום חודשי",

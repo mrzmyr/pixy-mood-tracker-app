@@ -899,6 +899,7 @@
     "one": "1 výlet mimo domov.",
     "other": "Výlety mimo domov: %{count}."
   },
+  "recaps_share_file_name": "Pixy přehled %{period}",
   "recaps_sleep_chart_title_month": "Spánek tento měsíc",
   "recaps_step_turned_on": "Přidáno k záznamu",
   "recaps_story_banner_label_month": "Ohlédnutí za měsícem",

@@ -899,6 +899,7 @@
     "one": "1 trip away from home.",
     "other": "%{count} trips away from home."
   },
+  "recaps_share_file_name": "Pixy recap %{period}",
   "recaps_sleep_chart_title_month": "Sleep this month",
   "recaps_step_turned_on": "Added to your check-in",
   "recaps_story_banner_label_month": "Month Recap",

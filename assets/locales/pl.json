@@ -899,6 +899,7 @@
     "one": "1 wyjazd poza dom.",
     "other": "Wyjazdy poza dom: %{count}."
   },
+  "recaps_share_file_name": "Podsumowanie Pixy %{period}",
   "recaps_sleep_chart_title_month": "Sen w tym miesiącu",
   "recaps_step_turned_on": "Dodano do wpisu",
   "recaps_story_banner_label_month": "Podsumowanie miesiąca",

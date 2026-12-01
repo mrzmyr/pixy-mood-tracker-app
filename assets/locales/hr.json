@@ -899,6 +899,7 @@
     "one": "1 putovanje izvan doma.",
     "other": "%{count} putovanja izvan doma."
   },
+  "recaps_share_file_name": "Pixy pregled %{period}",
   "recaps_sleep_chart_title_month": "San ovaj mjesec",
   "recaps_step_turned_on": "Dodano u unos",
   "recaps_story_banner_label_month": "Osvrt na mjesec",

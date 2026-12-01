@@ -899,6 +899,7 @@
     "one": "1 matka poissa kotoa.",
     "other": "%{count} matkaa poissa kotoa."
   },
+  "recaps_share_file_name": "Pixy-katsaus %{period}",
   "recaps_sleep_chart_title_month": "Uni tässä kuussa",
   "recaps_step_turned_on": "Lisätty kirjaukseesi",
   "recaps_story_banner_label_month": "Kuukauden katsaus",

@@ -899,6 +899,7 @@
     "one": "1 次离家出行。",
     "other": "%{count} 次离家出行。"
   },
+  "recaps_share_file_name": "Pixy 回顾 %{period}",
   "recaps_sleep_chart_title_month": "本月睡眠",
   "recaps_step_turned_on": "已添加到你的记录",
   "recaps_story_banner_label_month": "月度回顾",

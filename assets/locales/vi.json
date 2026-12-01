@@ -899,6 +899,7 @@
     "one": "1 chuyến đi xa nhà.",
     "other": "%{count} chuyến đi xa nhà."
   },
+  "recaps_share_file_name": "Tổng kết Pixy %{period}",
   "recaps_sleep_chart_title_month": "Giấc ngủ tháng này",
   "recaps_step_turned_on": "Đã thêm vào ghi chép",
   "recaps_story_banner_label_month": "Tổng kết tháng",

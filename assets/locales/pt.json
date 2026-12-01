@@ -899,6 +899,7 @@
     "one": "1 viagem fora de casa.",
     "other": "%{count} viagens fora de casa."
   },
+  "recaps_share_file_name": "Resumo do Pixy %{period}",
   "recaps_sleep_chart_title_month": "Sono este mês",
   "recaps_step_turned_on": "Adicionado ao seu registro",
   "recaps_story_banner_label_month": "Resumo do mês",

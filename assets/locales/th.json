@@ -899,6 +899,7 @@
     "one": "เดินทางไปนอกบ้าน 1 ครั้ง",
     "other": "เดินทางไปนอกบ้าน %{count} ครั้ง"
   },
+  "recaps_share_file_name": "สรุป Pixy %{period}",
   "recaps_sleep_chart_title_month": "การนอนเดือนนี้",
   "recaps_step_turned_on": "เพิ่มในการบันทึกแล้ว",
   "recaps_story_banner_label_month": "สรุปย้อนหลังประจำเดือน",

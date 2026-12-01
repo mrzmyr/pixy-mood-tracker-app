@@ -1,6 +1,9 @@
 import { useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import type { View as ViewType } from "react-native";
+import { t } from "@/lib/translation";
+import type { Period } from "../types";
+import { monthYear } from "./format";
 import { createImageGate } from "./image-gate";
 import type { ImageGate } from "./image-gate";
 import { ShareFrame } from "./share-frame";
@@ -14,6 +17,15 @@ interface Capture {
   photos: StoryPhoto[];
   gate: ImageGate;
 }
+
+/** "Pixy recap November 2026", "Pixy recap 2026". */
+const getShareFileName = (period: Period) =>
+  t("recaps_share_file_name", {
+    period:
+      period.kind === "year"
+        ? period.start.slice(0, 4)
+        : monthYear(period.start),
+  });
 
 /**
  * Share as an image: `share` draws a `ShareFrame` of the slide under the
@@ -47,6 +59,7 @@ export const useShareFrame = () => {
     const gate = createImageGate(() => {
       void shareStoryCard({
         view: frameView.current,
+        fileName: getShareFileName(ctx.period),
         dialogTitle,
         onCaptured: () => setCapture(null),
         onDone: () => setIsSharing(false),
