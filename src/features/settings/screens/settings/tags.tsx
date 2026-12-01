@@ -1,5 +1,12 @@
+import { RNHostView } from "@expo/ui";
 import { Stack, useRouter } from "expo-router";
 import { useState } from "react";
+import {
+  SettingsForm,
+  SettingsRow,
+  SettingsSection,
+  SettingsSwitch,
+} from "@/components/settings-form";
 import {
   CreateTagAction,
   TagCategoryList,
@@ -12,7 +19,7 @@ import {
 import { SFIcon } from "@/components/sf-icon";
 import { ScrollEdge } from "@/components/scroll-edge";
 import { TagCategories } from "@/features/tags/routes";
-import type { Tag } from "@/features/tags";
+import type { Tag, TagListSection } from "@/features/tags";
 import useColors from "@/hooks/use-colors";
 
 import MenuList from "@/components/menu-list";
@@ -30,6 +37,19 @@ const IS_IOS = Platform.OS === "ios";
 
 const TagScrollView = IS_IOS ? View : ScrollView;
 
+/** iOS: native "Track Tags" row, like the Check-in list. */
+const TrackTagsSwitch = () => {
+  const { enabled, setEnabled } = useStepEnabled("tags");
+  return (
+    <SettingsSwitch
+      label={t("step_track_tags")}
+      value={enabled}
+      onValueChange={setEnabled}
+      testID="step-tags-enabled"
+    />
+  );
+};
+
 /**
  * Active tags grouped by category, with a native header search bar. Own
  * component so the query resets when the tags step turns off.
@@ -43,6 +63,55 @@ const SearchableTagList = () => {
   const { tags, categories } = useTagsState();
   const [query, setQuery] = useState("");
   const canCreate = useCanCreateTag(tags);
+  const showsCategories = hasTagCategories(categories);
+
+  const sections: TagListSection[] = [
+    {
+      key: "step",
+      children: <TrackTagsSwitch />,
+      footer: canCreate ? undefined : (
+        <RNHostView matchContents={{ vertical: true }}>
+          <View collapsable={false}>
+            <TagLimitNotice tags={tags} />
+          </View>
+        </RNHostView>
+      ),
+    },
+    {
+      key: "links",
+      children: (
+        <>
+          {showsCategories && (
+            <SettingsRow
+              testID="tag-categories-link"
+              title={t("tag_categories")}
+              kind="navigation"
+              icon={
+                <SFIcon
+                  name="folder"
+                  color={colors.text}
+                  fallback={<Folder size={20} color={colors.text} />}
+                />
+              }
+              onPress={() => router.push("/settings/steps/tags/categories")}
+            />
+          )}
+          <SettingsRow
+            title={t("archive_tag")}
+            kind="navigation"
+            icon={
+              <SFIcon
+                name="archivebox"
+                color={colors.text}
+                fallback={<Archive size={20} color={colors.text} />}
+              />
+            }
+            onPress={() => router.push("/settings/steps/tags/archive")}
+          />
+        </>
+      ),
+    },
+  ];
 
   return (
     <>
@@ -50,14 +119,10 @@ const SearchableTagList = () => {
         <TagCategoryList
           query={query}
           hasBottomBar={!IS_IOS}
+          sections={IS_IOS ? sections : undefined}
           header={
             <>
               <StepSwitch step="tags" />
-              {IS_IOS && !canCreate && (
-                <View style={{ marginTop: 16, marginHorizontal: 16 }}>
-                  <TagLimitNotice tags={tags} />
-                </View>
-              )}
               <View
                 style={{
                   marginTop: 16,
@@ -65,7 +130,7 @@ const SearchableTagList = () => {
                 }}
               >
                 <MenuList>
-                  {hasTagCategories(categories) && (
+                  {showsCategories && (
                     <MenuListItem
                       testID="tag-categories-link"
                       title={t("tag_categories")}
@@ -162,12 +227,20 @@ export const SettingsTags = () => {
     <SearchableTagList />
   ) : (
     <>
-      <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
-        style={{ flex: 1, backgroundColor: colors.background }}
-      >
-        <StepSwitch step="tags" />
-      </ScrollView>
+      {IS_IOS ? (
+        <SettingsForm>
+          <SettingsSection>
+            <TrackTagsSwitch />
+          </SettingsSection>
+        </SettingsForm>
+      ) : (
+        <ScrollView
+          contentInsetAdjustmentBehavior="automatic"
+          style={{ flex: 1, backgroundColor: colors.background }}
+        >
+          <StepSwitch step="tags" />
+        </ScrollView>
+      )}
       <Stack.Screen options={{ headerSearchBarOptions: undefined }} />
     </>
   );

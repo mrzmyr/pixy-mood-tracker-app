@@ -1,4 +1,5 @@
 export { TagCategoryList } from "./components/tag-category-list";
+export type { TagListSection } from "./components/tag-category-list";
 export {
   CreateTagAction,
   TagLimitNotice,

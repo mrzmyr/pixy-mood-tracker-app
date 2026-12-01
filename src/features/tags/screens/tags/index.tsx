@@ -1,9 +1,10 @@
 import { useRouter } from "expo-router";
 import Folder from "lucide-react-native/icons/folder";
-import { View } from "react-native";
+import { Platform, View } from "react-native";
 import MenuList from "@/components/menu-list";
 import MenuListItem from "@/components/menu-list-item";
 import RouteModalHeader from "@/components/route-modal-header";
+import { SettingsRow } from "@/components/settings-form";
 import useColors from "@/hooks/use-colors";
 import { t } from "@/lib/translation";
 import { CreateTagAction } from "../../components/create-tag-action";
@@ -20,6 +21,7 @@ export const Tags = () => {
   const router = useRouter();
   const colors = useColors();
   const { tags, categories } = useTagsState();
+  const showsCategories = hasTagCategories(categories);
 
   return (
     <View
@@ -36,8 +38,26 @@ export const Tags = () => {
       />
       <CreateTagAction tags={tags} />
       <TagCategoryList
+        sections={
+          Platform.OS === "ios" && showsCategories
+            ? [
+                {
+                  key: "links",
+                  children: (
+                    <SettingsRow
+                      testID="tag-categories-link"
+                      title={t("tag_categories")}
+                      kind="navigation"
+                      icon={<Folder size={20} color={colors.text} />}
+                      onPress={() => router.push("/tags/categories")}
+                    />
+                  ),
+                },
+              ]
+            : undefined
+        }
         header={
-          hasTagCategories(categories) ? (
+          showsCategories ? (
             <View style={{ marginTop: 8, marginHorizontal: 16 }}>
               <MenuList>
                 <MenuListItem
