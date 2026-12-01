@@ -1,6 +1,6 @@
 {
   "name": "pixel-tracker",
-  "version": "1.119.0",
+  "version": "1.120.0",
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
