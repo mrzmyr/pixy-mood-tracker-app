@@ -13,6 +13,14 @@ export const getGeneralCategoryTitle = (categories: TagCategory[]): string =>
   categories.find((category) => category.id === GENERAL_CATEGORY_ID)?.title ??
   t("tag_category_general");
 
+/**
+ * True when there is a category besides General. Category UI (list headers,
+ * the Categories link, the form picker) shows only then: General alone
+ * groups nothing.
+ */
+export const hasTagCategories = (categories: TagCategory[]): boolean =>
+  categories.length > 1;
+
 /** Most categories a user can have, General included. */
 export const MAX_TAG_CATEGORIES = 10;
 

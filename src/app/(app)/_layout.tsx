@@ -394,7 +394,7 @@ const AppLayout = () => {
           <Stack.Screen name="settings/orbit" options={orbitOptions} />
           <Stack.Screen
             name="settings/colors"
-            options={{ ...settings.page, title: t("colors") }}
+            options={{ ...settings.form, title: t("colors") }}
           />
           <Stack.Screen
             name="settings/app-lock"
@@ -414,7 +414,7 @@ const AppLayout = () => {
           />
           <Stack.Screen
             name="settings/data"
-            options={{ ...settings.page, title: t("data") }}
+            options={{ ...settings.form, title: t("data") }}
           />
           <Stack.Screen
             name="settings/reminder"
@@ -433,11 +433,7 @@ const AppLayout = () => {
           />
           <Stack.Screen
             name="settings/steps/tags/index"
-            options={{
-              ...settings.form,
-              title: t("tags"),
-              ...largeTitleOptions(colors.background),
-            }}
+            options={{ ...settings.form, title: t("tags") }}
           />
           <Stack.Screen
             name="settings/steps/tags/categories"
@@ -449,11 +445,7 @@ const AppLayout = () => {
           />
           <Stack.Screen
             name="settings/steps/people/index"
-            options={{
-              ...settings.form,
-              title: t("people"),
-              ...largeTitleOptions(colors.background),
-            }}
+            options={{ ...settings.form, title: t("people") }}
           />
           <Stack.Screen
             name="settings/steps/sleep/index"

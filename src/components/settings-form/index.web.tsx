@@ -118,6 +118,7 @@ export const SettingsRow = ({
       iconLeft={icon ?? null}
       onPress={onPress ?? null}
       testID={testID}
+      tone={kind === "destructive" ? "destructive" : "default"}
       iconRight={
         accessory ??
         (hasChevron ? (

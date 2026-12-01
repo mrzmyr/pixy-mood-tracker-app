@@ -49,6 +49,9 @@ export const pressableRowModifiers = (
   accessibilityAddTraits([kind === "link" ? "isLink" : "isButton"]),
 ];
 
+/** Destructive rows: centered title, no icon, like iOS delete rows. */
+export const DESTRUCTIVE_ROW_CENTERED = true;
+
 /** Status text: secondary style, like a SwiftUI `LabeledContent` value. */
 export const useSecondaryText = (): SecondaryText => ({
   modifiers: [foregroundStyle({ type: "hierarchical", style: "secondary" })],

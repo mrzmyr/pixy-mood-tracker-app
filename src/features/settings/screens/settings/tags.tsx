@@ -5,6 +5,7 @@ import {
   TagCategoryList,
   TagLimitNotice,
   TagList,
+  hasTagCategories,
   useCanCreateTag,
   useTagsState,
 } from "@/features/tags";
@@ -39,7 +40,7 @@ const TagScrollView = IS_IOS ? View : ScrollView;
 const SearchableTagList = () => {
   const router = useRouter();
   const colors = useColors();
-  const { tags } = useTagsState();
+  const { tags, categories } = useTagsState();
   const [query, setQuery] = useState("");
   const canCreate = useCanCreateTag(tags);
 
@@ -64,21 +65,23 @@ const SearchableTagList = () => {
                 }}
               >
                 <MenuList>
-                  <MenuListItem
-                    testID="tag-categories-link"
-                    title={t("tag_categories")}
-                    iconLeft={
-                      <SFIcon
-                        name="folder"
-                        color={colors.text}
-                        fallback={<Folder size={20} color={colors.text} />}
-                      />
-                    }
-                    isLink
-                    onPress={() => {
-                      router.push("/settings/steps/tags/categories");
-                    }}
-                  />
+                  {hasTagCategories(categories) && (
+                    <MenuListItem
+                      testID="tag-categories-link"
+                      title={t("tag_categories")}
+                      iconLeft={
+                        <SFIcon
+                          name="folder"
+                          color={colors.text}
+                          fallback={<Folder size={20} color={colors.text} />}
+                        />
+                      }
+                      isLink
+                      onPress={() => {
+                        router.push("/settings/steps/tags/categories");
+                      }}
+                    />
+                  )}
                   <MenuListItem
                     title={t("archive_tag")}
                     iconLeft={
@@ -100,7 +103,7 @@ const SearchableTagList = () => {
         />
       </ScrollEdge>
       {/* Header items after the list: iOS tracks the first subview for the
-          large title and search bar, so the list must come first. */}
+          search bar, so the list must come first. */}
       <Stack.Screen
         options={{
           headerSearchBarOptions: {
@@ -154,7 +157,7 @@ export const SettingsTags = () => {
   const { enabled } = useStepEnabled("tags");
 
   // No wrapper view: the list must be the screen's first child, else iOS
-  // does not collapse the large title and the search bar on scroll.
+  // does not collapse the search bar on scroll.
   return enabled ? (
     <SearchableTagList />
   ) : (
