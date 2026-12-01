@@ -169,11 +169,6 @@ const AppLayout = () => {
   const feedbackOptions = getFeedbackOptions({
     defaultOptions,
     textColor: colors.text,
-    backgroundColor: colors.feedbackBackground,
-  });
-  const requestOptions = getFeedbackOptions({
-    defaultOptions,
-    textColor: colors.text,
     backgroundColor: colors.background,
   });
   const modalRouteOptions = getModalRouteOptions({
@@ -258,7 +253,7 @@ const AppLayout = () => {
             }}
           />
           <Stack.Screen name="feedback" options={feedbackOptions} />
-          <Stack.Screen name="request" options={requestOptions} />
+          <Stack.Screen name="request" options={feedbackOptions} />
           <Stack.Screen
             name="check-in/[id]"
             // Same surface as the logger: both are check-ins.
