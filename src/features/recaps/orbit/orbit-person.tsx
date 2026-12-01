@@ -1,4 +1,4 @@
-import { use, useEffect, useEffectEvent } from "react";
+import { useEffect } from "react";
 import { Pressable, View } from "react-native";
 import Animated, {
   Easing,
@@ -13,10 +13,9 @@ import { t } from "@/lib/translation";
 import { RingedAvatar } from "../components/ringed-avatar";
 import { indexDays } from "../day-index";
 import { daysBetween } from "../days";
-import { StoryHoldContext } from "./hold-context";
-import { MonthGrid, StoryText, useDayColors } from "./parts";
-import type { SlideContext } from "./slides";
-import { getStoryTheme, STORY_PALETTE } from "./theme";
+import { ORBIT_PALETTE } from "./orbit-palette";
+import { MonthGrid, OrbitLabel, useGlassDayColors } from "./orbit-parts";
+import type { OrbitContext } from "./orbit-system";
 
 const GAP = 8;
 /** Most weeks a month can touch. */
@@ -30,7 +29,7 @@ const OPEN_MS = 450;
 const CLOSE_MS = 150;
 /** Size at the person, as a share of the full month. */
 const START_SCALE = 0.15;
-/** Today's ring: thin and bright on any sky. */
+/** Today's ring: thin and bright. */
 const TODAY_RING = "#FFFFFF";
 
 /** Where the tapped person sits, relative to the orbit center. */
@@ -43,10 +42,9 @@ export interface OrbitOrigin {
  * One person's month from the orbit: the days connected with them in mood
  * color, every other day as empty glass, today with a thin bright ring.
  * Grows out of the person (`origin`) and shrinks back into them, faster.
- * A tap on the month or anywhere else on the story goes back to the orbit,
- * never to the next slide. Fills the orbit's square, so the slide keeps
- * its layout. Holds the story while open. A period longer than a month
- * shows one column per week.
+ * A tap on the month goes back to the orbit. Fills the orbit's square, so
+ * the screen keeps its layout. A period longer than a month shows one
+ * column per week.
  */
 export const OrbitPersonMonth = ({
   person,
@@ -61,15 +59,13 @@ export const OrbitPersonMonth = ({
   days: number;
   width: number;
   origin: OrbitOrigin;
-  ctx: SlideContext;
+  ctx: OrbitContext;
   /** After the close animation. */
   onClose: () => void;
 }) => {
-  const hold = use(StoryHoldContext);
   const isReduced = useReducedMotion();
   const open = useSharedValue(isReduced ? 1 : 0);
   const close = () => {
-    hold(false);
     if (isReduced) {
       onClose();
       return;
@@ -93,12 +89,6 @@ export const OrbitPersonMonth = ({
       );
     }
   }, [isReduced, open]);
-  // Held while open; a tap outside closes like a tap on the month.
-  const onOpen = useEffectEvent(() => hold(true, close));
-  useEffect(() => {
-    onOpen();
-    return () => hold(false);
-  }, [hold]);
   const motion = useAnimatedStyle(() => {
     const p = open.get();
     return {
@@ -114,12 +104,12 @@ export const OrbitPersonMonth = ({
     ctx.today >= ctx.period.start && ctx.today <= ctx.period.end
       ? ctx.today
       : null;
-  const theme = getStoryTheme(ctx.isDark);
-  const palette = STORY_PALETTE[theme];
+  const scheme = ctx.isDark ? "dark" : "light";
+  const palette = ORBIT_PALETTE[scheme];
   const at = indexDays(ctx.days);
   const connected = ctx.days.filter((day) => at(day).people.has(person.id));
-  const dayColors = useDayColors(connected, "glass");
-  const dayOutlines = useDayColors(connected, "glassEdge");
+  const dayColors = useGlassDayColors(connected, "fill");
+  const dayOutlines = useGlassDayColors(connected, "edge");
   // Longer than a month: one column per week, so the year fits the width.
   const weeks = Math.ceil(
     (daysBetween(ctx.period.start, ctx.period.end) + 7) / 7
@@ -128,26 +118,26 @@ export const OrbitPersonMonth = ({
   const unit = width / weeks;
   const gap = isWeekColumns ? unit * WEEK_COLUMN_GAP : GAP;
   const cell = isWeekColumns ? unit - gap : Math.floor((width - GAP * 6) / 7);
-  const count = t("recaps_story_people_days", { count: days });
+  const count = t("orbit_people_days", { count: days });
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={`${person.name}, ${count}`}
-      accessibilityHint={t("recaps_story_orbit_back")}
+      accessibilityHint={t("orbit_back")}
       onPress={close}
-      testID="recap-story-orbit-person"
+      testID="orbit-person-month"
       style={{ width, height: width }}
     >
       <Animated.View style={[{ gap: 20 }, motion]}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
           <RingedAvatar person={person} size={AVATAR} />
           <View style={{ flexShrink: 1, gap: 2 }}>
-            <StoryText kind="label" theme={theme} numberOfLines={1}>
+            <OrbitLabel scheme={scheme} numberOfLines={1}>
               {person.name}
-            </StoryText>
-            <StoryText kind="label" theme={theme} tone="muted">
+            </OrbitLabel>
+            <OrbitLabel scheme={scheme} tone="muted">
               {count}
-            </StoryText>
+            </OrbitLabel>
           </View>
         </View>
         <MonthGrid

@@ -112,13 +112,9 @@ const startupFeatureImport = {
     "Startup code imports features through index.ts only. Screens load per route from routes.ts.",
 };
 
-// Dev tools may also import a feature's `playground` entry, which only dev tools reach.
+// Dev tools may also import a feature's `routes` entry.
 const devFeatureDeepImport = {
-  group: [
-    "@/features/*/**",
-    "!@/features/*/routes",
-    "!@/features/*/playground",
-  ],
+  group: ["@/features/*/**", "!@/features/*/routes"],
   message: "Import features through their entry file.",
 };
 

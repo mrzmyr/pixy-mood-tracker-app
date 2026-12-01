@@ -677,6 +677,7 @@
   "onboarding_step_5_title": "Wij nemen privacy serieus en gaan zorgvuldig om met uw gegevens.",
   "onboarding_tagline": "Zie wat bepaalt hoe je je voelt.",
   "orbit": "Baan",
+  "orbit_back": "Terug naar de baan",
   "orbit_days_ago": {
     "one": "1 d geleden",
     "other": "{{count}} d geleden"
@@ -685,6 +686,10 @@
   "orbit_months_ago": {
     "one": "1 mnd geleden",
     "other": "{{count}} mnd geleden"
+  },
+  "orbit_people_days": {
+    "one": "1 dag contact",
+    "other": "{{count}} dagen contact"
   },
   "orbit_range": "Periode",
   "orbit_range_12_months": "Afgelopen 12 maanden",
@@ -900,139 +905,6 @@
   },
   "recaps_sleep_chart_title_month": "Slaap deze maand",
   "recaps_step_turned_on": "Toegevoegd aan je check-in",
-  "recaps_story_banner_label_month": "Maandterugblik",
-  "recaps_story_banner_title": "Terugblik op %{month}",
-  "recaps_story_best_day_ask": "Ontgrendel om je beste dag van de maand te zien",
-  "recaps_story_best_day_show": "Toon je beste dag",
-  "recaps_story_best_day_slide": "Schuif om te ontgrendelen",
-  "recaps_story_coming_text": {
-    "one": "Er wacht nog 1 pixel op je. Dag voor dag.",
-    "other": "Er wachten nog {{count}} pixels op je. Dag voor dag."
-  },
-  "recaps_story_coming_title": {
-    "one": "Nog 1 dag van %{year} te gaan",
-    "other": "Nog {{count}} dagen van %{year} te gaan"
-  },
-  "recaps_story_cover_note_1": {
-    "one": "1 pixel gevuld. Dat is echt een prestatie.",
-    "other": "{{count}} pixels gevuld. Dat is echt een prestatie."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Eén keer stond je stil bij hoe je je voelt. Dat telt.",
-    "other": "{{count}} keer stond je stil bij hoe je je voelt. Dat telt."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "Op 1 dag maakte je tijd voor jezelf. Wees daar trots op.",
-    "other": "Op {{count}} dagen maakte je tijd voor jezelf. Wees daar trots op."
-  },
-  "recaps_story_cover_note_full": "Elke dag van %{month} heeft zijn pixel. Dat is echt een prestatie.",
-  "recaps_story_cover_pixels_title": "pixels in %{month}",
-  "recaps_story_days": {
-    "one": "1 dag",
-    "other": "{{count}} dagen"
-  },
-  "recaps_story_hard_title": "%{tag} hoorde bij je zwaardere dagen",
-  "recaps_story_lifted_note": "Vergeleken met dagen zonder de tag.",
-  "recaps_story_lifted_title": "Dagen met %{tag} voelden het lichtst",
-  "recaps_story_missed_add": {
-    "one": "Toevoegen aan 1 avond",
-    "other": "Toevoegen aan {{count}} avonden"
-  },
-  "recaps_story_missed_create": "“{{name}}” maken",
-  "recaps_story_missed_evenings_hint": "Voeg “%{tag}” toe aan de avonden waarop het speelde. Je kunt dit overslaan.",
-  "recaps_story_missed_evenings_title": "Toevoegen aan avonden",
-  "recaps_story_missed_hint": "Kies er een die je al gebruikt of maak een nieuwe.",
-  "recaps_story_missed_not_now": "Niet nu",
-  "recaps_story_missed_search": "Zoeken of maken",
-  "recaps_story_missed_title": "Welke tag ontbreekt?",
-  "recaps_story_new_people_line_1": "Kijk wie de weg naar je dagen vond.",
-  "recaps_story_new_people_line_10": "Niet elke maand brengt iemand nieuws. Deze wel.",
-  "recaps_story_new_people_line_11": "Je baan verandert, beetje bij beetje.",
-  "recaps_story_new_people_line_12": "Dit zijn de eerste bladzijden van nieuwe verhalen.",
-  "recaps_story_new_people_line_2": "Elk verhaal krijgt nieuwe personages. Hier zijn de jouwe.",
-  "recaps_story_new_people_line_3": "Elke baan groeit, één naam per keer.",
-  "recaps_story_new_people_line_4": "Nieuwe namen, nieuwe hoofdstukken.",
-  "recaps_story_new_people_line_5": "Je dagen maakten wat meer ruimte.",
-  "recaps_story_new_people_line_6": "Elke verbinding begint met een eerste dag.",
-  "recaps_story_new_people_line_7": "Je wereld werd deze maand een beetje groter.",
-  "recaps_story_new_people_line_8": "Een eerste hallo kan het begin van iets zijn.",
-  "recaps_story_new_people_line_9": "Dit is wie deel werd van je verhaal.",
-  "recaps_story_new_people_more": {
-    "one": "En nog 1",
-    "other": "En nog {{count}}"
-  },
-  "recaps_story_new_people_title": "Nieuw in je baan",
-  "recaps_story_next": "Volgende dia",
-  "recaps_story_orbit_back": "Terug naar de baan",
-  "recaps_story_orbit_title": "Wie er in je baan was",
-  "recaps_story_pause": "Pauze",
-  "recaps_story_people_days": {
-    "one": "1 dag contact",
-    "other": "{{count}} dagen contact"
-  },
-  "recaps_story_places_text": "%{away} weg, %{home} thuis in %{city}.",
-  "recaps_story_places_text_away": "%{away} van huis.",
-  "recaps_story_places_title": "plekken in %{month}",
-  "recaps_story_play": "Afspelen",
-  "recaps_story_previous": "Vorige dia",
-  "recaps_story_quiz_insight_place": {
-    "one": "De dag dat je contact had met %{name} was in %{place}.",
-    "other": "{{count}} van de dagen dat je contact had met %{name} waren in %{place}."
-  },
-  "recaps_story_quiz_insight_tag": {
-    "one": "%{tag} kwam voor op de dag dat je contact had met %{name}.",
-    "other": "%{tag} kwam voor op {{count}} van de dagen dat je contact had met %{name}."
-  },
-  "recaps_story_quiz_right": "Je kent je mensen.",
-  "recaps_story_quiz_title": "Raad wie de grootste rol speelde",
-  "recaps_story_quiz_wrong": "Bijna. Het was %{name}.",
-  "recaps_story_ready": "Klaar om te bekijken",
-  "recaps_story_rough_added": "toegevoegd",
-  "recaps_story_rough_all_hint": "Zie je iets vaker terugkomen?",
-  "recaps_story_rough_all_title": {
-    "one": "1 nacht in beeld",
-    "other": "Alle {{count}} naast elkaar"
-  },
-  "recaps_story_rough_ask_hint": "Kies er zoveel als je wilt.",
-  "recaps_story_rough_ask_title": "Wat zat er volgens jou achter?",
-  "recaps_story_rough_back": "Terug naar je terugblik",
-  "recaps_story_rough_closing_body": "Jij kent je dagen het best, en elke check-in helpt.",
-  "recaps_story_rough_closing_title": "Zo terugkijken maakt patronen duidelijker.",
-  "recaps_story_rough_done": "Klaar",
-  "recaps_story_rough_evening": "%{weekday}avond",
-  "recaps_story_rough_eyebrow": "Onrustige nacht %{position} van %{count}",
-  "recaps_story_rough_felt": "Gevoeld",
-  "recaps_story_rough_missed": "Ik mis een tag",
-  "recaps_story_rough_more": {
-    "one": "+1 meer",
-    "other": "+{{count}} meer"
-  },
-  "recaps_story_rough_most_days": "de meeste dagen",
-  "recaps_story_rough_nights": "Onrustige nachten",
-  "recaps_story_rough_not_sure": "Weet ik niet",
-  "recaps_story_rough_note": "Notitie",
-  "recaps_story_rough_nothing": "Niets ingevuld",
-  "recaps_story_rough_people": "Contact met",
-  "recaps_story_rough_people_short": "Mensen",
-  "recaps_story_rough_tags": "Tags",
-  "recaps_story_share": "Delen",
-  "recaps_story_share_heading_best": "Mijn beste dag",
-  "recaps_story_share_heading_coming": "Mijn jaar tot nu toe",
-  "recaps_story_share_heading_cover": "Mijn pixels",
-  "recaps_story_share_heading_hard": "Wat zwaar op me drukte",
-  "recaps_story_share_heading_lifted": "Wat me goeddeed",
-  "recaps_story_share_heading_new": "Nieuw in mijn baan",
-  "recaps_story_share_heading_orbit": "Mijn baan",
-  "recaps_story_share_shuffle": "Foto's husselen",
-  "recaps_story_share_title": "Mijn %{month}",
-  "recaps_story_sleep_ask": {
-    "one": "1 nacht was onrustig. Beter bekijken?",
-    "other": "{{count}} nachten waren onrustig. Beter bekijken?"
-  },
-  "recaps_story_sleep_hint": "Vollere balk, betere slaap.",
-  "recaps_story_sleep_look": "Bekijken",
-  "recaps_story_sleep_skip": "Later",
-  "recaps_story_sleep_title": "Je nachten in %{month}",
   "recaps_tag_back_text": {
     "one": "Op één dag, na %{weeks} weken zonder.",
     "other": "Op {{count}} dagen, na %{weeks} weken zonder."

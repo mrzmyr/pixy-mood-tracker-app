@@ -677,6 +677,7 @@
   "onboarding_step_5_title": "Suhtaudumme tietosuojaan vakavasti ja käsittelemme tietojasi huolellisesti.",
   "onboarding_tagline": "Näe, mikä vaikuttaa siihen, miltä sinusta tuntuu.",
   "orbit": "Kiertorata",
+  "orbit_back": "Takaisin kiertoradalle",
   "orbit_days_ago": {
     "one": "1 pv sitten",
     "other": "{{count}} pv sitten"
@@ -685,6 +686,10 @@
   "orbit_months_ago": {
     "one": "1 kk sitten",
     "other": "{{count}} kk sitten"
+  },
+  "orbit_people_days": {
+    "one": "1 päivä yhteydessä",
+    "other": "{{count}} päivää yhteydessä"
   },
   "orbit_range": "Aikaväli",
   "orbit_range_12_months": "Viimeiset 12 kuukautta",
@@ -900,139 +905,6 @@
   },
   "recaps_sleep_chart_title_month": "Uni tässä kuussa",
   "recaps_step_turned_on": "Lisätty kirjaukseesi",
-  "recaps_story_banner_label_month": "Kuukauden katsaus",
-  "recaps_story_banner_title": "Katsaus: %{month}",
-  "recaps_story_best_day_ask": "Avaa ja näe kuukauden paras päiväsi",
-  "recaps_story_best_day_show": "Näytä paras päiväsi",
-  "recaps_story_best_day_slide": "Avaa liu'uttamalla",
-  "recaps_story_coming_text": {
-    "one": "Vielä 1 pikseli odottaa sinua. Päivä kerrallaan.",
-    "other": "Vielä {{count}} pikseliä odottaa sinua. Päivä kerrallaan."
-  },
-  "recaps_story_coming_title": {
-    "one": "Vuotta %{year} on vielä 1 päivä jäljellä",
-    "other": "Vuotta %{year} on vielä {{count}} päivää jäljellä"
-  },
-  "recaps_story_cover_note_1": {
-    "one": "1 pikseli täytetty. Se on todellinen saavutus.",
-    "other": "{{count}} pikseliä täytetty. Se on todellinen saavutus."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Kerran pysähdyit tuntemaan, miltä sinusta tuntuu. Sillä on merkitystä.",
-    "other": "{{count}} kertaa pysähdyit tuntemaan, miltä sinusta tuntuu. Sillä on merkitystä."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "1 päivänä otit aikaa itsellesi. Ole siitä ylpeä.",
-    "other": "{{count}} päivänä otit aikaa itsellesi. Ole siitä ylpeä."
-  },
-  "recaps_story_cover_note_full": "Jokaisella päivällä (%{month}) on pikselinsä. Se on todellinen saavutus.",
-  "recaps_story_cover_pixels_title": "pikseliä · %{month}",
-  "recaps_story_days": {
-    "one": "1 päivä",
-    "other": "{{count}} päivää"
-  },
-  "recaps_story_hard_title": "%{tag} kulki raskaampien päiviesi mukana",
-  "recaps_story_lifted_note": "Verrattuna päiviin ilman tunnistetta.",
-  "recaps_story_lifted_title": "Päivät, joina %{tag}, tuntuivat kevyimmiltä",
-  "recaps_story_missed_add": {
-    "one": "Lisää 1 iltaan",
-    "other": "Lisää {{count}} iltaan"
-  },
-  "recaps_story_missed_create": "Luo ”{{name}}”",
-  "recaps_story_missed_evenings_hint": "Lisää ”%{tag}” niihin iltoihin, joina se oli mukana. Voit ohittaa tämän.",
-  "recaps_story_missed_evenings_title": "Lisää iltoihin",
-  "recaps_story_missed_hint": "Valitse jo käyttämäsi tai luo uusi.",
-  "recaps_story_missed_not_now": "Ei nyt",
-  "recaps_story_missed_search": "Hae tai luo",
-  "recaps_story_missed_title": "Mikä tunniste puuttuu?",
-  "recaps_story_new_people_line_1": "Katso, kuka löysi tiensä päiviisi.",
-  "recaps_story_new_people_line_10": "Kaikki kuukaudet eivät tuo ketään uutta. Tämä toi.",
-  "recaps_story_new_people_line_11": "Kiertoratasi muuttuu, vähitellen.",
-  "recaps_story_new_people_line_12": "Nämä ovat uusien tarinoiden ensimmäiset sivut.",
-  "recaps_story_new_people_line_2": "Jokainen tarina saa uusia henkilöitä. Tässä ovat sinun.",
-  "recaps_story_new_people_line_3": "Jokainen kiertorata kasvaa nimi kerrallaan.",
-  "recaps_story_new_people_line_4": "Uusia nimiä, uusia lukuja.",
-  "recaps_story_new_people_line_5": "Päiväsi tekivät vähän lisää tilaa.",
-  "recaps_story_new_people_line_6": "Jokainen yhteys alkaa ensimmäisestä päivästä.",
-  "recaps_story_new_people_line_7": "Maailmasi kasvoi tässä kuussa vähän.",
-  "recaps_story_new_people_line_8": "Ensimmäinen hei voi olla jonkin alku.",
-  "recaps_story_new_people_line_9": "Tässä ovat ne, joista tuli osa tarinaasi.",
-  "recaps_story_new_people_more": {
-    "one": "Ja 1 muu",
-    "other": "Ja {{count}} muuta"
-  },
-  "recaps_story_new_people_title": "Uutta kiertoradallasi",
-  "recaps_story_next": "Seuraava dia",
-  "recaps_story_orbit_back": "Takaisin kiertoradalle",
-  "recaps_story_orbit_title": "Ketkä olivat kiertoradallasi",
-  "recaps_story_pause": "Tauko",
-  "recaps_story_people_days": {
-    "one": "1 päivä yhteydessä",
-    "other": "{{count}} päivää yhteydessä"
-  },
-  "recaps_story_places_text": "%{away} poissa, %{home} kotona, %{city}.",
-  "recaps_story_places_text_away": "%{away} poissa kotoa.",
-  "recaps_story_places_title": "paikat · %{month}",
-  "recaps_story_play": "Toista",
-  "recaps_story_previous": "Edellinen dia",
-  "recaps_story_quiz_insight_place": {
-    "one": "Päivä, jona olit yhteydessä (%{name}), oli paikassa %{place}.",
-    "other": "{{count}} päivää niistä, joina olit yhteydessä (%{name}), oli paikassa %{place}."
-  },
-  "recaps_story_quiz_insight_tag": {
-    "one": "%{tag} toistui päivänä, jona olit yhteydessä: %{name}.",
-    "other": "%{tag} toistui {{count}} päivänä niistä, joina olit yhteydessä: %{name}."
-  },
-  "recaps_story_quiz_right": "Tunnet ihmisesi.",
-  "recaps_story_quiz_title": "Arvaa, kuka oli suurimmassa roolissa",
-  "recaps_story_quiz_wrong": "Melkein. Se oli %{name}.",
-  "recaps_story_ready": "Valmis katsottavaksi",
-  "recaps_story_rough_added": "lisätty",
-  "recaps_story_rough_all_hint": "Näetkö jotain useammin kuin kerran?",
-  "recaps_story_rough_all_title": {
-    "one": "1 yö yhdellä silmäyksellä",
-    "other": "Kaikki {{count}} rinnakkain"
-  },
-  "recaps_story_rough_ask_hint": "Valitse niin monta kuin haluat.",
-  "recaps_story_rough_ask_title": "Mitä luulet niiden taustalla olleen?",
-  "recaps_story_rough_back": "Takaisin katsaukseen",
-  "recaps_story_rough_closing_body": "Tunnet päiväsi parhaiten, ja jokainen kirjaus auttaa.",
-  "recaps_story_rough_closing_title": "Näin taaksepäin katsomalla kaavat selkenevät.",
-  "recaps_story_rough_done": "Valmis",
-  "recaps_story_rough_evening": "%{weekday}-ilta",
-  "recaps_story_rough_eyebrow": "Levoton yö %{position}/%{count}",
-  "recaps_story_rough_felt": "Tunteet",
-  "recaps_story_rough_missed": "Unohdin tunnisteen",
-  "recaps_story_rough_more": {
-    "one": "+1 lisää",
-    "other": "+{{count}} lisää"
-  },
-  "recaps_story_rough_most_days": "useimpina päivinä",
-  "recaps_story_rough_nights": "Levottomat yöt",
-  "recaps_story_rough_not_sure": "En ole varma",
-  "recaps_story_rough_note": "Muistiinpano",
-  "recaps_story_rough_nothing": "Ei kirjauksia",
-  "recaps_story_rough_people": "Yhteydessä",
-  "recaps_story_rough_people_short": "Ihmiset",
-  "recaps_story_rough_tags": "Tunnisteet",
-  "recaps_story_share": "Jaa",
-  "recaps_story_share_heading_best": "Paras päiväni",
-  "recaps_story_share_heading_coming": "Vuoteni tähän asti",
-  "recaps_story_share_heading_cover": "Pikselini",
-  "recaps_story_share_heading_hard": "Mikä painoi minua",
-  "recaps_story_share_heading_lifted": "Mikä piristi minua",
-  "recaps_story_share_heading_new": "Uusia kiertoradallani",
-  "recaps_story_share_heading_orbit": "Kiertoratani",
-  "recaps_story_share_shuffle": "Sekoita kuvat",
-  "recaps_story_share_title": "Minun %{month}",
-  "recaps_story_sleep_ask": {
-    "one": "1 yö oli levoton. Katsotaanko tarkemmin?",
-    "other": "{{count}} yötä oli levottomia. Katsotaanko tarkemmin?"
-  },
-  "recaps_story_sleep_hint": "Täydempi palkki, parempi uni.",
-  "recaps_story_sleep_look": "Katsotaan",
-  "recaps_story_sleep_skip": "Ei nyt",
-  "recaps_story_sleep_title": "Yösi: %{month}",
   "recaps_tag_back_text": {
     "one": "Yhtenä päivänä, %{weeks} viikon tauon jälkeen.",
     "other": "{{count}} päivänä, %{weeks} viikon tauon jälkeen."

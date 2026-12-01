@@ -677,6 +677,7 @@
   "onboarding_step_5_title": "हम गोपनीयता को गंभीरता से लेते हैं और आपके डेटा को सावधानी से संभालते हैं।",
   "onboarding_tagline": "देखें कि आपके महसूस करने को क्या आकार देता है।",
   "orbit": "कक्षा",
+  "orbit_back": "कक्षा पर वापस जाएँ",
   "orbit_days_ago": {
     "one": "1 दिन पहले",
     "other": "{{count}} दिन पहले"
@@ -685,6 +686,10 @@
   "orbit_months_ago": {
     "one": "1 महीना पहले",
     "other": "{{count}} महीने पहले"
+  },
+  "orbit_people_days": {
+    "one": "1 दिन जुड़े",
+    "other": "{{count}} दिन जुड़े"
   },
   "orbit_range": "समय सीमा",
   "orbit_range_12_months": "पिछले 12 महीने",
@@ -900,139 +905,6 @@
   },
   "recaps_sleep_chart_title_month": "इस महीने की नींद",
   "recaps_step_turned_on": "आपके चेक-इन में जोड़ा गया",
-  "recaps_story_banner_label_month": "महीने का रीकैप",
-  "recaps_story_banner_title": "%{month} रीकैप",
-  "recaps_story_best_day_ask": "महीने का अपना सबसे अच्छा दिन देखने के लिए अनलॉक करें",
-  "recaps_story_best_day_show": "अपना सबसे अच्छा दिन दिखाएं",
-  "recaps_story_best_day_slide": "अनलॉक करने के लिए स्लाइड करें",
-  "recaps_story_coming_text": {
-    "one": "1 और पिक्सेल आपका इंतज़ार कर रहा है। एक दिन में एक कदम।",
-    "other": "{{count}} और पिक्सेल आपका इंतज़ार कर रहे हैं। एक दिन में एक कदम।"
-  },
-  "recaps_story_coming_title": {
-    "one": "%{year} का 1 दिन अभी बाकी है",
-    "other": "%{year} के {{count}} दिन अभी बाकी हैं"
-  },
-  "recaps_story_cover_note_1": {
-    "one": "1 पिक्सेल भरा। यह सच में बड़ी बात है।",
-    "other": "{{count}} पिक्सेल भरे। यह सच में बड़ी बात है।"
-  },
-  "recaps_story_cover_note_2": {
-    "one": "1 बार आप रुके और देखा कि आप कैसा महसूस करते हैं। यह मायने रखता है।",
-    "other": "{{count}} बार आप रुके और देखा कि आप कैसा महसूस करते हैं। यह मायने रखता है।"
-  },
-  "recaps_story_cover_note_3": {
-    "one": "1 दिन आपने अपने लिए समय निकाला। इस पर गर्व करें।",
-    "other": "{{count}} दिन आपने अपने लिए समय निकाला। इस पर गर्व करें।"
-  },
-  "recaps_story_cover_note_full": "%{month} के हर दिन का अपना पिक्सेल है। यह सच में बड़ी बात है।",
-  "recaps_story_cover_pixels_title": "%{month} में पिक्सेल",
-  "recaps_story_days": {
-    "one": "1 दिन",
-    "other": "{{count}} दिन"
-  },
-  "recaps_story_hard_title": "%{tag} आपके मुश्किल दिनों के साथ रहा",
-  "recaps_story_lifted_note": "इस टैग के बिना वाले दिनों से तुलना।",
-  "recaps_story_lifted_title": "%{tag} वाले दिन सबसे हल्के लगे",
-  "recaps_story_missed_add": {
-    "one": "1 शाम में जोड़ें",
-    "other": "{{count}} शामों में जोड़ें"
-  },
-  "recaps_story_missed_create": "“{{name}}” बनाएँ",
-  "recaps_story_missed_evenings_hint": "“%{tag}” को उन शामों में जोड़ें जब यह था। आप इसे छोड़ भी सकते हैं।",
-  "recaps_story_missed_evenings_title": "शामों में जोड़ें",
-  "recaps_story_missed_hint": "कोई टैग चुनें जो आप पहले से इस्तेमाल करते हैं, या नया बनाएँ।",
-  "recaps_story_missed_not_now": "अभी नहीं",
-  "recaps_story_missed_search": "खोजें या बनाएँ",
-  "recaps_story_missed_title": "कौन सा टैग छूट गया?",
-  "recaps_story_new_people_line_1": "देखिए, कौन आपके दिनों में अपनी जगह बना गया।",
-  "recaps_story_new_people_line_10": "हर महीना कोई नया नहीं लाता। यह महीना लाया।",
-  "recaps_story_new_people_line_11": "आपकी कक्षा बदलती रहती है, धीरे-धीरे।",
-  "recaps_story_new_people_line_12": "ये नई कहानियों के पहले पन्ने हैं।",
-  "recaps_story_new_people_line_2": "हर कहानी में नए किरदार आते हैं। ये रहे आपके।",
-  "recaps_story_new_people_line_3": "हर कक्षा एक-एक नाम से बढ़ती है।",
-  "recaps_story_new_people_line_4": "नए नाम, नए अध्याय।",
-  "recaps_story_new_people_line_5": "आपके दिनों ने थोड़ी और जगह बनाई।",
-  "recaps_story_new_people_line_6": "हर जुड़ाव एक पहले दिन से शुरू होता है।",
-  "recaps_story_new_people_line_7": "इस महीने आपकी दुनिया थोड़ी बड़ी हुई।",
-  "recaps_story_new_people_line_8": "पहला नमस्ते किसी चीज़ की शुरुआत हो सकता है।",
-  "recaps_story_new_people_line_9": "ये रहे वे लोग जो आपकी कहानी का हिस्सा बने।",
-  "recaps_story_new_people_more": {
-    "one": "और 1 अन्य",
-    "other": "और {{count}} अन्य"
-  },
-  "recaps_story_new_people_title": "आपकी कक्षा में नए",
-  "recaps_story_next": "अगली स्लाइड",
-  "recaps_story_orbit_back": "कक्षा पर वापस जाएँ",
-  "recaps_story_orbit_title": "आपकी कक्षा में कौन था",
-  "recaps_story_pause": "रोकें",
-  "recaps_story_people_days": {
-    "one": "1 दिन जुड़े",
-    "other": "{{count}} दिन जुड़े"
-  },
-  "recaps_story_places_text": "%{away} बाहर, %{home} घर पर, %{city} में।",
-  "recaps_story_places_text_away": "%{away} घर से बाहर।",
-  "recaps_story_places_title": "%{month} की जगहें",
-  "recaps_story_play": "चलाएँ",
-  "recaps_story_previous": "पिछली स्लाइड",
-  "recaps_story_quiz_insight_place": {
-    "one": "जिस दिन आप %{name} से जुड़े, वह %{place} में था।",
-    "other": "जिन दिनों आप %{name} से जुड़े, उनमें से {{count}} दिन %{place} में थे।"
-  },
-  "recaps_story_quiz_insight_tag": {
-    "one": "%{tag} उस दिन आया जब आप %{name} से जुड़े।",
-    "other": "%{tag} उन दिनों में से {{count}} दिन आया जब आप %{name} से जुड़े।"
-  },
-  "recaps_story_quiz_right": "आप अपने लोगों को अच्छी तरह जानते हैं।",
-  "recaps_story_quiz_title": "अंदाज़ा लगाइए, सबसे बड़ी भूमिका किसकी रही",
-  "recaps_story_quiz_wrong": "बहुत क़रीब। वह %{name} थे।",
-  "recaps_story_ready": "देखने के लिए तैयार",
-  "recaps_story_rough_added": "जोड़ा गया",
-  "recaps_story_rough_all_hint": "क्या कुछ एक से ज़्यादा बार दिख रहा है?",
-  "recaps_story_rough_all_title": {
-    "one": "1 रात, साथ-साथ",
-    "other": "सभी {{count}}, साथ-साथ"
-  },
-  "recaps_story_rough_ask_hint": "जितने चाहें चुनें।",
-  "recaps_story_rough_ask_title": "आपको क्या लगता है, इनके पीछे क्या था?",
-  "recaps_story_rough_back": "अपने रीकैप पर लौटें",
-  "recaps_story_rough_closing_body": "अपने दिनों को आप सबसे अच्छी तरह जानते हैं, और हर चेक-इन मदद करता है।",
-  "recaps_story_rough_closing_title": "ऐसे पीछे देखने से पैटर्न साफ़ होते हैं।",
-  "recaps_story_rough_done": "हो गया",
-  "recaps_story_rough_evening": "%{weekday} की शाम",
-  "recaps_story_rough_eyebrow": "मुश्किल रात %{position}/%{count}",
-  "recaps_story_rough_felt": "महसूस किया",
-  "recaps_story_rough_missed": "मुझसे एक टैग छूट गया",
-  "recaps_story_rough_more": {
-    "one": "+1 और",
-    "other": "+{{count}} और"
-  },
-  "recaps_story_rough_most_days": "ज़्यादातर दिन",
-  "recaps_story_rough_nights": "मुश्किल रातें",
-  "recaps_story_rough_not_sure": "पक्का नहीं",
-  "recaps_story_rough_note": "नोट",
-  "recaps_story_rough_nothing": "कुछ दर्ज नहीं",
-  "recaps_story_rough_people": "इनसे जुड़े",
-  "recaps_story_rough_people_short": "लोग",
-  "recaps_story_rough_tags": "टैग",
-  "recaps_story_share": "साझा करें",
-  "recaps_story_share_heading_best": "मेरा सबसे अच्छा दिन",
-  "recaps_story_share_heading_coming": "अब तक मेरा साल",
-  "recaps_story_share_heading_cover": "मेरे पिक्सेल",
-  "recaps_story_share_heading_hard": "जो मुझ पर भारी रहा",
-  "recaps_story_share_heading_lifted": "जिसने मुझे अच्छा महसूस कराया",
-  "recaps_story_share_heading_new": "मेरी कक्षा में नए",
-  "recaps_story_share_heading_orbit": "मेरी कक्षा",
-  "recaps_story_share_shuffle": "फ़ोटो बदलें",
-  "recaps_story_share_title": "मेरा %{month}",
-  "recaps_story_sleep_ask": {
-    "one": "1 रात मुश्किल रही। करीब से देखें?",
-    "other": "{{count}} रातें मुश्किल रहीं। करीब से देखें?"
-  },
-  "recaps_story_sleep_hint": "जितनी भरी पट्टी, उतनी अच्छी नींद।",
-  "recaps_story_sleep_look": "चलिए देखें",
-  "recaps_story_sleep_skip": "अभी छोड़ें",
-  "recaps_story_sleep_title": "%{month} में आपकी रातें",
   "recaps_tag_back_text": {
     "one": "एक दिन, %{weeks} हफ़्तों बाद।",
     "other": "{{count}} दिन, %{weeks} हफ़्तों बाद।"

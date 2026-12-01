@@ -23,7 +23,7 @@ Pixy-specific design decisions that a model cannot read from the code. For every
 - Make every control accessible: role, label, and state. The full row is pressable. Each gesture also has a button or an accessibility action.
 - Gray: page and header use `background`. A row or card on the page uses `menuListItemBackground`. A text field uses `textInputBackground`. Values are platform system colors, fixed in [`grouped.ts`](src/constants/colors/grouped.ts). Never use a `neutral` gray for a page, header, row, or field.
 - A box inside a row, like an icon tile, uses the page color `background`, so it reads as a cut-out of the page. A box on the page itself uses `chipBackground`. Example: `TagIconButton` `placement`.
-- Motion is soft and eased, never bouncy. Use `DURATION` and `getEasing` from [`motion.ts`](src/constants/motion.ts). Recap story choreography may time itself.
+- Motion is soft and eased, never bouncy. Use `DURATION` and `getEasing` from [`motion.ts`](src/constants/motion.ts).
 - Render text with `Heading`, `Label`, or `Copy` ([`typography.tsx`](src/components/typography.tsx)), the [Geist type scale](https://vercel.com/geist/typography). Label is one line, Copy can wrap. Only Geist sizes: never set `fontSize` by hand. Many screens still do: do not copy them.
 
 ## Copywriting
@@ -47,7 +47,7 @@ Pixy-specific design decisions that a model cannot read from the code. For every
   - Several lines: [`TextArea`](src/components/text-area.tsx).
   - One-line fields are capsules like `Button`. `TextArea` uses `RADIUS.lg`. No border. Never pass fill, radius, or placeholder color.
 - Sleep quality of one night: [`SleepQualityMeter`](src/features/logger/slides/slide-sleep-button.tsx), never own bars or dots.
-- Buttons on the sky or a photo (onboarding, recap stories): primary `Button type="primary"`, secondary `Button type="glass"`. Never a gray `tertiary` there.
+- Buttons on the sky or a photo (onboarding): primary `Button type="primary"`, secondary `Button type="glass"`. Never a gray `tertiary` there.
   - `glass` is a see-through white fill. Liquid glass turns opaque white on the light sky.
   - Put the buttons at the bottom edge of the screen. Two buttons share one row with equal width: secondary left, primary right.
 - Floating controls over content (float buttons, input pills, toolbars): Liquid Glass on iOS 26 with `GlassView`, plain fill plus `SHADOW.float` elsewhere. Use [`FloatButton`](src/components/float-button.tsx) for a single button. Lint rule `pixy-standards/float-surface-glass` checks it.

@@ -677,6 +677,7 @@
   "onboarding_step_5_title": "Nos tomamos la privacidad en serio y manejamos sus datos con cuidado.",
   "onboarding_tagline": "Descubre qué influye en cómo te sientes.",
   "orbit": "Órbita",
+  "orbit_back": "Volver a la órbita",
   "orbit_days_ago": {
     "one": "hace 1 día",
     "other": "hace {{count}} días"
@@ -685,6 +686,10 @@
   "orbit_months_ago": {
     "one": "hace 1 mes",
     "other": "hace {{count}} meses"
+  },
+  "orbit_people_days": {
+    "one": "1 día conectado",
+    "other": "{{count}} días conectado"
   },
   "orbit_range": "Periodo",
   "orbit_range_12_months": "Últimos 12 meses",
@@ -900,139 +905,6 @@
   },
   "recaps_sleep_chart_title_month": "Sueño este mes",
   "recaps_step_turned_on": "Añadido a tu registro",
-  "recaps_story_banner_label_month": "Resumen del mes",
-  "recaps_story_banner_title": "Resumen de %{month}",
-  "recaps_story_best_day_ask": "Desbloquea para ver tu mejor día del mes",
-  "recaps_story_best_day_show": "Mostrar tu mejor día",
-  "recaps_story_best_day_slide": "Desliza para desbloquear",
-  "recaps_story_coming_text": {
-    "one": "Te espera 1 píxel más. Un día a la vez.",
-    "other": "Te esperan {{count}} píxeles más. Un día a la vez."
-  },
-  "recaps_story_coming_title": {
-    "one": "Aún queda 1 día de %{year}",
-    "other": "Aún quedan {{count}} días de %{year}"
-  },
-  "recaps_story_cover_note_1": {
-    "one": "1 píxel lleno. Es un logro de verdad.",
-    "other": "{{count}} píxeles llenos. Es un logro de verdad."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Una vez te detuviste a notar cómo te sientes. Eso cuenta.",
-    "other": "{{count}} veces te detuviste a notar cómo te sientes. Eso cuenta."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "1 día te diste tiempo para ti. Siéntete orgulloso.",
-    "other": "{{count}} días te diste tiempo para ti. Siéntete orgulloso."
-  },
-  "recaps_story_cover_note_full": "Cada día de %{month} tiene su píxel. Es un logro de verdad.",
-  "recaps_story_cover_pixels_title": "píxeles en %{month}",
-  "recaps_story_days": {
-    "one": "1 día",
-    "other": "{{count}} días"
-  },
-  "recaps_story_hard_title": "%{tag} acompañó tus días difíciles",
-  "recaps_story_lifted_note": "Comparado con días sin la etiqueta.",
-  "recaps_story_lifted_title": "Los días con %{tag} se sintieron más ligeros",
-  "recaps_story_missed_add": {
-    "one": "Añadir a 1 noche",
-    "other": "Añadir a {{count}} noches"
-  },
-  "recaps_story_missed_create": "Crear «{{name}}»",
-  "recaps_story_missed_evenings_hint": "Añade «%{tag}» a las noches en que estuvo presente. Puedes saltarte esto.",
-  "recaps_story_missed_evenings_title": "Añadir a noches",
-  "recaps_story_missed_hint": "Elige una que ya uses o crea una nueva.",
-  "recaps_story_missed_not_now": "Ahora no",
-  "recaps_story_missed_search": "Buscar o crear",
-  "recaps_story_missed_title": "¿Qué etiqueta falta?",
-  "recaps_story_new_people_line_1": "Mira quién encontró su lugar en tus días.",
-  "recaps_story_new_people_line_10": "No todos los meses traen a alguien nuevo. Este sí.",
-  "recaps_story_new_people_line_11": "Tu órbita cambia, poco a poco.",
-  "recaps_story_new_people_line_12": "Estas son las primeras páginas de nuevas historias.",
-  "recaps_story_new_people_line_2": "Toda historia suma personajes nuevos. Aquí están los tuyos.",
-  "recaps_story_new_people_line_3": "Toda órbita crece un nombre a la vez.",
-  "recaps_story_new_people_line_4": "Nombres nuevos, capítulos nuevos.",
-  "recaps_story_new_people_line_5": "Tus días hicieron un poco más de espacio.",
-  "recaps_story_new_people_line_6": "Toda conexión empieza con un primer día.",
-  "recaps_story_new_people_line_7": "Tu mundo creció un poco este mes.",
-  "recaps_story_new_people_line_8": "Un primer hola puede ser el comienzo de algo.",
-  "recaps_story_new_people_line_9": "Aquí está quién pasó a formar parte de tu historia.",
-  "recaps_story_new_people_more": {
-    "one": "Y 1 más",
-    "other": "Y {{count}} más"
-  },
-  "recaps_story_new_people_title": "Nuevo en tu órbita",
-  "recaps_story_next": "Siguiente diapositiva",
-  "recaps_story_orbit_back": "Volver a la órbita",
-  "recaps_story_orbit_title": "Quién estuvo en tu órbita",
-  "recaps_story_pause": "Pausar",
-  "recaps_story_people_days": {
-    "one": "1 día conectado",
-    "other": "{{count}} días conectado"
-  },
-  "recaps_story_places_text": "%{away} fuera, %{home} en casa en %{city}.",
-  "recaps_story_places_text_away": "%{away} fuera de casa.",
-  "recaps_story_places_title": "lugares en %{month}",
-  "recaps_story_play": "Reproducir",
-  "recaps_story_previous": "Diapositiva anterior",
-  "recaps_story_quiz_insight_place": {
-    "one": "El día en que conectaste con %{name} fue en %{place}.",
-    "other": "{{count}} de los días en que conectaste con %{name} fueron en %{place}."
-  },
-  "recaps_story_quiz_insight_tag": {
-    "one": "%{tag} apareció el día en que conectaste con %{name}.",
-    "other": "%{tag} apareció en {{count}} de los días en que conectaste con %{name}."
-  },
-  "recaps_story_quiz_right": "Conoces bien a tu gente.",
-  "recaps_story_quiz_title": "Adivina quién tuvo el papel más importante",
-  "recaps_story_quiz_wrong": "Casi. Era %{name}.",
-  "recaps_story_ready": "Listo para ver",
-  "recaps_story_rough_added": "añadida",
-  "recaps_story_rough_all_hint": "¿Ves algo que se repita?",
-  "recaps_story_rough_all_title": {
-    "one": "1 noche de un vistazo",
-    "other": "Las {{count}}, una al lado de otra"
-  },
-  "recaps_story_rough_ask_hint": "Elige todas las que quieras.",
-  "recaps_story_rough_ask_title": "¿Qué crees que hubo detrás?",
-  "recaps_story_rough_back": "Volver al resumen",
-  "recaps_story_rough_closing_body": "Nadie conoce tus días mejor que tú, y cada registro ayuda.",
-  "recaps_story_rough_closing_title": "Mirar atrás así es lo que aclara los patrones.",
-  "recaps_story_rough_done": "Listo",
-  "recaps_story_rough_evening": "%{weekday} por la noche",
-  "recaps_story_rough_eyebrow": "Noche difícil %{position} de %{count}",
-  "recaps_story_rough_felt": "Sentiste",
-  "recaps_story_rough_missed": "Me faltó una etiqueta",
-  "recaps_story_rough_more": {
-    "one": "+1 más",
-    "other": "+{{count}} más"
-  },
-  "recaps_story_rough_most_days": "casi todos los días",
-  "recaps_story_rough_nights": "Noches difíciles",
-  "recaps_story_rough_not_sure": "No sé",
-  "recaps_story_rough_note": "Nota",
-  "recaps_story_rough_nothing": "Nada registrado",
-  "recaps_story_rough_people": "En contacto con",
-  "recaps_story_rough_people_short": "Personas",
-  "recaps_story_rough_tags": "Etiquetas",
-  "recaps_story_share": "Compartir",
-  "recaps_story_share_heading_best": "Mi mejor día",
-  "recaps_story_share_heading_coming": "Mi año hasta ahora",
-  "recaps_story_share_heading_cover": "Mis píxeles",
-  "recaps_story_share_heading_hard": "Lo que me pesó",
-  "recaps_story_share_heading_lifted": "Lo que me levantó",
-  "recaps_story_share_heading_new": "Nuevo en mi órbita",
-  "recaps_story_share_heading_orbit": "Mi órbita",
-  "recaps_story_share_shuffle": "Mezclar fotos",
-  "recaps_story_share_title": "Mi %{month}",
-  "recaps_story_sleep_ask": {
-    "one": "1 noche fue difícil. ¿Miramos más de cerca?",
-    "other": "{{count}} noches fueron difíciles. ¿Miramos más de cerca?"
-  },
-  "recaps_story_sleep_hint": "Barra más llena, mejor sueño.",
-  "recaps_story_sleep_look": "Veamos",
-  "recaps_story_sleep_skip": "Ahora no",
-  "recaps_story_sleep_title": "Tus noches de %{month}",
   "recaps_tag_back_text": {
     "one": "Un día, tras %{weeks} semanas sin.",
     "other": "{{count}} días, tras %{weeks} semanas sin."

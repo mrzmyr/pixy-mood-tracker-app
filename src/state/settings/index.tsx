@@ -15,7 +15,6 @@ import type { Tag } from "@/features/tags";
 import { createStructuredError } from "@/lib/errors";
 import { INITIAL_STATE } from "@/constants/settings";
 import { applyColorScheme, ColorSchemeSettingSchema } from "./color-scheme";
-import { recapStoryDismissedAction } from "./recap-story-dismissed";
 import { toStoreReviewPromptDates } from "./store-review-prompt-dates";
 import type { ColorSchemeSetting } from "./color-scheme";
 
@@ -243,32 +242,17 @@ const reducer = (
 type StoredSettings = SettingsState & {
   /** Single prompt date before `storeReviewPromptDates`. */
   storeReviewPromptedAt?: unknown;
-  /** Closed month story card before it moved into `actionsDone`. */
+  /** Closed month story card of the removed month recap story. Dropped on load. */
   recapStoryDismissedMonth?: unknown;
-};
-
-/** Adds the closed month story card of older versions to `actionsDone`. */
-const withLegacyRecapStoryDismissal = (
-  actionsDone: IAction[],
-  month: string | undefined
-): IAction[] => {
-  const title = month ? recapStoryDismissedAction(month) : null;
-  return title && !actionsDone.some((action) => action.title === title)
-    ? [...actionsDone, { title, date: new Date().toISOString() }]
-    : actionsDone;
 };
 
 const hydrateStored = ({
   storeReviewPromptedAt,
-  recapStoryDismissedMonth,
+  recapStoryDismissedMonth: _recapStoryDismissedMonth,
   ...stored
 }: StoredSettings): SettingsState => ({
   ...INITIAL_STATE,
   ...stored,
-  actionsDone: withLegacyRecapStoryDismissal(
-    stored.actionsDone ?? INITIAL_STATE.actionsDone,
-    z.string().safeParse(recapStoryDismissedMonth).data
-  ),
   deviceId: stored.deviceId || uuidv4(),
   feedbackId: z.string().min(1).safeParse(stored.feedbackId).data ?? uuidv4(),
   steps: sanitizeSteps(stored.steps),

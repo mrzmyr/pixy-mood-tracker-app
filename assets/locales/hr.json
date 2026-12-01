@@ -677,6 +677,7 @@
   "onboarding_step_5_title": "Privatnost shvaćamo ozbiljno i pažljivo postupamo s vašim podacima.",
   "onboarding_tagline": "Otkrij što oblikuje kako se osjećaš.",
   "orbit": "Orbita",
+  "orbit_back": "Natrag na orbitu",
   "orbit_days_ago": {
     "one": "prije 1 dan",
     "other": "prije {{count}} dana"
@@ -685,6 +686,10 @@
   "orbit_months_ago": {
     "one": "prije 1 mjesec",
     "other": "prije {{count}} mjeseci"
+  },
+  "orbit_people_days": {
+    "one": "1 dan u kontaktu",
+    "other": "Dana u kontaktu: {{count}}"
   },
   "orbit_range": "Razdoblje",
   "orbit_range_12_months": "Zadnjih 12 mjeseci",
@@ -900,139 +905,6 @@
   },
   "recaps_sleep_chart_title_month": "San ovaj mjesec",
   "recaps_step_turned_on": "Dodano u unos",
-  "recaps_story_banner_label_month": "Osvrt na mjesec",
-  "recaps_story_banner_title": "Osvrt: %{month}",
-  "recaps_story_best_day_ask": "Otključaj i pogledaj svoj najbolji dan u mjesecu",
-  "recaps_story_best_day_show": "Prikaži svoj najbolji dan",
-  "recaps_story_best_day_slide": "Povuci za otključavanje",
-  "recaps_story_coming_text": {
-    "one": "Čeka te još 1 piksel. Dan po dan.",
-    "other": "Pikseli koji te još čekaju: {{count}}. Dan po dan."
-  },
-  "recaps_story_coming_title": {
-    "one": "Još 1 dan u %{year}.",
-    "other": "Još {{count}} dana u %{year}."
-  },
-  "recaps_story_cover_note_1": {
-    "one": "1 ispunjen piksel. To je pravo postignuće.",
-    "other": "Ispunjeni pikseli: {{count}}. To je pravo postignuće."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Jednom si zastao i osjetio kako se osjećaš. To se računa.",
-    "other": "Koliko si puta zastao i osjetio kako se osjećaš: {{count}}. To se računa."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "1 dan si odvojio vrijeme za sebe. Budi ponosan na to.",
-    "other": "Dani kad si odvojio vrijeme za sebe: {{count}}. Budi ponosan na to."
-  },
-  "recaps_story_cover_note_full": "Svaki dan (%{month}) ima svoj piksel. To je pravo postignuće.",
-  "recaps_story_cover_pixels_title": "%{month} u pikselima",
-  "recaps_story_days": {
-    "one": "1 dan",
-    "other": "Dana: {{count}}"
-  },
-  "recaps_story_hard_title": "%{tag}: često uz tvoje teže dane",
-  "recaps_story_lifted_note": "U usporedbi s danima bez oznake.",
-  "recaps_story_lifted_title": "Dani s oznakom %{tag} bili su najlakši",
-  "recaps_story_missed_add": {
-    "one": "Dodaj na 1 večer",
-    "other": "Dodaj na večeri: {{count}}"
-  },
-  "recaps_story_missed_create": "Stvori „{{name}}”",
-  "recaps_story_missed_evenings_hint": "Dodaj „%{tag}” na večeri kada je bila prisutna. Ovo možeš preskočiti.",
-  "recaps_story_missed_evenings_title": "Dodaj na večeri",
-  "recaps_story_missed_hint": "Odaberi oznaku koju već koristiš ili stvori novu.",
-  "recaps_story_missed_not_now": "Ne sada",
-  "recaps_story_missed_search": "Traži ili stvori",
-  "recaps_story_missed_title": "Koja oznaka nedostaje?",
-  "recaps_story_new_people_line_1": "Pogledaj tko je pronašao put u tvoje dane.",
-  "recaps_story_new_people_line_10": "Ne donosi svaki mjesec nekoga novog. Ovaj jest.",
-  "recaps_story_new_people_line_11": "Tvoja se orbita mijenja, malo po malo.",
-  "recaps_story_new_people_line_12": "Ovo su prve stranice novih priča.",
-  "recaps_story_new_people_line_2": "Svaka priča dobiva nove likove. Evo tvojih.",
-  "recaps_story_new_people_line_3": "Svaka orbita raste jedno po jedno ime.",
-  "recaps_story_new_people_line_4": "Nova imena, nova poglavlja.",
-  "recaps_story_new_people_line_5": "Tvoji dani napravili su malo više mjesta.",
-  "recaps_story_new_people_line_6": "Svaka veza počinje prvim danom.",
-  "recaps_story_new_people_line_7": "Tvoj svijet ovaj je mjesec malo narastao.",
-  "recaps_story_new_people_line_8": "Prvi pozdrav može biti početak nečega.",
-  "recaps_story_new_people_line_9": "Evo tko je postao dio tvoje priče.",
-  "recaps_story_new_people_more": {
-    "one": "I još 1",
-    "other": "I još {{count}}"
-  },
-  "recaps_story_new_people_title": "Novo u tvojoj orbiti",
-  "recaps_story_next": "Sljedeći slajd",
-  "recaps_story_orbit_back": "Natrag na orbitu",
-  "recaps_story_orbit_title": "Tko je bio u tvojoj orbiti",
-  "recaps_story_pause": "Pauza",
-  "recaps_story_people_days": {
-    "one": "1 dan u kontaktu",
-    "other": "Dana u kontaktu: {{count}}"
-  },
-  "recaps_story_places_text": "%{away} izvan kuće, %{home} kod kuće, %{city}.",
-  "recaps_story_places_text_away": "%{away} izvan kuće.",
-  "recaps_story_places_title": "%{month}: mjesta",
-  "recaps_story_play": "Reproduciraj",
-  "recaps_story_previous": "Prethodni slajd",
-  "recaps_story_quiz_insight_place": {
-    "one": "Dan kad si bio u kontaktu s: %{name} bio je u mjestu %{place}.",
-    "other": "{{count}} od dana kad si bio u kontaktu s: %{name} bilo je u mjestu %{place}."
-  },
-  "recaps_story_quiz_insight_tag": {
-    "one": "%{tag} se pojavio na dan kad si bio u kontaktu s: %{name}.",
-    "other": "%{tag} se pojavio u {{count}} od dana kad si bio u kontaktu s: %{name}."
-  },
-  "recaps_story_quiz_right": "Poznaješ svoje ljude.",
-  "recaps_story_quiz_title": "Pogodi tko je imao najveću ulogu",
-  "recaps_story_quiz_wrong": "Skoro. Bila je to osoba %{name}.",
-  "recaps_story_ready": "Spremno za gledanje",
-  "recaps_story_rough_added": "dodano",
-  "recaps_story_rough_all_hint": "Vidiš li nešto više puta?",
-  "recaps_story_rough_all_title": {
-    "one": "1 noć u pregledu",
-    "other": "Sve ({{count}}) jedna uz drugu"
-  },
-  "recaps_story_rough_ask_hint": "Odaberi koliko god želiš.",
-  "recaps_story_rough_ask_title": "Što misliš, što je stajalo iza njih?",
-  "recaps_story_rough_back": "Natrag na osvrt",
-  "recaps_story_rough_closing_body": "Ti najbolje poznaješ svoje dane, a svaki unos pomaže.",
-  "recaps_story_rough_closing_title": "Ovakav pogled unatrag čini obrasce jasnijima.",
-  "recaps_story_rough_done": "Gotovo",
-  "recaps_story_rough_evening": "%{weekday} navečer",
-  "recaps_story_rough_eyebrow": "Teška noć %{position} od %{count}",
-  "recaps_story_rough_felt": "Osjećaji",
-  "recaps_story_rough_missed": "Nedostaje oznaka",
-  "recaps_story_rough_more": {
-    "one": "+1 više",
-    "other": "+{{count}} više"
-  },
-  "recaps_story_rough_most_days": "većinu dana",
-  "recaps_story_rough_nights": "Teške noći",
-  "recaps_story_rough_not_sure": "Ne znam",
-  "recaps_story_rough_note": "Bilješka",
-  "recaps_story_rough_nothing": "Ništa nije zapisano",
-  "recaps_story_rough_people": "U kontaktu s",
-  "recaps_story_rough_people_short": "Ljudi",
-  "recaps_story_rough_tags": "Oznake",
-  "recaps_story_share": "Podijeli",
-  "recaps_story_share_heading_best": "Moj najbolji dan",
-  "recaps_story_share_heading_coming": "Moja godina dosad",
-  "recaps_story_share_heading_cover": "Moji pikseli",
-  "recaps_story_share_heading_hard": "Što me opterećivalo",
-  "recaps_story_share_heading_lifted": "Što mi je pomoglo",
-  "recaps_story_share_heading_new": "Novi u mojoj orbiti",
-  "recaps_story_share_heading_orbit": "Moja orbita",
-  "recaps_story_share_shuffle": "Promiješaj fotografije",
-  "recaps_story_share_title": "Moj %{month}",
-  "recaps_story_sleep_ask": {
-    "one": "1 noć bila je teška. Pogledati pobliže?",
-    "other": "Teških noći: {{count}}. Pogledati pobliže?"
-  },
-  "recaps_story_sleep_hint": "Puniji stupac, bolji san.",
-  "recaps_story_sleep_look": "Pogledajmo",
-  "recaps_story_sleep_skip": "Ne sada",
-  "recaps_story_sleep_title": "Tvoje noći: %{month}",
   "recaps_tag_back_text": {
     "one": "Jedan dan, nakon %{weeks} tjedana bez.",
     "other": "{{count}} dana, nakon %{weeks} tjedana bez."

@@ -52,9 +52,6 @@ import { getPeriod, shiftPeriod } from "../period";
 import type { Period, PeriodKind, RecapCard } from "../types";
 import { useNudgeActions } from "../use-nudge-actions";
 import { useRecapInput } from "../use-recap-input";
-import { buildMonthStory } from "../story/deck";
-import type { StorySlide } from "../story/types";
-import { StoryBanner } from "../story/story-banner";
 import { isMostlyVisible } from "../visibility";
 import type { Span } from "../visibility";
 
@@ -122,8 +119,6 @@ const Recaps = () => {
   const cards = buildCards(input).filter(
     (card) => !hidden.has(cardKey(card, period))
   );
-  const story: StorySlide[] | null =
-    period.kind === "month" ? buildMonthStory(input) : null;
 
   const nudge = useNudgeActions(period);
   const feedbackChannel = useFeedback();
@@ -359,8 +354,7 @@ const Recaps = () => {
           trackShown();
         }}
       >
-        {story && <StoryBanner period={period} source="recaps" />}
-        {cards.length === 0 && !story && <EmptyRecaps />}
+        {cards.length === 0 && <EmptyRecaps />}
         {cards.map(renderCard)}
       </View>
       <FeedbackSheet

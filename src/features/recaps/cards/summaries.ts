@@ -167,7 +167,7 @@ export interface SpotVisit {
  * - Spots: every other place, most days first. Home city areas by
  *   district, nearby towns by name
  */
-export const getPlaceVisits = (input: RecapInput) => {
+const getPlaceVisits = (input: RecapInput) => {
   const home = input.locationEnabled ? getHome(input.history) : null;
   if (!home) {
     return null;
