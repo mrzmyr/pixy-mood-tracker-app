@@ -7,7 +7,7 @@ const NavigationChevron = () => (
     systemName="chevron.right"
     modifiers={[
       font({ size: 14, weight: "semibold" }),
-      foregroundStyle({ type: "color", color: "tertiaryLabel" }),
+      foregroundStyle({ type: "hierarchical", style: "tertiary" }),
     ]}
   />
 );
