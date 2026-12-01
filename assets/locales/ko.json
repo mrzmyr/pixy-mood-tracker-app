@@ -802,6 +802,7 @@
   "profile_add_name_hint": "이름과 사진, 나만을 위해",
   "profile_logging_since": "{{date}}부터 기록 중",
   "profile_private_note": "이름과 사진은 이 기기에만 저장됩니다.",
+  "profile_row_hint": "프로필을 엽니다.",
   "quick_check_in_again": "다시 기록하기",
   "quick_check_in_all": "전체",
   "quick_check_in_all_people": "모든 사람",

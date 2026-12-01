@@ -802,6 +802,7 @@
   "profile_add_name_hint": "名前と写真、あなただけのもの",
   "profile_logging_since": "{{date}}から記録中",
   "profile_private_note": "名前と写真はこのデバイスにのみ保存されます。",
+  "profile_row_hint": "プロフィールを開きます。",
   "quick_check_in_again": "もう一度記録",
   "quick_check_in_all": "すべて",
   "quick_check_in_all_people": "すべての人",

@@ -802,6 +802,7 @@
   "profile_add_name_hint": "名字和照片，只属于你",
   "profile_logging_since": "自 {{date}} 起记录",
   "profile_private_note": "你的名字和照片只保存在这台设备上。",
+  "profile_row_hint": "打开你的个人资料。",
   "quick_check_in_again": "再次打卡",
   "quick_check_in_all": "全部",
   "quick_check_in_all_people": "所有人",

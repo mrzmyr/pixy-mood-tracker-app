@@ -802,6 +802,7 @@
   "profile_add_name_hint": "Name and photo, just for you",
   "profile_logging_since": "Logging since {{date}}",
   "profile_private_note": "Your name and photo stay on this device.",
+  "profile_row_hint": "Opens your profile.",
   "quick_check_in_again": "Check In Again",
   "quick_check_in_all": "All",
   "quick_check_in_all_people": "All People",
