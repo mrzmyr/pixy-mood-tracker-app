@@ -14,6 +14,7 @@ import { ScrollEdge } from "@/components/scroll-edge";
 import useColors from "@/hooks/use-colors";
 import NavigationChevron from "./navigation-chevron";
 import {
+  DESTRUCTIVE_ROW_CENTERED,
   formModifiers,
   pressableRowModifiers,
   switchProps,
@@ -148,6 +149,9 @@ export const SettingsRow = ({
   accessory,
 }: SettingsRowProps) => {
   const secondary = useSecondaryText();
+  const { danger } = useColors();
+  const isDestructive = kind === "destructive";
+  const isCentered = isDestructive && DESTRUCTIVE_ROW_CENTERED;
 
   return (
     <Row
@@ -157,8 +161,10 @@ export const SettingsRow = ({
       testID={testID}
       modifiers={onPress ? pressableRowModifiers(kind) : undefined}
     >
-      <RowIcon icon={icon} />
-      <Text>{title}</Text>
+      {isCentered ? <Spacer flexible /> : <RowIcon icon={icon} />}
+      <Text textStyle={isDestructive ? { color: danger } : undefined}>
+        {title}
+      </Text>
       <Spacer flexible />
       {value === undefined ? null : (
         <Text textStyle={secondary.textStyle} modifiers={secondary.modifiers}>
