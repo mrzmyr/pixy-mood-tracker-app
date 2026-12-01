@@ -274,10 +274,6 @@ export interface AnalyticsEvents {
 
   /** At least half of the card was on screen. Once per card per screen visit. */
   "recaps:card_shown": RecapCardProperties;
-  /** Nudge card button. `turn_on` also fires the event of the setting. */
-  "recaps:nudge_tapped": RecapCardProperties & {
-    action: "turn_on" | "not_now";
-  };
   /**
    * Helpful or Not Helpful below a card. `reasons` are fixed keys. Notes go
    * to the feedback service, never here: `has_note` only.
@@ -542,10 +538,10 @@ export type HighlightsProperties =
  */
 export interface RecapCardProperties {
   card_type: string;
-  family: "moment" | "summary" | "pattern" | "change" | "nudge";
+  family: "summary" | "pattern";
   modules: string[];
   signal: "strong" | "medium";
-  period: "month" | "year";
+  period: "year";
   /** Screen that showed the card. */
   source: "settings";
 }

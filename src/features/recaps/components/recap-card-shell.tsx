@@ -94,27 +94,3 @@ export const RecapCardShell = ({
     </View>
   );
 };
-
-/** Muted panel for media: flush with the card edges, padded inside. */
-export const MediaPanel = ({
-  children,
-  minHeight,
-}: {
-  children: ReactNode;
-  minHeight?: number;
-}) => {
-  const colors = useColors();
-  return (
-    <View
-      style={{
-        minHeight,
-        justifyContent: "center",
-        paddingVertical: 20,
-        paddingHorizontal: CARD_PADDING,
-        backgroundColor: colors.recapMutedBackground,
-      }}
-    >
-      {children}
-    </View>
-  );
-};

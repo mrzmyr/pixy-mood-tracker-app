@@ -8,7 +8,6 @@ import type {
 import { useToday } from "@/hooks/use-today";
 import { createStructuredError } from "@/lib/errors";
 import { t } from "@/lib/translation";
-import type { TranslationKey } from "@/lib/translation";
 import {
   useFeatureFlagSource,
   useFeatureFlagsLoadFailed,
@@ -16,12 +15,6 @@ import {
 } from "@/state/feature-flags";
 import { useSettings, useSettingsLoad } from "@/state/settings";
 import { getRecapNotifications } from "./recap-notifications";
-import type { RecapNotificationKind } from "./recap-notifications";
-
-const TITLES: Record<RecapNotificationKind, TranslationKey> = {
-  month: "notification_recap_month_title",
-  year: "notification_recap_year_title",
-};
 
 /** Recap notification requests from `now`, with text in the app language. */
 export const getRecapRequests = ({
@@ -34,7 +27,7 @@ export const getRecapRequests = ({
   getRecapNotifications({ now, reminderTime }).map(
     ({ kind, periodEnd, at }) => ({
       at,
-      title: t(TITLES[kind]),
+      title: t("notification_recap_year_title"),
       body: t("notification_recap_body"),
       data: { kind, date: periodEnd },
     })
@@ -54,8 +47,8 @@ const reportScheduleError = (cause: unknown) => {
 /**
  * Keeps scheduled recap notifications in line with settings.
  *
- * - On, with flag `recaps` on: schedules the last day of the coming month
- *   and year at the reminder time
+ * - On, with flag `recaps` on: schedules the last day of the coming year
+ *   at the reminder time
  * - Off, or flag `recaps` off: cancels recap notifications. Reminders stay
  * - A failed flag request keeps the schedule: it reads off without PostHog
  *   turning the flag off
