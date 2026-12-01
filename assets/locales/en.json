@@ -167,7 +167,7 @@
   "entries_per_day": "Avg. entries per day",
   "entries_reached_max": "You reached the maximum of {{max_count}} entries. Please delete some entries to add new ones.",
   "evening": "Evening",
-  "evening_reflection": "Evening Reflection",
+  "evening_reflection": "Reflection",
   "evening_reflection_hint": "One reminder a day to look back on your day.",
   "export": "Export",
   "export_failed_message": "Check available device storage and try exporting again.",

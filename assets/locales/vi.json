@@ -167,7 +167,7 @@
   "entries_per_day": "Trung bình mục mỗi ngày",
   "entries_reached_max": "Bạn đã đạt đến số lượng mục nhập tối đa {{max_count}}. Vui lòng xóa một số mục để thêm mục mới.",
   "evening": "Tối",
-  "evening_reflection": "Suy ngẫm buổi tối",
+  "evening_reflection": "Suy ngẫm",
   "evening_reflection_hint": "Mỗi ngày một lời nhắc để nhìn lại ngày của bạn.",
   "export": "Xuất khẩu",
   "export_failed_message": "Hãy kiểm tra dung lượng trống trên thiết bị và thử xuất lại.",

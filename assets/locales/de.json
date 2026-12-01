@@ -167,7 +167,7 @@
   "entries_per_day": "Durchschn. Einträge pro Tag",
   "entries_reached_max": "Du hast das Maximum von {{max_count}} Einträgen erreicht. Bitte lösche einige Einträge, um neue hinzuzufügen.",
   "evening": "Abend",
-  "evening_reflection": "Abendrückblick",
+  "evening_reflection": "Rückblick",
   "evening_reflection_hint": "Eine Erinnerung am Tag, um auf deinen Tag zurückzublicken.",
   "export": "Exportieren",
   "export_failed_message": "Prüfe den freien Gerätespeicher und versuche den Export erneut.",

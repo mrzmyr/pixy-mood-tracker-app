@@ -167,7 +167,7 @@
   "entries_per_day": "Gem. inzendingen per dag",
   "entries_reached_max": "U heeft het maximum van {{max_count}} vermeldingen bereikt. Verwijder enkele vermeldingen om nieuwe toe te voegen.",
   "evening": "Avond",
-  "evening_reflection": "Avondreflectie",
+  "evening_reflection": "Reflectie",
   "evening_reflection_hint": "Eén herinnering per dag om terug te kijken op je dag.",
   "export": "Exporteren",
   "export_failed_message": "Controleer de vrije opslag op je apparaat en probeer opnieuw te exporteren.",

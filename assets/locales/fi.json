@@ -167,7 +167,7 @@
   "entries_per_day": "Keskim. merkintöjä päivässä",
   "entries_reached_max": "Olet saavuttanut enimmäismäärän {{max_count}}. Poista joitakin merkintöjä lisätäksesi uusia.",
   "evening": "Ilta",
-  "evening_reflection": "Illan pohdinta",
+  "evening_reflection": "Pohdinta",
   "evening_reflection_hint": "Yksi muistutus päivässä päiväsi muisteluun.",
   "export": "Viedä",
   "export_failed_message": "Tarkista laitteen vapaa tallennustila ja yritä vientiä uudelleen.",

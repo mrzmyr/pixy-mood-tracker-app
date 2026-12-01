@@ -167,7 +167,7 @@
   "entries_per_day": "Átl. bejegyzések naponta",
   "entries_reached_max": "Elérted a maximális {{max_count}} bejegyzést. Kérlek, törölj néhány bejegyzést újak hozzáadásához.",
   "evening": "Este",
-  "evening_reflection": "Esti visszatekintés",
+  "evening_reflection": "Visszatekintés",
   "evening_reflection_hint": "Napi egy emlékeztető, hogy visszatekints a napodra.",
   "export": "Exportálás",
   "export_failed_message": "Ellenőrizd a szabad tárhelyet az eszközön, és próbáld újra az exportálást.",

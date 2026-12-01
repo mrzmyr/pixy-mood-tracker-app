@@ -167,7 +167,7 @@
   "entries_per_day": "média entradas por dia",
   "entries_reached_max": "Você atingiu o máximo de {{max_count}} entradas. Exclua algumas entradas para adicionar novas.",
   "evening": "Tarde",
-  "evening_reflection": "Reflexão da noite",
+  "evening_reflection": "Reflexão",
   "evening_reflection_hint": "Um lembrete por dia para olhar para trás no seu dia.",
   "export": "Exportar",
   "export_failed_message": "Verifique o espaço livre no dispositivo e tente exportar novamente.",

@@ -167,7 +167,7 @@
   "entries_per_day": "Priem. vstupov za deň",
   "entries_reached_max": "Dosiahli ste maximálny počet {{max_count}} záznamov. Ak chcete pridať nové, odstráňte niektoré položky.",
   "evening": "Večer",
-  "evening_reflection": "Večerné zamyslenie",
+  "evening_reflection": "Zamyslenie",
   "evening_reflection_hint": "Jedno pripomenutie denne, aby si sa obzrel(a) za svojím dňom.",
   "export": "Export",
   "export_failed_message": "Skontroluj voľné miesto v zariadení a skús export znova.",
