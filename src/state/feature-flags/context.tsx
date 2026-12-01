@@ -78,7 +78,5 @@ export const useAppliedOverride = (key: FeatureFlag) => {
  * Who decides `key` now: a local override from Settings > Development >
  * Feature flags, or PostHog.
  */
-export const useFeatureFlagSource = (
-  key: FeatureFlag
-): "override" | "remote" =>
+export const useFeatureFlagSource = (key: FeatureFlag): "override" | "remote" =>
   useAppliedOverride(key) === undefined ? "remote" : "override";
