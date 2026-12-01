@@ -284,11 +284,7 @@ export const SettingsScreen = () => {
               testID="report_a_bug"
             />
             <FieldRow
-              title={t(
-                Platform.OS === "ios"
-                  ? "rate_pixy_app_store"
-                  : "rate_pixy_google_play"
-              )}
+              title={t("rate_pixy")}
               icon={SETTINGS_ICONS.rate}
               kind="external"
               onPress={askToRateApp}

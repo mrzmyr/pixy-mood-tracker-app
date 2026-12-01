@@ -75,6 +75,7 @@ export const DevFixturesScreen = () => {
 
   return (
     <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: colors.background, flex: 1, padding: 16 }}
     >
       <MenuListHeadline style={{ marginTop: 32, marginBottom: 8 }}>

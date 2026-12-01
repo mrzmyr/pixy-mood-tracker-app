@@ -113,7 +113,9 @@ const NotificationPreview = ({
               accessibilityIgnoresInvertColors
             />
           </View>
-          <View style={{ flex: 1, marginLeft: 10 }}>
+          {/* The form header mounts at screen width, then narrows. Without
+              flexShrink the body keeps its first width and runs off the card. */}
+          <View style={{ flex: 1, flexShrink: 1, marginLeft: 10 }}>
             <Text
               style={{ color: colors.text, fontSize: 15, fontWeight: "600" }}
               numberOfLines={1}
