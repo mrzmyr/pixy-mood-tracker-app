@@ -177,6 +177,8 @@ export const SettingsPeople = ({
             <Stack.Toolbar.Button
               icon="plus"
               accessibilityLabel={t("people_add")}
+              variant="prominent"
+              tintColor={colors.primaryButtonBackground}
               disabled={limitReached}
               onPress={() => router.push("/people/create")}
             >
@@ -205,7 +207,10 @@ export const SettingsPeopleArchive = () => {
       style={{ flex: 1, backgroundColor: colors.background }}
       testID="people-archive"
     >
-      <ScrollView style={{ flex: 1 }}>
+      <ScrollView
+        style={{ flex: 1 }}
+        contentInsetAdjustmentBehavior="automatic"
+      >
         <PeopleList
           people={archived}
           limitReached={false}

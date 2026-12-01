@@ -1,4 +1,5 @@
 import { useRouter } from "expo-router";
+import { useHeaderHeight } from "expo-router/react-navigation";
 import { useCallback, useState } from "react";
 import { Platform, ScrollView, View } from "react-native";
 import { v4 as uuidv4 } from "uuid";
@@ -19,6 +20,7 @@ import { isValidTagTitle } from "../tag-name";
 import { useTagsUpdater } from "../tags-provider";
 import type { Tag as ITag } from "../tags-provider";
 import { SPACE } from "@/constants/space";
+import { HAS_FLOATING_HEADER } from "@/constants/floating-header";
 
 const REGEX_EMOJI = /\p{Emoji}/u;
 
@@ -34,6 +36,7 @@ export const TagCreate = () => {
   const analytics = useAnalytics();
   const tagsUpdater = useTagsUpdater();
   const hasTagIcons = useFeatureFlag("tag-icons");
+  const headerHeight = useHeaderHeight();
 
   const [firstColor] = Object.keys(colors.tags);
   const [submitted, setSubmitted] = useState(false);
@@ -129,7 +132,14 @@ export const TagCreate = () => {
       {/* Scrolls once many categories push the form past the screen. */}
       <ScrollView
         style={{ flex: 1 }}
-        contentContainerStyle={{ padding: SPACE.lg, paddingBottom: 40 }}
+        // A fixed top inset: with "automatic", the keyboard for the focused
+        // name field scrolls the form up under the bar.
+        contentInsetAdjustmentBehavior="never"
+        contentContainerStyle={{
+          padding: SPACE.lg,
+          paddingTop: SPACE.lg + (HAS_FLOATING_HEADER ? headerHeight : 0),
+          paddingBottom: 40,
+        }}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode={Platform.OS === "ios" ? "interactive" : "on-drag"}
         automaticallyAdjustKeyboardInsets

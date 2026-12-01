@@ -53,7 +53,7 @@ export const FeedbackModal = ({
         analytics.track("feedback:modal_opened", { type });
         messageRef.current?.focus();
       }}
-      backgroundColor={colors.feedbackBackground}
+      backgroundColor={colors.background}
     >
       <ModalHeader
         title={getFeedbackTitle(type)}
@@ -84,7 +84,7 @@ export const FeedbackModal = ({
         }
       />
       <ScrollView
-        style={{ flex: 1, backgroundColor: colors.feedbackBackground }}
+        style={{ flex: 1, backgroundColor: colors.background }}
         automaticallyAdjustKeyboardInsets
         keyboardDismissMode="interactive"
         keyboardShouldPersistTaps="handled"
