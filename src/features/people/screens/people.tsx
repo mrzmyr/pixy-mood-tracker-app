@@ -78,8 +78,8 @@ const AddPersonButton = () => {
  * archived people and the active people while `isListVisible`.
  *
  * Like Settings > Tags: tap a person to edit, drag the handle to reorder.
- * iOS: large title, search on pull-down, Liquid Glass plus in the bar. The
- * list is the screen's first child, else iOS does not collapse the title.
+ * iOS: search on pull-down, Liquid Glass plus in the bar. The list is the
+ * screen's first child, else iOS does not collapse the search bar.
  * Android and web keep the bottom Add button.
  */
 export const SettingsPeople = ({

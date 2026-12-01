@@ -100,7 +100,7 @@ const SearchableTagList = () => {
         />
       </ScrollEdge>
       {/* Header items after the list: iOS tracks the first subview for the
-          large title and search bar, so the list must come first. */}
+          search bar, so the list must come first. */}
       <Stack.Screen
         options={{
           headerSearchBarOptions: {
@@ -154,7 +154,7 @@ export const SettingsTags = () => {
   const { enabled } = useStepEnabled("tags");
 
   // No wrapper view: the list must be the screen's first child, else iOS
-  // does not collapse the large title and the search bar on scroll.
+  // does not collapse the search bar on scroll.
   return enabled ? (
     <SearchableTagList />
   ) : (
