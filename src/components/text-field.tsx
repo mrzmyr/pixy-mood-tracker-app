@@ -19,9 +19,12 @@ export const FIELD_HEIGHT = 44;
  */
 export const TextField = ({
   ref,
+  isOnGroupedPage = false,
   ...props
 }: Omit<TextInputProps, "style" | "placeholderTextColor"> & {
   ref?: React.Ref<TextInput>;
+  /** Sits straight on the grouped page `background`, with no row around it. */
+  isOnGroupedPage?: boolean;
 }) => {
   const colors = useColors();
 
@@ -36,7 +39,9 @@ export const TextField = ({
         paddingHorizontal: SPACE.lg,
         borderRadius: RADIUS.full,
         borderCurve: "continuous",
-        backgroundColor: colors.textInputBackground,
+        backgroundColor: isOnGroupedPage
+          ? colors.textInputGroupedBackground
+          : colors.textInputBackground,
         color: colors.textInputText,
         ...getInputTextStyle(16),
       }}
