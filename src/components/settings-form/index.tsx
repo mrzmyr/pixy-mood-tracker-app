@@ -9,13 +9,13 @@ import {
 } from "@expo/ui";
 import { Children, isValidElement } from "react";
 import type { ReactElement, ReactNode } from "react";
-import { MATERIAL_SEED_COLOR } from "@/constants/colors";
 import { ScrollEdge } from "@/components/scroll-edge";
 import useColors from "@/hooks/use-colors";
 import NavigationChevron from "./navigation-chevron";
 import {
   DESTRUCTIVE_ROW_CENTERED,
   formModifiers,
+  hostSeedColor,
   pressableRowModifiers,
   switchProps,
   switchTitleModifiers,
@@ -80,7 +80,7 @@ export const SettingsForm = ({
       <Host
         style={{ flex: 1 }}
         colorScheme={colorScheme}
-        seedColor={MATERIAL_SEED_COLOR}
+        seedColor={hostSeedColor}
       >
         <FieldGroup style={{ backgroundColor }} modifiers={formModifiers}>
           {header ? (

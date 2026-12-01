@@ -25,6 +25,9 @@ export const formModifiers: ModifierConfig[] = [
   scrollContentBackground("hidden"),
 ];
 
+/** No seed: SwiftUI controls keep the system tint. */
+export const hostSeedColor = undefined;
+
 /**
  * SwiftUI `Toggle` keeps `label` as its VoiceOver name but hides it, so the
  * toggle is only the switch. A full-width toggle would put its center, where
@@ -49,9 +52,9 @@ export const pressableRowModifiers = (
 /** Destructive rows: centered title, no icon, like iOS delete rows. */
 export const DESTRUCTIVE_ROW_CENTERED = true;
 
-/** Status text: secondary label color. */
+/** Status text: secondary style, like a SwiftUI `LabeledContent` value. */
 export const useSecondaryText = (): SecondaryText => ({
-  modifiers: [foregroundStyle({ type: "color", color: "secondaryLabel" })],
+  modifiers: [foregroundStyle({ type: "hierarchical", style: "secondary" })],
 });
 
 /** Section footer: SwiftUI styles footer text itself. */
