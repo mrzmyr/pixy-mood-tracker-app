@@ -55,6 +55,7 @@ export const FeedbackFields = ({
       <TextArea
         ref={messageRef}
         testID="feedback-modal-message"
+        isOnGroupedPage
         style={{ height: 200 }}
         value={message}
         onChange={onMessageChange}
@@ -65,6 +66,7 @@ export const FeedbackFields = ({
       <View style={{ marginTop: 8 }}>
         <TextField
           testID="feedback-modal-email"
+          isOnGroupedPage
           autoComplete="email"
           keyboardType="email-address"
           autoCapitalize="none"

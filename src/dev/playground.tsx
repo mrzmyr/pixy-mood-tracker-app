@@ -26,6 +26,7 @@ export const DevPlaygroundScreen = () => {
   const colors = useColors();
   return (
     <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: colors.background, flex: 1, padding: 16 }}
     >
       <MenuList>

@@ -67,10 +67,7 @@ export const DataScreen = () => {
             iconLeft={<Upload {...iconProps} />}
           />
         </MenuList>
-        <TextInfo
-          style={{ marginTop: 8 }}
-        >{`${t("export_help")}\n${t("export_csv_help")}`}</TextInfo>
-        <TextInfo style={{ paddingTop: 0, marginTop: 8 }}>
+        <TextInfo style={{ marginTop: 8 }}>
           {t("data_export_photos_note")}
         </TextInfo>
         <MenuList style={{ marginTop: 16 }}>

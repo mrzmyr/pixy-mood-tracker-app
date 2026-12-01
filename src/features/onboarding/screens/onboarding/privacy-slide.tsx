@@ -3,7 +3,8 @@ import Lock from "lucide-react-native/icons/lock";
 import Animated, { FadeInRight } from "react-native-reanimated";
 import Svg, { Path } from "react-native-svg";
 import Button from "@/components/button";
-import { Copy, Label } from "@/components/typography";
+import { Copy } from "@/components/typography";
+import { PrivacyCard } from "@/components/privacy-card";
 import { t } from "@/lib/translation";
 import useColors from "@/hooks/use-colors";
 import { TextReveal } from "@/components/text-reveal";
@@ -144,61 +145,21 @@ export const PrivacySlide = ({
           <ListItem delay={200}>{t(`onboarding_step_5_body_3`)}</ListItem>
           <ListItem delay={300}>{t(`onboarding_step_5_body_4`)}</ListItem>
           <ListItem delay={400}>{t(`onboarding_step_5_body_5`)}</ListItem>
-          <Animated.View
-            entering={FadeInRight.delay(500)}
-            style={{
-              width: "100%",
-              marginTop: 16,
-              padding: 16,
-              borderRadius: RADIUS.md,
-              borderCurve: "continuous",
-              borderWidth: 1,
-              borderColor: colors.cardBorder,
-              backgroundColor: colors.cardBackground,
-            }}
-          >
-            <Label
-              size={16}
-              style={{
-                color: colors.onboardingTitle,
-                lineHeight: 24,
-                fontWeight: "bold",
-                marginBottom: 4,
-              }}
-            >
-              {t("onboarding_step_5_personal_title")}
-            </Label>
-            <Copy
-              size={14}
-              style={{
-                color: colors.onboardingListItemText,
-                lineHeight: 22,
-              }}
-            >
-              {t("onboarding_step_5_personal_body")}
-            </Copy>
-            <Copy
-              size={14}
-              style={{
-                color: colors.onboardingListItemText,
-                lineHeight: 22,
-                marginTop: 8,
-              }}
-            >
-              {t("onboarding_step_5_personal_reason")}
-            </Copy>
-            {needsConsent ? null : (
-              <Copy
-                size={14}
-                style={{
-                  color: colors.onboardingTitle,
-                  lineHeight: 22,
-                  marginTop: 8,
-                }}
-              >
-                {t("onboarding_step_5_analytics_info")}
-              </Copy>
-            )}
+          <Animated.View entering={FadeInRight.delay(500)}>
+            <PrivacyCard style={{ marginTop: 16 }}>
+              {needsConsent ? null : (
+                <Copy
+                  size={14}
+                  style={{
+                    color: colors.onboardingTitle,
+                    lineHeight: 22,
+                    marginTop: 8,
+                  }}
+                >
+                  {t("onboarding_step_5_analytics_info")}
+                </Copy>
+              )}
+            </PrivacyCard>
           </Animated.View>
         </ScrollView>
         <View style={{ width: "100%" }}>
