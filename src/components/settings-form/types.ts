@@ -52,3 +52,14 @@ export interface SecondaryText {
   textStyle?: UniversalTextStyle;
   modifiers?: Modifiers;
 }
+
+/** One choice of a single-choice list. */
+export interface SettingsOptionRowProps {
+  /** Screen reader name of the choice. */
+  label: string;
+  isSelected: boolean;
+  onPress: () => void;
+  testID?: string;
+  /** React Native content of the row, such as a color preview. */
+  children: ReactElement;
+}
