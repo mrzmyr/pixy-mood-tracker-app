@@ -1,7 +1,14 @@
 import dayjs from "dayjs";
-import { use, useEffect } from "react";
+import { Fragment, use, useEffect } from "react";
 import noop from "lodash/noop";
-import { PixelRatio, Pressable, useWindowDimensions, View } from "react-native";
+import {
+  PixelRatio,
+  Pressable,
+  Text,
+  useWindowDimensions,
+  View,
+} from "react-native";
+import * as WebBrowser from "expo-web-browser";
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -966,63 +973,65 @@ export const RoughNightsAsk = ({
 // ---------------------------------------------------------------- closing
 
 /**
- * Calm end of the rough nights: no confetti, no score. The user's picks,
- * then back to the recap.
+ * Studies behind the closing text. Names and years stay untranslated.
+ * No-break spaces keep each source on one line.
+ */
+const CLOSING_SOURCES = [
+  {
+    label: "Kauer\u00A0et\u00A0al.\u00A02012",
+    url: "https://doi.org/10.2196/jmir.1858",
+  },
+  {
+    label: "Carney\u00A0et\u00A0al.\u00A02012",
+    url: "https://doi.org/10.5665/sleep.1642",
+  },
+  {
+    label: "Pennebaker\u00A0&\u00A0Beall\u00A01986",
+    url: "https://doi.org/10.1037/0021-843X.95.3.274",
+  },
+] as const;
+
+/**
+ * Calm end of the rough nights: no confetti, no score. Why looking back
+ * helps, with its sources, then back to the recap.
  */
 export const RoughNightsClosing = ({
   ctx,
-  answer,
   onBack,
 }: {
   ctx: SlideContext;
-  answer: RoughNightsAnswer;
   onBack: () => void;
 }) => {
   const theme = getStoryTheme(ctx.isDark);
   const title = t("recaps_story_rough_closing_title");
-  const picks = [...answer.picks].flatMap((key) => {
-    const [kind, id] = [
-      key.slice(0, key.indexOf(":")),
-      key.slice(key.indexOf(":") + 1),
-    ];
-    const tag = kind === "tag" ? ctx.tags.get(id) : undefined;
-    const person = kind === "person" ? ctx.people.get(id) : undefined;
-    if (tag) {
-      return [
-        <GlassChip
-          key={key}
-          theme={theme}
-          marker={<TagDot tag={tag} />}
-          label={tag.title}
-          isSmall
-        />,
-      ];
-    }
-    if (person) {
-      return [
-        <GlassChip
-          key={key}
-          theme={theme}
-          marker={<RingedAvatar person={person} size={18} />}
-          isPerson
-          label={person.name}
-          isSmall
-        />,
-      ];
-    }
-    return [];
-  });
   return (
     <View style={{ flex: 1 }}>
-      <Eyebrow theme={theme} text={t("recaps_story_rough_nights")} />
-      <View style={{ marginTop: 8 }}>
-        <SlideHeader theme={theme} title={title} />
-      </View>
-      <Reveal at={titleRevealEnd(title)} style={{ gap: 20, marginTop: 10 }}>
+      <SlideHeader theme={theme} title={title} />
+      <Reveal at={titleRevealEnd(title)} style={{ gap: 16, marginTop: 10 }}>
         <StoryText kind="body" theme={theme} tone="muted">
           {t("recaps_story_rough_closing_body")}
         </StoryText>
-        {picks.length > 0 && <Chips>{picks}</Chips>}
+        <StoryText
+          kind="label"
+          theme={theme}
+          tone="muted"
+          style={{ fontWeight: "400" }}
+        >
+          {CLOSING_SOURCES.map((source, index) => (
+            <Fragment key={source.url}>
+              {index > 0 && " · "}
+              <Text
+                accessibilityRole="link"
+                onPress={async () => {
+                  await WebBrowser.openBrowserAsync(source.url);
+                }}
+                style={{ textDecorationLine: "underline" }}
+              >
+                {source.label}
+              </Text>
+            </Fragment>
+          ))}
+        </StoryText>
       </Reveal>
       <SkyFlightZone style={{ flex: 1 }} />
       <Button type="glass" onPress={onBack} testID="recap-rough-back">

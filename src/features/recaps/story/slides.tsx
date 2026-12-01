@@ -523,13 +523,7 @@ const RoughNightsBody = ({
       );
     }
     case "rough-nights-closing": {
-      return (
-        <RoughNightsClosing
-          ctx={ctx}
-          answer={answer}
-          onBack={andNext(onBack)}
-        />
-      );
+      return <RoughNightsClosing ctx={ctx} onBack={andNext(onBack)} />;
     }
     default: {
       return null;
