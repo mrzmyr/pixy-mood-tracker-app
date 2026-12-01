@@ -1,9 +1,7 @@
-import { SegmentedControl } from "@expo/ui/community/segmented-control";
 import dayjs from "dayjs";
 import noop from "lodash/noop";
 import {
   Redirect,
-  Stack,
   useFocusEffect,
   useLocalSearchParams,
   useRouter,
@@ -15,7 +13,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { Platform, ScrollView, View } from "react-native";
+import { ScrollView, View } from "react-native";
 import type { LayoutChangeEvent } from "react-native";
 import { Secondary } from "@/components/type";
 import { useFeedback } from "@/features/feedback";
@@ -26,7 +24,6 @@ import { useTagsState } from "@/features/tags";
 import useColors from "@/hooks/use-colors";
 import { useScrollBottomPadding } from "@/hooks/use-scroll-bottom-padding";
 import { t } from "@/lib/translation";
-import type { TranslationKey } from "@/lib/translation";
 import { useAnalytics } from "@/state/analytics";
 import { useFeatureFlag } from "@/state/feature-flags";
 import { getCardProperties } from "../analytics";
@@ -36,51 +33,19 @@ import type { CardFeedback } from "../components/feedback-footer";
 import { FeedbackSheet } from "../components/feedback-sheet";
 import { PeriodStepper } from "../components/period-stepper";
 import type { FeedbackReason } from "../feedback-reasons";
-import { MomentCard } from "../components/moment-card";
-import { ChangeCard } from "../components/change-card";
-import { NudgeCard } from "../components/nudge-card";
 import { PatternCard } from "../components/pattern-card";
 import { SummaryCard } from "../components/summary-card";
-import {
-  getCardId,
-  isChangeCard,
-  isNudgeCard,
-  isPatternCard,
-  isSummaryCard,
-} from "../card-types";
+import { getCardId, isSummaryCard } from "../card-types";
 import { getPeriod, shiftPeriod } from "../period";
-import type { Period, PeriodKind, RecapCard } from "../types";
-import { useNudgeActions } from "../use-nudge-actions";
+import type { Period, RecapCard } from "../types";
 import { useRecapInput } from "../use-recap-input";
-import { buildMonthStory } from "../story/deck";
-import type { StorySlide } from "../story/types";
-import { StoryBanner } from "../story/story-banner";
 import { isMostlyVisible } from "../visibility";
 import type { Span } from "../visibility";
-
-const KINDS: { kind: PeriodKind; label: TranslationKey }[] = [
-  { kind: "month", label: "recaps_period_month" },
-  { kind: "year", label: "recaps_period_year" },
-];
-
-// Android renders only image icons in the header; iOS uses SF Symbols.
-const PERIOD_ICON =
-  Platform.OS === "ios"
-    ? "line.3.horizontal.decrease"
-    : require("../../../../assets/images/icons/filter.png");
-
-const isPeriodKind = (value: unknown): value is PeriodKind =>
-  KINDS.some(({ kind }) => kind === value);
 
 const isDateKey = (value: unknown): value is string =>
   typeof value === "string" &&
   /^\d{4}-\d{2}-\d{2}$/u.test(value) &&
   dayjs(value).isValid();
-
-const PERIOD_LABELS: Record<PeriodKind, (period: Period) => string> = {
-  month: ({ start }) => dayjs(start).format("MMMM YYYY"),
-  year: ({ start }) => dayjs(start).format("YYYY"),
-};
 
 /** Empty period. Text color: secondary gray is under 4.5:1 on the screen. */
 const EmptyRecaps = () => {
@@ -99,33 +64,28 @@ const cardKey = (card: RecapCard, period: Period) =>
   `${period.kind}:${period.start}:${getCardId(card)}`;
 
 /**
- * Recap cards of one month or year. Period kind and date
- * live in route params. Each card counts as shown once per screen visit,
- * when half of it is on screen.
+ * Recap cards of one year. The date lives in route params; every kind
+ * segment of the route opens the year. Each card counts as shown once per
+ * screen visit, when half of it is on screen.
  */
 const Recaps = () => {
   const colors = useColors();
   const paddingBottom = useScrollBottomPadding(16);
   const router = useRouter();
   const analytics = useAnalytics();
-  const params = useLocalSearchParams<{ kind?: string; date?: string }>();
+  const params = useLocalSearchParams<{ date?: string }>();
   const today = dayjs().format("YYYY-MM-DD");
-  const kind = isPeriodKind(params.kind) ? params.kind : "month";
-  const period = getPeriod(kind, isDateKey(params.date) ? params.date : today);
+  const period = getPeriod(
+    "year",
+    isDateKey(params.date) ? params.date : today
+  );
   const isCurrent = period.end >= today;
 
   const input = useRecapInput(period);
   const { history } = input;
   const { tags, categories } = useTagsState();
   const { people } = usePeopleState();
-  const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set());
-  const cards = buildCards(input).filter(
-    (card) => !hidden.has(cardKey(card, period))
-  );
-  const story: StorySlide[] | null =
-    period.kind === "month" ? buildMonthStory(input) : null;
-
-  const nudge = useNudgeActions(period);
+  const cards = buildCards(input);
   const feedbackChannel = useFeedback();
   const logState = useLogState();
   const requestStoreReviewPrompt = useStoreReviewPrompt();
@@ -141,7 +101,7 @@ const Recaps = () => {
     note: string
   ) => {
     analytics.track("recaps:card_feedback_sent", {
-      ...getCardProperties(card, period),
+      ...getCardProperties(card),
       helpful,
       reasons,
       has_note: note.length > 0,
@@ -197,7 +157,7 @@ const Recaps = () => {
         )
       ) {
         shown.current.add(key);
-        analytics.track("recaps:card_shown", getCardProperties(card, period));
+        analytics.track("recaps:card_shown", getCardProperties(card));
       }
     }
   };
@@ -227,20 +187,6 @@ const Recaps = () => {
 
   const renderCard = (card: RecapCard) => {
     const key = cardKey(card, period);
-    if (isNudgeCard(card)) {
-      return (
-        <NudgeCard
-          key={key}
-          card={card}
-          onLayout={onCardLayout(key)}
-          onTurnOn={() => nudge.turnOn(card)}
-          onNotNow={() => {
-            nudge.notNow(card);
-            setHidden((current) => new Set([...current, key]));
-          }}
-        />
-      );
-    }
     if (isSummaryCard(card)) {
       return (
         <SummaryCard
@@ -256,45 +202,20 @@ const Recaps = () => {
         />
       );
     }
-    if (isChangeCard(card)) {
-      return (
-        <ChangeCard
-          key={key}
-          card={card}
-          people={people}
-          tags={tags}
-          onLayout={onCardLayout(key)}
-          footer={footerFor(card, key)}
-        />
-      );
-    }
-    if (isPatternCard(card)) {
-      return (
-        <PatternCard
-          key={key}
-          card={card}
-          people={people}
-          tags={tags}
-          categories={categories}
-          onLayout={onCardLayout(key)}
-          footer={footerFor(card, key)}
-        />
-      );
-    }
     return (
-      <MomentCard
+      <PatternCard
         key={key}
         card={card}
         people={people}
         tags={tags}
+        categories={categories}
         onLayout={onCardLayout(key)}
         footer={footerFor(card, key)}
       />
     );
   };
 
-  const setPeriod = (next: Pick<Period, "kind" | "start">) =>
-    router.setParams({ kind: next.kind, date: next.start });
+  const setPeriod = (next: Period) => router.setParams({ date: next.start });
 
   const page = (
     <ScrollView
@@ -317,41 +238,6 @@ const Recaps = () => {
         trackShown();
       }}
     >
-      {Platform.OS === "web" ? (
-        // Web has no native header, so the period kind stays in the page.
-        <SegmentedControl
-          values={KINDS.map(({ label }) => t(label))}
-          selectedIndex={KINDS.findIndex((option) => option.kind === kind)}
-          onChange={(event) => {
-            const next = KINDS[event.nativeEvent.selectedSegmentIndex];
-            if (next) {
-              setPeriod({ kind: next.kind, start: today });
-            }
-          }}
-          testID="recaps-period-kind"
-        />
-      ) : (
-        // Header menu like calendar Filters: Liquid Glass on iOS 26, Material
-        // icon button on Android. Renders nothing here: `Stack.Toolbar` sets
-        // header options of this route.
-        <Stack.Toolbar placement="right">
-          <Stack.Toolbar.Menu
-            icon={PERIOD_ICON}
-            accessibilityLabel={t("recaps_period")}
-            title={t("recaps_period")}
-          >
-            {KINDS.map((option) => (
-              <Stack.Toolbar.MenuAction
-                key={option.kind}
-                isOn={option.kind === kind}
-                onPress={() => setPeriod({ kind: option.kind, start: today })}
-              >
-                {t(option.label)}
-              </Stack.Toolbar.MenuAction>
-            ))}
-          </Stack.Toolbar.Menu>
-        </Stack.Toolbar>
-      )}
       <View
         style={{ gap: 24 }}
         onLayout={(event) => {
@@ -359,8 +245,7 @@ const Recaps = () => {
           trackShown();
         }}
       >
-        {story && <StoryBanner period={period} source="recaps" />}
-        {cards.length === 0 && !story && <EmptyRecaps />}
+        {cards.length === 0 && <EmptyRecaps />}
         {cards.map(renderCard)}
       </View>
       <FeedbackSheet
@@ -380,7 +265,7 @@ const Recaps = () => {
     <>
       {page}
       <PeriodStepper
-        label={PERIOD_LABELS[period.kind](period)}
+        label={dayjs(period.start).format("YYYY")}
         isCurrent={isCurrent}
         onPrevious={() => setPeriod(shiftPeriod(period, -1))}
         onNext={() => setPeriod(shiftPeriod(period, 1))}
