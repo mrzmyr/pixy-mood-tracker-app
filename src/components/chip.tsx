@@ -26,12 +26,12 @@ const createAnimated = (
 const getAnimatedPressable = memoize(() => createAnimated(Pressable));
 const getAnimatedText = memoize(() => createAnimated(Text));
 const getAnimatedView = memoize(() => createAnimated(View));
-const getTransitions = memoize(() => {
+const getTransitions = memoize((duration: number) => {
   if (!hasReanimated()) {
     return null;
   }
   const timing = {
-    transitionDuration: CHIP.duration,
+    transitionDuration: duration,
     transitionTimingFunction: Reanimated.cubicBezier(0.2, 0.8, 0.2, 1),
   };
   return Reanimated.css.create({
@@ -160,8 +160,9 @@ const getA11yProps = ({
  * inverted. Selection never changes the size: same weight, no extra glyphs.
  *
  * Press scale, fill, label color, and the `lead` to `leadSelected` crossfade
- * share one 160 ms transition, so color and scale move together. Reduced
- * motion switches instantly. Press plays a selection haptic. Long press
+ * share one transition, so color and scale move together. Deselect runs
+ * shorter than select: letting go should feel instant. Reduced motion
+ * switches instantly. Press plays a selection haptic. Long press
  * plays an impact haptic and runs `onLongPress`; screen readers get it as
  * the "edit" action.
  */
@@ -201,7 +202,9 @@ export const Chip = ({
   const AnimatedPressable = getAnimatedPressable();
   const AnimatedText = getAnimatedText();
   // Reduced motion: no transitions, every change is instant.
-  const transitions = isReducedMotion ? null : getTransitions();
+  const transitions = isReducedMotion
+    ? null
+    : getTransitions(selected ? CHIP.duration : CHIP.durationDeselect);
   const isPressable = onPress !== undefined;
 
   return (
