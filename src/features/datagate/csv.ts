@@ -1,17 +1,24 @@
 import type { LogItem } from "@/features/logs";
 import type { Tag } from "@/features/tags";
+import type { Person } from "@/features/people";
 
 const HEADERS = [
-  "id",
-  "date",
-  "date_time",
-  "created_at",
-  "rating",
-  "emotions",
-  "tags",
-  "note",
-  "sleep_quality",
-  "menstruation_flow",
+  "ID",
+  "Date",
+  "Time",
+  "Date (ISO)",
+  "Created At",
+  "Rating",
+  "Emotions",
+  "Tags",
+  "People",
+  "Note",
+  "Sleep Quality",
+  "Menstruation Flow",
+  "Location",
+  "Latitude",
+  "Longitude",
+  "Photos",
 ];
 
 const escapeCell = (value: string) => {
@@ -32,26 +39,50 @@ const escapeCell = (value: string) => {
 export const createCsv = ({
   items,
   tags,
+  people,
 }: {
   items: LogItem[];
   tags: Tag[];
+  people: Person[];
 }) => {
   const tagNames = new Map(tags.map((tag) => [tag.id, tag.title]));
-  const rows = items.map((item) =>
-    [
+  const personNames = new Map(people.map((person) => [person.id, person.name]));
+  
+  const rows = items.map((item) => {
+    const dateTime = new Date(item.dateTime);
+    const date = dateTime.toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+    const time = dateTime.toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
+    
+    return [
       item.id,
-      item.date,
+      date,
+      time,
       item.dateTime,
       item.createdAt,
       item.rating,
       item.emotions.join("; "),
       item.tags.map((tag) => tagNames.get(tag.id) ?? tag.id).join("; "),
+      item.people.map((person) => personNames.get(person.id) ?? person.id).join("; "),
       item.message ?? "",
       item.sleep?.quality ?? "",
       item.menstruation?.flow ?? "",
+      item.location?.name ?? "",
+      item.location?.latitude?.toString() ?? "",
+      item.location?.longitude?.toString() ?? "",
+      item.photos.length.toString(),
     ]
       .map(escapeCell)
-      .join(",")
-  );
+      .join(",");
+  });
+  
   return `\uFEFF${[HEADERS.map(escapeCell).join(","), ...rows].join("\r\n")}\r\n`;
 };
