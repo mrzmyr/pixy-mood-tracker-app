@@ -24,8 +24,11 @@ const HEADERS = [
 const escapeCell = (value: string) => {
   // Quoting alone does not prevent spreadsheet formulas. Keep user text inert.
   // https://community.owasp.org/attacks/CSV_Injection
+  // Negative numbers should not be escaped as formulas
+  const isNegativeNumber = /^-?\d+\.?\d*$/u.test(value.trim());
   const needsPrefix =
-    /^[=+@-]/u.test(value.trimStart()) || /^[\t\r\n]/u.test(value);
+    !isNegativeNumber &&
+    (/^[=+@-]/u.test(value.trimStart()) || /^[\t\r\n]/u.test(value));
   const text = needsPrefix ? `'${value}` : value;
   return `"${text.replaceAll('"', '""')}"`;
 };
