@@ -19,10 +19,6 @@ interface TagColors {
     background: string;
     text: string;
     border: string;
-    /** Tag icon outline. Light: darker shade, so pale colors stay visible on white. */
-    iconStroke: string;
-    /** Tag icon tint layer, drawn at low opacity under the outline. */
-    iconTint: string;
   };
 }
 
@@ -46,8 +42,6 @@ for (const color of tagColorNames) {
     background: scale["700"],
     text: scale["200"],
     border: scale["600"],
-    iconStroke: scale["400"],
-    iconTint: scale["500"],
   };
   tagsLight[color] = {
     title: color,
@@ -55,8 +49,6 @@ for (const color of tagColorNames) {
     background: scale["200"],
     text: scale["700"],
     border: scale["400"],
-    iconStroke: scale["700"],
-    iconTint: scale["400"],
   };
 }
 

@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useHeaderHeight } from "expo-router/react-navigation";
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { Platform, ScrollView, View } from "react-native";
 import { v4 as uuidv4 } from "uuid";
 import RouteModalHeader from "@/components/route-modal-header";
@@ -8,10 +8,6 @@ import { t } from "@/lib/translation";
 import { useAnalytics } from "@/state/analytics";
 import useColors from "@/hooks/use-colors";
 import { useDiscardGuard } from "@/hooks/use-discard-guard";
-import { useFeatureFlag } from "@/state/feature-flags";
-import { TagIconButton } from "../components/tag-icon-button";
-import type { TagIconKey } from "../tag-icons";
-import { useTagIconField } from "../use-tag-icon-field";
 import TagCategoryPicker from "../components/tag-category-picker";
 import { ColorPicker } from "../components/color-picker";
 import { GENERAL_CATEGORY_ID } from "../tag-categories";
@@ -27,15 +23,13 @@ const REGEX_EMOJI = /\p{Emoji}/u;
 /**
  * New tag form. Titles must be {@link MIN_TAG_LENGTH} to
  * {@link MAX_TAG_LENGTH} characters; the color defaults to the first tag
- * color. Flag `tag-icons`: an icon box leads the name field and suggests an
- * icon for the name; color moves into the icon picker.
+ * color.
  */
 export const TagCreate = () => {
   const router = useRouter();
   const colors = useColors();
   const analytics = useAnalytics();
   const tagsUpdater = useTagsUpdater();
-  const hasTagIcons = useFeatureFlag("tag-icons");
   const headerHeight = useHeaderHeight();
 
   const [firstColor] = Object.keys(colors.tags);
@@ -47,31 +41,9 @@ export const TagCreate = () => {
     categoryId: GENERAL_CATEGORY_ID,
   });
 
-  const setIcon = useCallback(
-    (icon: TagIconKey) => setTempTag((currentTag) => ({ ...currentTag, icon })),
-    []
-  );
-  // Unset: the guess for the name, else the first color.
-  const [pickedColor, setPickedColor] = useState<ITag["color"]>();
-  const setColor = useCallback((color: ITag["color"]) => {
-    setPickedColor(color);
-    setTempTag((currentTag) => ({ ...currentTag, color }));
-  }, []);
-  const iconField = useTagIconField({
-    enabled: hasTagIcons,
-    suggestFor: tempTag.title,
-    title: tempTag.title,
-    pickedIcon: tempTag.icon,
-    pickedColor,
-    defaultColor: firstColor,
-    onIconPick: setIcon,
-    onColorPick: setColor,
-  });
-
   const isDirty =
     tempTag.title !== "" ||
-    tempTag.icon !== undefined ||
-    pickedColor !== undefined ||
+    tempTag.color !== firstColor ||
     tempTag.categoryId !== GENERAL_CATEGORY_ID;
   // Back, the swipe-down gesture, and Cancel ask before dropping the form.
   const { allowLeave } = useDiscardGuard({ isDirty });
@@ -82,26 +54,12 @@ export const TagCreate = () => {
       return;
     }
 
-    const tag: ITag = hasTagIcons
-      ? {
-          ...tempTag,
-          color: iconField.color,
-          ...(iconField.icon && { icon: iconField.icon }),
-        }
-      : tempTag;
-
     analytics.track("tags:tag_created", {
-      title_length: tag.title.length,
-      color: tag.color,
-      has_emoji: REGEX_EMOJI.test(tag.title),
-      ...(hasTagIcons && {
-        icon: iconField.icon ?? null,
-        icon_source: iconField.iconSource,
-        color_source: iconField.colorSource,
-      }),
+      title_length: tempTag.title.length,
+      color: tempTag.color,
+      has_emoji: REGEX_EMOJI.test(tempTag.title),
     });
 
-    setPickedColor(undefined);
     setTempTag({
       id: uuidv4(),
       title: "",
@@ -109,7 +67,7 @@ export const TagCreate = () => {
       categoryId: GENERAL_CATEGORY_ID,
     });
 
-    tagsUpdater.createTag(tag);
+    tagsUpdater.createTag(tempTag);
 
     allowLeave();
     router.back();
@@ -145,22 +103,6 @@ export const TagCreate = () => {
         automaticallyAdjustKeyboardInsets
       >
         <TagNameField
-          leading={
-            hasTagIcons ? (
-              <TagIconButton
-                placement="row"
-                icon={iconField.icon}
-                color={iconField.color}
-                isSuggesting={iconField.isSuggesting}
-                onPress={() => {
-                  analytics.track("tags:icon_picker_opened", {
-                    has_suggestions: tempTag.title.trim() !== "",
-                  });
-                  iconField.openPicker();
-                }}
-              />
-            ) : undefined
-          }
           autoFocus
           value={tempTag.title}
           showError={submitted}
@@ -169,9 +111,12 @@ export const TagCreate = () => {
             setTempTag((currentTag) => ({ ...currentTag, title }));
           }}
         />
-        {!hasTagIcons && (
-          <ColorPicker value={tempTag.color} onChange={setColor} />
-        )}
+        <ColorPicker
+          value={tempTag.color}
+          onChange={(color) => {
+            setTempTag((currentTag) => ({ ...currentTag, color }));
+          }}
+        />
         <TagCategoryPicker
           value={tempTag.categoryId ?? GENERAL_CATEGORY_ID}
           onChange={(categoryId) => {
