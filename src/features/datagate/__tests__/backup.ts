@@ -23,15 +23,7 @@ const backup: Backup = {
       ],
     }),
   ],
-  tags: [
-    {
-      id: "t1",
-      title: "Work",
-      color: "blue",
-      categoryId: "c1",
-      icon: "office",
-    },
-  ],
+  tags: [{ id: "t1", title: "Work", color: "blue", categoryId: "c1" }],
   tagCategories: [
     { id: "general", title: "General" },
     { id: "c1", title: "Job" },

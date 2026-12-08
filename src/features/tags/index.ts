@@ -5,7 +5,6 @@ export {
   TagLimitNotice,
   useCanCreateTag,
 } from "./components/create-tag-action";
-export { TagIcon } from "./components/tag-icon";
 export { TagList } from "./components/tag-list";
 export { TagListItem } from "./components/tag-list-item";
 export { default as TagNameField } from "./components/tag-name-field";

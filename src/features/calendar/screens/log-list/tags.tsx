@@ -37,12 +37,7 @@ export const Tags = ({
       testID={onEdit ? "log-list-tags-edit" : undefined}
     >
       {known.map((tag) => (
-        <TagComponent
-          key={tag.id}
-          title={tag.title}
-          colorName={tag.color}
-          icon={tag.icon}
-        />
+        <TagComponent key={tag.id} title={tag.title} colorName={tag.color} />
       ))}
     </ChipWrap>
   );
