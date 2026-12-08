@@ -676,6 +676,7 @@
   "onboarding_step_5_title": "Gizliliği ciddiye alıyoruz ve verilerinizi özenle kullanıyoruz.",
   "onboarding_tagline": "Nasıl hissettiğini neyin şekillendirdiğini gör.",
   "orbit": "Yörünge",
+  "orbit_back": "Yörüngeye dön",
   "orbit_days_ago": {
     "one": "1 g önce",
     "other": "{{count}} g önce"
@@ -684,6 +685,10 @@
   "orbit_months_ago": {
     "one": "1 ay önce",
     "other": "{{count}} ay önce"
+  },
+  "orbit_people_days": {
+    "one": "1 gün bağlantı",
+    "other": "{{count}} gün bağlantı"
   },
   "orbit_range": "Zaman aralığı",
   "orbit_range_12_months": "Son 12 ay",
@@ -843,139 +848,6 @@
   "recaps_people_mood_title": "Bağlantılı günlerde ruh hali",
   "recaps_period_next": "Sonraki Dönem",
   "recaps_period_previous": "Önceki Dönem",
-  "recaps_story_banner_label_month": "Ay Özeti",
-  "recaps_story_banner_title": "%{month} Özeti",
-  "recaps_story_best_day_ask": "Ayın en iyi gününü görmek için kilidi aç",
-  "recaps_story_best_day_show": "En iyi gününü göster",
-  "recaps_story_best_day_slide": "Kilidi açmak için kaydır",
-  "recaps_story_coming_text": {
-    "one": "Seni 1 piksel daha bekliyor. Her gün bir adım.",
-    "other": "Seni {{count}} piksel daha bekliyor. Her gün bir adım."
-  },
-  "recaps_story_coming_title": {
-    "one": "%{year} Yılının Bitmesine 1 Gün Var",
-    "other": "%{year} Yılının Bitmesine {{count}} Gün Var"
-  },
-  "recaps_story_cover_note_1": {
-    "one": "1 piksel doldu. Bu gerçek bir başarı.",
-    "other": "{{count}} piksel doldu. Bu gerçek bir başarı."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Bir kez durup nasıl hissettiğine baktın. Bu önemli.",
-    "other": "{{count}} kez durup nasıl hissettiğine baktın. Bu önemli."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "1 gün kendine zaman ayırdın. Bununla gurur duy.",
-    "other": "{{count}} gün kendine zaman ayırdın. Bununla gurur duy."
-  },
-  "recaps_story_cover_note_full": "%{month} ayının her gününün bir pikseli var. Bu gerçek bir başarı.",
-  "recaps_story_cover_pixels_title": "piksel · %{month}",
-  "recaps_story_days": {
-    "one": "1 gün",
-    "other": "{{count}} gün"
-  },
-  "recaps_story_hard_title": "%{tag} daha zor günlerine eşlik etti",
-  "recaps_story_lifted_note": "Etiketin olmadığı günlerle karşılaştırıldı.",
-  "recaps_story_lifted_title": "%{tag} olan günler en hafif hissettirdi",
-  "recaps_story_missed_add": {
-    "one": "1 Akşama Ekle",
-    "other": "{{count}} Akşama Ekle"
-  },
-  "recaps_story_missed_create": "“{{name}}” oluştur",
-  "recaps_story_missed_evenings_hint": "“%{tag}” etiketini olduğu akşamlara ekle. Bunu atlayabilirsin.",
-  "recaps_story_missed_evenings_title": "Akşamlara Ekle",
-  "recaps_story_missed_hint": "Zaten kullandığın birini seç ya da yenisini oluştur.",
-  "recaps_story_missed_not_now": "Şimdi Değil",
-  "recaps_story_missed_search": "Ara veya oluştur",
-  "recaps_story_missed_title": "Hangi Etiket Eksik?",
-  "recaps_story_new_people_line_1": "Bak, günlerine kimler yolunu buldu.",
-  "recaps_story_new_people_line_10": "Her ay yeni biri getirmez. Bu ay getirdi.",
-  "recaps_story_new_people_line_11": "Yörüngen değişiyor, azar azar.",
-  "recaps_story_new_people_line_12": "Bunlar yeni hikâyelerin ilk sayfaları.",
-  "recaps_story_new_people_line_2": "Her hikâyeye yeni karakterler katılır. İşte seninkiler.",
-  "recaps_story_new_people_line_3": "Her yörünge bir isimle büyür.",
-  "recaps_story_new_people_line_4": "Yeni isimler, yeni bölümler.",
-  "recaps_story_new_people_line_5": "Günlerin biraz daha yer açtı.",
-  "recaps_story_new_people_line_6": "Her bağ bir ilk günle başlar.",
-  "recaps_story_new_people_line_7": "Dünyan bu ay biraz büyüdü.",
-  "recaps_story_new_people_line_8": "İlk bir merhaba bir şeyin başlangıcı olabilir.",
-  "recaps_story_new_people_line_9": "İşte hikâyenin parçası olanlar.",
-  "recaps_story_new_people_more": {
-    "one": "Ve 1 kişi daha",
-    "other": "Ve {{count}} kişi daha"
-  },
-  "recaps_story_new_people_title": "Yörüngende yeni",
-  "recaps_story_next": "Sonraki slayt",
-  "recaps_story_orbit_back": "Yörüngeye dön",
-  "recaps_story_orbit_title": "Yörüngende kimler vardı",
-  "recaps_story_pause": "Duraklat",
-  "recaps_story_people_days": {
-    "one": "1 gün bağlantı",
-    "other": "{{count}} gün bağlantı"
-  },
-  "recaps_story_places_text": "%{away} uzakta, %{home} %{city} evinde.",
-  "recaps_story_places_text_away": "%{away} evden uzakta.",
-  "recaps_story_places_title": "yerler · %{month}",
-  "recaps_story_play": "Oynat",
-  "recaps_story_previous": "Önceki slayt",
-  "recaps_story_quiz_insight_place": {
-    "one": "%{name} ile bağ kurduğun gün %{place} konumundaydı.",
-    "other": "%{name} ile bağ kurduğun günlerin {{count}} tanesi %{place} konumundaydı."
-  },
-  "recaps_story_quiz_insight_tag": {
-    "one": "%{tag}, %{name} ile bağ kurduğun gün öne çıktı.",
-    "other": "%{tag}, %{name} ile bağ kurduğun günlerin {{count}} tanesinde öne çıktı."
-  },
-  "recaps_story_quiz_right": "İnsanlarını iyi tanıyorsun.",
-  "recaps_story_quiz_title": "Tahmin et: Bu ay en büyük rolü kim oynadı?",
-  "recaps_story_quiz_wrong": "Çok yaklaştın. %{name} idi.",
-  "recaps_story_ready": "İzlemeye hazır",
-  "recaps_story_rough_added": "eklendi",
-  "recaps_story_rough_all_hint": "Birden fazla gördüğün bir şey var mı?",
-  "recaps_story_rough_all_title": {
-    "one": "1 Gece, Yan Yana",
-    "other": "{{count}} Gecenin Hepsi, Yan Yana"
-  },
-  "recaps_story_rough_ask_hint": "İstediğin kadar seç.",
-  "recaps_story_rough_ask_title": "Sence Arkasında Ne Vardı?",
-  "recaps_story_rough_back": "Özetine Dön",
-  "recaps_story_rough_closing_body": "Günlerini en iyi sen bilirsin, her kayıt da yardımcı olur.",
-  "recaps_story_rough_closing_title": "Böyle geriye bakmak, örüntüleri netleştirir.",
-  "recaps_story_rough_done": "Tamam",
-  "recaps_story_rough_evening": "%{weekday} akşamı",
-  "recaps_story_rough_eyebrow": "Zor gece %{position}/%{count}",
-  "recaps_story_rough_felt": "Hissettiklerin",
-  "recaps_story_rough_missed": "Bir etiketi unuttum",
-  "recaps_story_rough_more": {
-    "one": "+1 daha",
-    "other": "+{{count}} daha"
-  },
-  "recaps_story_rough_most_days": "çoğu gün",
-  "recaps_story_rough_nights": "Zor geceler",
-  "recaps_story_rough_not_sure": "Emin değilim",
-  "recaps_story_rough_note": "Not",
-  "recaps_story_rough_nothing": "Kayıt yok",
-  "recaps_story_rough_people": "Bağlantıda olduğun kişiler",
-  "recaps_story_rough_people_short": "Kişiler",
-  "recaps_story_rough_tags": "Etiketler",
-  "recaps_story_share": "Paylaş",
-  "recaps_story_share_heading_best": "En iyi günüm",
-  "recaps_story_share_heading_coming": "Şimdiye kadarki yılım",
-  "recaps_story_share_heading_cover": "Piksellerim",
-  "recaps_story_share_heading_hard": "Bana ağır gelenler",
-  "recaps_story_share_heading_lifted": "Beni iyi hissettirenler",
-  "recaps_story_share_heading_new": "Yörüngemdeki yeni kişiler",
-  "recaps_story_share_heading_orbit": "Yörüngem",
-  "recaps_story_share_shuffle": "Fotoğrafları karıştır",
-  "recaps_story_share_title": "%{month} ayım",
-  "recaps_story_sleep_ask": {
-    "one": "1 gece zordu. Daha yakından bakalım mı?",
-    "other": "{{count}} gece zordu. Daha yakından bakalım mı?"
-  },
-  "recaps_story_sleep_hint": "Bar ne kadar doluysa uyku o kadar iyi.",
-  "recaps_story_sleep_look": "Bakalım",
-  "recaps_story_sleep_skip": "Şimdilik Atla",
-  "recaps_story_sleep_title": "%{month} Ayındaki Gecelerin",
   "recaps_what_moves_places": "Yerler",
   "recaps_what_moves_text": "Olduğu günlerdeki ruh hali, olmadığı günlerle karşılaştırmalı, ruh hali adımlarıyla.",
   "recaps_what_moves_title": "Ruh halini ne etkiliyor",

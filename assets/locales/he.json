@@ -676,6 +676,7 @@
   "onboarding_step_5_title": "אנו מתייחסים לפרטיות ברצינות ומטפלים בנתונים שלך בזהירות.",
   "onboarding_tagline": "גלו מה משפיע על איך שאתם מרגישים.",
   "orbit": "מסלול",
+  "orbit_back": "חזרה למסלול",
   "orbit_days_ago": {
     "one": "לפני יום",
     "other": "לפני {{count}} ימים"
@@ -684,6 +685,10 @@
   "orbit_months_ago": {
     "one": "לפני חודש",
     "other": "לפני {{count}} חודשים"
+  },
+  "orbit_people_days": {
+    "one": "יום 1 בקשר",
+    "other": "{{count}} ימים בקשר"
   },
   "orbit_range": "טווח זמן",
   "orbit_range_12_months": "12 החודשים האחרונים",
@@ -843,139 +848,6 @@
   "recaps_people_mood_title": "מצב רוח בימים של קשר",
   "recaps_period_next": "התקופה הבאה",
   "recaps_period_previous": "התקופה הקודמת",
-  "recaps_story_banner_label_month": "סיכום חודשי",
-  "recaps_story_banner_title": "סיכום %{month}",
-  "recaps_story_best_day_ask": "בטלו את הנעילה כדי לראות את היום הכי טוב בחודש",
-  "recaps_story_best_day_show": "הצג את היום הכי טוב שלך",
-  "recaps_story_best_day_slide": "החלק לביטול נעילה",
-  "recaps_story_coming_text": {
-    "one": "עוד פיקסל אחד מחכה לך. יום אחר יום.",
-    "other": "פיקסלים שעוד מחכים לך: {{count}}. יום אחר יום."
-  },
-  "recaps_story_coming_title": {
-    "one": "עוד יום אחד ב־%{year}",
-    "other": "עוד {{count}} ימים ב־%{year}"
-  },
-  "recaps_story_cover_note_1": {
-    "one": "פיקסל אחד מלא. זה הישג אמיתי.",
-    "other": "פיקסלים מלאים: {{count}}. זה הישג אמיתי."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "פעם אחת עצרת לשים לב איך אתה מרגיש. זה נחשב.",
-    "other": "מספר הפעמים שעצרת לשים לב איך אתה מרגיש: {{count}}. זה נחשב."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "יום אחד פינית זמן לעצמך. תהיה גאה בזה.",
-    "other": "ימים שבהם פינית זמן לעצמך: {{count}}. תהיה גאה בזה."
-  },
-  "recaps_story_cover_note_full": "לכל יום ב%{month} יש פיקסל. זה הישג אמיתי.",
-  "recaps_story_cover_pixels_title": "פיקסלים ב%{month}",
-  "recaps_story_days": {
-    "one": "יום 1",
-    "other": "{{count}} ימים"
-  },
-  "recaps_story_hard_title": "%{tag}: לצד הימים הקשים יותר שלך",
-  "recaps_story_lifted_note": "בהשוואה לימים בלי התגית.",
-  "recaps_story_lifted_title": "ימים עם %{tag} הרגישו הכי קלים",
-  "recaps_story_missed_add": {
-    "one": "הוספה לערב אחד",
-    "other": "הוספה ל־{{count}} ערבים"
-  },
-  "recaps_story_missed_create": "יצירת „{{name}}”",
-  "recaps_story_missed_evenings_hint": "אפשר להוסיף את „%{tag}” לערבים שבהם זה היה. אפשר גם לדלג.",
-  "recaps_story_missed_evenings_title": "הוספה לערבים",
-  "recaps_story_missed_hint": "אפשר לבחור תג קיים או ליצור תג חדש.",
-  "recaps_story_missed_not_now": "לא עכשיו",
-  "recaps_story_missed_search": "חיפוש או יצירה",
-  "recaps_story_missed_title": "איזה תג חסר?",
-  "recaps_story_new_people_line_1": "תראה מי מצא את הדרך אל הימים שלך.",
-  "recaps_story_new_people_line_10": "לא כל חודש מביא מישהו חדש. החודש הזה כן.",
-  "recaps_story_new_people_line_11": "המסלול שלך משתנה, לאט לאט.",
-  "recaps_story_new_people_line_12": "אלה העמודים הראשונים של סיפורים חדשים.",
-  "recaps_story_new_people_line_2": "לכל סיפור מצטרפות דמויות חדשות. הנה שלך.",
-  "recaps_story_new_people_line_3": "כל מסלול גדל בשם אחד בכל פעם.",
-  "recaps_story_new_people_line_4": "שמות חדשים, פרקים חדשים.",
-  "recaps_story_new_people_line_5": "הימים שלך פינו קצת יותר מקום.",
-  "recaps_story_new_people_line_6": "כל קשר מתחיל ביום ראשון.",
-  "recaps_story_new_people_line_7": "העולם שלך גדל קצת החודש.",
-  "recaps_story_new_people_line_8": "שלום ראשון יכול להיות התחלה של משהו.",
-  "recaps_story_new_people_line_9": "הנה מי שהפך לחלק מהסיפור שלך.",
-  "recaps_story_new_people_more": {
-    "one": "ועוד 1",
-    "other": "ועוד {{count}}"
-  },
-  "recaps_story_new_people_title": "חדשים במסלול שלך",
-  "recaps_story_next": "השקופית הבאה",
-  "recaps_story_orbit_back": "חזרה למסלול",
-  "recaps_story_orbit_title": "מי היה במסלול שלך",
-  "recaps_story_pause": "השהיה",
-  "recaps_story_people_days": {
-    "one": "יום 1 בקשר",
-    "other": "{{count}} ימים בקשר"
-  },
-  "recaps_story_places_text": "%{away} מחוץ לבית, %{home} בבית ב%{city}.",
-  "recaps_story_places_text_away": "%{away} מחוץ לבית.",
-  "recaps_story_places_title": "מקומות ב%{month}",
-  "recaps_story_play": "הפעלה",
-  "recaps_story_previous": "השקופית הקודמת",
-  "recaps_story_quiz_insight_place": {
-    "one": "היום שבו היית בקשר עם %{name} היה ב%{place}.",
-    "other": "{{count}} מהימים שבהם היית בקשר עם %{name} היו ב%{place}."
-  },
-  "recaps_story_quiz_insight_tag": {
-    "one": "%{tag} הופיע ביום שבו היית בקשר עם %{name}.",
-    "other": "%{tag} הופיע ב-{{count}} מהימים שבהם היית בקשר עם %{name}."
-  },
-  "recaps_story_quiz_right": "אתה מכיר את האנשים שלך.",
-  "recaps_story_quiz_title": "נחשו מי שיחק את התפקיד הגדול ביותר",
-  "recaps_story_quiz_wrong": "כמעט. זה היה %{name}.",
-  "recaps_story_ready": "מוכן לצפייה",
-  "recaps_story_rough_added": "נוסף",
-  "recaps_story_rough_all_hint": "יש משהו שחוזר יותר מפעם אחת?",
-  "recaps_story_rough_all_title": {
-    "one": "לילה אחד, זה לצד זה",
-    "other": "כל ה־{{count}}, זה לצד זה"
-  },
-  "recaps_story_rough_ask_hint": "אפשר לבחור כמה שרוצים.",
-  "recaps_story_rough_ask_title": "מה לדעתך עמד מאחוריהם?",
-  "recaps_story_rough_back": "חזרה לסיכום",
-  "recaps_story_rough_closing_body": "את הימים שלך אף אחד לא מכיר טוב יותר, וכל תיעוד עוזר.",
-  "recaps_story_rough_closing_title": "ככה, במבט לאחור, הדפוסים מתבהרים.",
-  "recaps_story_rough_done": "סיום",
-  "recaps_story_rough_evening": "%{weekday} בערב",
-  "recaps_story_rough_eyebrow": "לילה קשה %{position} מתוך %{count}",
-  "recaps_story_rough_felt": "רגשות",
-  "recaps_story_rough_missed": "פספסתי תג",
-  "recaps_story_rough_more": {
-    "one": "+1 נוסף",
-    "other": "+{{count}} נוספים"
-  },
-  "recaps_story_rough_most_days": "ברוב הימים",
-  "recaps_story_rough_nights": "לילות קשים",
-  "recaps_story_rough_not_sure": "לא ברור",
-  "recaps_story_rough_note": "הערה",
-  "recaps_story_rough_nothing": "לא תועד כלום",
-  "recaps_story_rough_people": "בקשר עם",
-  "recaps_story_rough_people_short": "אנשים",
-  "recaps_story_rough_tags": "תגים",
-  "recaps_story_share": "שיתוף",
-  "recaps_story_share_heading_best": "היום הכי טוב שלי",
-  "recaps_story_share_heading_coming": "השנה שלי עד עכשיו",
-  "recaps_story_share_heading_cover": "הפיקסלים שלי",
-  "recaps_story_share_heading_hard": "מה שהכביד עליי",
-  "recaps_story_share_heading_lifted": "מה שרומם אותי",
-  "recaps_story_share_heading_new": "חדשים במסלול שלי",
-  "recaps_story_share_heading_orbit": "המסלול שלי",
-  "recaps_story_share_shuffle": "ערבוב תמונות",
-  "recaps_story_share_title": "%{month} שלי",
-  "recaps_story_sleep_ask": {
-    "one": "לילה אחד היה קשה. להסתכל מקרוב?",
-    "other": "{{count}} לילות היו קשים. להסתכל מקרוב?"
-  },
-  "recaps_story_sleep_hint": "פס מלא יותר, שינה טובה יותר.",
-  "recaps_story_sleep_look": "בואו נסתכל",
-  "recaps_story_sleep_skip": "לא עכשיו",
-  "recaps_story_sleep_title": "הלילות שלך ב%{month}",
   "recaps_what_moves_places": "מקומות",
   "recaps_what_moves_text": "מצב רוח בימים שבהם זה היה בהשוואה לימים בלי, בדרגות מצב רוח.",
   "recaps_what_moves_title": "מה מזיז את מצב הרוח שלך",

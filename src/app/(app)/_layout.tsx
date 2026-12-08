@@ -361,19 +361,6 @@ const AppLayout = () => {
             options={{ ...pageOptions, title: t("not_found_title") }}
           />
           <Stack.Screen
-            name="recaps/story/[date]"
-            // oxlint-disable-next-line pixy-standards/modal-route-shows-header -- media overlay: stories draw their own close.
-            options={{
-              // Transparent: the screen below stays visible while the story
-              // grows out of its card and shrinks back. The story animates
-              // itself (`useStoryTransition`).
-              presentation: "transparentModal",
-              headerShown: false,
-              animation: "none",
-              gestureEnabled: false,
-            }}
-          />
-          <Stack.Screen
             name="recaps/[kind]/[date]"
             options={getRecapsOptions(pageOptions, colors.background)}
           />
@@ -475,10 +462,6 @@ const AppLayout = () => {
             <Stack.Screen
               name="dev/playground/design-system"
               options={{ ...settings.page, title: "Design System" }}
-            />
-            <Stack.Screen
-              name="dev/playground/recap-story"
-              options={{ headerShown: false, animation: "fade" }}
             />
           </Stack.Protected>
         </Stack>

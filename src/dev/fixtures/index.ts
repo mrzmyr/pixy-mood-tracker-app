@@ -11,7 +11,6 @@ import { withTimeline } from "@/dev/fixtures/timeline";
 import { FIXTURE_AVATAR_BASE64 } from "@/dev/fixtures/avatar";
 import { withChaos } from "@/dev/fixtures/chaos";
 import { withPersona } from "@/dev/fixtures/personas";
-import { withRecapStory } from "@/dev/fixtures/recap-story";
 
 type FixtureFile = typeof fresh | typeof empty | typeof seed | typeof year;
 
@@ -255,13 +254,6 @@ export const FIXTURES: Fixture[] = [
       "4 weeks ending today, every step filled heavily: 8+ emotions and tags, 3+ people, 4+ photos, long notes.",
     endsToday: true,
     data: withPersona("nina")(asExport(empty)),
-  },
-  {
-    id: "recap-story",
-    title: "Recap story",
-    description:
-      "Last month as a full month story: every Saturday swimming, Handover on 2 of 3 harder days, first days at the sea, 10 photo days, Ada and Chuky. Plus 12 check-ins the month before.",
-    data: withRecapStory(asExport(empty)),
   },
 ];
 

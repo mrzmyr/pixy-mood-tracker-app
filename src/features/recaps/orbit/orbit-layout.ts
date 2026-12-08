@@ -1,7 +1,12 @@
 import type { Person } from "@/features/people";
-import type { OrbitSlide } from "./types";
 
-/** Orbit sizes as shares of the canvas width. Same on screen and in the share image. */
+/** Person and their connected days in the range. */
+export interface ConnectedPerson {
+  personId: string;
+  days: number;
+}
+
+/** Orbit sizes as shares of the canvas width. */
 export const ORBIT_SIZE = {
   self: 0.22,
   /** Smallest planet. */
@@ -48,7 +53,7 @@ const orbitOf = (closeness: number) => {
  * the user in `connected` order, first at the top, so neighbors never touch.
  */
 export const placePlanets = (
-  connected: OrbitSlide["people"],
+  connected: ConnectedPerson[],
   people: ReadonlyMap<string, Person>,
   width: number,
   closeness?: (personId: string) => number

@@ -1,8 +1,8 @@
 import { Easing } from "react-native-reanimated";
 
 /**
- * Animation durations in ms. Pick a step by role. One-off choreography, such
- * as a recap story reveal, may time itself.
+ * Animation durations in ms. Pick a step by role. One-off choreography may
+ * time itself.
  */
 export const DURATION = {
   /** Press-down and release feedback. */

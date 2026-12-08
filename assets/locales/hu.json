@@ -676,6 +676,7 @@
   "onboarding_step_5_title": "Komolyan vesszük az adatvédelmet, és óvatosan kezeljük adatait.",
   "onboarding_tagline": "Lásd, mi alakítja, hogyan érzed magad.",
   "orbit": "Pálya",
+  "orbit_back": "Vissza a pályához",
   "orbit_days_ago": {
     "one": "1 napja",
     "other": "{{count}} napja"
@@ -684,6 +685,10 @@
   "orbit_months_ago": {
     "one": "1 hónapja",
     "other": "{{count}} hónapja"
+  },
+  "orbit_people_days": {
+    "one": "1 nap kapcsolat",
+    "other": "{{count}} nap kapcsolat"
   },
   "orbit_range": "Időszak",
   "orbit_range_12_months": "Elmúlt 12 hónap",
@@ -843,139 +848,6 @@
   "recaps_people_mood_title": "Hangulat a kapcsolat napjain",
   "recaps_period_next": "Következő időszak",
   "recaps_period_previous": "Előző időszak",
-  "recaps_story_banner_label_month": "Havi visszatekintés",
-  "recaps_story_banner_title": "Visszatekintés: %{month}",
-  "recaps_story_best_day_ask": "Oldd fel, és nézd meg a hónap legjobb napját",
-  "recaps_story_best_day_show": "Legjobb napod megjelenítése",
-  "recaps_story_best_day_slide": "Csúsztasd a feloldáshoz",
-  "recaps_story_coming_text": {
-    "one": "Még 1 pixel vár rád. Napról napra.",
-    "other": "Még {{count}} pixel vár rád. Napról napra."
-  },
-  "recaps_story_coming_title": {
-    "one": "%{year}: még 1 nap van hátra",
-    "other": "%{year}: még {{count}} nap van hátra"
-  },
-  "recaps_story_cover_note_1": {
-    "one": "1 kitöltött pixel. Ez igazi teljesítmény.",
-    "other": "{{count}} kitöltött pixel. Ez igazi teljesítmény."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Egyszer megálltál, hogy figyelj, hogy érzed magad. Ez számít.",
-    "other": "{{count}} alkalommal megálltál, hogy figyelj, hogy érzed magad. Ez számít."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "1 napon szántál időt magadra. Lehetsz rá büszke.",
-    "other": "{{count}} napon szántál időt magadra. Lehetsz rá büszke."
-  },
-  "recaps_story_cover_note_full": "%{month} minden napjának megvan a pixele. Ez igazi teljesítmény.",
-  "recaps_story_cover_pixels_title": "pixel · %{month}",
-  "recaps_story_days": {
-    "one": "1 nap",
-    "other": "{{count}} nap"
-  },
-  "recaps_story_hard_title": "%{tag} a nehezebb napjaiddal járt együtt",
-  "recaps_story_lifted_note": "A címke nélküli napokhoz képest.",
-  "recaps_story_lifted_title": "%{tag}: a legkönnyebb napok",
-  "recaps_story_missed_add": {
-    "one": "Hozzáadás 1 estéhez",
-    "other": "Hozzáadás {{count}} estéhez"
-  },
-  "recaps_story_missed_create": "„{{name}}” létrehozása",
-  "recaps_story_missed_evenings_hint": "Add hozzá a(z) „%{tag}” címkét azokhoz az estékhez, amikor jelen volt. Ezt kihagyhatod.",
-  "recaps_story_missed_evenings_title": "Hozzáadás estékhez",
-  "recaps_story_missed_hint": "Válassz egyet, amit már használsz, vagy hozz létre újat.",
-  "recaps_story_missed_not_now": "Most nem",
-  "recaps_story_missed_search": "Keresés vagy létrehozás",
-  "recaps_story_missed_title": "Melyik címke hiányzik?",
-  "recaps_story_new_people_line_1": "Nézd, ki talált utat a napjaidba.",
-  "recaps_story_new_people_line_10": "Nem minden hónap hoz valaki újat. Ez igen.",
-  "recaps_story_new_people_line_11": "A pályád változik, apránként.",
-  "recaps_story_new_people_line_12": "Ezek új történetek első oldalai.",
-  "recaps_story_new_people_line_2": "Minden történet új szereplőket kap. Itt vannak a tieid.",
-  "recaps_story_new_people_line_3": "Minden pálya egy névvel nő egyszerre.",
-  "recaps_story_new_people_line_4": "Új nevek, új fejezetek.",
-  "recaps_story_new_people_line_5": "A napjaid egy kicsit több helyet csináltak.",
-  "recaps_story_new_people_line_6": "Minden kapcsolat egy első nappal kezdődik.",
-  "recaps_story_new_people_line_7": "A világod egy kicsit nőtt ebben a hónapban.",
-  "recaps_story_new_people_line_8": "Egy első szia lehet valaminek a kezdete.",
-  "recaps_story_new_people_line_9": "Íme, kik lettek a történeted részei.",
-  "recaps_story_new_people_more": {
-    "one": "És még 1",
-    "other": "És még {{count}}"
-  },
-  "recaps_story_new_people_title": "Új a pályádon",
-  "recaps_story_next": "Következő dia",
-  "recaps_story_orbit_back": "Vissza a pályához",
-  "recaps_story_orbit_title": "Ki volt a pályádon",
-  "recaps_story_pause": "Szünet",
-  "recaps_story_people_days": {
-    "one": "1 nap kapcsolat",
-    "other": "{{count}} nap kapcsolat"
-  },
-  "recaps_story_places_text": "%{away} távol, %{home} otthon (%{city}).",
-  "recaps_story_places_text_away": "%{away} távol otthonról.",
-  "recaps_story_places_title": "helyek · %{month}",
-  "recaps_story_play": "Lejátszás",
-  "recaps_story_previous": "Előző dia",
-  "recaps_story_quiz_insight_place": {
-    "one": "A nap, amikor kapcsolatban voltál vele (%{name}), itt telt: %{place}.",
-    "other": "{{count}} nap azok közül, amikor kapcsolatban voltál vele (%{name}), itt telt: %{place}."
-  },
-  "recaps_story_quiz_insight_tag": {
-    "one": "%{tag} azon a napon is szerepelt, amikor kapcsolatban voltál vele: %{name}.",
-    "other": "%{tag} {{count}} napon szerepelt azok közül, amikor kapcsolatban voltál vele: %{name}."
-  },
-  "recaps_story_quiz_right": "Ismered az embereidet.",
-  "recaps_story_quiz_title": "Találd ki, ki játszotta a legnagyobb szerepet",
-  "recaps_story_quiz_wrong": "Majdnem. %{name} volt az.",
-  "recaps_story_ready": "Megnézhető",
-  "recaps_story_rough_added": "hozzáadva",
-  "recaps_story_rough_all_hint": "Látsz valamit többször is?",
-  "recaps_story_rough_all_title": {
-    "one": "1 éjszaka egy pillantásra",
-    "other": "Mind a {{count}} egymás mellett"
-  },
-  "recaps_story_rough_ask_hint": "Válassz annyit, amennyit szeretnél.",
-  "recaps_story_rough_ask_title": "Szerinted mi állt mögöttük?",
-  "recaps_story_rough_back": "Vissza a visszatekintéshez",
-  "recaps_story_rough_closing_body": "A napjaidat te ismered a legjobban, és minden bejegyzés segít.",
-  "recaps_story_rough_closing_title": "Az ilyen visszatekintéstől lesznek tisztábbak a minták.",
-  "recaps_story_rough_done": "Kész",
-  "recaps_story_rough_evening": "%{weekday} este",
-  "recaps_story_rough_eyebrow": "Nehéz éjszaka: %{position}/%{count}",
-  "recaps_story_rough_felt": "Érzések",
-  "recaps_story_rough_missed": "Kimaradt egy címke",
-  "recaps_story_rough_more": {
-    "one": "+1 további",
-    "other": "+{{count}} további"
-  },
-  "recaps_story_rough_most_days": "a legtöbb napon",
-  "recaps_story_rough_nights": "Nehéz éjszakák",
-  "recaps_story_rough_not_sure": "Nem tudom",
-  "recaps_story_rough_note": "Jegyzet",
-  "recaps_story_rough_nothing": "Nincs bejegyzés",
-  "recaps_story_rough_people": "Kapcsolatban",
-  "recaps_story_rough_people_short": "Emberek",
-  "recaps_story_rough_tags": "Címkék",
-  "recaps_story_share": "Megosztás",
-  "recaps_story_share_heading_best": "A legjobb napom",
-  "recaps_story_share_heading_coming": "Az évem eddig",
-  "recaps_story_share_heading_cover": "A pixeleim",
-  "recaps_story_share_heading_hard": "Ami nyomasztott",
-  "recaps_story_share_heading_lifted": "Ami feldobott",
-  "recaps_story_share_heading_new": "Újak a pályámon",
-  "recaps_story_share_heading_orbit": "A pályám",
-  "recaps_story_share_shuffle": "Fotók keverése",
-  "recaps_story_share_title": "Az én %{month} hónapom",
-  "recaps_story_sleep_ask": {
-    "one": "1 éjszaka nehéz volt. Megnézzük közelebbről?",
-    "other": "{{count}} éjszaka nehéz volt. Megnézzük közelebbről?"
-  },
-  "recaps_story_sleep_hint": "Teltebb oszlop, jobb alvás.",
-  "recaps_story_sleep_look": "Nézzük",
-  "recaps_story_sleep_skip": "Most nem",
-  "recaps_story_sleep_title": "Éjszakáid: %{month}",
   "recaps_what_moves_places": "Helyek",
   "recaps_what_moves_text": "Hangulat azokon a napokon, amikor jelen volt, azokhoz képest, amikor nem, hangulatszintekben.",
   "recaps_what_moves_title": "Mi mozgatja a hangulatodat",
