@@ -14,8 +14,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { v4 as uuidv4 } from "uuid";
 import { HeaderButton } from "@/components/header-button";
 import ModalHeader from "@/components/modal-header";
-import TextArea from "@/components/text-area";
-import { MAX_MESSAGE_LENGTH } from "@/constants/config";
 import { SPACE } from "@/constants/space";
 import { hasNegativeEmotion, TagPicker } from "@/features/logger";
 import { useLogState, useLogUpdater } from "@/features/logs";
@@ -27,6 +25,7 @@ import {
 } from "@/features/people";
 import { useStoreReviewPrompt } from "@/features/review";
 import type { Tag } from "@/features/tags";
+import { VoiceNoteButton } from "@/features/voice";
 import useColors from "@/hooks/use-colors";
 import { useDiscardGuard } from "@/hooks/use-discard-guard";
 import { t } from "@/lib/translation";
@@ -37,53 +36,20 @@ import { useVoicePrefill } from "../use-voice-prefill";
 import { getSheetSections } from "../sheet-sections";
 import { QuickCheckInEmotions } from "./quick-check-in-emotions";
 import { QuickCheckInMoodSlide } from "./quick-check-in-mood-slide";
+import { FocusView, Note, useNoteVoice } from "./quick-check-in-note";
 import { PeopleRow, QuickCheckInListSheets } from "./quick-check-in-pickers";
 import {
   QuickCheckInPhotos,
   useQuickCheckInPhotos,
 } from "./quick-check-in-photos";
-import { INSET, QuickCheckInSection } from "./quick-check-in-section";
+import { QuickCheckInSection } from "./quick-check-in-section";
 import type { InfluenceOption } from "../ranking";
-
-/**
- * Note grows from one line up to about five. iOS puts the line height slack
- * above the text, so the top padding is 4 pt smaller: one line then sits in
- * the vertical middle. Set top and bottom: `paddingVertical` would lose to
- * the `paddingTop` of `TextArea`.
- */
-const NOTE_STYLE = {
-  height: undefined,
-  maxHeight: 140,
-  paddingTop: 10,
-  paddingBottom: 14,
-};
 
 /** Swiping between slides closes the keyboard. */
 const handleSlideDrag = () => Keyboard.dismiss();
 
 /** Emotion grid and people row pad themselves to the screen edges. */
 const SELF_PADDED = { paddingHorizontal: 0 };
-
-/** The note, above the sections. Always open. */
-const Note = ({
-  message,
-  onChange,
-}: {
-  message: string;
-  onChange: (message: string) => void;
-}) => (
-  <View style={{ paddingHorizontal: INSET, paddingBottom: SPACE.xxl }}>
-    <TextArea
-      testID="quick-check-in-note"
-      accessibilityLabel={t("logger_step_message")}
-      placeholder={t("log_note_question")}
-      value={message}
-      onChange={onChange}
-      maxLength={MAX_MESSAGE_LENGTH}
-      style={NOTE_STYLE}
-    />
-  </View>
-);
 
 /**
  * Close and Save: iOS sheet bar items, Android Material top app bar. No
@@ -155,7 +121,8 @@ const QuickCheckInHeader = ({
  * tags"), and photos. Swiping forward needs a mood; swiping back returns to it.
  * Swiping pauses while the emotion pages, which swipe themselves, show. Each section folds under a hairline divider; the folded state stays
  * on the device. The full list of people opens in a sheet, with "Add
- * Person" on top. Opens from the calendar, from voice mode (with
+ * Person" on top. Flag `voice-mode`: a mic in the note starts voice input
+ * (`useNoteVoice`). Opens from the calendar, from voice mode (with
  * `prefill`), and from More in the Android notification.
  *
  * - `id` names an entry saved in the notification: the screen edits it.
@@ -212,12 +179,15 @@ export const QuickCheckIn = () => {
     onChange: (value) =>
       setDraft((current) => ({ ...current, photos: value, source: "user" })),
   });
+  const { isListening, pageRef, handlePageLayout, noteProps, voiceButton } =
+    useNoteVoice({ message, onMessage: setMessage });
   const [isPeopleOpen, setIsPeopleOpen] = useState(false);
   const { width: windowWidth } = useWindowDimensions();
   const slidesRef = useRef<ScrollView>(null);
   const [isEmotionPaging, setIsEmotionPaging] = useState(false);
   // A tag chip drag must not scroll the page or the slides.
   const [isDraggingTag, setIsDraggingTag] = useState(false);
+  const isScrollLocked = isDraggingTag || isListening;
   const rate = (value: LogItem["rating"]) => {
     setRating(value);
     slidesRef.current?.scrollTo({ x: windowWidth, animated: true });
@@ -348,7 +318,7 @@ export const QuickCheckIn = () => {
       }}
     >
       <QuickCheckInHeader
-        canSave={rating !== null}
+        canSave={rating !== null && !isListening}
         onClose={close}
         onSave={save}
       />
@@ -361,7 +331,7 @@ export const QuickCheckIn = () => {
           bounces={false}
           showsHorizontalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
-          scrollEnabled={rating !== null && !isEmotionPaging && !isDraggingTag}
+          scrollEnabled={rating !== null && !isEmotionPaging && !isScrollLocked}
           contentOffset={skipsMood ? { x: windowWidth, y: 0 } : undefined}
           onScrollBeginDrag={handleSlideDrag}
         >
@@ -370,35 +340,26 @@ export const QuickCheckIn = () => {
           </View>
           <View style={{ width: windowWidth }}>
             <ScrollView
+              ref={pageRef}
+              onLayout={handlePageLayout}
               testID="quick-check-in-scroll"
               keyboardShouldPersistTaps="handled"
               keyboardDismissMode="on-drag"
-              scrollEnabled={!isDraggingTag}
+              scrollEnabled={!isScrollLocked}
               contentContainerStyle={{
                 paddingBottom: insets.bottom + SPACE.xxxl,
               }}
             >
-              <Note message={message} onChange={setMessage} />
+              <Note message={message} onChange={setMessage} {...noteProps} />
               {/* Hairlines above and below each section. */}
-              <View
+              <FocusView
+                pointerEvents={isListening ? "none" : "auto"}
                 style={{
                   borderTopWidth: StyleSheet.hairlineWidth,
                   borderColor: colors.logCardBorder,
+                  opacity: isListening ? 0 : 1,
                 }}
               >
-                <QuickCheckInSection
-                  section="emotions"
-                  title={t("emotions")}
-                  contentStyle={SELF_PADDED}
-                >
-                  <QuickCheckInEmotions
-                    picked={emotions}
-                    rating={rating}
-                    items={items}
-                    onToggle={toggleEmotion}
-                    onPagingChange={setIsEmotionPaging}
-                  />
-                </QuickCheckInSection>
                 {sections.people.length > 0 && (
                   <QuickCheckInSection
                     section="people"
@@ -431,7 +392,20 @@ export const QuickCheckIn = () => {
                 >
                   <QuickCheckInPhotos draft={draftPhotos} />
                 </QuickCheckInSection>
-              </View>
+                <QuickCheckInSection
+                  section="emotions"
+                  title={t("emotions")}
+                  contentStyle={SELF_PADDED}
+                >
+                  <QuickCheckInEmotions
+                    picked={emotions}
+                    rating={rating}
+                    items={items}
+                    onToggle={toggleEmotion}
+                    onPagingChange={setIsEmotionPaging}
+                  />
+                </QuickCheckInSection>
+              </FocusView>
             </ScrollView>
           </View>
         </ScrollView>
@@ -443,6 +417,7 @@ export const QuickCheckIn = () => {
         onToggle={togglePerson}
         onClose={() => setIsPeopleOpen(false)}
       />
+      {voiceButton && <VoiceNoteButton {...voiceButton} />}
     </View>
   );
 };

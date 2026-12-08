@@ -83,20 +83,20 @@ export const ProfileForm = () => {
     }
     setIsSaving(true);
     let avatar = removePhoto ? null : settings.profileAvatar;
-    if (pendingImageUri !== null) {
-      try {
+    try {
+      if (pendingImageUri !== null) {
         avatar = await saveProfilePhoto({ sourceUri: pendingImageUri });
-      } catch (error) {
-        console.warn(error);
-        Alert.alert(
-          t("people_photo_failed_title"),
-          t("people_photo_failed_message")
-        );
-        setIsSaving(false);
-        return;
+      } else if (removePhoto) {
+        await deleteProfilePhotos();
       }
-    } else if (removePhoto) {
-      await deleteProfilePhotos();
+    } catch (error) {
+      setIsSaving(false);
+      console.warn(error);
+      Alert.alert(
+        t("people_photo_failed_title"),
+        t("people_photo_failed_message")
+      );
+      return;
     }
 
     const trimmed = name.trim();

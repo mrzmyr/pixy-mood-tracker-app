@@ -103,6 +103,9 @@ export const PromoCards = () => {
         const response = await fetch(ANNOUNCEMENTS_URL, {
           signal: controller.signal,
         });
+        if (!response.ok) {
+          return;
+        }
         setAnnouncements(
           pick(AnnouncementsSchema.parse(await response.json()))
         );

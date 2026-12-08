@@ -3,7 +3,8 @@ import { RADIUS } from "@/constants/radius";
 import type { RATING_MAPPING } from "@/constants/ratings";
 import { EmotionIndicator, EMOTIONS } from "@/features/logger";
 import { PersonAvatar, usePeopleState } from "@/features/people";
-import { TagIcon, useTagsState } from "@/features/tags";
+import { useTagsState } from "@/features/tags";
+import useColors from "@/hooks/use-colors";
 import useScale from "@/hooks/use-scale";
 import { useSetting } from "@/state/settings";
 import type { TranscriptWord } from "../transcript-words";
@@ -12,6 +13,21 @@ import type { TranscriptWord } from "../transcript-words";
 const AVATAR_SIZE = 20;
 const ICON_SIZE = 18;
 const PIXEL_SIZE = 16;
+const DOT_SIZE = 10;
+
+const TagDot = ({ color }: { color: string }) => {
+  const colors = useColors();
+  return (
+    <View
+      style={{
+        width: DOT_SIZE,
+        height: DOT_SIZE,
+        borderRadius: RADIUS.full,
+        backgroundColor: colors.tags[color]?.dot,
+      }}
+    />
+  );
+};
 
 const MoodPixel = ({ rating }: { rating: string }) => {
   const scale = useScale(useSetting("scaleType"));
@@ -30,8 +46,8 @@ const MoodPixel = ({ rating }: { rating: string }) => {
 };
 
 /**
- * Icon of the item a spoken word selects: avatar for a person, tag icon in
- * the tag color, emotion icon, or a pixel in the mood color. Nothing when
+ * Icon of the item a spoken word selects: avatar for a person, dot in the tag
+ * color, emotion icon, or a pixel in the mood color. Nothing when
  * the item is gone.
  */
 export const VoiceMark = ({
@@ -50,9 +66,7 @@ export const VoiceMark = ({
     }
     case "tag": {
       const tag = tags.find(({ id }) => id === mark.id);
-      return tag ? (
-        <TagIcon icon={tag.icon} color={tag.color} size={ICON_SIZE} />
-      ) : null;
+      return tag ? <TagDot color={tag.color} /> : null;
     }
     case "emotion": {
       const emotion = EMOTIONS.find(({ key }) => key === mark.id);

@@ -85,7 +85,7 @@ describe("useRecapNotificationSync()", () => {
     jest.useRealTimers();
   });
 
-  test("schedules period ends at the reminder time, marked with the period", async () => {
+  test("schedules the year end at the reminder time, marked with the period", async () => {
     const { state } = await renderSync({
       settings: { recapNotificationsEnabled: true, reminderTime: "21:15" },
       flag: "on",
@@ -94,14 +94,12 @@ describe("useRecapNotificationSync()", () => {
     await waitFor(() => {
       expect(state.requests?.length).toBeGreaterThan(0);
     });
-    const kinds = new Set(state.requests?.map(({ data }) => data.kind));
-    expect(kinds).toEqual(new Set(["month", "year"]));
-    expect(state.requests).toContainEqual(
+    expect(state.requests).toEqual([
       expect.objectContaining({
-        at: new Date(2026, 9, 31, 21, 15),
-        data: { kind: "month", date: "2026-10-31" },
-      })
-    );
+        at: new Date(2026, 11, 31, 21, 15),
+        data: { kind: "year", date: "2026-12-31" },
+      }),
+    ]);
   });
 
   test("reschedules when the reminder time changes", async () => {

@@ -78,8 +78,8 @@ const AddPersonButton = () => {
  * archived people and the active people while `isListVisible`.
  *
  * Like Settings > Tags: tap a person to edit, drag the handle to reorder.
- * iOS: large title, search on pull-down, Liquid Glass plus in the bar. The
- * list is the screen's first child, else iOS does not collapse the title.
+ * iOS: search on pull-down, Liquid Glass plus in the bar. The list is the
+ * screen's first child, else iOS does not collapse the search bar.
  * Android and web keep the bottom Add button.
  */
 export const SettingsPeople = ({
@@ -177,6 +177,8 @@ export const SettingsPeople = ({
             <Stack.Toolbar.Button
               icon="plus"
               accessibilityLabel={t("people_add")}
+              variant="prominent"
+              tintColor={colors.primaryButtonBackground}
               disabled={limitReached}
               onPress={() => router.push("/people/create")}
             >
@@ -205,7 +207,10 @@ export const SettingsPeopleArchive = () => {
       style={{ flex: 1, backgroundColor: colors.background }}
       testID="people-archive"
     >
-      <ScrollView style={{ flex: 1 }}>
+      <ScrollView
+        style={{ flex: 1 }}
+        contentInsetAdjustmentBehavior="automatic"
+      >
         <PeopleList
           people={archived}
           limitReached={false}

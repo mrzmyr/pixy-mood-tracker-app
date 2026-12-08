@@ -17,7 +17,6 @@ export const FEATURE_FLAGS = [
   "quick-check-in",
   "recaps",
   "support-pixy",
-  "tag-icons",
   "voice-mode",
 ] as const;
 
@@ -91,11 +90,6 @@ export const FEATURE_FLAG_DETAILS: Record<
   "support-pixy": {
     description: "Support Pixy card",
     location: "Settings, below Development",
-  },
-  "tag-icons": {
-    description:
-      "Tag icons in the tag list, check-in tag chips, and the name field; icon and color picker sheet, suggested icons",
-    location: "Tags > Create Tag, Edit Tag, tag list; Check-in > Tags",
   },
   "voice-mode": {
     description: "Talk about your day; Pixy prefills a check-in",

@@ -1,9 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useImperativeHandle, useRef, useState } from "react";
+import type { Ref } from "react";
 import { Platform, Pressable, StyleSheet, View } from "react-native";
 import { GlassView, isGlassEffectAPIAvailable } from "expo-glass-effect";
 import * as Linking from "expo-linking";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, {
+  FadeIn,
+  FadeOut,
   KeyboardState,
   useAnimatedKeyboard,
   useAnimatedStyle,
@@ -24,6 +27,7 @@ import { t } from "@/lib/translation";
 import { useAnalytics } from "@/state/analytics";
 import { blockedCopy } from "../blocked-copy";
 import { useVoiceTranscription } from "../use-voice-transcription";
+import { VoiceGlow } from "./voice-glow";
 import { VoiceInputPill } from "./voice-input-pill";
 
 const HAS_GLASS = Platform.OS === "ios" && isGlassEffectAPIAvailable();
@@ -46,6 +50,11 @@ export const VOICE_NOTE_BUTTON_TEST_ID = "logger-voice-note";
 /** Test ID of the voice input pill, for `TextWrap` and e2e flows. */
 export const VOICE_NOTE_PILL_TEST_ID = "logger-voice-note-pill";
 
+/** Opens the pill from a mic button of the parent. */
+export interface VoiceNoteHandle {
+  start: () => void;
+}
+
 const joinNote = (note: string, spoken: string) => {
   if (spoken === "") {
     return note;
@@ -58,17 +67,23 @@ const joinNote = (note: string, spoken: string) => {
 
 /**
  * Mic button above the logger save button. Tap: the voice input pill slides
- * up from the bottom and the spoken words join the note, live. The pill
+ * up from the bottom over the voice glow, and the spoken words join the
+ * note, live. The pill
  * pauses, resumes, and ends with its check, then slides back down. The
  * parent shows `onText` text in the note input and hides its save button
  * while the pill shows.
  */
 export const VoiceNoteButton = ({
+  ref,
+  hasButton = true,
   getNote,
   onStart,
   onText,
   onStop,
 }: {
+  ref?: Ref<VoiceNoteHandle>;
+  /** `false`: no mic button. The parent has its own and calls `start`. */
+  hasButton?: boolean;
   /** Current note text, read when listening starts. */
   getNote: () => string;
   /** The pill opens. Dismiss the keyboard and hide the save button here. */
@@ -187,6 +202,8 @@ export const VoiceNoteButton = ({
     }
   };
 
+  useImperativeHandle(ref, () => ({ start }));
+
   const finish = () => {
     const text = voice.stop();
     const sessionSpoken = text.slice(session.spokenOffset).trim();
@@ -244,7 +261,6 @@ export const VoiceNoteButton = ({
         canResume={voice.status === "paused"}
         isListening={voice.status === "listening"}
         hasText={note.trim() !== ""}
-        level={voice.level}
         doneLabel={t("done")}
         onPause={() => {
           haptics.selection();
@@ -259,8 +275,36 @@ export const VoiceNoteButton = ({
     </Animated.View>
   );
 
+  // Under the pill, over the note: shows the voice level.
+  const glow = isOpen && (
+    <Animated.View
+      pointerEvents="none"
+      entering={FadeIn.duration(DURATION.base)}
+      exiting={FadeOut.duration(DURATION.fast)}
+      style={[StyleSheet.absoluteFill, { zIndex: 998 }]}
+    >
+      <VoiceGlow
+        level={voice.level}
+        isPaused={voice.status === "paused"}
+        isPreparing={
+          voice.status === "requesting" || voice.status === "preparing"
+        }
+      />
+    </Animated.View>
+  );
+
+  if (!hasButton) {
+    return (
+      <>
+        {glow}
+        {pill}
+      </>
+    );
+  }
+
   return (
     <>
+      {glow}
       {pill}
       <Animated.View
         pointerEvents={isOpen ? "none" : "auto"}

@@ -78,7 +78,7 @@ export const TagCategories = ({
       return;
     }
     const ids = categories.map((category) => category.id);
-    [ids[index], ids[target]] = [ids[target], ids[index]];
+    ids.splice(target, 0, ...ids.splice(index, 1));
     reorder(ids, "accessibility_action");
   };
 

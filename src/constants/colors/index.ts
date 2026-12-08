@@ -4,7 +4,11 @@ import colors from "@/constants/colors/tailwind-colors";
 
 import { TAG_COLOR_NAMES } from "@/constants/config";
 import scales from "@/constants/colors/scales";
-import { fieldColors, groupedColors } from "@/constants/colors/grouped";
+import {
+  fieldColors,
+  groupedColors,
+  groupedFieldBackground,
+} from "@/constants/colors/grouped";
 
 type TagColorKey = (typeof TAG_COLOR_NAMES)[number];
 
@@ -15,10 +19,6 @@ interface TagColors {
     background: string;
     text: string;
     border: string;
-    /** Tag icon outline. Light: darker shade, so pale colors stay visible on white. */
-    iconStroke: string;
-    /** Tag icon tint layer, drawn at low opacity under the outline. */
-    iconTint: string;
   };
 }
 
@@ -42,8 +42,6 @@ for (const color of tagColorNames) {
     background: scale["700"],
     text: scale["200"],
     border: scale["600"],
-    iconStroke: scale["400"],
-    iconTint: scale["500"],
   };
   tagsLight[color] = {
     title: color,
@@ -51,8 +49,6 @@ for (const color of tagColorNames) {
     background: scale["200"],
     text: scale["700"],
     border: scale["400"],
-    iconStroke: scale["700"],
-    iconTint: scale["400"],
   };
 }
 
@@ -214,6 +210,8 @@ const light = {
 
   // Platform field colors (`grouped.ts`). Fields have no border.
   textInputBackground: fieldColors.light.background,
+  /** Field straight on the grouped page `background`. */
+  textInputGroupedBackground: groupedFieldBackground.light,
   textInputText: fieldColors.light.text,
   textInputPlaceholder: fieldColors.light.placeholder,
   /** Avatar without photo. Field fill, so it reads on page and row. */
@@ -470,6 +468,7 @@ const dark: IColors & {
   dangerButtonBorder: colors.neutral[800],
 
   textInputBackground: fieldColors.dark.background,
+  textInputGroupedBackground: groupedFieldBackground.dark,
   textInputText: fieldColors.dark.text,
   textInputPlaceholder: fieldColors.dark.placeholder,
   avatarBackground: fieldColors.dark.background,
