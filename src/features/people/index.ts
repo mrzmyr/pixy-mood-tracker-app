@@ -1,5 +1,6 @@
 export type { ContactList, ContactSummary, PeopleSources } from "./sources";
 export { PeopleList } from "./components/people-list";
+export { PeopleListSheet } from "./components/people-list-sheet";
 export { PersonAvatar } from "./components/person-avatar";
 export { PersonChip } from "./components/person-chip";
 export { getPersonMenuActions, usePersonMenu } from "./hooks/use-person-menu";
