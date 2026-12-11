@@ -676,6 +676,7 @@
   "onboarding_step_5_title": "Λαμβάνουμε σοβαρά υπόψη το απόρρητο και χειριζόμαστε τα δεδομένα σας με προσοχή.",
   "onboarding_tagline": "Δες τι διαμορφώνει το πώς νιώθεις.",
   "orbit": "Τροχιά",
+  "orbit_back": "Πίσω στην τροχιά",
   "orbit_days_ago": {
     "one": "πριν από 1 ημέρα",
     "other": "πριν από {{count}} ημέρες"
@@ -684,6 +685,10 @@
   "orbit_months_ago": {
     "one": "πριν από 1 μήνα",
     "other": "πριν από {{count}} μήνες"
+  },
+  "orbit_people_days": {
+    "one": "1 μέρα σε επαφή",
+    "other": "{{count}} μέρες σε επαφή"
   },
   "orbit_range": "Χρονικό διάστημα",
   "orbit_range_12_months": "Τελευταίοι 12 μήνες",
@@ -843,139 +848,6 @@
   "recaps_people_mood_title": "Διάθεση σε μέρες επαφής",
   "recaps_period_next": "Επόμενη περίοδος",
   "recaps_period_previous": "Προηγούμενη περίοδος",
-  "recaps_story_banner_label_month": "Ανασκόπηση μήνα",
-  "recaps_story_banner_title": "Ανασκόπηση: %{month}",
-  "recaps_story_best_day_ask": "Ξεκλείδωσε για να δεις την καλύτερη μέρα του μήνα",
-  "recaps_story_best_day_show": "Δείξε την καλύτερη μέρα σου",
-  "recaps_story_best_day_slide": "Σύρε για ξεκλείδωμα",
-  "recaps_story_coming_text": {
-    "one": "Σε περιμένει ακόμα 1 pixel. Μία μέρα τη φορά.",
-    "other": "Σε περιμένουν ακόμα {{count}} pixels. Μία μέρα τη φορά."
-  },
-  "recaps_story_coming_title": {
-    "one": "Μένει ακόμα 1 μέρα του %{year}",
-    "other": "Μένουν ακόμα {{count}} μέρες του %{year}"
-  },
-  "recaps_story_cover_note_1": {
-    "one": "1 pixel συμπληρώθηκε. Είναι πραγματικό επίτευγμα.",
-    "other": "{{count}} pixels συμπληρώθηκαν. Είναι πραγματικό επίτευγμα."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Μία φορά σταμάτησες να νιώσεις πώς είσαι. Αυτό μετράει.",
-    "other": "{{count}} φορές σταμάτησες να νιώσεις πώς είσαι. Αυτό μετράει."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "1 μέρα έκανες χρόνο για τον εαυτό σου. Να είσαι περήφανος.",
-    "other": "{{count}} μέρες έκανες χρόνο για τον εαυτό σου. Να είσαι περήφανος."
-  },
-  "recaps_story_cover_note_full": "Κάθε μέρα (%{month}) έχει το pixel της. Είναι πραγματικό επίτευγμα.",
-  "recaps_story_cover_pixels_title": "pixels · %{month}",
-  "recaps_story_days": {
-    "one": "1 μέρα",
-    "other": "{{count}} μέρες"
-  },
-  "recaps_story_hard_title": "%{tag}: συχνά στις πιο δύσκολες μέρες σου",
-  "recaps_story_lifted_note": "Σε σύγκριση με μέρες χωρίς την ετικέτα.",
-  "recaps_story_lifted_title": "Οι μέρες με %{tag} ήταν οι πιο ανάλαφρες",
-  "recaps_story_missed_add": {
-    "one": "Προσθήκη σε 1 βράδυ",
-    "other": "Προσθήκη σε {{count}} βράδια"
-  },
-  "recaps_story_missed_create": "Δημιουργία «{{name}}»",
-  "recaps_story_missed_evenings_hint": "Πρόσθεσε «%{tag}» στα βράδια που ήταν εκεί. Μπορείς να το παραλείψεις.",
-  "recaps_story_missed_evenings_title": "Προσθήκη σε βράδια",
-  "recaps_story_missed_hint": "Διάλεξε μία που ήδη χρησιμοποιείς ή φτιάξε καινούργια.",
-  "recaps_story_missed_not_now": "Όχι τώρα",
-  "recaps_story_missed_search": "Αναζήτηση ή δημιουργία",
-  "recaps_story_missed_title": "Ποια ετικέτα λείπει;",
-  "recaps_story_new_people_line_1": "Δες ποιος βρήκε τον δρόμο προς τις μέρες σου.",
-  "recaps_story_new_people_line_10": "Δεν φέρνει κάθε μήνας κάποιον νέο. Αυτός έφερε.",
-  "recaps_story_new_people_line_11": "Η τροχιά σου αλλάζει, λίγο λίγο.",
-  "recaps_story_new_people_line_12": "Αυτές είναι οι πρώτες σελίδες νέων ιστοριών.",
-  "recaps_story_new_people_line_2": "Κάθε ιστορία αποκτά νέους χαρακτήρες. Αυτοί είναι οι δικοί σου.",
-  "recaps_story_new_people_line_3": "Κάθε τροχιά μεγαλώνει ένα όνομα τη φορά.",
-  "recaps_story_new_people_line_4": "Νέα ονόματα, νέα κεφάλαια.",
-  "recaps_story_new_people_line_5": "Οι μέρες σου έκαναν λίγο περισσότερο χώρο.",
-  "recaps_story_new_people_line_6": "Κάθε σύνδεση ξεκινά με μια πρώτη μέρα.",
-  "recaps_story_new_people_line_7": "Ο κόσμος σου μεγάλωσε λίγο αυτόν τον μήνα.",
-  "recaps_story_new_people_line_8": "Ένα πρώτο γεια μπορεί να είναι η αρχή για κάτι.",
-  "recaps_story_new_people_line_9": "Αυτοί έγιναν μέρος της ιστορίας σου.",
-  "recaps_story_new_people_more": {
-    "one": "Και 1 ακόμα",
-    "other": "Και {{count}} ακόμα"
-  },
-  "recaps_story_new_people_title": "Νέοι στην τροχιά σου",
-  "recaps_story_next": "Επόμενη διαφάνεια",
-  "recaps_story_orbit_back": "Πίσω στην τροχιά",
-  "recaps_story_orbit_title": "Ποιοι ήταν στην τροχιά σου",
-  "recaps_story_pause": "Παύση",
-  "recaps_story_people_days": {
-    "one": "1 μέρα σε επαφή",
-    "other": "{{count}} μέρες σε επαφή"
-  },
-  "recaps_story_places_text": "%{away} μακριά, %{home} στο σπίτι, στην πόλη %{city}.",
-  "recaps_story_places_text_away": "%{away} μακριά από το σπίτι.",
-  "recaps_story_places_title": "μέρη · %{month}",
-  "recaps_story_play": "Αναπαραγωγή",
-  "recaps_story_previous": "Προηγούμενη διαφάνεια",
-  "recaps_story_quiz_insight_place": {
-    "one": "Η μέρα που ήρθες σε επαφή με: %{name} ήταν σε: %{place}.",
-    "other": "{{count}} από τις μέρες που ήρθες σε επαφή με: %{name} ήταν σε: %{place}."
-  },
-  "recaps_story_quiz_insight_tag": {
-    "one": "Το %{tag} εμφανίστηκε τη μέρα που ήρθες σε επαφή με: %{name}.",
-    "other": "Το %{tag} εμφανίστηκε σε {{count}} από τις μέρες που ήρθες σε επαφή με: %{name}."
-  },
-  "recaps_story_quiz_right": "Ξέρεις τους ανθρώπους σου.",
-  "recaps_story_quiz_title": "Μάντεψε ποιος έπαιξε τον μεγαλύτερο ρόλο",
-  "recaps_story_quiz_wrong": "Παραλίγο. Ήταν %{name}.",
-  "recaps_story_ready": "Έτοιμο για προβολή",
-  "recaps_story_rough_added": "προστέθηκε",
-  "recaps_story_rough_all_hint": "Βλέπεις κάτι πάνω από μία φορά;",
-  "recaps_story_rough_all_title": {
-    "one": "1 νύχτα με μια ματιά",
-    "other": "Και οι {{count}} δίπλα δίπλα"
-  },
-  "recaps_story_rough_ask_hint": "Διάλεξε όσες θέλεις.",
-  "recaps_story_rough_ask_title": "Τι πιστεύεις ότι υπήρχε πίσω τους;",
-  "recaps_story_rough_back": "Πίσω στην ανασκόπηση",
-  "recaps_story_rough_closing_body": "Εσύ ξέρεις καλύτερα τις μέρες σου, και κάθε καταγραφή βοηθά.",
-  "recaps_story_rough_closing_title": "Έτσι, κοιτώντας πίσω, τα μοτίβα γίνονται πιο καθαρά.",
-  "recaps_story_rough_done": "Τέλος",
-  "recaps_story_rough_evening": "%{weekday} βράδυ",
-  "recaps_story_rough_eyebrow": "Δύσκολη νύχτα %{position} από %{count}",
-  "recaps_story_rough_felt": "Ένιωσες",
-  "recaps_story_rough_missed": "Ξέχασα μια ετικέτα",
-  "recaps_story_rough_more": {
-    "one": "+1 ακόμα",
-    "other": "+{{count}} ακόμα"
-  },
-  "recaps_story_rough_most_days": "τις περισσότερες μέρες",
-  "recaps_story_rough_nights": "Δύσκολες νύχτες",
-  "recaps_story_rough_not_sure": "Δεν ξέρω",
-  "recaps_story_rough_note": "Σημείωση",
-  "recaps_story_rough_nothing": "Τίποτα καταγεγραμμένο",
-  "recaps_story_rough_people": "Σε επαφή με",
-  "recaps_story_rough_people_short": "Άτομα",
-  "recaps_story_rough_tags": "Ετικέτες",
-  "recaps_story_share": "Κοινοποίηση",
-  "recaps_story_share_heading_best": "Η καλύτερη μέρα μου",
-  "recaps_story_share_heading_coming": "Η χρονιά μου ως τώρα",
-  "recaps_story_share_heading_cover": "Τα pixels μου",
-  "recaps_story_share_heading_hard": "Τι με βάραινε",
-  "recaps_story_share_heading_lifted": "Τι με ανέβασε",
-  "recaps_story_share_heading_new": "Νέοι στην τροχιά μου",
-  "recaps_story_share_heading_orbit": "Η τροχιά μου",
-  "recaps_story_share_shuffle": "Ανακάτεμα φωτογραφιών",
-  "recaps_story_share_title": "Ο %{month} μου",
-  "recaps_story_sleep_ask": {
-    "one": "1 νύχτα ήταν δύσκολη. Να δούμε πιο κοντά;",
-    "other": "{{count}} νύχτες ήταν δύσκολες. Να δούμε πιο κοντά;"
-  },
-  "recaps_story_sleep_hint": "Πιο γεμάτη μπάρα, καλύτερος ύπνος.",
-  "recaps_story_sleep_look": "Ας δούμε",
-  "recaps_story_sleep_skip": "Όχι τώρα",
-  "recaps_story_sleep_title": "Οι νύχτες σου τον %{month}",
   "recaps_what_moves_places": "Μέρη",
   "recaps_what_moves_text": "Διάθεση σε μέρες με αυτό σε σύγκριση με μέρες χωρίς αυτό, σε βήματα διάθεσης.",
   "recaps_what_moves_title": "Τι επηρεάζει τη διάθεσή σου",
@@ -1126,22 +998,6 @@
   "tag_color_teal": "Πετρόλ",
   "tag_color_violet": "Βιολετί",
   "tag_color_yellow": "Κίτρινο",
-  "tag_icon_category_feelings": "Συναισθήματα",
-  "tag_icon_category_food": "Φαγητό & ποτό",
-  "tag_icon_category_health": "Υγεία & ξεκούραση",
-  "tag_icon_category_hobbies": "Χόμπι",
-  "tag_icon_category_nature": "Καιρός & φύση",
-  "tag_icon_category_people": "Άνθρωποι & κοινωνικά",
-  "tag_icon_category_places": "Μέρη & ταξίδια",
-  "tag_icon_category_sports": "Άθληση",
-  "tag_icon_category_symbols": "Σύμβολα",
-  "tag_icon_category_work": "Δουλειά & σπουδές",
-  "tag_icon_change": "Αλλαγή εικονιδίου: {{icon}}",
-  "tag_icon_new_tag": "Νέα ετικέτα",
-  "tag_icon_no_results": "Κανένα εικονίδιο για «{{query}}». Δοκιμάστε μια πιο γενική λέξη.",
-  "tag_icon_results": "Αποτελέσματα",
-  "tag_icon_search": "Αναζήτηση εικονιδίων",
-  "tag_icon_suggestions": "Προτάσεις",
   "tags": "Ετικέτες",
   "tags_add": "Προσθήκη ετικέτας",
   "tags_add_placeholder": "#μεγάλη μέρα",

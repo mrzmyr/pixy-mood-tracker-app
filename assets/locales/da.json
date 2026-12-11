@@ -676,6 +676,7 @@
   "onboarding_step_5_title": "Vi tager privatlivets fred alvorligt og behandler dine data med omhu.",
   "onboarding_tagline": "Se, hvad der former, hvordan du har det.",
   "orbit": "Kredsløb",
+  "orbit_back": "Tilbage til banen",
   "orbit_days_ago": {
     "one": "for 1 dag siden",
     "other": "for {{count}} dage siden"
@@ -684,6 +685,10 @@
   "orbit_months_ago": {
     "one": "for 1 måned siden",
     "other": "for {{count}} måneder siden"
+  },
+  "orbit_people_days": {
+    "one": "1 dag i kontakt",
+    "other": "{{count}} dage i kontakt"
   },
   "orbit_range": "Periode",
   "orbit_range_12_months": "Seneste 12 måneder",
@@ -843,139 +848,6 @@
   "recaps_people_mood_title": "Humør på dage i kontakt",
   "recaps_period_next": "Næste periode",
   "recaps_period_previous": "Forrige periode",
-  "recaps_story_banner_label_month": "Månedens tilbageblik",
-  "recaps_story_banner_title": "Tilbageblik: %{month}",
-  "recaps_story_best_day_ask": "Lås op for at se din bedste dag i måneden",
-  "recaps_story_best_day_show": "Vis din bedste dag",
-  "recaps_story_best_day_slide": "Stryg for at låse op",
-  "recaps_story_coming_text": {
-    "one": "1 pixel mere venter på dig. Én dag ad gangen.",
-    "other": "{{count}} pixels mere venter på dig. Én dag ad gangen."
-  },
-  "recaps_story_coming_title": {
-    "one": "1 dag af %{year} tilbage",
-    "other": "{{count}} dage af %{year} tilbage"
-  },
-  "recaps_story_cover_note_1": {
-    "one": "1 pixel udfyldt. Det er en ægte præstation.",
-    "other": "{{count}} pixels udfyldt. Det er en ægte præstation."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Én gang stoppede du op og mærkede efter, hvordan du har det. Det tæller.",
-    "other": "{{count}} gange stoppede du op og mærkede efter, hvordan du har det. Det tæller."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "På 1 dag gav du dig tid til dig selv. Vær stolt af det.",
-    "other": "På {{count}} dage gav du dig tid til dig selv. Vær stolt af det."
-  },
-  "recaps_story_cover_note_full": "Hver dag i %{month} har sin pixel. Det er en ægte præstation.",
-  "recaps_story_cover_pixels_title": "pixels i %{month}",
-  "recaps_story_days": {
-    "one": "1 dag",
-    "other": "{{count}} dage"
-  },
-  "recaps_story_hard_title": "%{tag} fulgte med dine tungere dage",
-  "recaps_story_lifted_note": "Sammenlignet med dage uden tagget.",
-  "recaps_story_lifted_title": "Dage med %{tag} føltes lettest",
-  "recaps_story_missed_add": {
-    "one": "Tilføj til 1 aften",
-    "other": "Tilføj til {{count}} aftener"
-  },
-  "recaps_story_missed_create": "Opret “{{name}}”",
-  "recaps_story_missed_evenings_hint": "Tilføj “%{tag}” til de aftener, hvor det var der. Du kan springe dette over.",
-  "recaps_story_missed_evenings_title": "Tilføj til aftener",
-  "recaps_story_missed_hint": "Vælg et, du allerede bruger, eller opret et nyt.",
-  "recaps_story_missed_not_now": "Ikke nu",
-  "recaps_story_missed_search": "Søg eller opret",
-  "recaps_story_missed_title": "Hvilket tag mangler?",
-  "recaps_story_new_people_line_1": "Se, hvem der fandt vej ind i dine dage.",
-  "recaps_story_new_people_line_10": "Ikke hver måned bringer nogen ny. Det gjorde denne.",
-  "recaps_story_new_people_line_11": "Din bane ændrer sig, lidt ad gangen.",
-  "recaps_story_new_people_line_12": "Det her er de første sider i nye historier.",
-  "recaps_story_new_people_line_2": "Hver historie får nye personer. Her er dine.",
-  "recaps_story_new_people_line_3": "Hver bane vokser ét navn ad gangen.",
-  "recaps_story_new_people_line_4": "Nye navne, nye kapitler.",
-  "recaps_story_new_people_line_5": "Dine dage fik lidt mere plads.",
-  "recaps_story_new_people_line_6": "Hver forbindelse starter med en første dag.",
-  "recaps_story_new_people_line_7": "Din verden voksede lidt denne måned.",
-  "recaps_story_new_people_line_8": "Et første hej kan være starten på noget.",
-  "recaps_story_new_people_line_9": "Her er dem, der blev en del af din historie.",
-  "recaps_story_new_people_more": {
-    "one": "Og 1 mere",
-    "other": "Og {{count}} mere"
-  },
-  "recaps_story_new_people_title": "Nye i din bane",
-  "recaps_story_next": "Næste slide",
-  "recaps_story_orbit_back": "Tilbage til banen",
-  "recaps_story_orbit_title": "Hvem var i din bane",
-  "recaps_story_pause": "Pause",
-  "recaps_story_people_days": {
-    "one": "1 dag i kontakt",
-    "other": "{{count}} dage i kontakt"
-  },
-  "recaps_story_places_text": "%{away} væk, %{home} hjemme i %{city}.",
-  "recaps_story_places_text_away": "%{away} væk hjemmefra.",
-  "recaps_story_places_title": "steder i %{month}",
-  "recaps_story_play": "Afspil",
-  "recaps_story_previous": "Forrige slide",
-  "recaps_story_quiz_insight_place": {
-    "one": "Den dag, du var i kontakt med %{name}, var i %{place}.",
-    "other": "{{count}} af de dage, du var i kontakt med %{name}, var i %{place}."
-  },
-  "recaps_story_quiz_insight_tag": {
-    "one": "%{tag} dukkede op den dag, du var i kontakt med %{name}.",
-    "other": "%{tag} dukkede op på {{count}} af de dage, du var i kontakt med %{name}."
-  },
-  "recaps_story_quiz_right": "Du kender dine folk.",
-  "recaps_story_quiz_title": "Gæt, hvem der spillede den største rolle",
-  "recaps_story_quiz_wrong": "Tæt på. Det var %{name}.",
-  "recaps_story_ready": "Klar til at se",
-  "recaps_story_rough_added": "tilføjet",
-  "recaps_story_rough_all_hint": "Ser du noget mere end én gang?",
-  "recaps_story_rough_all_title": {
-    "one": "1 nat i overblik",
-    "other": "Alle {{count}} side om side"
-  },
-  "recaps_story_rough_ask_hint": "Vælg så mange, du vil.",
-  "recaps_story_rough_ask_title": "Hvad tror du, der lå bag?",
-  "recaps_story_rough_back": "Tilbage til dit tilbageblik",
-  "recaps_story_rough_closing_body": "Du kender dine dage bedst, og hvert check-in hjælper.",
-  "recaps_story_rough_closing_title": "Når du ser tilbage sådan, bliver mønstre tydeligere.",
-  "recaps_story_rough_done": "Færdig",
-  "recaps_story_rough_evening": "%{weekday} aften",
-  "recaps_story_rough_eyebrow": "Urolig nat %{position} af %{count}",
-  "recaps_story_rough_felt": "Følte",
-  "recaps_story_rough_missed": "Jeg glemte et tag",
-  "recaps_story_rough_more": {
-    "one": "+1 mere",
-    "other": "+{{count}} mere"
-  },
-  "recaps_story_rough_most_days": "de fleste dage",
-  "recaps_story_rough_nights": "Urolige nætter",
-  "recaps_story_rough_not_sure": "Ved ikke",
-  "recaps_story_rough_note": "Note",
-  "recaps_story_rough_nothing": "Intet registreret",
-  "recaps_story_rough_people": "I kontakt med",
-  "recaps_story_rough_people_short": "Personer",
-  "recaps_story_rough_tags": "Tags",
-  "recaps_story_share": "Del",
-  "recaps_story_share_heading_best": "Min bedste dag",
-  "recaps_story_share_heading_coming": "Mit år indtil nu",
-  "recaps_story_share_heading_cover": "Mine pixels",
-  "recaps_story_share_heading_hard": "Det, der tyngede mig",
-  "recaps_story_share_heading_lifted": "Det, der løftede mig",
-  "recaps_story_share_heading_new": "Nye i min bane",
-  "recaps_story_share_heading_orbit": "Min bane",
-  "recaps_story_share_shuffle": "Bland fotos",
-  "recaps_story_share_title": "Min %{month}",
-  "recaps_story_sleep_ask": {
-    "one": "1 nat var urolig. Se nærmere?",
-    "other": "{{count}} nætter var urolige. Se nærmere?"
-  },
-  "recaps_story_sleep_hint": "Fyldigere bjælke, bedre søvn.",
-  "recaps_story_sleep_look": "Lad os se",
-  "recaps_story_sleep_skip": "Ikke nu",
-  "recaps_story_sleep_title": "Dine nætter i %{month}",
   "recaps_what_moves_places": "Steder",
   "recaps_what_moves_text": "Humør på dage med det sammenlignet med dage uden, i humørtrin.",
   "recaps_what_moves_title": "Hvad der påvirker dit humør",
@@ -1126,22 +998,6 @@
   "tag_color_teal": "Blågrøn",
   "tag_color_violet": "Violet",
   "tag_color_yellow": "Gul",
-  "tag_icon_category_feelings": "Følelser",
-  "tag_icon_category_food": "Mad og drikke",
-  "tag_icon_category_health": "Sundhed og hvile",
-  "tag_icon_category_hobbies": "Hobbyer og sjov",
-  "tag_icon_category_nature": "Vejr og natur",
-  "tag_icon_category_people": "Mennesker og socialt",
-  "tag_icon_category_places": "Steder og rejser",
-  "tag_icon_category_sports": "Sport og fitness",
-  "tag_icon_category_symbols": "Symboler",
-  "tag_icon_category_work": "Arbejde og studier",
-  "tag_icon_change": "Skift ikon: {{icon}}",
-  "tag_icon_new_tag": "Nyt tag",
-  "tag_icon_no_results": "Ingen ikoner for “{{query}}”. Prøv et mere generelt ord.",
-  "tag_icon_results": "Resultater",
-  "tag_icon_search": "Søg efter ikoner",
-  "tag_icon_suggestions": "Forslag",
   "tags": "Tags",
   "tags_add": "Tilføj tag",
   "tags_add_placeholder": "#stor dag",

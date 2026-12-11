@@ -676,6 +676,7 @@
   "onboarding_step_5_title": "우리는 개인 정보를 중요하게 생각하며 신중하게 데이터를 처리합니다.",
   "onboarding_tagline": "내 기분을 만드는 것을 알아보세요.",
   "orbit": "궤도",
+  "orbit_back": "궤도로 돌아가기",
   "orbit_days_ago": {
     "one": "1일 전",
     "other": "{{count}}일 전"
@@ -684,6 +685,10 @@
   "orbit_months_ago": {
     "one": "1개월 전",
     "other": "{{count}}개월 전"
+  },
+  "orbit_people_days": {
+    "one": "연결된 날 1일",
+    "other": "연결된 날 {{count}}일"
   },
   "orbit_range": "기간",
   "orbit_range_12_months": "최근 12개월",
@@ -843,139 +848,6 @@
   "recaps_people_mood_title": "연결된 날의 기분",
   "recaps_period_next": "다음 기간",
   "recaps_period_previous": "이전 기간",
-  "recaps_story_banner_label_month": "한 달 돌아보기",
-  "recaps_story_banner_title": "%{month} 돌아보기",
-  "recaps_story_best_day_ask": "잠금을 풀고 이번 달 최고의 날을 확인하세요",
-  "recaps_story_best_day_show": "최고의 하루 보기",
-  "recaps_story_best_day_slide": "밀어서 잠금 해제",
-  "recaps_story_coming_text": {
-    "one": "아직 픽셀 1개가 기다리고 있어요. 하루씩 천천히.",
-    "other": "아직 픽셀 {{count}}개가 기다리고 있어요. 하루씩 천천히."
-  },
-  "recaps_story_coming_title": {
-    "one": "%{year}년이 1일 남았어요",
-    "other": "%{year}년이 {{count}}일 남았어요"
-  },
-  "recaps_story_cover_note_1": {
-    "one": "픽셀 1개를 채웠어요. 정말 대단한 일이에요.",
-    "other": "픽셀 {{count}}개를 채웠어요. 정말 대단한 일이에요."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "1번 멈춰서 내 기분을 살폈어요. 그건 의미 있는 일이에요.",
-    "other": "{{count}}번 멈춰서 내 기분을 살폈어요. 그건 의미 있는 일이에요."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "나를 위해 시간을 낸 날이 1일이에요. 스스로 자랑스러워해도 돼요.",
-    "other": "나를 위해 시간을 낸 날이 {{count}}일이에요. 스스로 자랑스러워해도 돼요."
-  },
-  "recaps_story_cover_note_full": "%{month}의 모든 날에 픽셀이 있어요. 정말 대단한 일이에요.",
-  "recaps_story_cover_pixels_title": "%{month}의 픽셀",
-  "recaps_story_days": {
-    "one": "1일",
-    "other": "{{count}}일"
-  },
-  "recaps_story_hard_title": "%{tag}, 힘들었던 날과 함께했어요",
-  "recaps_story_lifted_note": "이 태그가 없는 날과 비교했어요.",
-  "recaps_story_lifted_title": "%{tag} 있는 날이 가장 가벼웠어요",
-  "recaps_story_missed_add": {
-    "one": "1일 저녁에 추가",
-    "other": "{{count}}일 저녁에 추가"
-  },
-  "recaps_story_missed_create": "“{{name}}” 만들기",
-  "recaps_story_missed_evenings_hint": "“%{tag}”이(가) 있었던 저녁에 추가하세요. 건너뛰어도 괜찮아요.",
-  "recaps_story_missed_evenings_title": "저녁에 추가",
-  "recaps_story_missed_hint": "이미 쓰는 태그를 고르거나 새로 만드세요.",
-  "recaps_story_missed_not_now": "나중에",
-  "recaps_story_missed_search": "검색 또는 만들기",
-  "recaps_story_missed_title": "빠진 태그가 있나요?",
-  "recaps_story_new_people_line_1": "누가 당신의 하루에 찾아왔는지 보세요.",
-  "recaps_story_new_people_line_10": "매달 새로운 사람이 오는 건 아니에요. 이번 달은 왔어요.",
-  "recaps_story_new_people_line_11": "당신의 궤도는 조금씩 달라져요.",
-  "recaps_story_new_people_line_12": "새로운 이야기들의 첫 페이지예요.",
-  "recaps_story_new_people_line_2": "모든 이야기에는 새로운 인물이 생겨요. 당신의 인물들이에요.",
-  "recaps_story_new_people_line_3": "모든 궤도는 이름 하나씩 넓어져요.",
-  "recaps_story_new_people_line_4": "새로운 이름, 새로운 장.",
-  "recaps_story_new_people_line_5": "당신의 하루에 자리가 조금 더 생겼어요.",
-  "recaps_story_new_people_line_6": "모든 연결은 첫날에서 시작돼요.",
-  "recaps_story_new_people_line_7": "이번 달 당신의 세상이 조금 넓어졌어요.",
-  "recaps_story_new_people_line_8": "첫인사가 무언가의 시작이 될 수 있어요.",
-  "recaps_story_new_people_line_9": "당신의 이야기의 일부가 된 사람들이에요.",
-  "recaps_story_new_people_more": {
-    "one": "외 1명",
-    "other": "외 {{count}}명"
-  },
-  "recaps_story_new_people_title": "내 궤도의 새로운 사람",
-  "recaps_story_next": "다음 슬라이드",
-  "recaps_story_orbit_back": "궤도로 돌아가기",
-  "recaps_story_orbit_title": "내 궤도에 있던 사람들",
-  "recaps_story_pause": "일시정지",
-  "recaps_story_people_days": {
-    "one": "연결된 날 1일",
-    "other": "연결된 날 {{count}}일"
-  },
-  "recaps_story_places_text": "%{away}은 밖에서, %{home}은 %{city} 집에서.",
-  "recaps_story_places_text_away": "%{away}은 집을 떠나서.",
-  "recaps_story_places_title": "%{month}의 장소",
-  "recaps_story_play": "재생",
-  "recaps_story_previous": "이전 슬라이드",
-  "recaps_story_quiz_insight_place": {
-    "one": "%{name}님과 연결된 날은 %{place}에 있었어요.",
-    "other": "%{name}님과 연결된 날 중 {{count}}일은 %{place}에 있었어요."
-  },
-  "recaps_story_quiz_insight_tag": {
-    "one": "%{name}님과 연결된 날에 %{tag}이(가) 있었어요.",
-    "other": "%{name}님과 연결된 날 중 {{count}}일에 %{tag}이(가) 있었어요."
-  },
-  "recaps_story_quiz_right": "당신은 소중한 사람들을 잘 알고 있어요.",
-  "recaps_story_quiz_title": "이번 달 가장 큰 역할을 한 사람을 맞혀 보세요",
-  "recaps_story_quiz_wrong": "아깝네요. 정답은 %{name}였어요.",
-  "recaps_story_ready": "지금 볼 수 있어요",
-  "recaps_story_rough_added": "추가됨",
-  "recaps_story_rough_all_hint": "여러 번 보이는 게 있나요?",
-  "recaps_story_rough_all_title": {
-    "one": "1일 밤, 나란히",
-    "other": "{{count}}일 밤 모두, 나란히"
-  },
-  "recaps_story_rough_ask_hint": "원하는 만큼 고르세요.",
-  "recaps_story_rough_ask_title": "그 뒤에 무엇이 있었다고 생각하나요?",
-  "recaps_story_rough_back": "돌아보기로 돌아가기",
-  "recaps_story_rough_closing_body": "내 하루는 내가 가장 잘 알아요. 기록 하나하나가 도움이 돼요.",
-  "recaps_story_rough_closing_title": "이렇게 돌아보면 패턴이 더 선명해져요.",
-  "recaps_story_rough_done": "완료",
-  "recaps_story_rough_evening": "%{weekday} 저녁",
-  "recaps_story_rough_eyebrow": "힘든 밤 %{position}/%{count}",
-  "recaps_story_rough_felt": "느낀 감정",
-  "recaps_story_rough_missed": "태그를 빠뜨렸어요",
-  "recaps_story_rough_more": {
-    "one": "+1개 더",
-    "other": "+{{count}}개 더"
-  },
-  "recaps_story_rough_most_days": "거의 매일",
-  "recaps_story_rough_nights": "힘든 밤",
-  "recaps_story_rough_not_sure": "잘 모르겠어요",
-  "recaps_story_rough_note": "메모",
-  "recaps_story_rough_nothing": "기록 없음",
-  "recaps_story_rough_people": "연결된 사람",
-  "recaps_story_rough_people_short": "사람",
-  "recaps_story_rough_tags": "태그",
-  "recaps_story_share": "공유",
-  "recaps_story_share_heading_best": "나의 가장 좋았던 날",
-  "recaps_story_share_heading_coming": "지금까지의 나의 한 해",
-  "recaps_story_share_heading_cover": "나의 픽셀",
-  "recaps_story_share_heading_hard": "나를 무겁게 한 것",
-  "recaps_story_share_heading_lifted": "나를 기분 좋게 한 것",
-  "recaps_story_share_heading_new": "나의 궤도의 새로운 사람들",
-  "recaps_story_share_heading_orbit": "나의 궤도",
-  "recaps_story_share_shuffle": "사진 섞기",
-  "recaps_story_share_title": "나의 %{month}",
-  "recaps_story_sleep_ask": {
-    "one": "힘든 밤이 1일 있었어요. 자세히 볼까요?",
-    "other": "힘든 밤이 {{count}}일 있었어요. 자세히 볼까요?"
-  },
-  "recaps_story_sleep_hint": "막대가 찰수록 잘 잔 거예요.",
-  "recaps_story_sleep_look": "볼게요",
-  "recaps_story_sleep_skip": "나중에",
-  "recaps_story_sleep_title": "%{month}의 밤",
   "recaps_what_moves_places": "장소",
   "recaps_what_moves_text": "있던 날과 없던 날의 기분 비교(기분 단계).",
   "recaps_what_moves_title": "기분을 움직이는 것",
@@ -1126,22 +998,6 @@
   "tag_color_teal": "청록",
   "tag_color_violet": "바이올렛",
   "tag_color_yellow": "노랑",
-  "tag_icon_category_feelings": "감정",
-  "tag_icon_category_food": "음식 및 음료",
-  "tag_icon_category_health": "건강 및 휴식",
-  "tag_icon_category_hobbies": "취미 및 놀이",
-  "tag_icon_category_nature": "날씨 및 자연",
-  "tag_icon_category_people": "사람 및 교류",
-  "tag_icon_category_places": "장소 및 여행",
-  "tag_icon_category_sports": "스포츠 및 피트니스",
-  "tag_icon_category_symbols": "기호",
-  "tag_icon_category_work": "일 및 공부",
-  "tag_icon_change": "아이콘 변경: {{icon}}",
-  "tag_icon_new_tag": "새 태그",
-  "tag_icon_no_results": "“{{query}}”에 맞는 아이콘이 없습니다. 더 일반적인 단어를 사용해 보세요.",
-  "tag_icon_results": "결과",
-  "tag_icon_search": "아이콘 검색",
-  "tag_icon_suggestions": "추천",
   "tags": "태그",
   "tags_add": "태그 추가",
   "tags_add_placeholder": "#빅데이",

@@ -26,7 +26,6 @@ import { HAS_FLOATING_HEADER } from "@/constants/floating-header";
 import { useCalendarLayout } from "../../calendar-layout";
 import useColors from "@/hooks/use-colors";
 import { useToday } from "@/hooks/use-today";
-import { CalendarStoryCard } from "@/features/recaps";
 import { useLogLoad, useLogState } from "@/features/logs";
 import { useSettingsLoad } from "@/state/settings";
 import { useAnalytics } from "@/state/analytics";
@@ -150,7 +149,6 @@ const CalendarScreenComponent = () => {
               footerHeight.current = event.nativeEvent.layout.height;
             }}
           >
-            <CalendarStoryCard />
             <View style={{ paddingBottom: 32 }}>
               <PromoCards />
             </View>

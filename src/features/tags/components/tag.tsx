@@ -6,22 +6,16 @@ import useHaptics from "@/hooks/use-haptics";
 import type { TAG_COLOR_NAMES } from "@/constants/config";
 import { t } from "@/lib/translation";
 import { RADIUS } from "@/constants/radius";
-import { CHIP, COMPACT_CHIP } from "@/constants/chip";
+import { COMPACT_CHIP } from "@/constants/chip";
 import type { ChipStyle } from "@/constants/chip";
 import { Chip } from "@/components/chip";
-import { useFeatureFlag } from "@/state/feature-flags";
-import type { Tag as TagType } from "../tags-provider";
-import { TagIcon } from "./tag-icon";
 
 const DEFAULT_STYLE = {};
-/** Same as the compact emotion icon, so mixed chip rows line up. */
-const COMPACT_ICON_SIZE = 16;
 
 const Tag = ({
   title,
   selected = false,
   colorName,
-  icon,
   onPress,
   onLongPress,
   compact = false,
@@ -36,11 +30,6 @@ const Tag = ({
   title: string;
   selected?: boolean;
   colorName: (typeof TAG_COLOR_NAMES)[number];
-  /**
-   * Drawn instead of the color dot while flag `tag-icons` is on. Missing
-   * `icon` draws the default.
-   */
-  icon?: TagType["icon"];
   onPress?: () => void;
   /**
    * Opens the tag editor; also offered as the "edit" accessibility action.
@@ -53,7 +42,6 @@ const Tag = ({
 }) => {
   const colors = useColors();
   const haptics = useHaptics();
-  const showIcon = useFeatureFlag("tag-icons");
 
   const colorScheme = useColorScheme();
   const unselectedBorderColor =
@@ -70,28 +58,14 @@ const Tag = ({
         onAccessibilityAction={onAccessibilityAction}
         testID={testID}
         lead={
-          showIcon ? (
-            <TagIcon icon={icon} color={colorName} size={CHIP.lead} />
-          ) : (
-            <View
-              style={{
-                width: 8,
-                height: 8,
-                borderRadius: RADIUS.full,
-                backgroundColor: colors.tags[colorName]?.dot,
-              }}
-            />
-          )
-        }
-        leadSelected={
-          showIcon ? (
-            <TagIcon
-              icon={icon}
-              color={colorName}
-              size={CHIP.lead}
-              surface={colorScheme === "light" ? "dark" : "light"}
-            />
-          ) : undefined
+          <View
+            style={{
+              width: 8,
+              height: 8,
+              borderRadius: RADIUS.full,
+              backgroundColor: colors.tags[colorName]?.dot,
+            }}
+          />
         }
         style={style}
       />
@@ -141,18 +115,14 @@ const Tag = ({
         }
       }}
     >
-      {showIcon ? (
-        <TagIcon icon={icon} color={colorName} size={COMPACT_ICON_SIZE} />
-      ) : (
-        <View
-          style={{
-            width: 7,
-            height: 7,
-            borderRadius: RADIUS.sm,
-            backgroundColor: colors.tags[colorName]?.dot,
-          }}
-        />
-      )}
+      <View
+        style={{
+          width: 7,
+          height: 7,
+          borderRadius: RADIUS.sm,
+          backgroundColor: colors.tags[colorName]?.dot,
+        }}
+      />
       <Text
         style={{
           color: selected ? colors.tagTextActive : colors.tagText,

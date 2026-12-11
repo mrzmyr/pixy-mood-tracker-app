@@ -325,20 +325,6 @@ const AppLayout = () => {
           <Stack.Screen name="tags/create" options={tagFormOptions} />
           <Stack.Screen name="tags/[id]" options={tagFormOptions} />
           <Stack.Screen
-            name="tags/icon"
-            // Native sheet: half height, drag up for full height. A picker
-            // draws its own header, like `SheetModal` + `ModalHeader`.
-            // oxlint-disable-next-line pixy-standards/modal-route-shows-header -- picker sheet with detents, header in content
-            options={{
-              presentation: "formSheet",
-              headerShown: false,
-              sheetAllowedDetents: [0.5, 1],
-              sheetGrabberVisible: true,
-              sheetCornerRadius: 22,
-              contentStyle: { backgroundColor: colors.logBackground },
-            }}
-          />
-          <Stack.Screen
             name="tags/categories/index"
             options={modalRouteOptions}
           />
@@ -373,19 +359,6 @@ const AppLayout = () => {
           <Stack.Screen
             name="+not-found"
             options={{ ...pageOptions, title: t("not_found_title") }}
-          />
-          <Stack.Screen
-            name="recaps/story/[date]"
-            // oxlint-disable-next-line pixy-standards/modal-route-shows-header -- media overlay: stories draw their own close.
-            options={{
-              // Transparent: the screen below stays visible while the story
-              // grows out of its card and shrinks back. The story animates
-              // itself (`useStoryTransition`).
-              presentation: "transparentModal",
-              headerShown: false,
-              animation: "none",
-              gestureEnabled: false,
-            }}
           />
           <Stack.Screen
             name="recaps/[kind]/[date]"
@@ -489,10 +462,6 @@ const AppLayout = () => {
             <Stack.Screen
               name="dev/playground/design-system"
               options={{ ...settings.page, title: "Design System" }}
-            />
-            <Stack.Screen
-              name="dev/playground/recap-story"
-              options={{ headerShown: false, animation: "fade" }}
             />
           </Stack.Protected>
         </Stack>

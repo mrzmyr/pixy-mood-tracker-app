@@ -16,7 +16,7 @@ const STEP_RAMP_UP_MS = 250;
 const STEP_RAMP_DOWN_MS = 1600;
 
 /**
- * Full-screen sky behind stepped flows: onboarding, recap stories. The
+ * Full-screen sky behind stepped flows like onboarding. The
  * clouds drift slowly and speed up for a moment each time `step` changes; `boost` reports how
  * fast, so Cloudy can keep pace.
  */

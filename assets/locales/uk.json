@@ -676,6 +676,7 @@
   "onboarding_step_5_title": "Ми серйозно ставимося до конфіденційності та дбайливо обробляємо ваші дані.",
   "onboarding_tagline": "Дізнайся, що впливає на твоє самопочуття.",
   "orbit": "Орбіта",
+  "orbit_back": "Назад до орбіти",
   "orbit_days_ago": {
     "one": "1 д. тому",
     "other": "{{count}} д. тому"
@@ -684,6 +685,10 @@
   "orbit_months_ago": {
     "one": "1 міс. тому",
     "other": "{{count}} міс. тому"
+  },
+  "orbit_people_days": {
+    "one": "1 день на зв’язку",
+    "other": "Днів на зв’язку: {{count}}"
   },
   "orbit_range": "Період",
   "orbit_range_12_months": "Останні 12 місяців",
@@ -843,139 +848,6 @@
   "recaps_people_mood_title": "Настрій у дні на зв’язку",
   "recaps_period_next": "Наступний період",
   "recaps_period_previous": "Попередній період",
-  "recaps_story_banner_label_month": "Підсумки місяця",
-  "recaps_story_banner_title": "Підсумки: %{month}",
-  "recaps_story_best_day_ask": "Розблокуйте, щоб побачити найкращий день місяця",
-  "recaps_story_best_day_show": "Показати найкращий день",
-  "recaps_story_best_day_slide": "Посунь, щоб розблокувати",
-  "recaps_story_coming_text": {
-    "one": "На Вас чекає ще 1 піксель. День за днем.",
-    "other": "Пікселів, які ще чекають на Вас: {{count}}. День за днем."
-  },
-  "recaps_story_coming_title": {
-    "one": "До кінця %{year} ще 1 день",
-    "other": "До кінця %{year} ще днів: {{count}}"
-  },
-  "recaps_story_cover_note_1": {
-    "one": "Заповнено 1 піксель. Це справжнє досягнення.",
-    "other": "Заповнено пікселів: {{count}}. Це справжнє досягнення."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Один раз Ви зупинилися й прислухалися до себе. Це важливо.",
-    "other": "Скільки разів Ви зупинялися й прислухалися до себе: {{count}}. Це важливо."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "1 день Ви знайшли час для себе. Цим можна пишатися.",
-    "other": "Днів, коли Ви знаходили час для себе: {{count}}. Цим можна пишатися."
-  },
-  "recaps_story_cover_note_full": "У кожного дня (%{month}) є свій піксель. Це справжнє досягнення.",
-  "recaps_story_cover_pixels_title": "%{month} у пікселях",
-  "recaps_story_days": {
-    "one": "1 день",
-    "other": "Днів: {{count}}"
-  },
-  "recaps_story_hard_title": "%{tag}: часто в непрості дні",
-  "recaps_story_lifted_note": "Порівняно з днями без тегу.",
-  "recaps_story_lifted_title": "Дні з %{tag} були найлегшими",
-  "recaps_story_missed_add": {
-    "one": "Додати до 1 вечора",
-    "other": "Додати до вечорів: {{count}}"
-  },
-  "recaps_story_missed_create": "Створити «{{name}}»",
-  "recaps_story_missed_evenings_hint": "Додай «%{tag}» до вечорів, коли це було. Цей крок можна пропустити.",
-  "recaps_story_missed_evenings_title": "Додати до вечорів",
-  "recaps_story_missed_hint": "Обери тег, який уже використовуєш, або створи новий.",
-  "recaps_story_missed_not_now": "Не зараз",
-  "recaps_story_missed_search": "Знайти або створити",
-  "recaps_story_missed_title": "Якого тегу бракує?",
-  "recaps_story_new_people_line_1": "Подивіться, хто знайшов дорогу у ваші дні.",
-  "recaps_story_new_people_line_10": "Не кожен місяць приносить когось нового. Цей приніс.",
-  "recaps_story_new_people_line_11": "Ваша орбіта змінюється, потроху.",
-  "recaps_story_new_people_line_12": "Це перші сторінки нових історій.",
-  "recaps_story_new_people_line_2": "У кожній історії з’являються нові герої. Ось ваші.",
-  "recaps_story_new_people_line_3": "Кожна орбіта росте по одному імені.",
-  "recaps_story_new_people_line_4": "Нові імена, нові розділи.",
-  "recaps_story_new_people_line_5": "Ваші дні звільнили трохи більше місця.",
-  "recaps_story_new_people_line_6": "Кожен зв’язок починається з першого дня.",
-  "recaps_story_new_people_line_7": "Ваш світ трохи виріс цього місяця.",
-  "recaps_story_new_people_line_8": "Перше «привіт» може стати початком чогось.",
-  "recaps_story_new_people_line_9": "Ось хто став частиною вашої історії.",
-  "recaps_story_new_people_more": {
-    "one": "І ще 1",
-    "other": "І ще: {{count}}"
-  },
-  "recaps_story_new_people_title": "Нові на вашій орбіті",
-  "recaps_story_next": "Наступний слайд",
-  "recaps_story_orbit_back": "Назад до орбіти",
-  "recaps_story_orbit_title": "Хто був на Вашій орбіті",
-  "recaps_story_pause": "Пауза",
-  "recaps_story_people_days": {
-    "one": "1 день на зв’язку",
-    "other": "Днів на зв’язку: {{count}}"
-  },
-  "recaps_story_places_text": "У поїздках: %{away}. Удома в %{city}: %{home}.",
-  "recaps_story_places_text_away": "Далеко від дому: %{away}.",
-  "recaps_story_places_title": "%{month}: місця",
-  "recaps_story_play": "Відтворити",
-  "recaps_story_previous": "Попередній слайд",
-  "recaps_story_quiz_insight_place": {
-    "one": "День зв’язку з: %{name} минув у: %{place}.",
-    "other": "{{count}} з днів зв’язку з: %{name} минули в: %{place}."
-  },
-  "recaps_story_quiz_insight_tag": {
-    "one": "%{tag} траплялося в день, коли ти був(ла) на зв’язку з: %{name}.",
-    "other": "%{tag} траплялося в {{count}} з днів, коли ти був(ла) на зв’язку з: %{name}."
-  },
-  "recaps_story_quiz_right": "Ти знаєш своїх людей.",
-  "recaps_story_quiz_title": "Вгадайте, хто зіграв найбільшу роль",
-  "recaps_story_quiz_wrong": "Майже. Це був(ла) %{name}.",
-  "recaps_story_ready": "Можна переглянути",
-  "recaps_story_rough_added": "додано",
-  "recaps_story_rough_all_hint": "Щось повторюється?",
-  "recaps_story_rough_all_title": {
-    "one": "1 ніч крупним планом",
-    "other": "Усі ({{count}}) поруч"
-  },
-  "recaps_story_rough_ask_hint": "Обери скільки хочеш.",
-  "recaps_story_rough_ask_title": "Як думаєш, що за ними стояло?",
-  "recaps_story_rough_back": "Назад до підсумків",
-  "recaps_story_rough_closing_body": "Ти найкраще знаєш свої дні, і кожен запис допомагає.",
-  "recaps_story_rough_closing_title": "Такий погляд назад допомагає краще бачити закономірності.",
-  "recaps_story_rough_done": "Готово",
-  "recaps_story_rough_evening": "%{weekday}, вечір",
-  "recaps_story_rough_eyebrow": "Важка ніч %{position} з %{count}",
-  "recaps_story_rough_felt": "Почуття",
-  "recaps_story_rough_missed": "Бракує тегу",
-  "recaps_story_rough_more": {
-    "one": "+1 ще",
-    "other": "+{{count}} ще"
-  },
-  "recaps_story_rough_most_days": "майже щодня",
-  "recaps_story_rough_nights": "Важкі ночі",
-  "recaps_story_rough_not_sure": "Не знаю",
-  "recaps_story_rough_note": "Нотатка",
-  "recaps_story_rough_nothing": "Нічого не записано",
-  "recaps_story_rough_people": "На зв’язку з",
-  "recaps_story_rough_people_short": "Люди",
-  "recaps_story_rough_tags": "Теги",
-  "recaps_story_share": "Поділитися",
-  "recaps_story_share_heading_best": "Мій найкращий день",
-  "recaps_story_share_heading_coming": "Мій рік досі",
-  "recaps_story_share_heading_cover": "Мої пікселі",
-  "recaps_story_share_heading_hard": "Що мене обтяжувало",
-  "recaps_story_share_heading_lifted": "Що мене підтримало",
-  "recaps_story_share_heading_new": "Нові на моїй орбіті",
-  "recaps_story_share_heading_orbit": "Моя орбіта",
-  "recaps_story_share_shuffle": "Перемішати фото",
-  "recaps_story_share_title": "Мій %{month}",
-  "recaps_story_sleep_ask": {
-    "one": "1 ніч була важкою. Подивитися уважніше?",
-    "other": "Важких ночей: {{count}}. Подивитися уважніше?"
-  },
-  "recaps_story_sleep_hint": "Повніший стовпчик, кращий сон.",
-  "recaps_story_sleep_look": "Подивімось",
-  "recaps_story_sleep_skip": "Пропустити",
-  "recaps_story_sleep_title": "Твої ночі: %{month}",
   "recaps_what_moves_places": "Місця",
   "recaps_what_moves_text": "Настрій у дні з цим порівняно з днями без цього, у кроках настрою.",
   "recaps_what_moves_title": "Що впливає на ваш настрій",
@@ -1126,22 +998,6 @@
   "tag_color_teal": "Синьо-зелений",
   "tag_color_violet": "Фіолетовий",
   "tag_color_yellow": "Жовтий",
-  "tag_icon_category_feelings": "Почуття",
-  "tag_icon_category_food": "Їжа та напої",
-  "tag_icon_category_health": "Здоров’я й відпочинок",
-  "tag_icon_category_hobbies": "Хобі й дозвілля",
-  "tag_icon_category_nature": "Погода й природа",
-  "tag_icon_category_people": "Люди й спілкування",
-  "tag_icon_category_places": "Місця й подорожі",
-  "tag_icon_category_sports": "Спорт і фітнес",
-  "tag_icon_category_symbols": "Символи",
-  "tag_icon_category_work": "Робота й навчання",
-  "tag_icon_change": "Змінити значок: {{icon}}",
-  "tag_icon_new_tag": "Новий тег",
-  "tag_icon_no_results": "Немає значків для «{{query}}». Спробуйте загальніше слово.",
-  "tag_icon_results": "Результати",
-  "tag_icon_search": "Пошук значків",
-  "tag_icon_suggestions": "Пропозиції",
   "tags": "Теги",
   "tags_add": "Додати тег",
   "tags_add_placeholder": "#великий день",

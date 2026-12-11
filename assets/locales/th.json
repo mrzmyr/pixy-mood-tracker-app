@@ -676,6 +676,7 @@
   "onboarding_step_5_title": "เราใช้ความเป็นส่วนตัวอย่างจริงจังและจัดการข้อมูลของคุณด้วยความเอาใจใส่",
   "onboarding_tagline": "ดูว่าอะไรที่หล่อหลอมความรู้สึกของคุณ",
   "orbit": "วงโคจร",
+  "orbit_back": "กลับไปที่วงโคจร",
   "orbit_days_ago": {
     "one": "1 วันที่แล้ว",
     "other": "{{count}} วันที่แล้ว"
@@ -684,6 +685,10 @@
   "orbit_months_ago": {
     "one": "1 เดือนที่แล้ว",
     "other": "{{count}} เดือนที่แล้ว"
+  },
+  "orbit_people_days": {
+    "one": "ติดต่อ 1 วัน",
+    "other": "ติดต่อ {{count}} วัน"
   },
   "orbit_range": "ช่วงเวลา",
   "orbit_range_12_months": "12 เดือนที่ผ่านมา",
@@ -843,139 +848,6 @@
   "recaps_people_mood_title": "อารมณ์ในวันที่ได้ติดต่อ",
   "recaps_period_next": "ช่วงถัดไป",
   "recaps_period_previous": "ช่วงก่อนหน้า",
-  "recaps_story_banner_label_month": "สรุปย้อนหลังประจำเดือน",
-  "recaps_story_banner_title": "สรุปย้อนหลังเดือน%{month}",
-  "recaps_story_best_day_ask": "ปลดล็อกเพื่อดูวันที่ดีที่สุดของเดือน",
-  "recaps_story_best_day_show": "แสดงวันที่ดีที่สุดของคุณ",
-  "recaps_story_best_day_slide": "เลื่อนเพื่อปลดล็อก",
-  "recaps_story_coming_text": {
-    "one": "ยังมีอีก 1 พิกเซลรอคุณอยู่ ทีละวัน",
-    "other": "ยังมีอีก {{count}} พิกเซลรอคุณอยู่ ทีละวัน"
-  },
-  "recaps_story_coming_title": {
-    "one": "ปี %{year} ยังเหลืออีก 1 วัน",
-    "other": "ปี %{year} ยังเหลืออีก {{count}} วัน"
-  },
-  "recaps_story_cover_note_1": {
-    "one": "เติมพิกเซลแล้ว 1 ช่อง นี่คือความสำเร็จจริงๆ",
-    "other": "เติมพิกเซลแล้ว {{count}} ช่อง นี่คือความสำเร็จจริงๆ"
-  },
-  "recaps_story_cover_note_2": {
-    "one": "คุณหยุดเพื่อรับรู้ความรู้สึกของตัวเอง 1 ครั้ง นั่นมีความหมาย",
-    "other": "คุณหยุดเพื่อรับรู้ความรู้สึกของตัวเอง {{count}} ครั้ง นั่นมีความหมาย"
-  },
-  "recaps_story_cover_note_3": {
-    "one": "คุณให้เวลากับตัวเอง 1 วัน ภูมิใจในตัวเองได้เลย",
-    "other": "คุณให้เวลากับตัวเอง {{count}} วัน ภูมิใจในตัวเองได้เลย"
-  },
-  "recaps_story_cover_note_full": "ทุกวันในเดือน%{month}มีพิกเซลของตัวเอง นี่คือความสำเร็จจริงๆ",
-  "recaps_story_cover_pixels_title": "พิกเซลในเดือน%{month}",
-  "recaps_story_days": {
-    "one": "1 วัน",
-    "other": "{{count}} วัน"
-  },
-  "recaps_story_hard_title": "%{tag} มักมาพร้อมวันที่หนักกว่าของคุณ",
-  "recaps_story_lifted_note": "เทียบกับวันที่ไม่มีแท็กนี้",
-  "recaps_story_lifted_title": "วันที่มี %{tag} รู้สึกเบาที่สุด",
-  "recaps_story_missed_add": {
-    "one": "เพิ่มใน 1 คืน",
-    "other": "เพิ่มใน {{count}} คืน"
-  },
-  "recaps_story_missed_create": "สร้าง “{{name}}”",
-  "recaps_story_missed_evenings_hint": "เพิ่ม “%{tag}” ในช่วงเย็นที่มีสิ่งนี้ คุณข้ามขั้นตอนนี้ได้",
-  "recaps_story_missed_evenings_title": "เพิ่มในช่วงเย็น",
-  "recaps_story_missed_hint": "เลือกแท็กที่คุณใช้อยู่แล้ว หรือสร้างแท็กใหม่",
-  "recaps_story_missed_not_now": "ไว้ทีหลัง",
-  "recaps_story_missed_search": "ค้นหาหรือสร้าง",
-  "recaps_story_missed_title": "แท็กไหนที่ขาดไป",
-  "recaps_story_new_people_line_1": "ดูสิว่าใครได้เข้ามาในวันของคุณ",
-  "recaps_story_new_people_line_10": "ไม่ใช่ทุกเดือนที่จะมีคนใหม่ แต่เดือนนี้มี",
-  "recaps_story_new_people_line_11": "วงโคจรของคุณเปลี่ยนไป ทีละนิด",
-  "recaps_story_new_people_line_12": "นี่คือหน้าแรกของเรื่องราวใหม่",
-  "recaps_story_new_people_line_2": "ทุกเรื่องราวมีตัวละครใหม่ นี่คือของคุณ",
-  "recaps_story_new_people_line_3": "ทุกวงโคจรเติบโตทีละชื่อ",
-  "recaps_story_new_people_line_4": "ชื่อใหม่ บทใหม่",
-  "recaps_story_new_people_line_5": "วันของคุณมีที่ว่างมากขึ้นอีกนิด",
-  "recaps_story_new_people_line_6": "ทุกการเชื่อมโยงเริ่มจากวันแรก",
-  "recaps_story_new_people_line_7": "โลกของคุณกว้างขึ้นอีกนิดในเดือนนี้",
-  "recaps_story_new_people_line_8": "คำทักทายแรกอาจเป็นจุดเริ่มต้นของบางสิ่ง",
-  "recaps_story_new_people_line_9": "นี่คือคนที่ได้เป็นส่วนหนึ่งของเรื่องราวของคุณ",
-  "recaps_story_new_people_more": {
-    "one": "และอีก 1 คน",
-    "other": "และอีก {{count}} คน"
-  },
-  "recaps_story_new_people_title": "คนใหม่ในวงโคจรของคุณ",
-  "recaps_story_next": "สไลด์ถัดไป",
-  "recaps_story_orbit_back": "กลับไปที่วงโคจร",
-  "recaps_story_orbit_title": "ใครอยู่ในวงโคจรของคุณ",
-  "recaps_story_pause": "หยุดชั่วคราว",
-  "recaps_story_people_days": {
-    "one": "ติดต่อ 1 วัน",
-    "other": "ติดต่อ {{count}} วัน"
-  },
-  "recaps_story_places_text": "ไปที่อื่น %{away} อยู่บ้านที่ %{city} %{home}",
-  "recaps_story_places_text_away": "ไม่อยู่บ้าน %{away}",
-  "recaps_story_places_title": "สถานที่ในเดือน%{month}",
-  "recaps_story_play": "เล่น",
-  "recaps_story_previous": "สไลด์ก่อนหน้า",
-  "recaps_story_quiz_insight_place": {
-    "one": "วันที่คุณเชื่อมต่อกับ %{name} อยู่ที่ %{place}",
-    "other": "{{count}} วันจากวันที่คุณเชื่อมต่อกับ %{name} อยู่ที่ %{place}"
-  },
-  "recaps_story_quiz_insight_tag": {
-    "one": "%{tag} เกิดขึ้นในวันที่คุณเชื่อมต่อกับ %{name}",
-    "other": "%{tag} เกิดขึ้น {{count}} วันจากวันที่คุณเชื่อมต่อกับ %{name}"
-  },
-  "recaps_story_quiz_right": "คุณรู้จักคนของคุณดี",
-  "recaps_story_quiz_title": "ทายสิว่าใครมีบทบาทมากที่สุด",
-  "recaps_story_quiz_wrong": "เกือบแล้ว คือ %{name}",
-  "recaps_story_ready": "พร้อมให้ดูแล้ว",
-  "recaps_story_rough_added": "เพิ่มแล้ว",
-  "recaps_story_rough_all_hint": "มีอะไรที่เห็นซ้ำกันไหม",
-  "recaps_story_rough_all_title": {
-    "one": "1 คืน แบบเทียบกัน",
-    "other": "ทั้ง {{count}} คืน แบบเทียบกัน"
-  },
-  "recaps_story_rough_ask_hint": "เลือกได้มากเท่าที่ต้องการ",
-  "recaps_story_rough_ask_title": "คุณคิดว่าอะไรอยู่เบื้องหลัง",
-  "recaps_story_rough_back": "กลับไปที่สรุปย้อนหลัง",
-  "recaps_story_rough_closing_body": "คุณรู้จักวันของตัวเองดีที่สุด และการบันทึกทุกครั้งช่วยได้",
-  "recaps_story_rough_closing_title": "การมองย้อนกลับแบบนี้ทำให้เห็นรูปแบบชัดขึ้น",
-  "recaps_story_rough_done": "เสร็จแล้ว",
-  "recaps_story_rough_evening": "%{weekday} ตอนเย็น",
-  "recaps_story_rough_eyebrow": "คืนที่นอนไม่ดี %{position} จาก %{count}",
-  "recaps_story_rough_felt": "รู้สึก",
-  "recaps_story_rough_missed": "ฉันลืมแท็กไป",
-  "recaps_story_rough_more": {
-    "one": "+อีก 1",
-    "other": "+อีก {{count}}"
-  },
-  "recaps_story_rough_most_days": "แทบทุกวัน",
-  "recaps_story_rough_nights": "คืนที่นอนไม่ดี",
-  "recaps_story_rough_not_sure": "ไม่แน่ใจ",
-  "recaps_story_rough_note": "บันทึก",
-  "recaps_story_rough_nothing": "ไม่ได้บันทึกอะไร",
-  "recaps_story_rough_people": "ติดต่อกับ",
-  "recaps_story_rough_people_short": "ผู้คน",
-  "recaps_story_rough_tags": "แท็ก",
-  "recaps_story_share": "แชร์",
-  "recaps_story_share_heading_best": "วันที่ดีที่สุดของฉัน",
-  "recaps_story_share_heading_coming": "ปีของฉันจนถึงตอนนี้",
-  "recaps_story_share_heading_cover": "พิกเซลของฉัน",
-  "recaps_story_share_heading_hard": "สิ่งที่หนักใจฉัน",
-  "recaps_story_share_heading_lifted": "สิ่งที่ทำให้ฉันใจฟู",
-  "recaps_story_share_heading_new": "คนใหม่ในวงโคจรของฉัน",
-  "recaps_story_share_heading_orbit": "วงโคจรของฉัน",
-  "recaps_story_share_shuffle": "สุ่มรูปภาพ",
-  "recaps_story_share_title": "เดือน%{month}ของฉัน",
-  "recaps_story_sleep_ask": {
-    "one": "มี 1 คืนที่นอนไม่ดี ดูให้ละเอียดขึ้นไหม",
-    "other": "มี {{count}} คืนที่นอนไม่ดี ดูให้ละเอียดขึ้นไหม"
-  },
-  "recaps_story_sleep_hint": "แถบยิ่งเต็ม ยิ่งนอนดี",
-  "recaps_story_sleep_look": "ไปดูกัน",
-  "recaps_story_sleep_skip": "ข้ามไปก่อน",
-  "recaps_story_sleep_title": "คืนของคุณใน%{month}",
   "recaps_what_moves_places": "สถานที่",
   "recaps_what_moves_text": "อารมณ์ในวันที่มี เทียบกับวันที่ไม่มี เป็นระดับอารมณ์",
   "recaps_what_moves_title": "อะไรส่งผลต่ออารมณ์ของคุณ",
@@ -1126,22 +998,6 @@
   "tag_color_teal": "เขียวอมฟ้า",
   "tag_color_violet": "ม่วงอ่อน",
   "tag_color_yellow": "เหลือง",
-  "tag_icon_category_feelings": "ความรู้สึก",
-  "tag_icon_category_food": "อาหารและเครื่องดื่ม",
-  "tag_icon_category_health": "สุขภาพและการพักผ่อน",
-  "tag_icon_category_hobbies": "งานอดิเรก",
-  "tag_icon_category_nature": "สภาพอากาศและธรรมชาติ",
-  "tag_icon_category_people": "ผู้คนและสังคม",
-  "tag_icon_category_places": "สถานที่และการเดินทาง",
-  "tag_icon_category_sports": "กีฬาและฟิตเนส",
-  "tag_icon_category_symbols": "สัญลักษณ์",
-  "tag_icon_category_work": "งานและการเรียน",
-  "tag_icon_change": "เปลี่ยนไอคอน: {{icon}}",
-  "tag_icon_new_tag": "แท็กใหม่",
-  "tag_icon_no_results": "ไม่มีไอคอนสำหรับ “{{query}}” ลองใช้คำที่กว้างขึ้น",
-  "tag_icon_results": "ผลลัพธ์",
-  "tag_icon_search": "ค้นหาไอคอน",
-  "tag_icon_suggestions": "คำแนะนำ",
   "tags": "แท็ก",
   "tags_add": "เพิ่มแท็ก",
   "tags_add_placeholder": "#วันสำคัญ",

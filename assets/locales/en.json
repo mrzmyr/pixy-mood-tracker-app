@@ -676,6 +676,7 @@
   "onboarding_step_5_title": "We take privacy serious and handle your data with care.",
   "onboarding_tagline": "See what shapes how you feel.",
   "orbit": "Orbit",
+  "orbit_back": "Back to the orbit",
   "orbit_days_ago": {
     "one": "1d ago",
     "other": "{{count}}d ago"
@@ -684,6 +685,10 @@
   "orbit_months_ago": {
     "one": "1mo ago",
     "other": "{{count}}mo ago"
+  },
+  "orbit_people_days": {
+    "one": "1 day connected",
+    "other": "{{count}} days connected"
   },
   "orbit_range": "Time range",
   "orbit_range_12_months": "Last 12 months",
@@ -843,139 +848,6 @@
   "recaps_people_mood_title": "Mood on connected days",
   "recaps_period_next": "Next Period",
   "recaps_period_previous": "Previous Period",
-  "recaps_story_banner_label_month": "Month Recap",
-  "recaps_story_banner_title": "%{month} Recap",
-  "recaps_story_best_day_ask": "Unlock to see your best day of the month",
-  "recaps_story_best_day_show": "Show your best day",
-  "recaps_story_best_day_slide": "Slide to unlock",
-  "recaps_story_coming_text": {
-    "one": "1 more pixel is waiting for you. One day at a time.",
-    "other": "{{count}} more pixels are waiting for you. One day at a time."
-  },
-  "recaps_story_coming_title": {
-    "one": "1 Day of %{year} Still Ahead",
-    "other": "{{count}} Days of %{year} Still Ahead"
-  },
-  "recaps_story_cover_note_1": {
-    "one": "1 pixel filled. That is a real achievement.",
-    "other": "{{count}} pixels filled. That is a real achievement."
-  },
-  "recaps_story_cover_note_2": {
-    "one": "Once you paused to notice how you feel. That counts.",
-    "other": "{{count}} times you paused to notice how you feel. That counts."
-  },
-  "recaps_story_cover_note_3": {
-    "one": "1 day you made time for yourself. Be proud of that.",
-    "other": "{{count}} days you made time for yourself. Be proud of that."
-  },
-  "recaps_story_cover_note_full": "Every day of %{month} has its pixel. That is a real achievement.",
-  "recaps_story_cover_pixels_title": "Pixels in %{month}",
-  "recaps_story_days": {
-    "one": "1 day",
-    "other": "{{count}} days"
-  },
-  "recaps_story_hard_title": "%{tag} Went with Your Harder Days",
-  "recaps_story_lifted_note": "Compared with days without the tag.",
-  "recaps_story_lifted_title": "%{tag} Days Felt Lightest",
-  "recaps_story_missed_add": {
-    "one": "Add to 1 Evening",
-    "other": "Add to {{count}} Evenings"
-  },
-  "recaps_story_missed_create": "Create “{{name}}”",
-  "recaps_story_missed_evenings_hint": "Add “%{tag}” to the evenings where it was there. You can skip this.",
-  "recaps_story_missed_evenings_title": "Add to Evenings",
-  "recaps_story_missed_hint": "Pick one you already use or create a new one.",
-  "recaps_story_missed_not_now": "Not Now",
-  "recaps_story_missed_search": "Search or create",
-  "recaps_story_missed_title": "Which Tag Is Missing?",
-  "recaps_story_new_people_line_1": "Look who found their way into your days.",
-  "recaps_story_new_people_line_10": "Not every month brings someone new. This one did.",
-  "recaps_story_new_people_line_11": "Your orbit keeps changing, a little at a time.",
-  "recaps_story_new_people_line_12": "These are the first pages of new stories.",
-  "recaps_story_new_people_line_2": "Every story gets new characters. Here are yours.",
-  "recaps_story_new_people_line_3": "Every orbit grows one name at a time.",
-  "recaps_story_new_people_line_4": "New names, new chapters.",
-  "recaps_story_new_people_line_5": "Your days made a little more room.",
-  "recaps_story_new_people_line_6": "Every connection starts with a first day.",
-  "recaps_story_new_people_line_7": "Your world grew a little this month.",
-  "recaps_story_new_people_line_8": "A first hello can be the start of something.",
-  "recaps_story_new_people_line_9": "Here’s who became part of your story.",
-  "recaps_story_new_people_more": {
-    "one": "And 1 more",
-    "other": "And {{count}} more"
-  },
-  "recaps_story_new_people_title": "New in Your Orbit",
-  "recaps_story_next": "Next slide",
-  "recaps_story_orbit_back": "Back to the orbit",
-  "recaps_story_orbit_title": "Who Was in Your Orbit",
-  "recaps_story_pause": "Pause",
-  "recaps_story_people_days": {
-    "one": "1 day connected",
-    "other": "{{count}} days connected"
-  },
-  "recaps_story_places_text": "%{away} away, %{home} at home in %{city}.",
-  "recaps_story_places_text_away": "%{away} away from home.",
-  "recaps_story_places_title": "Places in %{month}",
-  "recaps_story_play": "Play",
-  "recaps_story_previous": "Previous slide",
-  "recaps_story_quiz_insight_place": {
-    "one": "The day you connected with %{name} was in %{place}.",
-    "other": "{{count}} of the days you connected with %{name} were in %{place}."
-  },
-  "recaps_story_quiz_insight_tag": {
-    "one": "%{tag} came up on the day you connected with %{name}.",
-    "other": "%{tag} came up on {{count}} of the days you connected with %{name}."
-  },
-  "recaps_story_quiz_right": "You know your people.",
-  "recaps_story_quiz_title": "Guess Who Played the Biggest Role",
-  "recaps_story_quiz_wrong": "So close. It was %{name}.",
-  "recaps_story_ready": "Ready to watch",
-  "recaps_story_rough_added": "added",
-  "recaps_story_rough_all_hint": "Anything you see more than once?",
-  "recaps_story_rough_all_title": {
-    "one": "1 Night, Side by Side",
-    "other": "All {{count}}, Side by Side"
-  },
-  "recaps_story_rough_ask_hint": "Pick as many as you like.",
-  "recaps_story_rough_ask_title": "What do you think was behind them?",
-  "recaps_story_rough_back": "Back to Your Recap",
-  "recaps_story_rough_closing_body": "You know your days best, and every check-in helps.",
-  "recaps_story_rough_closing_title": "Looking back like this is how patterns get clearer.",
-  "recaps_story_rough_done": "Done",
-  "recaps_story_rough_evening": "%{weekday} evening",
-  "recaps_story_rough_eyebrow": "Rough night %{position} of %{count}",
-  "recaps_story_rough_felt": "Felt",
-  "recaps_story_rough_missed": "I missed a tag",
-  "recaps_story_rough_more": {
-    "one": "+1 more",
-    "other": "+{{count}} more"
-  },
-  "recaps_story_rough_most_days": "most days",
-  "recaps_story_rough_nights": "Rough nights",
-  "recaps_story_rough_not_sure": "Not sure",
-  "recaps_story_rough_note": "Note",
-  "recaps_story_rough_nothing": "Nothing logged",
-  "recaps_story_rough_people": "Connected with",
-  "recaps_story_rough_people_short": "People",
-  "recaps_story_rough_tags": "Tags",
-  "recaps_story_share": "Share",
-  "recaps_story_share_heading_best": "My Best Day",
-  "recaps_story_share_heading_coming": "My Year So Far",
-  "recaps_story_share_heading_cover": "My Pixels",
-  "recaps_story_share_heading_hard": "What Weighed on Me",
-  "recaps_story_share_heading_lifted": "What Lifted Me",
-  "recaps_story_share_heading_new": "New in My Orbit",
-  "recaps_story_share_heading_orbit": "My Orbit",
-  "recaps_story_share_shuffle": "Shuffle photos",
-  "recaps_story_share_title": "My %{month}",
-  "recaps_story_sleep_ask": {
-    "one": "1 night was rough. Look closer?",
-    "other": "{{count}} nights were rough. Look closer?"
-  },
-  "recaps_story_sleep_hint": "Fuller bar, better sleep.",
-  "recaps_story_sleep_look": "Let’s Look",
-  "recaps_story_sleep_skip": "Skip for Now",
-  "recaps_story_sleep_title": "Your Nights in %{month}",
   "recaps_what_moves_places": "Places",
   "recaps_what_moves_text": "Mood on days with it compared with days without it, in mood steps.",
   "recaps_what_moves_title": "What moves your mood",
@@ -1126,22 +998,6 @@
   "tag_color_teal": "Teal",
   "tag_color_violet": "Violet",
   "tag_color_yellow": "Yellow",
-  "tag_icon_category_feelings": "Feelings",
-  "tag_icon_category_food": "Food & Drink",
-  "tag_icon_category_health": "Health & Rest",
-  "tag_icon_category_hobbies": "Hobbies & Fun",
-  "tag_icon_category_nature": "Weather & Nature",
-  "tag_icon_category_people": "People & Social",
-  "tag_icon_category_places": "Places & Travel",
-  "tag_icon_category_sports": "Sports & Fitness",
-  "tag_icon_category_symbols": "Symbols",
-  "tag_icon_category_work": "Work & Study",
-  "tag_icon_change": "Change icon: {{icon}}",
-  "tag_icon_new_tag": "New tag",
-  "tag_icon_no_results": "No icons for “{{query}}”. Try a broader word.",
-  "tag_icon_results": "Results",
-  "tag_icon_search": "Search icons",
-  "tag_icon_suggestions": "Suggestions",
   "tags": "Tags",
   "tags_add": "Add Tag",
   "tags_add_placeholder": "#bigday",
