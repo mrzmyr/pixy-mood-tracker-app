@@ -8,7 +8,7 @@ import { createStructuredError } from "@/lib/errors";
 import type { LogPhoto, PhotoSourceKind } from "@/types";
 
 /** Most photos one entry holds. Pickers get the remaining count as limit. */
-export const MAX_PHOTOS_PER_ENTRY = 6;
+export const MAX_PHOTOS_PER_ENTRY = 10;
 
 /**
  * Longest edge in pixels of an imported photo. Larger photos are scaled

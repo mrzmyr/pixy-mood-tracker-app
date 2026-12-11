@@ -8,6 +8,7 @@ import { STEP_OPTIONS } from "@/constants/logger-steps";
 import { RATING_KEYS, SLEEP_QUALITY_MAPPING } from "@/constants/ratings";
 import type { ExportPerson, ImportData } from "@/features/datagate";
 import type { LogItem } from "@/features/logs";
+import { MAX_PHOTOS_PER_ENTRY } from "@/features/photos";
 import type { Tag } from "@/features/tags";
 import type { LogLocation, LogPhoto } from "@/types";
 import { FIXTURE_AVATAR_BASE64 } from "@/dev/fixtures/avatar";
@@ -387,11 +388,15 @@ const createPhotos = (
   count: number,
   dateTime: string,
   nextId: () => string
-): LogPhoto[] =>
-  sample(
+): LogPhoto[] => {
+  const files = sample(
     random,
     Array.from({ length: PHOTO_FILES }, (_, index) => index + 1),
-    count
+    Math.min(count, PHOTO_FILES)
+  );
+  return Array.from(
+    { length: count },
+    (_, index) => files[index % files.length]
   ).map((photo) => ({
     id: nextId(),
     fileName: `fixture-photo-${photo}.jpg`,
@@ -400,6 +405,7 @@ const createPhotos = (
     createdAt: dateTime,
     source: random() < 0.5 ? "day" : "library",
   }));
+};
 
 const addDays = (day: string, days: number) => {
   const date = new Date(`${day}T00:00:00.000Z`);
@@ -587,7 +593,12 @@ export const withChaos = (data: ImportData): ImportData => {
     location: PLACES[10],
   });
   const [maxEntry] = items;
-  maxEntry.photos = createPhotos(random, PHOTO_FILES, maxDateTime, nextPhotoId);
+  maxEntry.photos = createPhotos(
+    random,
+    MAX_PHOTOS_PER_ENTRY,
+    maxDateTime,
+    nextPhotoId
+  );
   for (let hour = 1; hour < NEWEST_DAY_ENTRIES; hour += 1) {
     randomEntry(NEWEST_DAY, hour, maxSleep);
     const entry = items.at(-1);
