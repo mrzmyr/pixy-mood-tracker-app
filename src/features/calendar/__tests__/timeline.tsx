@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { act, renderHook, waitFor } from "@testing-library/react-native";
 import {
@@ -132,6 +133,29 @@ describe("getTimelineRows", () => {
       "2026-09",
       lateSeptember.id,
       earlySeptember.id,
+    ]);
+  });
+
+  it("orders an entry from another time zone by its shown day and time", () => {
+    // Logged at 03:00 on Feb 1 in a time zone 10 hours ahead.
+    const time = dayjs("2027-01-31T17:00:00");
+    const february = _generateItem({
+      dateTime: time.toISOString(),
+      utcOffset: time.utcOffset() + 10 * 60,
+    });
+    const laterFebruary = _generateItem({ dateTime: "2027-02-01T09:00:00" });
+    const january = _generateItem({ dateTime: "2027-01-31T20:00:00" });
+
+    const rows = getTimelineRows([january, february, laterFebruary]);
+
+    expect(
+      rows.map((row) => (row.type === "month" ? row.month : row.item.id))
+    ).toEqual([
+      "2027-02",
+      laterFebruary.id,
+      february.id,
+      "2027-01",
+      january.id,
     ]);
   });
 });

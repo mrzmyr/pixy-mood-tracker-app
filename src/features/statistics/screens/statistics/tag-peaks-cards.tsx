@@ -102,9 +102,8 @@ const BodyWeek = ({
   >
     {WEEK_DAY_OFFSETS.map((day) => {
       const date = dayjs(start).add(day, "day");
-      const item = items.find((logItem) =>
-        dayjs(logItem.dateTime).isSame(date, "day")
-      );
+      const dateKey = date.format(DATE_FORMAT);
+      const item = items.find((logItem) => getItemDate(logItem) === dateKey);
       const isHighlighted =
         item?.tags?.map((d) => d.id).includes(tag?.id) ?? false;
 

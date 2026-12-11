@@ -8,7 +8,7 @@ import { useLogState } from "@/features/logs";
 import { SleepQualityChart } from "../../components/sleep-quality-chart";
 import { getSleepQualityDistributionForXDays } from "../../sleep-quality-distribution";
 import isSameOrAfter from "dayjs/plugin/isSameOrAfter";
-import { getItemTime } from "@/lib/log-dates";
+import { getItemShownTime } from "@/lib/log-dates";
 
 dayjs.extend(isSameOrAfter);
 
@@ -23,7 +23,9 @@ export const SleepQualityChartCard = ({
   const logState = useLogState();
 
   const startTime = dayjs(startDate).valueOf();
-  const items = logState.items.filter((item) => getItemTime(item) >= startTime);
+  const items = logState.items.filter(
+    (item) => getItemShownTime(item) >= startTime
+  );
 
   const data = getSleepQualityDistributionForXDays(items, startDate, 14);
 

@@ -12,9 +12,9 @@ import { useFeatureFlag } from "@/state/feature-flags";
 import { useAnalytics } from "@/state/analytics";
 import { useHealthSleepSetting } from "@/features/health";
 import { LogDraftProvider, useLogDraft } from "./log-draft";
-import { finalizeDraft } from "./finalize-draft";
+import { finalizeDraft, getDraftDate } from "./finalize-draft";
 import type { LogDraft } from "./finalize-draft";
-import { getItemDate, toLogDate } from "@/lib/log-dates";
+import { getItemDate, toLogDate, toUtcOffset } from "@/lib/log-dates";
 
 import dayjs from "dayjs";
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
@@ -246,7 +246,7 @@ const getSlideKeys = ({
       return (
         hasStep(key) &&
         (draft.menstruation !== undefined ||
-          !hasMenstruationOnDate(items, toLogDate(draft.dateTime)))
+          !hasMenstruationOnDate(items, getDraftDate(draft)))
       );
     }
     return (
@@ -835,6 +835,7 @@ export const LoggerCreate = ({
     id,
     date: toLogDate(dateTime || dayjs().toISOString()),
     dateTime,
+    utcOffset: toUtcOffset(dateTime || dayjs().toISOString()),
     rating: prefill?.rating ?? null,
     message: prefill?.message ?? "",
     emotions: prefill?.emotions ?? [],

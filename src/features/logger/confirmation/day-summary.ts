@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 import type { LogItem } from "@/features/logs";
-import { getItemDate, getItemTime } from "@/lib/log-dates";
+import { getItemDate, getItemShownTime } from "@/lib/log-dates";
 import { getAverageMood } from "@/features/logs";
 
 /** Mood of the saved entry's day, merged over its entries. */
@@ -41,7 +41,7 @@ export const getDaySummary = ({
     rating: getAverageMood(dayItems) ?? item.rating,
     checkIns: dayItems
       .map((entry) => {
-        const time = dayjs(getItemTime(entry));
+        const time = dayjs(getItemShownTime(entry));
         return {
           id: entry.id,
           minute: time.hour() * 60 + time.minute(),

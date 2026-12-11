@@ -8,7 +8,7 @@ import { getRatingDistributionForXDays } from "../../rating-distribution";
 
 import isSameOrAfter from "dayjs/plugin/isSameOrAfter";
 import { RatingChart } from "../../components/rating-chart";
-import { getItemTime } from "@/lib/log-dates";
+import { getItemShownTime } from "@/lib/log-dates";
 
 dayjs.extend(isSameOrAfter);
 
@@ -23,7 +23,9 @@ export const MoodChart = ({
   const logState = useLogState();
 
   const startTime = dayjs(startDate).valueOf();
-  const items = logState.items.filter((item) => getItemTime(item) >= startTime);
+  const items = logState.items.filter(
+    (item) => getItemShownTime(item) >= startTime
+  );
 
   const data = getRatingDistributionForXDays(items, startDate, 14);
 

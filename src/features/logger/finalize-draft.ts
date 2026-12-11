@@ -1,6 +1,6 @@
 import { createStructuredError } from "@/lib/errors";
 import type { LogItem } from "@/features/logs";
-import { getItemDate, toLogDate } from "@/lib/log-dates";
+import { getItemDate, toShownDate } from "@/lib/log-dates";
 
 /**
  * Entry being created or edited. `rating` and sleep `quality` are `null`
@@ -12,6 +12,9 @@ export type LogDraft = Omit<LogItem, "rating" | "sleep"> & {
     quality: LogItem["sleep"]["quality"] | null;
   };
 };
+
+/** Day the draft's entry shows on once saved. See `getItemDate`. */
+export const getDraftDate = (draft: LogDraft): string => toShownDate(draft);
 
 /** Where the create logger closes to after the confirmation. */
 export type LoggerCloseTarget = "calendar" | "back";
@@ -45,7 +48,7 @@ export const finalizeDraft = (
   if (item.menstruation === undefined) {
     delete item.menstruation;
   }
-  const day = toLogDate(draft.dateTime);
+  const day = getDraftDate(draft);
   const otherItemsOnDay = existingItems.filter(
     (existing) => existing.id !== draft.id && getItemDate(existing) === day
   );
@@ -67,7 +70,11 @@ export const hasDraftContent = (draft: LogDraft): boolean =>
   !!draft.sleep?.quality ||
   draft.menstruation !== undefined;
 
-/** Date edits and overlapping check-ins must never replace another daily value. */
+/**
+ * Date edits and overlapping check-ins must never replace another daily
+ * value. An edit that changes neither the day nor the value never
+ * conflicts: it must not fail on a clash it did not create.
+ */
 export const getMenstruationConflict = ({
   draft,
   items,
@@ -75,13 +82,17 @@ export const getMenstruationConflict = ({
   draft: LogDraft;
   items: LogItem[];
 }) => {
+  const stored = items.find((item) => item.id === draft.id);
   if (
     draft.menstruation === undefined ||
+    (stored !== undefined &&
+      getItemDate(stored) === getDraftDate(draft) &&
+      stored.menstruation?.flow === draft.menstruation.flow) ||
     !items.some(
       (item) =>
         item.id !== draft.id &&
         item.menstruation !== undefined &&
-        getItemDate(item) === toLogDate(draft.dateTime)
+        getItemDate(item) === getDraftDate(draft)
     )
   ) {
     return null;

@@ -57,6 +57,7 @@ export const pixySchema = z.strictObject({
       rating: z
         .string()
         .refine((rating: LogItem["rating"]) => RATING_KEYS.includes(rating)),
+      utcOffset: z.number().optional(),
       tags: z.array(
         z.object({
           id: z.string(),
