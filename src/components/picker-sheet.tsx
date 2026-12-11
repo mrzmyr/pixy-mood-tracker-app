@@ -10,6 +10,7 @@ import { SelectionMark } from "@/components/selection-mark";
 import { SheetModal } from "@/components/sheet-modal";
 import { Label } from "@/components/typography";
 import { RADIUS } from "@/constants/radius";
+import { SPACE } from "@/constants/space";
 import useColors from "@/hooks/use-colors";
 import useHaptics from "@/hooks/use-haptics";
 import { t } from "@/lib/translation";
@@ -17,9 +18,9 @@ import { t } from "@/lib/translation";
 const IS_IOS = Platform.OS === "ios";
 const ROW_HEIGHT = 52;
 /** Screen edge to row content. iOS rows sit in an inset group card. */
-const INSET = 16;
+const INSET = SPACE.lg;
 
-/** One row of {@link QuickCheckInPickerSheet}. */
+/** One row of {@link PickerSheet}. */
 export interface PickerItem {
   key: string;
   label: string;
@@ -39,8 +40,10 @@ const PickerRow = ({
   isFirst,
   isLast,
   onToggle,
+  testID,
 }: {
   item: PickerItem;
+  testID: string;
   isSelected: boolean;
   isFirst: boolean;
   isLast: boolean;
@@ -69,7 +72,7 @@ const PickerRow = ({
         accessibilityRole="checkbox"
         accessibilityLabel={item.fullLabel ?? item.label}
         accessibilityState={{ checked: isSelected }}
-        testID={`quick-check-in-picker-${item.key}`}
+        testID={`${testID}-${item.key}`}
         onPress={async () => {
           await haptics.selection();
           onToggle(item.key);
@@ -79,7 +82,7 @@ const PickerRow = ({
           flexDirection: "row",
           alignItems: "center",
           paddingHorizontal: INSET,
-          gap: 12,
+          gap: SPACE.md,
           opacity: pressed ? 0.8 : 1,
         })}
       >
@@ -118,12 +121,12 @@ const AddRow = ({
         IS_IOS
           ? {
               marginHorizontal: INSET,
-              marginTop: 12,
+              marginTop: SPACE.md,
               backgroundColor: colors.menuListItemBackground,
               borderRadius: RADIUS.md,
               borderCurve: "continuous",
             }
-          : { marginTop: 4 }
+          : { marginTop: SPACE.xs }
       }
     >
       <Pressable
@@ -136,7 +139,7 @@ const AddRow = ({
           flexDirection: "row",
           alignItems: "center",
           paddingHorizontal: INSET,
-          gap: 12,
+          gap: SPACE.md,
           opacity: pressed ? 0.8 : 1,
         })}
       >
@@ -170,8 +173,9 @@ const AddRow = ({
  * Full list of one kind (emotions or people) with search and a selection
  * circle per row, like the contact import. Toggles apply at once; Done and
  * swipe-down only close the sheet. `add` puts an action row above the list.
+ * `testID` prefixes the ids of the rows, search, and Done.
  */
-export const QuickCheckInPickerSheet = ({
+export const PickerSheet = ({
   visible,
   title,
   items,
@@ -180,6 +184,7 @@ export const QuickCheckInPickerSheet = ({
   onClose,
   onDismiss,
   add,
+  testID,
 }: {
   visible: boolean;
   title: string;
@@ -190,6 +195,7 @@ export const QuickCheckInPickerSheet = ({
   /** Runs once the sheet is gone. */
   onDismiss?: () => void;
   add?: { label: string; testID: string; onPress: () => void };
+  testID: string;
 }) => {
   const colors = useColors();
   const insets = useSafeAreaInsets();
@@ -230,14 +236,14 @@ export const QuickCheckInPickerSheet = ({
           <HeaderButton
             kind="confirm"
             label={t("done")}
-            testID="quick-check-in-picker-done"
+            testID={`${testID}-done`}
             onPress={close}
           />
         }
       />
-      <View style={{ paddingHorizontal: INSET, paddingBottom: 8 }}>
+      <View style={{ paddingHorizontal: INSET, paddingBottom: SPACE.sm }}>
         <SearchInput
-          testID="quick-check-in-picker-search"
+          testID={`${testID}-search`}
           value={query}
           onChange={setQuery}
         />
@@ -268,8 +274,8 @@ export const QuickCheckInPickerSheet = ({
             accessibilityRole="header"
             style={{
               paddingHorizontal: IS_IOS ? INSET * 2 : INSET,
-              paddingTop: 20,
-              paddingBottom: 8,
+              paddingTop: SPACE.xl,
+              paddingBottom: SPACE.sm,
               color: IS_IOS ? colors.textSecondary : colors.tint,
             }}
           >
@@ -283,6 +289,7 @@ export const QuickCheckInPickerSheet = ({
             isFirst={index === 0}
             isLast={index === section.data.length - 1}
             onToggle={onToggle}
+            testID={testID}
           />
         )}
       />

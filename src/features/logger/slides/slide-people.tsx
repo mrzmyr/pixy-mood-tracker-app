@@ -19,6 +19,7 @@ import {
   getPeopleLimit,
   getPersonMenuActions,
   movePerson,
+  PeopleListSheet,
   usePeopleAdded,
   usePeopleState,
   usePeopleUpdater,
@@ -104,10 +105,11 @@ const AddPersonTile = ({ size }: { size: number }) => {
 
 /**
  * People picker slide: "Who played a part?". Archived people are hidden
- * unless the draft already has them or "Show archived" is on; then they
- * follow the active people and stay archived when picked. Chips follow the
- * stored order, in a grid of avatars that ends with an add tile. Without
- * people it offers one way out: add some.
+ * unless the draft already has them; then they follow the active people and
+ * stay archived when picked. "Open List" shows every person A to Z with
+ * search, archived people last, so any of them can be picked. Chips follow
+ * the stored order, in a grid of avatars that ends with an add tile.
+ * Without people it offers one way out: add some.
  *
  * Tiles reorder by drag and have a menu: Edit, Archive, Delete. iOS: hold
  * shows the system context menu, moving the finger drags. Elsewhere: hold
@@ -137,14 +139,12 @@ export const SlidePeople = ({
     Math.floor(columnWidth - 2 * (TILE_RING_GAP + TILE_RING_WIDTH))
   );
 
-  const [showArchived, setShowArchived] = useState(false);
+  const [isListOpen, setIsListOpen] = useState(false);
   const selectedIds = new Set(draft.people.map((person) => person.id));
-  const hasArchived = people.some((person) => person.isArchived);
   const visible = [
     ...people.filter((person) => !person.isArchived),
     ...people.filter(
-      (person) =>
-        person.isArchived && (showArchived || selectedIds.has(person.id))
+      (person) => person.isArchived && selectedIds.has(person.id)
     ),
   ];
   const marginTop = useSlideMarginTop();
@@ -299,21 +299,26 @@ export const SlidePeople = ({
             {t("log_people_disable")}
           </LinkButton>
         )}
-        {hasArchived && (
+        {people.length > 0 && (
           <LinkButton
             type="secondary"
-            onPress={() => setShowArchived((shown) => !shown)}
+            onPress={() => setIsListOpen(true)}
             style={{ fontWeight: "400" }}
-            testID="log-people-archived-toggle"
+            testID="log-people-open-list"
           >
-            {t(
-              showArchived
-                ? "log_people_hide_archived"
-                : "log_people_show_archived"
-            )}
+            {t("log_people_open_list")}
           </LinkButton>
         )}
       </Footer>
+      <PeopleListSheet
+        isOpen={isListOpen}
+        people={people}
+        picked={selectedIds}
+        onToggle={toggle}
+        onClose={() => setIsListOpen(false)}
+        includeArchived
+        testID="log-people-list"
+      />
     </View>
   );
 };

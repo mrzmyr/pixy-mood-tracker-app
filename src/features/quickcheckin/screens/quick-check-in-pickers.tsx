@@ -1,23 +1,11 @@
-import { useRouter } from "expo-router";
 import Ellipsis from "lucide-react-native/icons/ellipsis";
-import { useRef } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { Label } from "@/components/typography";
 import { RADIUS } from "@/constants/radius";
-import {
-  getPeopleLimit,
-  getShortNames,
-  PersonAvatar,
-  PersonChip,
-  getLetterSection,
-  TILE_RING_GAP,
-  TILE_RING_WIDTH,
-} from "@/features/people";
+import { PersonChip, TILE_RING_GAP, TILE_RING_WIDTH } from "@/features/people";
 import type { Person } from "@/features/people";
 import useColors from "@/hooks/use-colors";
 import { t } from "@/lib/translation";
-import { QuickCheckInPickerSheet } from "./quick-check-in-picker-sheet";
-import type { PickerItem } from "./quick-check-in-picker-sheet";
 
 /** Avatar diameter in the people row. */
 const AVATAR_SIZE = 56;
@@ -111,81 +99,3 @@ export const PeopleRow = ({
     <AllPeopleTile onPress={onShowAll} />
   </ScrollView>
 );
-
-/**
- * Active people A to Z by letter, names without a letter under `#` last.
- * Labels are first names; namesakes get their last initial.
- */
-const getPeopleItems = (people: Person[]): PickerItem[] => {
-  const shortNames = getShortNames(people);
-  return people
-    .flatMap((person) =>
-      person.isArchived === true
-        ? []
-        : [{ person, section: getLetterSection(person.name) }]
-    )
-    .sort(
-      (a, b) =>
-        Number(a.section === "#") - Number(b.section === "#") ||
-        a.section.localeCompare(b.section) ||
-        a.person.name.localeCompare(b.person.name)
-    )
-    .map(({ person, section }) => ({
-      key: person.id,
-      label: shortNames.get(person.id) ?? person.name,
-      fullLabel: person.name,
-      section,
-      leading: <PersonAvatar person={person} size={32} />,
-    }));
-};
-
-/**
- * Full list of people behind "All" in the people row. "Add Person" on top
- * closes the list, then opens the person form; hidden at `MAX_PEOPLE`.
- */
-export const QuickCheckInListSheets = ({
-  isOpen,
-  people,
-  picked,
-  onToggle,
-  onClose,
-}: {
-  isOpen: boolean;
-  people: Person[];
-  picked: ReadonlySet<string>;
-  onToggle: (id: string) => void;
-  onClose: () => void;
-}) => {
-  const router = useRouter();
-  // iOS presents one sheet at a time: open the form once the list is gone.
-  const isAddPending = useRef(false);
-
-  return (
-    <QuickCheckInPickerSheet
-      visible={isOpen}
-      title={t("people")}
-      items={isOpen ? getPeopleItems(people) : []}
-      selected={picked}
-      onToggle={onToggle}
-      onClose={onClose}
-      onDismiss={() => {
-        if (isAddPending.current) {
-          isAddPending.current = false;
-          router.push("/people/create");
-        }
-      }}
-      add={
-        getPeopleLimit(people).reached
-          ? undefined
-          : {
-              label: t("people_add"),
-              testID: "quick-check-in-people-add",
-              onPress: () => {
-                isAddPending.current = true;
-                onClose();
-              },
-            }
-      }
-    />
-  );
-};
