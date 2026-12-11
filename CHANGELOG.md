@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.121.0](https://github.com/mrzmyr/pixy-mood-tracker-app/compare/v1.120.0...v1.121.0) (2026-12-11)
+
+
+### Features
+
+* **logger:** replace show archived with Open List on people step ([#1269](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1269)) ([3f78e3b](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/3f78e3b8694418b320851eac7ccd1d7d5c9db872))
+* **photos:** allow up to 10 photos per entry ([#1268](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1268)) ([c8bb02b](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/c8bb02b6cf7fe1e06e6007988057fc39c49d5b4f))
+* **tags:** remove tag icons, keep color dots ([#1265](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1265)) ([418e837](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/418e837983eeb2947c6724106c655791ae691e14))
+
 ## [1.120.0](https://github.com/mrzmyr/pixy-mood-tracker-app/compare/v1.119.0...v1.120.0) (2026-12-01)
 
 
