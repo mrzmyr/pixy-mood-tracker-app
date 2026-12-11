@@ -50,6 +50,8 @@ jobs:
         )
       )
     runs-on: ubuntu-latest
+    # EXPO_TOKEN lives in this environment, which only main can deploy to.
+    environment: production
     # Wait for EAS so a failed build fails CI instead of going green on queue.
     timeout-minutes: 90
     strategy:
