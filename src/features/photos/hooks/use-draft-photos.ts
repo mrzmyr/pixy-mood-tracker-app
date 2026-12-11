@@ -234,7 +234,7 @@ const isReadable = (
  *
  * `photos` lists the attached photos: stored ones first, then added ones
  * whose file still imports. A photo counts from the moment it is added,
- * so the count and the 6 photo limit never wait for an import. Files
+ * so the count and the photo limit never wait for an import. Files
  * import one at a time, in add order (memory: one full-size image at
  * once). `onChange` gets the stored photo list after each import or
  * removal. A failed import removes its photo and shows an alert.
