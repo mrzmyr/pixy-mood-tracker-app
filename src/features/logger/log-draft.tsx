@@ -8,7 +8,7 @@ import {
 } from "react";
 import type { LogItem } from "@/features/logs";
 import { createMissingProviderError } from "@/lib/errors";
-import { toLogDate } from "@/lib/log-dates";
+import { toLogDate, toUtcOffset } from "@/lib/log-dates";
 import {
   finalizeDraft,
   getMenstruationConflict,
@@ -139,7 +139,12 @@ export const LogDraftProvider = ({
       isDirty: state.isDirty,
       hasContent: state.hasContent,
       setRating: (rating) => patch({ rating }),
-      setDateTime: (dateTime) => patch({ dateTime, date: toLogDate(dateTime) }),
+      setDateTime: (dateTime) =>
+        patch({
+          dateTime,
+          date: toLogDate(dateTime),
+          utcOffset: toUtcOffset(dateTime),
+        }),
       setEmotions: (emotions) => patch({ emotions }),
       setTags: (tags) => patch({ tags }),
       setPeople: (people) => patch({ people }),

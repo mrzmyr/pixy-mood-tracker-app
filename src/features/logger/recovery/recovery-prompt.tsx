@@ -1,3 +1,4 @@
+import { toShownTime } from "@/lib/log-dates";
 import dayjs from "dayjs";
 import { useRouter } from "expo-router";
 import { useEffect, useEffectEvent, useRef } from "react";
@@ -99,7 +100,7 @@ export const LoggerRecoveryPrompt = () => {
     Alert.alert(
       t("logger_recovery_title"),
       t("logger_recovery_message", {
-        date: dayjs(restorable.draft.dateTime).format("llll"),
+        date: toShownTime(restorable.draft).format("llll"),
       }),
       [
         {

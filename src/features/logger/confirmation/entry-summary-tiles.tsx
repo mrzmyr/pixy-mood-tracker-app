@@ -17,7 +17,7 @@ import type { Person } from "@/features/people";
 import { TagComponent } from "@/features/tags";
 import type { Tag } from "@/features/tags";
 import useColors from "@/hooks/use-colors";
-import { getItemTime } from "@/lib/log-dates";
+import { getItemShownTime } from "@/lib/log-dates";
 import { t, tDynamic } from "@/lib/translation";
 import { useSettings } from "@/state/settings";
 import type { Emotion } from "@/types";
@@ -243,7 +243,7 @@ export const MoodHeader = ({
           color: colors.textSecondary,
         }}
       >
-        {dayjs(getItemTime(item)).format("LLLL")}
+        {dayjs(getItemShownTime(item)).format("LLLL")}
       </Label>
       {place !== null && (
         <Label

@@ -26,7 +26,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Entry } from "./entry";
 import { Header } from "./header";
 import { INSET } from "./layout";
-import { getItemDate, getItemTime } from "@/lib/log-dates";
+import { getItemDate, getItemShownTime } from "@/lib/log-dates";
 import { HAS_FLOATING_HEADER } from "@/constants/floating-header";
 
 // Same spot as the calendar float button: 20 from the right and from the
@@ -90,7 +90,7 @@ export const LogList = () => {
 
   const items = logState.items
     .filter((item) => getItemDate(item) === date)
-    .sort((a, b) => (getItemTime(a) < getItemTime(b) ? -1 : 1));
+    .sort((a, b) => getItemShownTime(a) - getItemShownTime(b));
 
   const close = () => {
     analytics.track("day:closed");
@@ -99,13 +99,14 @@ export const LogList = () => {
 
   const add = () => {
     analytics.track("day:add_tapped");
+    const now = dayjs();
+    const time = dayjs(date).hour(now.hour()).minute(now.minute());
     router.push({
       pathname: "/logs/create/[dateTime]",
       params: {
-        dateTime: dayjs(date)
-          .hour(dayjs().hour())
-          .minute(dayjs().minute())
-          .toISOString(),
+        // The day of an entry from a time zone ahead can still be tomorrow
+        // here. An entry never starts in the future.
+        dateTime: (time.isAfter(now) ? now : time).toISOString(),
       },
     });
   };

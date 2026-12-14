@@ -11,7 +11,7 @@ import {
   useDraftPhotos,
 } from "@/features/photos";
 import { PhotoViewerModal } from "@/features/photos/routes";
-import { toLogDate } from "@/lib/log-dates";
+import { getItemDate, toLogDate } from "@/lib/log-dates";
 
 /**
  * Photo draft of the quick check-in. Photos come from the library picker
@@ -31,7 +31,7 @@ export const useQuickCheckInPhotos = ({
   onChange: (photos: LogItem["photos"]) => void;
 }) => {
   const draft = useDraftPhotos({
-    date: toLogDate(entry?.dateTime ?? dayjs().toISOString()),
+    date: entry ? getItemDate(entry) : toLogDate(dayjs().toISOString()),
     photos,
     onChange,
     mode: entry ? "edit" : "create",

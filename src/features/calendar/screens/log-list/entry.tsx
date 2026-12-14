@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 import { Label } from "@/components/typography";
 import useColors from "@/hooks/use-colors";
 import { useLogState } from "@/features/logs";
@@ -10,7 +11,7 @@ import Sunrise from "lucide-react-native/icons/sunrise";
 import Sunset from "lucide-react-native/icons/sunset";
 import type { LoggerStep } from "@/constants/logger-steps";
 import { getAvailableStepsForEdit, hasSleepOnDate } from "@/features/logger";
-import { getItemDate } from "@/lib/log-dates";
+import { getItemDate, getItemShownTime } from "@/lib/log-dates";
 import { formatItemTime } from "@/lib/utils";
 import { t } from "@/lib/translation";
 import { useFeatureFlag } from "@/state/feature-flags";
@@ -86,7 +87,8 @@ const EntryHeader = ({
 }) => {
   const colors = useColors();
   const scaleType = useSetting("scaleType");
-  const timeOfDay = getTimeOfDay(item.dateTime);
+  const shownTime = dayjs(getItemShownTime(item)).toISOString();
+  const timeOfDay = getTimeOfDay(shownTime);
   const TimeOfDayIcon = TIME_OF_DAY_ICONS[timeOfDay];
 
   return (
@@ -119,7 +121,7 @@ const EntryHeader = ({
             fontVariant: ["tabular-nums"],
           }}
         >
-          {formatItemTime(item.dateTime)}
+          {formatItemTime(shownTime)}
         </Text>
         <View
           style={{
