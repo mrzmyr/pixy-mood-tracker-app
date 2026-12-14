@@ -1,6 +1,7 @@
 import {
   MAX_MESSAGE_LENGTH,
   MAX_PEOPLE,
+  MAX_PHOTOS_PER_ENTRY,
   MAX_TAGS,
   TAG_COLOR_NAMES,
 } from "@/constants/config";
@@ -8,7 +9,6 @@ import { STEP_OPTIONS } from "@/constants/logger-steps";
 import { RATING_KEYS, SLEEP_QUALITY_MAPPING } from "@/constants/ratings";
 import type { ExportPerson, ImportData } from "@/features/datagate";
 import type { LogItem } from "@/features/logs";
-import { MAX_PHOTOS_PER_ENTRY } from "@/features/photos";
 import type { Tag } from "@/features/tags";
 import type { LogLocation, LogPhoto } from "@/types";
 import { FIXTURE_AVATAR_BASE64 } from "@/dev/fixtures/avatar";
