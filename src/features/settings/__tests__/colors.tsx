@@ -8,6 +8,7 @@ import {
 import { DefaultTheme, ThemeProvider } from "expo-router";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { usePostHog as getPostHogTestClient } from "posthog-react-native";
+import * as Haptics from "expo-haptics";
 import { Pressable, Text } from "react-native";
 import Colors from "@/constants/colors";
 import { INITIAL_STATE } from "@/constants/settings";
@@ -19,6 +20,16 @@ import {
   useSettingsLoad,
 } from "@/state/settings";
 import { ColorsScreen } from "../screens/colors";
+
+// oxlint-disable-next-line anti-slop/no-module-mocking -- expo-haptics is a native module; the test asserts on its calls
+jest.mock("expo-haptics", () => ({
+  __esModule: true,
+  selectionAsync: jest.fn(),
+  impactAsync: jest.fn(),
+  notificationAsync: jest.fn(),
+  ImpactFeedbackStyle: { Medium: "medium" },
+  NotificationFeedbackType: { Success: "success" },
+}));
 
 // jest.setup.js replaces posthog-react-native with one shared fake client.
 const mockCapture = jest.mocked(getPostHogTestClient().capture);
@@ -120,6 +131,7 @@ describe("Settings > Colors", () => {
         expect.objectContaining({ scale_type: "ColorBrew-RdYG" }),
       ],
     ]);
+    expect(Haptics.selectionAsync).toHaveBeenCalledTimes(1);
   });
 
   test("tapping the current scale sends no scale_changed", async () => {

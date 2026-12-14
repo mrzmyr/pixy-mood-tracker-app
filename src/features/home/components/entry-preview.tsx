@@ -33,7 +33,7 @@ export interface EntryPreviewData {
   /** People that still exist. */
   people: Pick<Person, "id" | "name" | "avatar" | "updatedAt">[];
   /** Tags that still exist. */
-  tags: Pick<Tag, "id" | "title" | "color" | "icon">[];
+  tags: Pick<Tag, "id" | "title" | "color">[];
   place: string | null;
   /** Up to 3 photos for the cover strip; empty without photos. */
   photoUris: string[];
@@ -41,7 +41,7 @@ export interface EntryPreviewData {
 
 /**
  * Emotions, people, and tags as read-only chips, the same chips as the
- * check-in (tag icons with flag `tag-icons`); then the place. Chips wrap:
+ * check-in; then the place. Chips wrap:
  * Home pages days sideways, so a sideways chip scroller would fight the
  * swipe. Nothing when empty.
  */
@@ -74,12 +74,7 @@ const Chips = ({ entry }: { entry: EntryPreviewData }) => {
         <PersonChip key={person.id} person={person} />
       ))}
       {entry.tags.map((tag) => (
-        <TagComponent
-          key={tag.id}
-          title={tag.title}
-          colorName={tag.color}
-          icon={tag.icon}
-        />
+        <TagComponent key={tag.id} title={tag.title} colorName={tag.color} />
       ))}
       {entry.place && (
         <View

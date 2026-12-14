@@ -86,15 +86,15 @@ export const FeedbackScreen = () => {
 
   // Focus once the sheet finished sliding in: `autoFocus` during the
   // presentation animation is flaky on iOS.
-  useEffect(
-    () =>
-      navigation.addListener("transitionEnd", (event) => {
-        if (!event.data.closing) {
-          messageRef.current?.focus();
-        }
-      }),
-    [navigation]
-  );
+  useEffect(() => {
+    const onTransitionEnd = (event: { data: { closing: boolean } }) => {
+      if (!event.data.closing) {
+        messageRef.current?.focus();
+      }
+    };
+    navigation.addListener("transitionEnd", onTransitionEnd);
+    return () => navigation.removeListener("transitionEnd", onTransitionEnd);
+  }, [navigation]);
 
   const send = async () => {
     const isSent = await form.send();
@@ -179,7 +179,7 @@ export const FeedbackScreen = () => {
         />
       )}
       <ScrollView
-        style={{ flex: 1, backgroundColor: colors.feedbackBackground }}
+        style={{ flex: 1, backgroundColor: colors.background }}
         // iOS form sheet header is transparent (app layout), and the automatic
         // content inset does not reach a ScrollView inside the sheet. Offset
         // by the header height.

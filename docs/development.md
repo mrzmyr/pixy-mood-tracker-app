@@ -46,9 +46,7 @@ Three variants install side by side, each with its own name, icon, bundle ID, an
 - Development and preview icons carry a ribbon with the variant name (a label pill on Android adaptive icons). After changing `icon.png` or `adaptive-icon.png`, regenerate them with `swift scripts/generate-variant-icons.swift`.
 - Development and preview builds add Settings > Development > Test data and `<scheme>://dev/fixture?id=<id>` to load [fixtures](../src/dev/fixtures/index.ts). Production bundles do not contain them: [`src/dev/index.ts`](../src/dev/index.ts) checks the inlined variant at the `require`, so Metro drops the code.
   - `chaos` fixture stress-tests the UI: every limit at max, text in many scripts and emoji, years with gaps, days with up to 100 entries, though the app has no per-day limit ([`chaos.ts`](../src/dev/fixtures/chaos.ts))
-- Same builds add Settings > Development > Playground: components in every state, without touching user data. Deep link: `<scheme>://dev/playground/recap-story?deck=<id>&theme=light|dark`. Deck IDs: `all`, `month`, `<type>` (every case), `<type>/<index>` (one case).
-  - Recap story slide states: [`slide-cases.ts`](../src/features/recaps/story/slide-cases.ts). New slide type without a case fails `tsc`.
-  - Feature `playground.ts` entry: only `src/dev` may import it, so production bundles never reach it ([`oxlint.config.ts`](../oxlint.config.ts)).
+- Same builds add Settings > Development > Playground: components in every state, without touching user data.
 - TestFlight builds are production builds. Apple promotes the tested TestFlight binary to the App Store.
 - `ios/` and `android/` are generated ([Continuous Native Generation](https://docs.expo.dev/workflow/continuous-native-generation/)). [`scripts/run-native.ts`](../scripts/run-native.ts) reruns `expo prebuild --clean` when the variant or native fingerprint changed since the last prebuild. Never edit these folders.
 
@@ -149,27 +147,6 @@ bun app install --platform=ios
 bun app open --target=pixel-8-09yw
 ```
 
-### Sitemap
-
-- `bun sitemap capture|check|prune`: screenshot of every screen and state in [`states.ts`](../scripts/sitemap/states.ts), flags off and on, in 4 variants (iOS and Android, light and dark), as a static site in [`apps/sitemap`](../apps/sitemap). `--help` lists options, output lines, and errors.
-- **Every PR keeps `apps/sitemap/sitemap.json` fresh.** Before you push, run `bun sitemap capture` on your Mac with `BLOB_READ_WRITE_TOKEN` set, then commit `sitemap.json` with the code. Capture reads the working tree and captures only state variants whose inputs changed. Nothing changed: no device, done in seconds. `--platform=ios|android` splits a long run; the PR is green only when every variant is fresh.
-- CI runs `bun sitemap check` on every PR and push to main. It recomputes every input hash and fails when `sitemap.json` is stale, has a failed capture, or shows an image Blob lacks. CI never captures.
-- `sitemap.json` conflict after a rebase: take either side, run `bun sitemap capture`, commit. Blob already holds both sides, so only states changed by both PRs capture again.
-- Capture app, preview JS with `EXPO_PUBLIC_SITEMAP_CAPTURE=1`. iOS: cached Release shell plus `expo export`. Android: incremental Gradle release build in `android/` (a JS swap into an APK cannot add image resources); the first build is cold. No Metro, no LogBox, no network, no telemetry, no keyboard, reduced motion ([`sitemap-capture.tsx`](../src/shell/sitemap-capture.tsx)). Clock starts at 2026-03-18 09:41 Europe/Berlin on every launch ([polyfill](../scripts/sitemap/capture-polyfill.js)).
-- Device profile is part of every input hash ([`profile.ts`](../scripts/sitemap/profile.ts)). Other runtime, other pixels: preflight fails.
-- Capture simulator runs with iOS Reduce Motion and Reduce Transparency on; the emulator with animations off. Screens with a sky or glass look calmer than on a phone.
-- New screen: add it to `states.ts`. Wait for a testID; tap testIDs; label only for native header items. `bun run test:cli` checks ids, routes, fixtures, and strings.
-- **Coverage:** `bun run test:cli` fails when a route file under `src/app` is neither in `states.ts` nor in `NOT_CAPTURED` with a reason, and when a screen with `userData: true` lacks an `empty` state or a full-data state. Screens on one platform only set `platforms`.
-- Flagged UI: elements in the flags-on tree that the flags-off tree lacks. Capture finds the flag by turning halves of the overridable flags on.
-- **Input hash counts only what a state can show.** It follows imports per name and per top-level statement, like tree shaking: a barrel import counts only the file that defines the name, a shared module only the declarations the screen reads. Layouts count only the `<Stack.Screen>` of routes on screen. Translations count per key, in English only. Flags count when the reached code names them. `package.json` and `bun.lock` count only runtime packages; the release version never counts, so Settings shows the version of its last capture. Comments and types never count ([`import-graph.ts`](../scripts/sitemap/import-graph.ts), [`inputs.ts`](../scripts/sitemap/inputs.ts)).
-- Stale lines name the changed files since `origin/main` that reach the state.
-- UI no captured state can show, but that would put a large dependency into every hash, gets a capture-only stub in [`capture-stubs.cjs`](../scripts/sitemap/capture-stubs.cjs). Metro and the hash both follow it. Example: the feedback modal of the storage error screen.
-- Code that only checks for developer tools reads `HAS_DEV_TOOLS`, not `DEV_TOOLS`: `DEV_TOOLS` reaches every developer screen and fixture, so every state would depend on them.
-- Equal input hash reuses the cached PNG. `--verify=<n>` captures cached states again. Native glass buttons differ by a few color levels per launch: within the [noise budget](../scripts/sitemap/noise.ts) the cached PNG stays, beyond it the run fails with `nondeterministic`. Never delete a cache entry to hide it.
-- Cache entries and images live in Vercel Blob, named by hash. Capture downloads misses and uploads new captures. Get the token with `bunx vercel@60.1.3 env pull` in a checkout linked to the `pixy-mood-tracker-sitemap` project.
-- Vercel deploys `apps/sitemap` from main when that folder changes, behind Vercel Authentication. On every push to main, [`sitemap.yml`](../.github/workflows/sitemap.yml) prunes Blob files older than 30 days that main does not use.
-- Never edit `sitemap.json` by hand.
-
 ### Phones
 
 - Phones sit on a [simlock](https://github.com/callstackincubator/simlock) fleet. A phone can be connected to another Mac. The CLI never runs `devicectl` or `adb` on a phone.
@@ -216,7 +193,7 @@ bun app open --target=pixel-8-09yw
   - `p2`: smoke check. Run before release.
 - Pick severity from usage in the "Pixy App - Production" PostHog project, then raise it for data risk.
 - Flows start from a fixture (`load-fixture.yaml`) unless they test first launch.
-- `<scheme>://dev/fake-files` swaps every system picker for a fake: share sheet and document picker ([`src/dev/fake-file-transfer.ts`](../src/dev/fake-file-transfer.ts)), address book and person photos ([`src/dev/fake-people-sources.ts`](../src/dev/fake-people-sources.ts)), entry photo picker and photo library ([`src/dev/fake-photo-source.ts`](../src/dev/fake-photo-source.ts)), Apple Health sleep ([`src/dev/fake-health-source.ts`](../src/dev/fake-health-source.ts)). Fakes end when the app restarts. `?contacts=fail-once` makes the first contact read fail.
+- `<scheme>://dev/fake-files` swaps every system picker for a fake: share sheet and document picker ([`src/dev/fake-file-transfer.ts`](../src/dev/fake-file-transfer.ts)), address book and person photos ([`src/dev/fake-people-sources.ts`](../src/dev/fake-people-sources.ts)), entry photo picker and photo library ([`src/dev/fake-photo-source.ts`](../src/dev/fake-photo-source.ts)), Apple Health sleep ([`src/dev/fake-health-source.ts`](../src/dev/fake-health-source.ts)), voice mode speech ([`src/dev/fake-speech.ts`](../src/dev/fake-speech.ts), `?voice=short|medium|long`). Fakes end when the app restarts. `?contacts=fail-once` makes the first contact read fail.
 - `<scheme>://dev/fake-contacts?count=<n>` writes `n` fake contacts (company "Pixy Test Contact", every fifth with a photo) into the real device address book. `count=0` deletes exactly those. Synced accounts (iCloud, Google) sync them too, so delete them after testing.
 - Fixtures count as consent, so preview builds load flags from "Pixy App - Preview". Shared flows expect every flag off there. A flow that needs a flag turns it on with [`enable-feature-flag.yaml`](../e2e/subflows/enable-feature-flag.yaml) (not on iPhones)
 - Each flow asserts a result. Opening a screen is not a test.

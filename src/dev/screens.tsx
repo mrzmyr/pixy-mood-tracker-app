@@ -28,6 +28,8 @@ import {
 import { addFakeContacts, removeFakeContacts } from "@/dev/fake-contacts";
 import { setPeopleSourcesOverride } from "@/features/people";
 import { setHealthSourceOverride } from "@/features/health";
+import { setSpeechModuleOverride } from "@/features/voice";
+import { createFakeSpeech, isFakeSpeechScript } from "@/dev/fake-speech";
 import { fakeHealthSource } from "@/dev/fake-health-source";
 import { isOverride, setOverrides } from "@/state/feature-flags/overrides";
 import { FEATURE_FLAGS, isFeatureFlag } from "@/state/feature-flags/keys";
@@ -35,10 +37,7 @@ import { useSettings, useSettingsLoad } from "@/state/settings";
 import { fakePhotoSource } from "@/dev/fake-photo-source";
 import { useLoadFixture, writeStorageFixture } from "@/dev/use-load-fixture";
 
-export {
-  DevPlaygroundScreen,
-  DevRecapPlaygroundScreen,
-} from "@/dev/playground";
+export { DevPlaygroundScreen } from "@/dev/playground";
 export { DevDesignSystemScreen } from "@/dev/design-system";
 
 // Drops every screen behind the new state, like a fresh app start.
@@ -75,6 +74,7 @@ export const DevFixturesScreen = () => {
 
   return (
     <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: colors.background, flex: 1, padding: 16 }}
     >
       <MenuListHeadline style={{ marginTop: 32, marginBottom: 8 }}>
@@ -129,22 +129,29 @@ export const DevFixtureLinkScreen = () => {
     }
     isLoaded.current = true;
     if (storageFixture) {
+      let isCancelled = false;
       const write = async () => {
+        let result: string;
         try {
           await writeStorageFixture(storageFixture);
-          setMessage("Storage written. Restart Pixy to load it.");
+          result = "Storage written. Restart Pixy to load it.";
         } catch (error) {
-          setMessage(
-            [
-              "fixture_storage_failed: Could not write storage fixture",
-              `why: ${error instanceof Error ? error.message : String(error)}`,
-              "fix: Restart Pixy, then open the link again.",
-            ].join("\n")
-          );
+          result = [
+            "fixture_storage_failed: Could not write storage fixture",
+            `why: ${error instanceof Error ? error.message : String(error)}`,
+            "fix: Restart Pixy, then open the link again.",
+          ].join("\n");
+        }
+        if (!isCancelled) {
+          setMessage(result);
         }
       };
-      write();
-      return;
+      void write();
+      return () => {
+        // Rerun writes again; the write is idempotent.
+        isCancelled = true;
+        isLoaded.current = false;
+      };
     }
     if (fixture) {
       load(fixture);
@@ -193,7 +200,10 @@ export const DevFixtureLinkScreen = () => {
  */
 export const DevFakeFilesLinkScreen = () => {
   const router = useRouter();
-  const { contacts } = useLocalSearchParams<{ contacts?: string }>();
+  const { contacts, voice } = useLocalSearchParams<{
+    contacts?: string;
+    voice?: string;
+  }>();
   useEffect(() => {
     setFileTransferOverride(fakeFileTransfer);
     setPeopleSourcesOverride(
@@ -203,11 +213,14 @@ export const DevFakeFilesLinkScreen = () => {
     );
     setPhotoSourceOverride(fakePhotoSource);
     setHealthSourceOverride(fakeHealthSource);
+    setSpeechModuleOverride(
+      createFakeSpeech(isFakeSpeechScript(voice) ? voice : undefined)
+    );
     if (router.canDismiss()) {
       router.dismissAll();
     }
     router.replace("/calendar");
-  }, [router, contacts]);
+  }, [router, contacts, voice]);
 
   return <ActivityIndicator testID="dev-fake-files-link" />;
 };

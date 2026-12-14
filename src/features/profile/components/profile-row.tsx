@@ -1,4 +1,5 @@
-import { Icon, ListItem, RNHostView, Text } from "@expo/ui";
+import { ListItem, RNHostView, Text } from "@expo/ui";
+import { accessibilityHint } from "@expo/ui/swift-ui/modifiers";
 import { useRouter } from "expo-router";
 import { Platform } from "react-native";
 import { getTextStyle } from "@/components/typography";
@@ -8,7 +9,6 @@ import { useProfile } from "../use-profile";
 import { ProfileAvatar } from "./profile-avatar";
 
 const AVATAR_SIZE = 56;
-const AFFORDANCE_SIZE = 13;
 /** Label 14; `@expo/ui` text takes size and line height only. */
 const SUBTITLE_TEXT = getTextStyle("label", 14);
 
@@ -57,14 +57,10 @@ export const ProfileRow = () => {
           avatar
         )
       }
-      trailing={
-        Platform.OS === "ios" ? (
-          <Icon
-            name="chevron.right"
-            size={AFFORDANCE_SIZE}
-            color={colors.menuListItemIcon}
-          />
-        ) : undefined
+      modifiers={
+        Platform.OS === "ios"
+          ? [accessibilityHint(t("profile_row_hint"))]
+          : undefined
       }
       supportingText={
         subtitle ? (

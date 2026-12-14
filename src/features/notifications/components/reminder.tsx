@@ -32,7 +32,7 @@ const reportRecapsToggleError = (value: boolean, cause: unknown) => {
 
 /**
  * Settings > Reminders: notification preview, then one section per kind of
- * notification. Evening Reflection is the daily reminder with its time.
+ * notification. Reflection is the daily reminder with its time.
  * Recaps (flag `recaps`) arrive at the end of each period.
  */
 const Reminder = () => {

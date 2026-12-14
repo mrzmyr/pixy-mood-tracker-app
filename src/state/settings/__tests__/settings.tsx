@@ -152,7 +152,7 @@ describe("useSettings()", () => {
     );
   });
 
-  test("should move the legacy closed story card month into done actions", async () => {
+  test("should drop the legacy closed story card month on load", async () => {
     await AsyncStorage.setItem(
       STORAGE_KEY,
       JSON.stringify({
@@ -168,7 +168,7 @@ describe("useSettings()", () => {
       hook.result.current.state.settings.actionsDone.map(
         (action) => action.title
       )
-    ).toEqual(["onboarding", "recap_story_dismissed_2026-10-01"]);
+    ).toEqual(["onboarding"]);
     expect(hook.result.current.state.settings).not.toHaveProperty(
       "recapStoryDismissedMonth"
     );

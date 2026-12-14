@@ -19,6 +19,7 @@ const TextAreaComponent = (
     autoFocus = false,
     editable,
     hidden = false,
+    isOnGroupedPage = false,
     style,
     onChange = noop,
     onBlur,
@@ -36,6 +37,8 @@ const TextAreaComponent = (
     editable?: boolean;
     /** Keeps the input and its layout, but draws nothing. */
     hidden?: boolean;
+    /** Sits straight on the grouped page `background`, with no row around it. */
+    isOnGroupedPage?: boolean;
     style?: TextStyle;
     onChange?: (text: string) => void;
     onBlur?: () => void;
@@ -64,7 +67,9 @@ const TextAreaComponent = (
       placeholderTextColor={colors.textInputPlaceholder}
       textAlignVertical="top"
       style={{
-        backgroundColor: colors.textInputBackground,
+        backgroundColor: isOnGroupedPage
+          ? colors.textInputGroupedBackground
+          : colors.textInputBackground,
         color: colors.textInputText,
         paddingTop: SPACE.lg,
         padding: SPACE.lg,

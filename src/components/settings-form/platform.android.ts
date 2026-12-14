@@ -17,6 +17,9 @@ import type {
 /** The `style.backgroundColor` already paints the list. */
 export const formModifiers: ModifierConfig[] = [];
 
+/** Fixed Material 3 palette for switches and surfaces. */
+export { MATERIAL_SEED_COLOR as hostSeedColor } from "@/constants/colors";
+
 /**
  * Compose shows the title as its own text, so the switch gets the title as
  * its TalkBack name.
@@ -32,6 +35,9 @@ export const switchTitleModifiers: ModifierConfig[] = [];
 export const pressableRowModifiers = (
   _kind: NonNullable<SettingsRowProps["kind"]>
 ): ModifierConfig[] => [];
+
+/** Destructive rows: start-aligned title after the icon, like other rows. */
+export const DESTRUCTIVE_ROW_CENTERED = false;
 
 /** Status text: Material on-surface-variant color. */
 export const useSecondaryText = (): SecondaryText => {

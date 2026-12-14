@@ -1,6 +1,6 @@
 {
   "$comment": "Single source of truth for Pixy app facts. Store text, README, website, and directories derive from this file. Change facts here only. Verify against source and live stores before editing.",
-  "verifiedOn": "2026-11-24",
+  "verifiedOn": "2026-12-07",
   "identity": {
     "name": "Pixy",
     "storeName": "Pixy Mood Tracker",
@@ -126,19 +126,6 @@
       "evidence": [
         "src/features/tags/",
         "src/app/(app)/settings/steps/tags/index.tsx"
-      ]
-    },
-    {
-      "id": "tag-icons",
-      "label": "Tag icons",
-      "status": "flagged",
-      "group": "logging",
-      "description": "Each tag gets an icon from about 550 icons, colored in the tag color. An icon is suggested for the tag name: Apple Intelligence on device on iOS 26, keyword match elsewhere. Icon and color are picked in one sheet. The tag list and the check-in tag chips show the icon. Behind the tag-icons feature flag.",
-      "evidence": [
-        "src/features/tags/tag-icons.ts",
-        "src/features/tags/screens/tag-icon-picker.tsx",
-        "src/features/tags/components/tag.tsx",
-        "src/state/feature-flags/keys.ts"
       ]
     },
     {
@@ -540,7 +527,7 @@
       "label": "Voice check-in",
       "status": "flagged",
       "group": "logging",
-      "description": "Talk about your day. Pixy transcribes on device, finds your people, tags, emotions, and the mood you name, and opens a prefilled check-in. A mic button on the note step dictates into the note. Behind the voice-mode feature flag.",
+      "description": "Talk about your day. Pixy transcribes on device, finds your people, tags, emotions, and the mood you name, and opens a prefilled check-in. A mic button on the note step and in the quick check-in note dictates into the note. Behind the voice-mode feature flag.",
       "evidence": [
         "src/features/voice/",
         "src/state/feature-flags/keys.ts",

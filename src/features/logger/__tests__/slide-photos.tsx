@@ -11,7 +11,10 @@ import { Paths } from "expo-file-system";
 import * as ExpoImageManipulator from "expo-image-manipulator";
 import { _generateItem } from "@/testing/log-item";
 import Colors from "@/constants/colors";
-import { setPhotoSourceOverride } from "@/features/photos";
+import {
+  MAX_PHOTOS_PER_ENTRY,
+  setPhotoSourceOverride,
+} from "@/features/photos";
 import type { LibraryPermission, PhotoSource } from "@/features/photos";
 import { AnalyticsProvider } from "@/state/analytics";
 import { SettingsProvider, useSettingsLoad } from "@/state/settings";
@@ -113,7 +116,7 @@ const waitForImport = (position: number) =>
 const pickOnAndroid = async () => {
   await layOut("photo-grid");
   await fireEvent.press(await screen.findByLabelText("Add Photo"));
-  await screen.findByText("1 of 6");
+  await screen.findByText(`1 of ${MAX_PHOTOS_PER_ENTRY}`);
   await layOut("photo-grid");
   await waitForImport(1);
 };
@@ -147,14 +150,16 @@ describe("SlidePhotos", () => {
   describe("Android", () => {
     test("Add Photo opens the picker; the pick shows checked", async () => {
       await renderStep();
-      expect(await screen.findByText("0 of 6")).toBeTruthy();
+      expect(
+        await screen.findByText(`0 of ${MAX_PHOTOS_PER_ENTRY}`)
+      ).toBeTruthy();
 
       await pickOnAndroid();
 
       expect(isChecked(1)).toBe(true);
       // "More…" opens the picker again.
       await fireEvent.press(screen.getByLabelText("More…"));
-      await screen.findByText("2 of 6");
+      await screen.findByText(`2 of ${MAX_PHOTOS_PER_ENTRY}`);
     });
 
     test("tap unchecks in place; tap again checks", async () => {
@@ -162,11 +167,11 @@ describe("SlidePhotos", () => {
       await pickOnAndroid();
 
       await fireEvent.press(getTile(1));
-      expect(screen.getByText("0 of 6")).toBeTruthy();
+      expect(screen.getByText(`0 of ${MAX_PHOTOS_PER_ENTRY}`)).toBeTruthy();
       expect(isChecked(1)).toBe(false);
 
       await fireEvent.press(getTile(1));
-      expect(screen.getByText("1 of 6")).toBeTruthy();
+      expect(screen.getByText(`1 of ${MAX_PHOTOS_PER_ENTRY}`)).toBeTruthy();
       expect(isChecked(1)).toBe(true);
     });
 
@@ -180,7 +185,7 @@ describe("SlidePhotos", () => {
       await fireEvent.press(screen.getByText("Remove"));
 
       expect(screen.queryByTestId("photo-viewer")).toBeNull();
-      expect(screen.getByText("0 of 6")).toBeTruthy();
+      expect(screen.getByText(`0 of ${MAX_PHOTOS_PER_ENTRY}`)).toBeTruthy();
       expect(isChecked(1)).toBe(false);
     });
   });
@@ -192,7 +197,7 @@ describe("SlidePhotos", () => {
       await fireEvent.press(getTile(2));
       await fireEvent.press(getTile(1));
 
-      await screen.findByText("2 of 6");
+      await screen.findByText(`2 of ${MAX_PHOTOS_PER_ENTRY}`);
       expect(
         within(screen.getByTestId("photo-pick-2-order")).getByText("1")
       ).toBeTruthy();
@@ -206,7 +211,7 @@ describe("SlidePhotos", () => {
 
       await fireEvent.press(screen.getByTestId("photos-library-button"));
 
-      await screen.findByText("1 of 6");
+      await screen.findByText(`1 of ${MAX_PHOTOS_PER_ENTRY}`);
       await waitForImport(1);
       expect(screen.getByLabelText("Photo 1 of 3, Library")).toBeTruthy();
       expect(isChecked(1)).toBe(true);
@@ -248,7 +253,7 @@ describe("SlidePhotos", () => {
 
   test("at the limit a check shows the swap notice, no alert", async () => {
     permission = "granted";
-    dayPhotos = ["a", "b", "c", "d", "e", "f", "g"].map((id) => ({
+    dayPhotos = Array.from({ length: MAX_PHOTOS_PER_ENTRY + 1 }, (_, id) => ({
       id: `library-${id}`,
       uri: `${Paths.cache.uri}library-${id}.jpg`,
     }));
@@ -257,17 +262,20 @@ describe("SlidePhotos", () => {
     }
     await renderStep();
     await layOut("photo-grid");
-    await screen.findByTestId("photo-pick-7");
+    const overLimit = MAX_PHOTOS_PER_ENTRY + 1;
+    await screen.findByTestId(`photo-pick-${overLimit}`);
 
-    for (const position of [1, 2, 3, 4, 5, 6]) {
+    for (let position = 1; position <= MAX_PHOTOS_PER_ENTRY; position += 1) {
       // oxlint-disable-next-line eslint/no-await-in-loop -- taps run in order, like a user filling the entry
       await fireEvent.press(getTile(position));
     }
-    await screen.findByText("6 of 6");
-    await fireEvent.press(getTile(7));
+    await screen.findByText(
+      `${MAX_PHOTOS_PER_ENTRY} of ${MAX_PHOTOS_PER_ENTRY}`
+    );
+    await fireEvent.press(getTile(overLimit));
 
     expect(screen.getByTestId("photos-limit-notice")).toBeTruthy();
-    expect(isChecked(7)).toBe(false);
+    expect(isChecked(overLimit)).toBe(false);
 
     await fireEvent.press(getTile(1));
     expect(screen.queryByTestId("photos-limit-notice")).toBeNull();

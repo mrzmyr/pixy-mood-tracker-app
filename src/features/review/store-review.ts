@@ -44,14 +44,6 @@ export type StoreReviewMoment =
       hasNegativeEmotion: boolean;
     }
   | {
-      /** Month recap story closed after its last slide. */
-      kind: "recap_completed";
-      /** Saved entries across all time. */
-      entriesCount: number;
-      /** The user marked a slide of this story as Not Helpful. */
-      hasNotHelpful: boolean;
-    }
-  | {
       /** Recap card marked Helpful. */
       kind: "recap_helpful";
       /** Saved entries across all time. */
@@ -66,7 +58,7 @@ export type StoreReviewMoment =
       entriesCount: number;
     }
   | {
-      /** Statistics card or recap slide sent from the share sheet. */
+      /** Statistics card sent from the share sheet. */
       kind: "content_shared";
       /** Saved entries across all time. */
       entriesCount: number;

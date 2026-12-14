@@ -58,8 +58,8 @@ const styles = StyleSheet.create({
 
 /**
  * One tag color: 30 pt dot in a 48 pt target. Selected: check tinted with
- * the tag's text shade. Keyboard focus adds a ring in text color. Shared by
- * {@link ColorPicker} and the color row of the tag icon picker.
+ * the tag's text shade. Keyboard focus adds a ring in text color. Used by
+ * {@link ColorPicker}.
  */
 export const ColorSwatch = ({
   color,

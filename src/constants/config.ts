@@ -1,5 +1,3 @@
-import { HAS_APP_VARIANT, IS_SITEMAP_CAPTURE } from "@/constants/app-variant";
-
 /** Minimum tag title length accepted by the tag create and edit screens. */
 export const MIN_TAG_LENGTH = 3;
 /** Maximum tag title length; also the text input `maxLength`. */
@@ -14,6 +12,9 @@ export const MAX_MESSAGE_LENGTH = 10 * 1000;
 
 /** People limit; the people screens hide the add action once it is reached. */
 export const MAX_PEOPLE = 50;
+
+/** Most photos one entry holds. Pickers get the remaining count as limit. */
+export const MAX_PHOTOS_PER_ENTRY = 10;
 /**
  * Entries required to unlock statistics. The Statistics tab counts only the
  * last 14 days; the calendar report promos count all entries.
@@ -56,10 +57,9 @@ export const TAG_COLOR_NAMES = [
 
 /**
  * Analytics follow user consent in every app variant; each variant reports
- * to its own PostHog project (see `POSTHOG_API_KEY`). Off in Jest and in
- * sitemap capture bundles, which make no network requests.
+ * to its own PostHog project (see `POSTHOG_API_KEY`). Off in Jest.
  */
-export const TRACKING_ENABLED = HAS_APP_VARIANT && !IS_SITEMAP_CAPTURE;
+export { HAS_APP_VARIANT as TRACKING_ENABLED } from "@/constants/app-variant";
 
 /** Changelog board opened in the in-app browser from Settings. */
 export const CHANGELOG_URL = "https://pixy.hellonext.co/embed/c?no_header=true";

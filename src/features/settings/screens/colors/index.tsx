@@ -1,24 +1,21 @@
-import { Fragment } from "react";
-import { ScrollView, View } from "react-native";
-import TextInfo from "@/components/text-info";
+import { SettingsForm, SettingsSection } from "@/components/settings-form";
+import { SettingsOptionRow } from "@/components/settings-form/option-row";
+import useHaptics from "@/hooks/use-haptics";
 import { t } from "@/lib/translation";
 import { useAnalytics } from "@/state/analytics";
-import useColors from "@/hooks/use-colors";
-import { useScrollBottomPadding } from "@/hooks/use-scroll-bottom-padding";
 import { useSettings } from "@/state/settings";
 import type { SettingsState } from "@/state/settings";
-import { Radio } from "./radio";
 import { Scale } from "./scale";
-import { SPACE } from "@/constants/space";
 
-const typesNames = [
-  { id: `ColorBrew-RdYlGn` },
-  { id: `ColorBrew-RdYG` },
-  { id: `ColorBrew-RdYlGn-old` },
+const SCALE_IDS: SettingsState["scaleType"][] = [
+  "ColorBrew-RdYlGn",
+  "ColorBrew-RdYG",
+  "ColorBrew-RdYlGn-old",
 ];
 
 /**
- * Settings > Colors: pick the mood color scale.
+ * Settings > Colors: pick the mood color scale from a native single-choice
+ * list.
  *
  * A tap on a different scale saves it to settings and tracks
  * `settings:scale_changed` once. Scale ids are persisted,
@@ -26,13 +23,13 @@ const typesNames = [
  */
 export const ColorsScreen = () => {
   const { setSettings, settings } = useSettings();
-  const colors = useColors();
   const analytics = useAnalytics();
-  const paddingBottom = useScrollBottomPadding(20);
+  const haptics = useHaptics();
 
   const { scaleType } = settings;
 
   const onSelect = (id: SettingsState["scaleType"]) => {
+    haptics.selection();
     if (id === scaleType) {
       return;
     }
@@ -41,40 +38,20 @@ export const ColorsScreen = () => {
   };
 
   return (
-    <View
-      style={{
-        flex: 1,
-        backgroundColor: colors.background,
-      }}
-    >
-      <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
-        contentContainerStyle={{ padding: SPACE.lg, paddingBottom }}
-      >
-        <View style={{ gap: 10 }}>
-          {typesNames.map((type) => (
-            <Fragment key={type.id}>
-              <Radio
-                testID={`color-scale-${type.id}`}
-                isSelected={type.id === scaleType}
-                onPress={() => onSelect(type.id)}
-              >
-                <Scale type={type.id} />
-              </Radio>
-              {type.id === "ColorBrew-RdYlGn-old" && (
-                <TextInfo>{t("colorblind_disclaimer")}</TextInfo>
-              )}
-            </Fragment>
-          ))}
-        </View>
-        <View
-          style={{
-            marginBottom: 8,
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-        />
-      </ScrollView>
-    </View>
+    <SettingsForm>
+      <SettingsSection footer={t("colorblind_disclaimer")}>
+        {SCALE_IDS.map((id, index) => (
+          <SettingsOptionRow
+            key={id}
+            label={t("colors_scale_label", { number: index + 1 })}
+            isSelected={id === scaleType}
+            onPress={() => onSelect(id)}
+            testID={`color-scale-${id}`}
+          >
+            <Scale type={id} />
+          </SettingsOptionRow>
+        ))}
+      </SettingsSection>
+    </SettingsForm>
   );
 };

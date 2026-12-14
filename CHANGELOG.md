@@ -2,6 +2,82 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.121.0](https://github.com/mrzmyr/pixy-mood-tracker-app/compare/v1.120.0...v1.121.0) (2026-12-11)
+
+
+### Features
+
+* **logger:** replace show archived with Open List on people step ([#1269](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1269)) ([3f78e3b](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/3f78e3b8694418b320851eac7ccd1d7d5c9db872))
+* **photos:** allow up to 10 photos per entry ([#1268](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1268)) ([c8bb02b](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/c8bb02b6cf7fe1e06e6007988057fc39c49d5b4f))
+* **tags:** remove tag icons, keep color dots ([#1265](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1265)) ([418e837](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/418e837983eeb2947c6724106c655791ae691e14))
+
+## [1.120.0](https://github.com/mrzmyr/pixy-mood-tracker-app/compare/v1.119.0...v1.120.0) (2026-12-01)
+
+
+### Features
+
+* **chip:** deselect faster than select ([#1260](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1260)) ([6ed3772](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/6ed377249b95033d5fc8b788ede6079d5ed2f0eb))
+* **quick-check-in:** dictate the note with voice input ([#1259](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1259)) ([c4dfe22](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/c4dfe22c29ca133168e73f0d3e45eab5f6e4afe7))
+* **quick-check-in:** move emotions below photos ([#1261](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1261)) ([0f6507c](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/0f6507c1460064f9d80311b86f81e4a1193a7fb4))
+* **voice:** use voice glow in note dictation ([#1262](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1262)) ([1285d35](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/1285d35c756a1b6cca45f7b77655d7aa2b4c1da4))
+
+
+### Bug Fixes
+
+* **data:** shorten Data settings footers ([#1221](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1221)) ([f53d414](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/f53d4147bd571f6b511b4d4a21dc619a42851b9c))
+* **data:** use native grouped list on Data settings ([#1222](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1222)) ([3afbebc](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/3afbebc6d24b99feb07dff33cc073e269b5ca95e))
+* **feedback:** use settings background in feedback sheets ([#1240](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1240)) ([f24862e](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/f24862e1933d8bad8ed39353bc17c48af3955abb))
+* **reminders:** rename Evening Reflection toggle to Reflection ([#1224](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1224)) ([c4cec54](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/c4cec54055b8b0738a03c1b0a8d5fcb45bcd0009))
+* **reminders:** wrap notification preview body inside its card ([#1223](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1223)) ([03cd4ab](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/03cd4ab19a070ffcea329999ab2930a24af3a5f8))
+* **settings:** draw external-link arrow in secondary gray ([#1218](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1218)) ([adb4a52](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/adb4a52be32535d25ec85150a5f9fa13eee4edfc))
+* **settings:** inline title and no step footer on step pages ([#1229](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1229)) ([332b47e](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/332b47e0f9a672ac7b8709bc065c2a5d948ade05))
+* **settings:** native single-choice list for color scales ([#1241](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1241)) ([6b7da57](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/6b7da576f61b9742ff00174bac7695b439ec97fc))
+* **settings:** native transparent header with scroll edge effect ([#1216](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1216)) ([df50037](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/df50037da4b0fb89d6b747b9f5a1a2d934fbbb5e))
+* **settings:** primary add button on Tags and People step pages ([#1230](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1230)) ([94e82d1](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/94e82d1447fe466af720e478ad731abec96e1c6f))
+* **settings:** put location in check-in step list ([#1246](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1246)) ([cd09408](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/cd0940875af0ee9021c5f23ddb182fd166a99d24))
+* **settings:** remove chevron from profile row ([#1217](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1217)) ([11dc639](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/11dc6397a4f8bc9ab47fd41268f8a82853369a8b))
+* **settings:** rename rate row to Rate Pixy ([#1219](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1219)) ([6dcd980](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/6dcd980e472ea46536184e053b1817ba974fa849))
+* **settings:** rework privacy page layout ([#1248](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1248)) ([9303e30](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/9303e30fd90640c555f275cdad04e53dfc0da6db))
+* **settings:** shorten Apple Health sleep footer ([#1231](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1231)) ([d6b1128](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/d6b11284840c0a2bb53e7cec9a62a22cad1ae06e))
+* **settings:** use native iOS colors for switches and row values ([#1247](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1247)) ([0621039](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/06210394c5c5d3511c6d54e6da298f8619f02d45))
+* **tags:** hide category UI while General is the only category ([#1235](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1235)) ([4e0eca2](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/4e0eca234249bf40450d105797a351e686797d5a))
+* **tags:** native list rows on the Tags step ([#1236](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1236)) ([21c6f64](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/21c6f64f727ecda0f37c36ec0b69afc8b2c2a76e))
+* **tags:** transparent sheet bar on tag forms ([#1237](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1237)) ([82dff00](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/82dff00a330b6a451022291a03bfbcd6186bfe9c))
+* **voice:** keep scrolled transcript text out from behind the controls ([#1215](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1215)) ([7729fbd](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/7729fbd55ae0350898555264d0ffb559f80db5e2))
+
+## [1.119.0](https://github.com/mrzmyr/pixy-mood-tracker-app/compare/v1.118.0...v1.119.0) (2026-11-30)
+
+
+### Features
+
+* **calendar:** open voice and quick check-in from the add button ([#1209](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1209)) ([80e9d7e](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/80e9d7e99aa0c80e3679a226cd58ec7973d2b059))
+* **voice:** rework voice mode transcript, controls, and glow ([#1212](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1212)) ([9519dfa](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/9519dfa85471aab884f0eae925f6de70df66cc5f))
+
+
+### Bug Fixes
+
+* **profile:** use system field fill for avatar background ([#1213](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1213)) ([5bedf86](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/5bedf86162bbc3805d8fb5b1cbd798731749c14d))
+
+## [1.118.0](https://github.com/mrzmyr/pixy-mood-tracker-app/compare/v1.117.0...v1.118.0) (2026-11-24)
+
+
+### Features
+
+* **logger:** drag to reorder tags, hold for tag menu ([#1195](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1195)) ([a915058](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/a915058f5d77472ce7497965a36e14b4f0327477))
+* **logger:** remove needs feature ([#1200](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1200)) ([df3a939](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/df3a9395dce1920b74aa8bdf672851a50d59baea))
+* **logger:** remove search from emotions and tags steps ([#1198](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1198)) ([370dd2c](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/370dd2c8cfdd9bc8b7364de08422de6c25758138))
+* **quick-check-in:** remove title from header ([#1201](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1201)) ([e8438f7](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/e8438f7997f50cb4810d4902920cb4d952855d7d))
+* **quick-check-in:** skip mood slide when voice note names a mood ([#1203](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1203)) ([f9abf9d](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/f9abf9d4dc661ffe180f254dc2996d1a5c5fc012))
+* **quick-check-in:** tags as in the logger ([#1202](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1202)) ([8826f09](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/8826f09faf83171b319e23b146b71274b73563e4))
+* **settings:** Orbit rows switch page mode, rings snap to 3 orbits ([#1197](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1197)) ([84a8061](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/84a8061672d5b125d920d712c14c66d77f4b39e1))
+* **tags:** add 290 tag icons ([#1196](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1196)) ([203b4a5](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/203b4a51fbb02f45c808b4ff1f5dcb0c0be99f02))
+
+
+### Bug Fixes
+
+* **tags:** show icon suggestions when editing an unchanged tag ([#1194](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1194)) ([28a9de2](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/28a9de2b454d7ed20c36083e1cce61a6bf234f7e))
+* **tags:** show tag icons on day view, timeline, and filters ([#1204](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1204)) ([f3aa0d2](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/f3aa0d2bd07f532f95362dddad9c851c5419d394))
+
 ## [1.117.0](https://github.com/mrzmyr/pixy-mood-tracker-app/compare/v1.116.0...v1.117.0) (2026-11-23)
 
 

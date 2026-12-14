@@ -20,5 +20,4 @@ export {
   DevFeatureFlagLinkScreen,
   DevDesignSystemScreen,
   DevPlaygroundScreen,
-  DevRecapPlaygroundScreen,
 } from "./dev-routes";

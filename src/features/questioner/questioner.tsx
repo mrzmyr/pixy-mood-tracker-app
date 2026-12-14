@@ -59,6 +59,9 @@ export const useQuestioner = () => {
 
     try {
       const response = await fetch(QUESTIONS_PULL_URL);
+      if (!response.ok) {
+        return null;
+      }
       const data: IQuestion[] | null = await response.json();
       if (!Array.isArray(data)) {
         return null;

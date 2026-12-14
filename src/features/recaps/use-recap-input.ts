@@ -8,7 +8,7 @@ import { getDays, getPeriodDays } from "./days";
 import type { Period, RecapInput } from "./types";
 
 /** Today as a date key, local time. */
-export const getToday = () => dayjs().format("YYYY-MM-DD");
+const getToday = () => dayjs().format("YYYY-MM-DD");
 
 /** Everything card and story rules read for `period`, from app state. */
 export const useRecapInput = (period: Period): RecapInput => {
