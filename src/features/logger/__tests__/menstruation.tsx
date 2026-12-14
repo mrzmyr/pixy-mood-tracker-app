@@ -153,7 +153,9 @@ describe("daily menstruation", () => {
         expect(result.backup.items[0].menstruation).toEqual({ flow });
         expect(result.backup.items[1]).not.toHaveProperty("menstruation");
       }
-      const rows = createCsv({ items, tags: [], people: [] }).trim().split("\r\n");
+      const rows = createCsv({ items, tags: [], people: [] })
+        .trim()
+        .split("\r\n");
       const headers = rows[0].split(",");
       expect(headers.slice(-6, -4)).toEqual([
         '"Sleep Quality"',

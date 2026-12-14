@@ -23,7 +23,10 @@ import { useAnalytics } from "@/state/analytics";
 import { STORAGE_KEY as STORAGE_KEY_LOGS, useLogState } from "@/features/logs";
 import { STORAGE_KEY as STORAGE_KEY_SETTINGS } from "@/state/settings";
 import { STORAGE_KEY as STORAGE_KEY_TAGS, useTagsState } from "@/features/tags";
-import { STORAGE_KEY as STORAGE_KEY_PEOPLE, usePeopleState } from "@/features/people";
+import {
+  STORAGE_KEY as STORAGE_KEY_PEOPLE,
+  usePeopleState,
+} from "@/features/people";
 
 const dangerouslyImportDirectlyToAsyncStorage = async (data: ImportData) => {
   await AsyncStorage.removeItem(STORAGE_KEY_TAGS);

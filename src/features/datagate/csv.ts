@@ -50,7 +50,7 @@ export const createCsv = ({
 }) => {
   const tagNames = new Map(tags.map((tag) => [tag.id, tag.title]));
   const personNames = new Map(people.map((person) => [person.id, person.name]));
-  
+
   const rows = items.map((item) => {
     const dateTime = new Date(item.dateTime);
     const date = dateTime.toLocaleDateString("en-US", {
@@ -64,7 +64,7 @@ export const createCsv = ({
       second: "2-digit",
       hour12: false,
     });
-    
+
     return [
       item.id,
       date,
@@ -74,7 +74,9 @@ export const createCsv = ({
       item.rating,
       item.emotions.join("; "),
       item.tags.map((tag) => tagNames.get(tag.id) ?? tag.id).join("; "),
-      item.people.map((person) => personNames.get(person.id) ?? person.id).join("; "),
+      item.people
+        .map((person) => personNames.get(person.id) ?? person.id)
+        .join("; "),
       item.message ?? "",
       item.sleep?.quality ?? "",
       item.menstruation?.flow ?? "",
@@ -86,6 +88,6 @@ export const createCsv = ({
       .map(escapeCell)
       .join(",");
   });
-  
+
   return `\uFEFF${[HEADERS.map(escapeCell).join(","), ...rows].join("\r\n")}\r\n`;
 };

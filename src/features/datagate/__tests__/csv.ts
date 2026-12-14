@@ -102,7 +102,11 @@ describe("createCsv", () => {
     const item = _generateItem({
       id: "entry-1",
       date: "2026-10-03",
-      people: [{ id: "person-1" }, { id: "person-2" }, { id: "missing-person" }],
+      people: [
+        { id: "person-1" },
+        { id: "person-2" },
+        { id: "missing-person" },
+      ],
     });
     const csv = createCsv({
       items: [item],
