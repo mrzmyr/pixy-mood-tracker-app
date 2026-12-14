@@ -12,8 +12,8 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
-import FlagHighlight from "@/components/flag-highlight";
 import FieldRow from "@/components/field-row";
+import { useHostColorScheme } from "@/components/settings-form/platform";
 import { ScrollEdge } from "@/components/scroll-edge";
 import { SupportCard } from "@/components/support-card";
 import { APP_VARIANT, HAS_APP_VARIANT } from "@/constants/app-variant";
@@ -23,8 +23,9 @@ import {
   DATE_FORMAT,
   FEEDBACK_FEATURES_URL,
 } from "@/constants/config";
-import { DEV_TOOLS } from "@/dev";
-import { t } from "@/lib/translation";
+import { HAS_DEV_TOOLS } from "@/dev";
+import { getLanguageName } from "@/lib/language-names";
+import { getLanguage, t } from "@/lib/translation";
 import { useAnalytics } from "@/state/analytics";
 import {
   useCanOverrideFeatureFlags,
@@ -33,7 +34,6 @@ import {
 import { useSettings } from "@/state/settings";
 import { COLOR_SCHEMES } from "@/state/settings/color-scheme";
 import useColors from "@/hooks/use-colors";
-import useFormBackground from "@/hooks/use-form-background";
 import {
   AppLockMenuItem,
   useIsAppLockMenuItemVisible,
@@ -45,13 +45,50 @@ import { SETTINGS_ICONS } from "./icons";
 
 const DEVELOPMENT_UNLOCK_TAPS = 20;
 
+/**
+ * The app's page in system Settings offers a per-app language on iOS and
+ * on Android 13+ (`supportedLocales` in app.json). Older Android has none.
+ */
+const hasAppLanguageSettings =
+  Platform.OS === "ios" ||
+  (Platform.OS === "android" && Number(Platform.Version) >= 33);
+
+/** Current app language; opens the app's page in system Settings. */
+const LanguageRow = () => (
+  <FieldRow
+    title={t("settings_language")}
+    icon={SETTINGS_ICONS.language}
+    kind="external"
+    value={getLanguageName(getLanguage())}
+    onPress={() => {
+      void Linking.openSettings();
+    }}
+    testID="language"
+  />
+);
+
 /** Horizontal space a native section header or footer leaves on each side. */
 const SECTION_INSET = Platform.select({ ios: 20, android: 32, default: 16 });
 
+/** Settings > Orbit, behind flags `orbit` and `people`. */
+const OrbitRow = () => {
+  const router = useRouter();
+  const isOrbitOn = useFeatureFlag("orbit");
+  return isOrbitOn ? (
+    <FieldRow
+      title={t("orbit")}
+      icon={SETTINGS_ICONS.orbit}
+      kind="push"
+      onPress={() => router.push("/settings/orbit")}
+      testID="orbit"
+    />
+  ) : null;
+};
+
 /**
- * Settings screen, opened from the calendar header. With the `profile` flag,
- * the user's name and photo row comes first. The support card needs its
- * feature flag and an enabled client.
+ * Settings screen, opened from the calendar header. The user's name and photo
+ * row comes first. The support card needs its feature flag and an enabled
+ * client.
  * The App Lock row needs the `app-lock` flag, or the lock being on.
  * The Development section shows in development and preview builds, with the
  * `development` or `feature-flag-overrides` feature flag, or after 20 taps on
@@ -60,19 +97,18 @@ const SECTION_INSET = Platform.select({ ios: 20, android: 32, default: 16 });
 export const SettingsScreen = () => {
   const router = useRouter();
   const colors = useColors();
-  const formBackground = useFormBackground();
+  const hostColorScheme = useHostColorScheme();
   const { width: windowWidth } = useWindowDimensions();
   const analytics = useAnalytics();
   const isAppLockVisible = useIsAppLockMenuItemVisible();
   const isRecapsEnabled = useFeatureFlag("recaps");
-  const isProfileEnabled = useFeatureFlag("profile");
   const support = useSupport();
   const isSupportEnabled = useFeatureFlag("support-pixy");
   const isDevelopmentFlagOn = useFeatureFlag("development");
   const canOverrideFeatureFlags = useCanOverrideFeatureFlags();
   const [versionTaps, setVersionTaps] = useState(0);
   const isDevelopmentVisible =
-    DEV_TOOLS !== null ||
+    HAS_DEV_TOOLS ||
     isDevelopmentFlagOn ||
     canOverrideFeatureFlags ||
     versionTaps >= DEVELOPMENT_UNLOCK_TAPS;
@@ -102,11 +138,7 @@ export const SettingsScreen = () => {
     <FieldGroup.SectionFooter>
       <RNHostView matchContents>
         <View style={{ width: windowWidth - 2 * SECTION_INSET }}>
-          {isSupportEnabled && support.enabled && (
-            <FlagHighlight flag="support-pixy">
-              <SupportCard />
-            </FlagHighlight>
-          )}
+          {isSupportEnabled && support.enabled && <SupportCard />}
           <Pressable
             testID="settings-version"
             accessible={false}
@@ -139,9 +171,10 @@ export const SettingsScreen = () => {
   );
 
   return (
-    <ScrollEdge style={{ flex: 1, backgroundColor: formBackground }}>
+    <ScrollEdge style={{ flex: 1, backgroundColor: colors.background }}>
       <Host
         style={{ flex: 1 }}
+        colorScheme={hostColorScheme}
         // Web derives its accent scale from the seed: keep the web tint.
         seedColor={
           Platform.OS === "android" ? MATERIAL_SEED_COLOR : colors.tint
@@ -154,11 +187,9 @@ export const SettingsScreen = () => {
               : undefined
           }
         >
-          {isProfileEnabled && (
-            <FieldGroup.Section>
-              <ProfileRow />
-            </FieldGroup.Section>
-          )}
+          <FieldGroup.Section>
+            <ProfileRow />
+          </FieldGroup.Section>
           <FieldGroup.Section>
             <FieldRow
               title={t("data")}
@@ -187,11 +218,12 @@ export const SettingsScreen = () => {
                 icon={SETTINGS_ICONS.recaps}
                 kind="push"
                 onPress={() =>
-                  router.push(`/recaps/week/${dayjs().format(DATE_FORMAT)}`)
+                  router.push(`/recaps/year/${dayjs().format(DATE_FORMAT)}`)
                 }
                 testID="recaps"
               />
             )}
+            <OrbitRow />
           </FieldGroup.Section>
 
           <FieldGroup.Section title={t("settings_appearance")}>
@@ -203,6 +235,7 @@ export const SettingsScreen = () => {
               onPress={cycleColorScheme}
               testID="theme"
             />
+            {hasAppLanguageSettings && <LanguageRow />}
             <FieldRow
               title={t("app_icon")}
               icon={SETTINGS_ICONS.appIcon}
@@ -251,11 +284,7 @@ export const SettingsScreen = () => {
               testID="report_a_bug"
             />
             <FieldRow
-              title={t(
-                Platform.OS === "ios"
-                  ? "rate_pixy_app_store"
-                  : "rate_pixy_google_play"
-              )}
+              title={t("rate_pixy")}
               icon={SETTINGS_ICONS.rate}
               kind="external"
               onPress={askToRateApp}
@@ -312,7 +341,7 @@ export const SettingsScreen = () => {
                 kind="push"
                 onPress={() => router.push("/onboarding")}
               />
-              {DEV_TOOLS && (
+              {HAS_DEV_TOOLS && (
                 <FieldRow
                   title="Test data"
                   icon={SETTINGS_ICONS.data}
@@ -321,7 +350,7 @@ export const SettingsScreen = () => {
                   testID="dev-fixtures"
                 />
               )}
-              {DEV_TOOLS && (
+              {HAS_DEV_TOOLS && (
                 <FieldRow
                   title="Playground"
                   icon={SETTINGS_ICONS.playground}

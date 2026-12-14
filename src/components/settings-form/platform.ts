@@ -8,6 +8,7 @@ import {
 } from "@expo/ui/swift-ui/modifiers";
 import type { ModifierConfig } from "@expo/ui/swift-ui/modifiers";
 import type { UniversalTextStyle } from "@expo/ui";
+import type { ColorSchemeName } from "react-native";
 import type {
   SecondaryText,
   SettingsRowProps,
@@ -23,6 +24,9 @@ import type {
 export const formModifiers: ModifierConfig[] = [
   scrollContentBackground("hidden"),
 ];
+
+/** No seed: SwiftUI controls keep the system tint. */
+export const hostSeedColor = undefined;
 
 /**
  * SwiftUI `Toggle` keeps `label` as its VoiceOver name but hides it, so the
@@ -45,11 +49,17 @@ export const pressableRowModifiers = (
   accessibilityAddTraits([kind === "link" ? "isLink" : "isButton"]),
 ];
 
-/** Status text: secondary label color. */
+/** Destructive rows: centered title, no icon, like iOS delete rows. */
+export const DESTRUCTIVE_ROW_CENTERED = true;
+
+/** Status text: secondary style, like a SwiftUI `LabeledContent` value. */
 export const useSecondaryText = (): SecondaryText => ({
-  modifiers: [foregroundStyle({ type: "color", color: "secondaryLabel" })],
+  modifiers: [foregroundStyle({ type: "hierarchical", style: "secondary" })],
 });
 
 /** Section footer: SwiftUI styles footer text itself. */
 export const useFooterTextStyle = (): UniversalTextStyle | undefined =>
   undefined;
+
+/** Host theme: SwiftUI already follows the app color scheme. */
+export const useHostColorScheme = (): ColorSchemeName | undefined => undefined;

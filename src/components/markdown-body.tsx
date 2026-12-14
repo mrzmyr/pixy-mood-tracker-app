@@ -1,4 +1,5 @@
 import Markdown from "react-native-markdown-display";
+import { SPACE } from "@/constants/space";
 import useColors from "@/hooks/use-colors";
 
 /**
@@ -28,14 +29,14 @@ export const MarkdownBody = ({
           fontSize: 21,
           lineHeight: 28,
           marginBottom: 0,
-          marginTop: 20,
+          marginTop: SPACE.xl,
         },
         list_item: { marginTop: 5, marginLeft: -5 },
         bullet_list: { marginBottom: 10 },
         hr: {
           backgroundColor: colors.text,
-          marginTop: 20,
-          marginBottom: 20,
+          marginTop: SPACE.xl,
+          marginBottom: SPACE.xl,
           opacity: 0.2,
         },
         em: { color: colors.text, opacity: 0.5, fontStyle: "normal" },

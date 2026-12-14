@@ -1,5 +1,6 @@
 import { Pressable, Text, View, useColorScheme } from "react-native";
 import type { PressableProps, ViewStyle } from "react-native";
+import { Label } from "@/components/typography";
 import useColors from "@/hooks/use-colors";
 import useHaptics from "@/hooks/use-haptics";
 import { t } from "@/lib/translation";
@@ -7,28 +8,23 @@ import type { Person } from "../people-provider";
 import { PersonAvatar } from "./person-avatar";
 import { RADIUS } from "@/constants/radius";
 import { COMPACT_CHIP } from "@/constants/chip";
+import type { ChipStyle } from "@/constants/chip";
+import { Chip } from "@/components/chip";
 import { TILE_RING_GAP, TILE_RING_WIDTH } from "../tile";
 
 const DEFAULT_STYLE = {};
-/** Measurements of the `chip` variant, regular and compact. */
-const CHIP_SIZES = {
-  regular: {
-    paddingLeft: 8,
-    paddingRight: 16,
-    paddingVertical: 6,
-    avatar: 24,
-    gap: 8,
-    fontSize: 17,
-  },
-  compact: {
-    paddingLeft: COMPACT_CHIP.paddingLeftAvatar,
-    paddingRight: COMPACT_CHIP.paddingHorizontal,
-    paddingVertical: 0,
-    height: COMPACT_CHIP.height,
-    avatar: COMPACT_CHIP.avatarSize,
-    gap: COMPACT_CHIP.gap,
-    fontSize: COMPACT_CHIP.fontSize,
-  },
+/** Avatar in the regular chip: 8 pt from the pill edge on every side. */
+const CHIP_AVATAR = 26;
+/** Measurements of the compact `chip` variant. */
+const COMPACT_SIZE = {
+  paddingLeft: COMPACT_CHIP.paddingLeftAvatar,
+  paddingRight: COMPACT_CHIP.paddingHorizontal,
+  paddingVertical: 0,
+  height: COMPACT_CHIP.height,
+  avatar: COMPACT_CHIP.avatarSize,
+  gap: COMPACT_CHIP.gap,
+  fontSize: COMPACT_CHIP.fontSize,
+  lineHeight: COMPACT_CHIP.lineHeight,
 };
 
 type LongPressProps = Pick<
@@ -86,9 +82,48 @@ const getLongPressProps = ({
   };
 };
 
+/**
+ * Regular `chip` variant of {@link PersonChip}. The chip plays its own
+ * haptics, so it gets the raw handlers; screen reader actions come from
+ * `longPressProps`.
+ */
+const RegularPersonChip = ({
+  person,
+  label,
+  selected,
+  onPress,
+  onLongPress,
+  longPressProps: { onLongPress: _withHaptics, ...a11yActions },
+  testID,
+  style,
+}: {
+  person: Pick<Person, "id" | "name" | "avatar" | "updatedAt">;
+  label?: string;
+  selected: boolean;
+  onPress?: () => void;
+  onLongPress?: () => void;
+  longPressProps: LongPressProps;
+  testID?: string;
+  style: ChipStyle;
+}) => (
+  <Chip
+    label={label ?? person.name}
+    accessibilityLabel={person.name}
+    selected={selected}
+    onPress={onPress}
+    onLongPress={onLongPress}
+    {...a11yActions}
+    testID={testID}
+    lead={<PersonAvatar person={person} size={CHIP_AVATAR} />}
+    leadSize={CHIP_AVATAR}
+    style={style}
+  />
+);
+
 /** `tile` variant of {@link PersonChip}; `onPress` already plays haptics. */
 const PersonTile = ({
   person,
+  label,
   selected,
   onPress,
   longPressProps,
@@ -97,6 +132,7 @@ const PersonTile = ({
   size,
 }: {
   person: Pick<Person, "id" | "name" | "avatar" | "updatedAt">;
+  label?: string;
   selected: boolean;
   onPress?: () => void;
   longPressProps: LongPressProps;
@@ -150,18 +186,18 @@ const PersonTile = ({
           }}
         />
       </View>
-      <Text
+      <Label
+        size={14}
+        strong={selected}
         numberOfLines={1}
         style={{
           marginTop: 6,
           maxWidth: outer,
-          fontSize: 15,
-          fontWeight: selected ? "600" : "400",
           color: colors.text,
         }}
       >
-        {person.name}
-      </Text>
+        {label ?? person.name}
+      </Label>
     </Pressable>
   );
 };
@@ -182,6 +218,7 @@ const PersonTile = ({
  */
 export const PersonChip = ({
   person,
+  label,
   selected = false,
   variant = "chip",
   onPress,
@@ -195,13 +232,18 @@ export const PersonChip = ({
   compact = false,
 }: {
   person: Pick<Person, "id" | "name" | "avatar" | "updatedAt">;
+  /**
+   * Shown name in `chip` and `tile`, like a first name. Screen readers
+   * still get the full name. Defaults to the name.
+   */
+  label?: string;
   selected?: boolean;
   variant?: "chip" | "large" | "tile";
   onPress?: () => void;
   onLongPress?: () => void;
   editOnLongPress?: boolean;
   onMove?: (offset: -1 | 1) => void;
-  style?: ViewStyle;
+  style?: ChipStyle;
   testID?: string;
   /** Picked image not stored yet; only the `large` variant shows it. */
   previewUri?: string | null;
@@ -215,7 +257,7 @@ export const PersonChip = ({
   const colorScheme = useColorScheme();
   const unselectedBorderColor =
     colorScheme === "light" ? "rgba(0,0,0,0.1)" : "rgba(255,255,255,0.1)";
-  const chipSize = CHIP_SIZES[compact ? "compact" : "regular"];
+  const chipSize = COMPACT_SIZE;
 
   const press = async () => {
     if (!onPress) {
@@ -265,12 +307,28 @@ export const PersonChip = ({
     return (
       <PersonTile
         person={person}
+        label={label}
         selected={selected}
         onPress={onPress ? press : undefined}
         longPressProps={longPressProps}
         style={style}
         testID={testID}
         size={size}
+      />
+    );
+  }
+
+  if (!compact) {
+    return (
+      <RegularPersonChip
+        person={person}
+        label={label}
+        selected={selected}
+        onPress={onPress}
+        onLongPress={editOnLongPress ? onLongPress : undefined}
+        longPressProps={longPressProps}
+        testID={testID}
+        style={style}
       />
     );
   }
@@ -295,7 +353,7 @@ export const PersonChip = ({
         paddingLeft: chipSize.paddingLeft,
         paddingRight: chipSize.paddingRight,
         paddingVertical: chipSize.paddingVertical,
-        height: "height" in chipSize ? chipSize.height : undefined,
+        height: chipSize.height,
         opacity: pressed && onPress ? 0.8 : 1,
         ...style,
       })}
@@ -309,6 +367,7 @@ export const PersonChip = ({
           flexShrink: 1,
           color: selected ? colors.tagTextActive : colors.tagText,
           fontSize: chipSize.fontSize,
+          lineHeight: chipSize.lineHeight,
         }}
       >
         {person.name}

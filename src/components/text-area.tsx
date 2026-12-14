@@ -2,9 +2,11 @@ import { forwardRef } from "react";
 import { TextInput } from "react-native";
 import type { TextStyle } from "react-native";
 
+import { getTextStyle } from "@/components/typography";
 import useColors from "@/hooks/use-colors";
 import noop from "lodash/noop";
 import { RADIUS } from "@/constants/radius";
+import { SPACE } from "@/constants/space";
 
 const TextAreaComponent = (
   {
@@ -15,6 +17,9 @@ const TextAreaComponent = (
     testID,
     maxLength = 500,
     autoFocus = false,
+    editable,
+    hidden = false,
+    isOnGroupedPage = false,
     style,
     onChange = noop,
     onBlur,
@@ -28,6 +33,12 @@ const TextAreaComponent = (
     testID?: string;
     maxLength?: number;
     autoFocus?: boolean;
+    /** `false` blocks typing, for example while voice input writes. */
+    editable?: boolean;
+    /** Keeps the input and its layout, but draws nothing. */
+    hidden?: boolean;
+    /** Sits straight on the grouped page `background`, with no row around it. */
+    isOnGroupedPage?: boolean;
     style?: TextStyle;
     onChange?: (text: string) => void;
     onBlur?: () => void;
@@ -42,6 +53,7 @@ const TextAreaComponent = (
       accessibilityLabel={accessibilityLabel || placeholder || undefined}
       testID={testID}
       autoFocus={autoFocus}
+      editable={editable}
       multiline
       onChangeText={(text) => {
         const newText = text.slice(0, maxLength);
@@ -55,23 +67,29 @@ const TextAreaComponent = (
       placeholderTextColor={colors.textInputPlaceholder}
       textAlignVertical="top"
       style={{
-        borderWidth: 1,
-        borderColor: colors.textInputBorder,
-        backgroundColor: colors.textInputBackground,
+        backgroundColor: isOnGroupedPage
+          ? colors.textInputGroupedBackground
+          : colors.textInputBackground,
         color: colors.textInputText,
-        paddingTop: 16,
-        padding: 16,
-        fontSize: 17,
+        paddingTop: SPACE.lg,
+        padding: SPACE.lg,
+        ...getTextStyle("copy", 16),
         height: "100%",
         width: "100%",
-        borderRadius: RADIUS.sm,
+        borderRadius: RADIUS.lg,
         borderCurve: "continuous",
         ...style,
+        ...(hidden && { opacity: 0 }),
       }}
     />
   );
 };
 
+/**
+ * Multi-line field: notes, messages, comments. Platform field gray, no
+ * border, `RADIUS.lg` next to capsule buttons and fields. Single line:
+ * `TextField`. `style` sets size; keep fill and radius.
+ */
 const TextArea = forwardRef(TextAreaComponent);
 
 export default TextArea;

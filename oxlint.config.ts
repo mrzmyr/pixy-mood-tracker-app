@@ -26,12 +26,66 @@ const iconImports = [
   },
 ];
 
-// Modal headers come from `RouteModalHeader`, sheets, or `HeaderButton` (DESIGN.md Modal Headers).
+// Modal headers come from `RouteModalHeader`, sheets, or `HeaderButton` (DESIGN.md Components).
 const closeButtonImport = {
   name: "@/components/close-button",
   message:
     "Use `RouteModalHeader` or `HeaderButton`. CloseButton is for media overlays only.",
 };
+
+// Core Module glyphs keep one meaning: only `ModuleIcon` imports them.
+const moduleIconScope = [
+  "sun",
+  "heart",
+  "tag",
+  "users",
+  "image",
+  "file-text",
+].map((icon) => ({
+  name: `lucide-react-native/icons/${icon}`,
+  allow: ["src/components/module-icon.tsx"],
+  message: "This icon means a Core Module. Use `ModuleIcon`.",
+}));
+
+// One component, one use. DESIGN.md names each component in one sentence.
+const componentScopes = [
+  ...moduleIconScope,
+  {
+    name: "@/components/bezel",
+    allow: ["src/components/", "src/features/statistics/"],
+    message: "Bezel is for statistics cards only.",
+  },
+  {
+    name: "react-native",
+    importNames: ["Modal"],
+    // The photo viewer is a media overlay: full screen, its own close.
+    allow: [
+      "src/components/sheet-modal.tsx",
+      "src/features/photos/screens/viewer.tsx",
+    ],
+    message: "Use `SheetModal` or a route modal. No custom slide-in sheets.",
+  },
+  {
+    name: "react-native",
+    importNames: ["TextInput"],
+    // Field components own fill, radius, height, and placeholder color.
+    allow: [
+      "src/components/search-input.tsx",
+      "src/components/text-area.tsx",
+      "src/components/text-field.tsx",
+      "src/components/text-field-row.tsx",
+    ],
+    message:
+      "Use `SearchInput`, `TextField`, `TextFieldRow`, or `TextArea`. Raw inputs drift in gray and radius.",
+  },
+  {
+    name: "react-native",
+    importNames: ["SafeAreaView"],
+    allow: [],
+    message:
+      "Get safe areas from `react-native-safe-area-context`. The React Native SafeAreaView ignores Android.",
+  },
+];
 
 const featureImport = {
   group: ["@/features", "@/features/**"],
@@ -58,13 +112,9 @@ const startupFeatureImport = {
     "Startup code imports features through index.ts only. Screens load per route from routes.ts.",
 };
 
-// Dev tools may also import a feature's `playground` entry, which only dev tools reach.
+// Dev tools may also import a feature's `routes` entry.
 const devFeatureDeepImport = {
-  group: [
-    "@/features/*/**",
-    "!@/features/*/routes",
-    "!@/features/*/playground",
-  ],
+  group: ["@/features/*/**", "!@/features/*/routes"],
   message: "Import features through their entry file.",
 };
 
@@ -97,6 +147,7 @@ export default defineConfig({
     "pixy-standards/boolean-function-prefix": "error",
     "pixy-standards/require-exported-jsdoc": "error",
     "pixy-standards/structured-thrown-errors": "error",
+    "pixy-standards/modal-page-background": "error",
     // File names use kebab-case. `bun scripts/codemods/kebab-case-files.ts` renames old files.
     // Expo Router params (`[dateTime].tsx`) name the search param, so they keep their case.
     "unicorn/filename-case": [
@@ -105,6 +156,10 @@ export default defineConfig({
     ],
     // React Native has no CSS classes; inline style objects are standard.
     "react-doctor/no-inline-exhaustive-style": "off",
+    // SSR rule: the app has no server render, so module-scope values are per app run.
+    "react-doctor/no-impure-call-at-module-scope": "off",
+    // Targets CSS `var(--x)` colors. React Native has none; chroma-js only reads hex constants.
+    "react-doctor/no-unguarded-throwing-parse-call": "off",
     // Alphabetical order hides ordinal data such as rating scales.
     "sort-keys": "off",
     // React Native loads assets with require(); Metro, Babel, and scripts are CommonJS.
@@ -119,6 +174,8 @@ export default defineConfig({
     "unicorn/catch-error-name": "off",
     // Blank line before most statements: 4,800 errors across 670 files. Rewriting them conflicts with every open branch.
     "anti-slop/require-readable-spacing": "off",
+    // HTML form rule. React Native has no <label> or htmlFor; it flags the typography `Label`.
+    "jsx-a11y/label-has-associated-control": "off",
     "no-restricted-imports": [
       "error",
       { paths: iconImports, patterns: [reactNavigationImport] },
@@ -259,10 +316,53 @@ export default defineConfig({
         "pixy-standards/no-layout-animation": "error",
         "pixy-standards/kebab-case-folders": "error",
         "pixy-standards/no-direct-error-reporting": "error",
+        "pixy-standards/button-label-children": "error",
+        "pixy-standards/sheet-keyboard-layout": "error",
+        "pixy-standards/header-button-only": "error",
+        "pixy-standards/no-color-shading": "error",
+        "pixy-standards/radius-token": "error",
+        "pixy-standards/no-reduce-motion-never": "error",
+        "pixy-standards/float-surface-glass": "error",
+        "pixy-standards/no-spring-animation": "error",
+        "pixy-standards/title-case-labels": "error",
+        "pixy-standards/component-scope": [
+          "error",
+          { modules: componentScopes },
+        ],
       },
     },
     {
-      // Modal routes keep the native bar (DESIGN.md Sheets and Modals).
+      // Platform mimics copy the system radii, not the RADIUS scale.
+      files: [
+        "src/features/notifications/components/notification-preview*.tsx",
+      ],
+      rules: { "pixy-standards/radius-token": "off" },
+    },
+    {
+      // Springs from before the motion tokens. Move each to timing, then
+      // remove its file here.
+      files: [
+        "src/components/toast.tsx",
+        "src/features/calendar/screens/calendar/calendar-float-button.tsx",
+        "src/features/photos/hooks/use-photo-zoom.ts",
+        "src/features/photos/hooks/use-swipe-to-close.ts",
+        "src/features/voice/components/voice-match-card.tsx",
+      ],
+      rules: { "pixy-standards/no-spring-animation": "off" },
+    },
+    {
+      // Spacing tokens roll out one folder at a time. Add a folder once its
+      // literals use SPACE.
+      files: ["src/components/**"],
+      rules: { "pixy-standards/spacing-token": "error" },
+    },
+    {
+      // The color scale derives its shades here; everything else reads them.
+      files: ["src/constants/colors/**"],
+      rules: { "pixy-standards/no-color-shading": "off" },
+    },
+    {
+      // Modal routes keep the native bar (DESIGN.md Components).
       files: ["src/app/**"],
       rules: { "pixy-standards/modal-route-shows-header": "error" },
     },

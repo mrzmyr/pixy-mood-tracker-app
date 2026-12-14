@@ -53,7 +53,11 @@ jest.mock("react-native-sortables", () => {
 // oxlint-disable-next-line anti-slop/no-module-mocking -- feature entry files load animated UI during provider tests; native worklets are unavailable in Jest.
 jest.mock("react-native-reanimated", () => {
   const { ScrollView, Text, View } = require("react-native");
-  const animation = { duration: () => animation, delay: () => animation };
+  const animation = {
+    duration: () => animation,
+    delay: () => animation,
+    easing: () => animation,
+  };
   return {
     __esModule: true,
     default: { ScrollView, Text, View },
@@ -68,6 +72,8 @@ jest.mock("react-native-reanimated", () => {
     FadeOut: animation,
     FadeOutUp: animation,
     LinearTransition: animation,
+    SlideInDown: animation,
+    SlideOutDown: animation,
     Keyframe: class {
       delay() {
         return this;
@@ -84,6 +90,7 @@ jest.mock("react-native-reanimated", () => {
       in: (f) => f,
       out: (f) => f,
       inOut: (f) => f,
+      bezier: () => (t) => t,
     },
     cancelAnimation: jest.fn(),
     interpolate: () => 0,
@@ -143,7 +150,7 @@ const mockExpoUiText = (node) => {
 
 // oxlint-disable-next-line anti-slop/no-module-mocking -- feature entry files load calendar UI and native settings lists; SwiftUI and Compose views have no Jest view. The stand-ins render React Native views: the switch keeps the `Switch` props tests read, a pressable row or list item is a button.
 jest.mock("@expo/ui", () => {
-  const { isValidElement } = require("react");
+  const { Children, isValidElement } = require("react");
   const { Pressable, Switch, Text, TextInput, View } = require("react-native");
   const FieldGroup = Object.assign(({ children }) => <View>{children}</View>, {
     Section: ({ title, children }) => (
@@ -188,7 +195,29 @@ jest.mock("@expo/ui", () => {
         {mockExpoUiText(trailing)}
       </Pressable>
     ),
+    Column: ({ children }) => <View>{children}</View>,
     Icon: Object.assign(() => null, { select: ({ ios }) => ios }),
+    // Options as menu items with their checked state, like the native menu.
+    Picker: Object.assign(
+      ({ children, selectedValue, onValueChange, testID }) => (
+        <View testID={testID}>
+          {Children.toArray(children).map((item) => (
+            <Pressable
+              key={item.props.value}
+              accessibilityRole="menuitem"
+              accessibilityLabel={item.props.label}
+              accessibilityState={{
+                checked: item.props.value === selectedValue,
+              }}
+              onPress={() => onValueChange(item.props.value)}
+            >
+              <Text>{item.props.label}</Text>
+            </Pressable>
+          ))}
+        </View>
+      ),
+      { Item: () => null }
+    ),
     Spacer: () => null,
     Switch: ({ label, value, onValueChange, disabled, testID }) => (
       <Switch

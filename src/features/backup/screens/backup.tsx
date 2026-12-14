@@ -5,7 +5,6 @@ import Cloud from "lucide-react-native/icons/cloud";
 import RotateCcw from "lucide-react-native/icons/rotate-ccw";
 import { useEffect, useState } from "react";
 import { ScrollView, View } from "react-native";
-import FlagHighlight from "@/components/flag-highlight";
 import LinkButton from "@/components/link-button";
 import { MarkdownBody } from "@/components/markdown-body";
 import MenuList from "@/components/menu-list";
@@ -20,7 +19,6 @@ import { t } from "@/lib/translation";
 import { useBackup } from "../backup-provider";
 import type { BackupValue } from "../backup-provider";
 import { GoogleDriveLogo } from "../google-drive-logo";
-import { getBackupFlag } from "../providers";
 import type { BackupProvider } from "../providers";
 
 /** iOS system blue, the color of the iCloud symbol in iOS Settings. */
@@ -138,23 +136,22 @@ export const BackupScreen = () => {
       >
         <MenuList style={{ marginTop: 16 }}>
           {providers.map((item) => (
-            <FlagHighlight key={item} flag={getBackupFlag(item)}>
-              <MenuListItem
-                title={getProviderTitle(item)}
-                iconLeft={<ProviderIcon provider={item} />}
-                iconRight={
-                  <Toggle
-                    accessibilityLabel={getProviderTitle(item)}
-                    disabled={enabled && provider !== item}
-                    onValueChange={(value) =>
-                      value ? backup.turnOn(item) : backup.turnOff()
-                    }
-                    value={enabled && provider === item}
-                    testID={`backup-enabled-${item}`}
-                  />
-                }
-              />
-            </FlagHighlight>
+            <MenuListItem
+              key={item}
+              title={getProviderTitle(item)}
+              iconLeft={<ProviderIcon provider={item} />}
+              iconRight={
+                <Toggle
+                  accessibilityLabel={getProviderTitle(item)}
+                  disabled={enabled && provider !== item}
+                  onValueChange={(value) =>
+                    value ? backup.turnOn(item) : backup.turnOff()
+                  }
+                  value={enabled && provider === item}
+                  testID={`backup-enabled-${item}`}
+                />
+              }
+            />
           ))}
           {showLastSync && (
             <MenuListItem

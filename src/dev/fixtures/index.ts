@@ -11,9 +11,6 @@ import { withTimeline } from "@/dev/fixtures/timeline";
 import { FIXTURE_AVATAR_BASE64 } from "@/dev/fixtures/avatar";
 import { withChaos } from "@/dev/fixtures/chaos";
 import { withPersona } from "@/dev/fixtures/personas";
-import { withRecapMoments } from "@/dev/fixtures/recap-moments";
-import { withRecapNudges } from "@/dev/fixtures/recap-nudges";
-import { withRecapStory, withRecapWeekStory } from "@/dev/fixtures/recap-story";
 
 type FixtureFile = typeof fresh | typeof empty | typeof seed | typeof year;
 
@@ -90,6 +87,26 @@ const withTagCategory = (data: ImportData): ImportData => ({
   },
 });
 
+/** Adds two archived tags next to the year's tags, like tags no longer in use. */
+const withArchivedTags = (data: ImportData): ImportData => ({
+  ...data,
+  tags: [
+    ...(data.tags ?? []),
+    {
+      id: "7f1d6a3e-0101-4a3e-8f6e-0f0000000101",
+      title: "Old job",
+      color: "slate",
+      isArchived: true,
+    },
+    {
+      id: "7f1d6a3e-0102-4a3e-8f6e-0f0000000102",
+      title: "Guitar",
+      color: "orange",
+      isArchived: true,
+    },
+  ],
+});
+
 /**
  * Named test data set in the Pixy export format. To add one, export data
  * from Settings > Data, save the file here, and register it below.
@@ -159,6 +176,14 @@ export const FIXTURES: Fixture[] = [
     data: withTagCategory(asExport(year)),
   },
   {
+    id: "archive",
+    title: "One year with archived items",
+    description:
+      "The `people` fixture (Mia archived) plus 2 archived tags. Small enough for Android storage, unlike `chaos`.",
+    endsToday: true,
+    data: withArchivedTags(withPeople(asExport(year))),
+  },
+  {
     id: "timeline",
     title: "Timeline",
     description:
@@ -170,7 +195,7 @@ export const FIXTURES: Fixture[] = [
     id: "chaos",
     title: "Chaos",
     description:
-      "Stress test ending today: every limit at max (50 tags, 50 people, 6 photos, 10,000-character note, all emotions), many scripts and emoji, years with gaps, 24 entries on the newest day, and past days with up to 100 entries.",
+      "Stress test ending today: every limit at max (50 tags, 50 people, 10 photos, 10,000-character note, all emotions), many scripts and emoji, years with gaps, 24 entries on the newest day, and past days with up to 100 entries.",
     endsToday: true,
     data: withChaos(asExport(empty)),
   },
@@ -229,36 +254,6 @@ export const FIXTURES: Fixture[] = [
       "4 weeks ending today, every step filled heavily: 8+ emotions and tags, 3+ people, 4+ photos, long notes.",
     endsToday: true,
     data: withPersona("nina")(asExport(empty)),
-  },
-  {
-    id: "recap-nudges",
-    title: "Recap nudges",
-    description:
-      "3 check-in days ending today, reminder off, Emotions, People, and Photos steps off, 34 tags in General. Shows every nudge in the week recap.",
-    endsToday: true,
-    data: withRecapNudges(asExport(empty)),
-  },
-  {
-    id: "recap-moments",
-    title: "Recap moments",
-    description:
-      "91 days ending today with every week moment: person back, new person, 25 days connected with Lena, emotion again and absent, tag back, sleep turnaround, first city (location on).",
-    endsToday: true,
-    data: withRecapMoments(asExport(empty)),
-  },
-  {
-    id: "recap-story",
-    title: "Recap story",
-    description:
-      "Last month as a full month story: every Saturday swimming, Handover on 2 of 3 harder days, first days at the sea, 10 photo days, Ada and Chuky. Plus 12 check-ins the month before.",
-    data: withRecapStory(asExport(empty)),
-  },
-  {
-    id: "recap-week-story",
-    title: "Recap week story",
-    description:
-      "Last 7 days as a full week story: 4 photo days for the cover, a best day without a photo, emotions every day, 4 Hamburg districts and 2 days in Copenhagen (location on), people quiz with Ada, Chuky, Jen, and Max, Walk, Work, and Reading on 4+ days.",
-    data: withRecapWeekStory(asExport(empty)),
   },
 ];
 

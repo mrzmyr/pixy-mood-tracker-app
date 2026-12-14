@@ -1,10 +1,15 @@
 import { useRef } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Pressable, View, Platform } from "react-native";
+import type { TextInput } from "react-native";
+import { FieldError } from "@/components/field-error";
 import MenuList from "@/components/menu-list";
+import { TextFieldRow } from "@/components/text-field-row";
+import { Label } from "@/components/typography";
 import { MAX_TAG_LENGTH, MIN_TAG_LENGTH } from "@/constants/config";
 import useColors from "@/hooks/use-colors";
 import { t } from "@/lib/translation";
 import { isValidTagTitle, shouldShowCounter } from "../tag-name";
+import { SPACE } from "@/constants/space";
 
 /**
  * Tag or tag category name input with a visible label, an `n/MAX` counter near the limit, and
@@ -42,33 +47,27 @@ const TagNameField = ({
         onPress={() => inputRef.current?.focus()}
         style={{ paddingBottom: 8 }}
       >
-        <Text
+        <Label
+          size={13}
+          strong
           nativeID="tag-name-label"
           style={{
-            fontSize: 13,
-            fontWeight: "600",
             color: colors.textSecondary,
+            paddingLeft: Platform.OS === "ios" ? SPACE.lg : 0,
           }}
         >
           {t("tags_name_label")}
-        </Text>
+        </Label>
       </Pressable>
       <MenuList>
-        <TextInput
+        <TextFieldRow
           ref={inputRef}
           accessibilityLabel={t("tags_name_label")}
           accessibilityLabelledBy="tag-name-label"
           testID={testID}
           autoFocus={autoFocus}
           autoCorrect={false}
-          style={{
-            fontSize: 17,
-            color: colors.textInputText,
-            width: "100%",
-            padding: 16,
-          }}
           placeholder={placeholder}
-          placeholderTextColor={colors.textInputPlaceholder}
           maxLength={MAX_TAG_LENGTH}
           value={value}
           returnKeyType="done"
@@ -87,28 +86,25 @@ const TagNameField = ({
         }}
       >
         {hasError && (
-          <Text
-            testID={`${testID}-error`}
-            style={{ flex: 1, fontSize: 13, color: colors.dangerButtonText }}
-          >
+          <FieldError testID={`${testID}-error`} style={{ flex: 1 }}>
             {t("tags_name_error", {
               min: MIN_TAG_LENGTH,
               max: MAX_TAG_LENGTH,
             })}
-          </Text>
+          </FieldError>
         )}
         {showCounter && (
-          <Text
+          <Label
+            size={13}
             testID={`${testID}-counter`}
             style={{
               marginLeft: "auto",
-              fontSize: 13,
               color: colors.textSecondary,
               fontVariant: ["tabular-nums"],
             }}
           >
             {value.length}/{MAX_TAG_LENGTH}
-          </Text>
+          </Label>
         )}
       </View>
     </View>

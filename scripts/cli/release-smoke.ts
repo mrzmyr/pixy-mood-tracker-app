@@ -72,7 +72,7 @@ const readProfileEnv = (profile: ReleaseProfile) => {
 };
 
 /** Cached iOS Release simulator build. Prefers the current native fingerprint. */
-const pickIosBuild = async () => {
+export const pickIosBuild = async () => {
   const builds = listBuilds()
     .filter(
       (build) =>
@@ -139,7 +139,9 @@ const runLogged = async (
   }
 };
 
-/** Export the iOS release JS bundle with the env of the eas.json profile. */
+/**
+ * Export the iOS release JS bundle with the env of the eas.json profile.
+ */
 const exportBundle = async (profile: ReleaseProfile, workDir: string) => {
   step("Export JS");
   const outDir = path.join(workDir, "export");

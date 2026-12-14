@@ -331,7 +331,8 @@ const runCommand = async ({
     ])
   ) as Record<string, string | undefined>;
   if (spec.positional) {
-    [values[spec.positional.name]] = parsed.positionals;
+    const [positional] = parsed.positionals;
+    values[spec.positional.name] = positional;
   }
   validateTokens({
     noun,
@@ -371,6 +372,10 @@ const runCommand = async ({
 let longCommand: string | null = null;
 
 const main = async () => {
+  // Sentry upload fails native builds without a token. Only EAS has it.
+  if (!process.env.SENTRY_AUTH_TOKEN) {
+    process.env.SENTRY_DISABLE_AUTO_UPLOAD ??= "true";
+  }
   const [noun = "", verb, ...argv] = process.argv.slice(2);
   const nounSpec = NOUNS.get(noun);
   if (!nounSpec) {

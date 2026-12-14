@@ -15,16 +15,11 @@ import type { ReactElement } from "react";
 import BedDouble from "lucide-react-native/icons/bed-double";
 import Bell from "lucide-react-native/icons/bell";
 import Droplet from "lucide-react-native/icons/droplet";
-import FileText from "lucide-react-native/icons/file-text";
-import Heart from "lucide-react-native/icons/heart";
-import ImageIcon from "lucide-react-native/icons/image";
 import MapPin from "lucide-react-native/icons/map-pin";
 import MessageSquare from "lucide-react-native/icons/message-square";
-import Sun from "lucide-react-native/icons/sun";
-import Tag from "lucide-react-native/icons/tag";
-import Users from "lucide-react-native/icons/users";
 import { useRouter } from "expo-router";
 import useColors from "@/hooks/use-colors";
+import { ModuleIcon } from "@/components/module-icon";
 import { useFeatureFlag } from "@/state/feature-flags";
 import { useLocationSetting } from "@/features/location";
 import { useStepEnabled } from "../use-step-enabled";
@@ -87,13 +82,11 @@ const StepRow = ({
  * Sleep opens its page too; the Apple Health switch there sits behind the
  * `apple-health` feature flag.
  * `people`, `photos`, and `menstruation` show only behind their feature
- * flags. The location switch shows behind the `location` feature flag.
- * Quick check-ins live in Settings > Reminders. Native grouped list on iOS and Android.
+ * flags.
+ * Native grouped list on iOS and Android.
  */
 export const StepsScreen = () => {
   const colors = useColors();
-  const hasPeople = useFeatureFlag("people");
-  const isPhotosEnabled = useFeatureFlag("photos");
   const isMenstruationEnabled = useFeatureFlag("menstruation");
   const {
     isAvailable: isLocationAvailable,
@@ -101,37 +94,29 @@ export const StepsScreen = () => {
     setEnabled: setLocationEnabled,
   } = useLocationSetting();
   const options = STEP_OPTIONS.filter(
-    (option) =>
-      (option !== "people" || hasPeople) &&
-      (option !== "photos" || isPhotosEnabled) &&
-      (option !== "menstruation" || isMenstruationEnabled)
+    (option) => option !== "menstruation" || isMenstruationEnabled
   );
 
   const ICONS_MAP: Record<LoggerStep, ReactElement> = {
-    rating: <Sun width={20} height={20} stroke={colors.text} />,
-    message: <FileText width={20} height={20} color={colors.text} />,
-    photos: <ImageIcon width={20} height={20} color={colors.text} />,
-    tags: <Tag width={20} height={20} color={colors.text} />,
-    people: <Users width={20} height={20} color={colors.text} />,
+    rating: <ModuleIcon module="rating" color={colors.text} />,
+    message: <ModuleIcon module="message" color={colors.text} />,
+    photos: <ModuleIcon module="photos" color={colors.text} />,
+    tags: <ModuleIcon module="tags" color={colors.text} />,
+    people: <ModuleIcon module="people" color={colors.text} />,
     sleep: <BedDouble size={20} color={colors.text} />,
     menstruation: <Droplet size={20} color={colors.text} />,
-    emotions: <Heart width={20} height={20} color={colors.text} />,
+    emotions: <ModuleIcon module="emotions" color={colors.text} />,
     feedback: <MessageSquare width={20} height={20} color={colors.text} />,
     reminder: <Bell width={20} height={20} color={colors.text} />,
   };
 
   return (
     <SettingsForm>
-      <SettingsSection title={t("steps_introduction")}>
+      <SettingsSection>
         {options.map((option) => (
           <StepRow key={option} step={option} icon={ICONS_MAP[option]} />
         ))}
-      </SettingsSection>
-      {isLocationAvailable && (
-        <SettingsSection
-          flag="location"
-          footer={t("location_setting_description")}
-        >
+        {isLocationAvailable && (
           <SettingsSwitch
             label={t("location_setting")}
             icon={<MapPin width={20} height={20} color={colors.text} />}
@@ -139,8 +124,8 @@ export const StepsScreen = () => {
             onValueChange={setLocationEnabled}
             testID="location-enabled"
           />
-        </SettingsSection>
-      )}
+        )}
+      </SettingsSection>
     </SettingsForm>
   );
 };

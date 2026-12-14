@@ -1,15 +1,17 @@
 import Plus from "lucide-react-native/icons/plus";
-import { Pressable, Text, useColorScheme } from "react-native";
+import { Pressable } from "react-native";
 import type { ViewStyle } from "react-native";
+import { Label } from "@/components/typography";
 import useColors from "@/hooks/use-colors";
 import { t } from "@/lib/translation";
 import { RADIUS } from "@/constants/radius";
+import { CHIP } from "@/constants/chip";
 
 const DEFAULT_STYLE = {};
 
 /**
- * Dashed "Missing one?" cell at the end of an emotion grid. Same size as an
- * emotion button; opens the request sheet.
+ * Dashed "Missing one?" pill at the end of an emotion grid. Same size as an
+ * emotion chip; opens the request sheet.
  */
 export const MissingEmotionTile = ({
   onPress,
@@ -19,9 +21,6 @@ export const MissingEmotionTile = ({
   style?: ViewStyle;
 }) => {
   const colors = useColors();
-  const colorScheme = useColorScheme();
-  const borderColor =
-    colorScheme === "light" ? "rgba(0,0,0,0.25)" : "rgba(255,255,255,0.25)";
 
   return (
     <Pressable
@@ -35,24 +34,24 @@ export const MissingEmotionTile = ({
         alignItems: "center",
         justifyContent: "center",
         gap: 6,
-        borderRadius: RADIUS.sm,
-        borderCurve: "continuous",
+        height: CHIP.height,
+        borderRadius: RADIUS.full,
         borderWidth: 1.5,
         borderStyle: "dashed",
-        borderColor,
-        paddingVertical: 11.5,
-        paddingHorizontal: 14,
+        borderColor: colors.tint,
+        paddingHorizontal: CHIP.paddingLeft,
         opacity: pressed ? 0.6 : 1,
         ...style,
       })}
     >
-      <Plus size={18} color={colors.textSecondary} />
-      <Text
+      <Plus size={18} color={colors.tint} />
+      <Label
+        size={16}
         numberOfLines={1}
-        style={{ fontSize: 17, fontWeight: "500", color: colors.textSecondary }}
+        style={{ fontWeight: "500", color: colors.tint }}
       >
         {t("request_emotion_tile")}
-      </Text>
+      </Label>
     </Pressable>
   );
 };

@@ -19,6 +19,6 @@ export {
   DevFakeFilesLinkScreen,
   DevFakeCloudLinkScreen,
   DevFeatureFlagLinkScreen,
+  DevDesignSystemScreen,
   DevPlaygroundScreen,
-  DevRecapPlaygroundScreen,
 } from "./dev-routes";

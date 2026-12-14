@@ -1,8 +1,10 @@
-import { Text } from "react-native";
 import type { TextStyle } from "react-native";
 
+import { Copy } from "@/components/typography";
 import useColors from "@/hooks/use-colors";
+import { SPACE } from "@/constants/space";
 
+/** Secondary note under a list, for example a warning about its rows. */
 const TextInfo = ({
   children,
   style,
@@ -13,20 +15,19 @@ const TextInfo = ({
   const colors = useColors();
 
   return (
-    <Text
+    <Copy
+      size={13}
       style={[
         {
-          fontSize: 13,
           color: colors.textSecondary,
-          padding: 16,
+          padding: SPACE.lg,
           paddingTop: 0,
-          marginTop: 8,
         },
         style,
       ]}
     >
       {children}
-    </Text>
+    </Copy>
   );
 };
 

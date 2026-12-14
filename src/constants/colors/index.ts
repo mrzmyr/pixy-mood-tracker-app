@@ -4,6 +4,11 @@ import colors from "@/constants/colors/tailwind-colors";
 
 import { TAG_COLOR_NAMES } from "@/constants/config";
 import scales from "@/constants/colors/scales";
+import {
+  fieldColors,
+  groupedColors,
+  groupedFieldBackground,
+} from "@/constants/colors/grouped";
 
 type TagColorKey = (typeof TAG_COLOR_NAMES)[number];
 
@@ -17,25 +22,33 @@ interface TagColors {
   };
 }
 
+/**
+ * Tailwind scale behind a tag color. `slate` keeps its stored name but uses
+ * `neutral`: a gray without the blue cast.
+ */
+const tagScale = (color: TagColorKey) =>
+  color === "slate" ? colors.neutral : colors[color];
+
 const tagsDark: TagColors = {};
 const tagsLight: TagColors = {};
 
 const tagColorNames = TAG_COLOR_NAMES;
 
 for (const color of tagColorNames) {
+  const scale = tagScale(color);
   tagsDark[color] = {
     title: color,
-    dot: colors[color]["500"],
-    background: colors[color]["700"],
-    text: colors[color]["200"],
-    border: colors[color]["600"],
+    dot: scale["500"],
+    background: scale["700"],
+    text: scale["200"],
+    border: scale["600"],
   };
   tagsLight[color] = {
     title: color,
-    dot: colors[color]["400"],
-    background: colors[color]["200"],
-    text: colors[color]["700"],
-    border: colors[color]["400"],
+    dot: scale["400"],
+    background: scale["200"],
+    text: scale["700"],
+    border: scale["400"],
   };
 }
 
@@ -64,7 +77,8 @@ const onTintDark = IS_ANDROID ? "#002E69" : "#FFF";
 const light = {
   text: "#000",
   textSecondary: colors.neutral[500],
-  background: colors.neutral[100],
+  // Page and header gray, rows use `menuListItemBackground` (`grouped.ts`).
+  background: groupedColors.light.page,
   backgroundSecondary: colors.neutral[300],
   link: tintColorLight,
   tint: tintColorLight,
@@ -74,8 +88,8 @@ const light = {
   logHeaderText: colors.neutral[600],
   logHeaderHighlight: colors.neutral[200],
 
-  logBackground: colors.neutral[100],
-  logBackgroundTransparent: "rgba(245,245,245, 0)",
+  logBackground: colors.white,
+  logBackgroundTransparent: "rgba(255,255,255, 0)",
 
   logCardBackground: colors.white,
   logCardBackgroundTransparent: "rgba(255,255,255, 0)",
@@ -85,6 +99,12 @@ const light = {
   logActionBorder: tintColorLight,
   logActionText: colors.neutral[500],
 
+  /** Selectable chip (emotion, tag, person): idle fill and text. */
+  chipBackground: "#F6F6F6",
+  chipText: "#1C1C1E",
+  /** Selected chip, inverted style. */
+  chipBackgroundSelected: "#1C1C1E",
+  chipTextSelected: colors.white,
   tagBackground: colors.white,
   tagText: colors.neutral[800],
   tagBackgroundActive: colors.blue[100],
@@ -133,7 +153,7 @@ const light = {
   tabsTextActive: tintColorLight,
   tabsTextInactive: colors.neutral[400],
 
-  menuListItemBackground: "#FFF",
+  menuListItemBackground: groupedColors.light.row,
   // Hairline around Apple's white Health tile on white rows.
   healthIconBorder: colors.neutral[300],
   menuListItemText: "#000",
@@ -144,9 +164,11 @@ const light = {
 
   notificationBackground: "#FFF",
 
-  calendarBackground: colors.neutral[50],
-  calendarItemBackgroundFuture: colors.neutral[50],
-  calendarWeekNameColor: colors.neutral[400],
+  calendarBackground: "#FFF",
+  calendarItemBackgroundFuture: "#FFF",
+  // AA on white: 600 is 7.8:1, 500 is 4.7:1. Weekends read quieter.
+  calendarWeekNameColor: colors.neutral[600],
+  calendarWeekendNameColor: colors.neutral[500],
   calendarMonthNameColor: colors.neutral[400],
 
   linkButtonTextPrimary: tintColorLight,
@@ -186,11 +208,14 @@ const light = {
   dangerButtonText: dangerLight,
   dangerButtonBorder: colors.neutral[200],
 
-  textInputBackground: colors.neutral[200],
-  textInputText: colors.neutral[800],
-  textInputPlaceholder: colors.neutral[400],
-  textInputLabel: colors.neutral[700],
-  textInputBorder: colors.neutral[200],
+  // Platform field colors (`grouped.ts`). Fields have no border.
+  textInputBackground: fieldColors.light.background,
+  /** Field straight on the grouped page `background`. */
+  textInputGroupedBackground: groupedFieldBackground.light,
+  textInputText: fieldColors.light.text,
+  textInputPlaceholder: fieldColors.light.placeholder,
+  /** Avatar without photo. Field fill, so it reads on page and row. */
+  avatarBackground: fieldColors.light.background,
 
   checkboxBackground: colors.neutral[100],
   checkboxBorder: colors.neutral[300],
@@ -223,10 +248,18 @@ const light = {
 
   yearPixelsEmptyDot: colors.neutral[200],
 
-  widgetBackground: colors.white,
+  // Widgets sit on the day sky: this color shows until the sky image exists.
+  widgetBackground: "#a9d4fd",
   widgetText: colors.neutral[900],
-  widgetTextSecondary: colors.neutral[500],
-  widgetFutureDay: colors.neutral[100],
+  widgetTextSecondary: colors.neutral[700],
+  // See-through, so pixels hold on blue sky and white clouds alike.
+  widgetEmptyDay: "#0A0A0A1F",
+  widgetFutureDay: "#0A0A0A0D",
+  // Hairline around every pixel: light pixels hold on white clouds.
+  widgetCellEdge: "#0A0A0A24",
+  // Today: lifted cell with a see-through dark border, a light fill until the first check-in.
+  widgetToday: "#0A0A0A59",
+  widgetTodayEmpty: "#FFFFFF8C",
   yearPixelsLegendText: colors.neutral[400],
 
   onboardingTitle: colors.black,
@@ -308,7 +341,7 @@ const dark: IColors & {
 } = {
   text: "#fff",
   textSecondary: colors.neutral[400],
-  background: "#000",
+  background: groupedColors.dark.page,
   backgroundSecondary: colors.neutral[900],
   link: tintColorDark,
   tint: tintColorDark,
@@ -329,6 +362,10 @@ const dark: IColors & {
   logActionBorder: tintColorDark,
   logActionText: colors.neutral[300],
 
+  chipBackground: "#2C2C2E",
+  chipText: "#F2F2F7",
+  chipBackgroundSelected: "#F2F2F7",
+  chipTextSelected: "#1C1C1E",
   tagBackground: colors.neutral[900],
   tagText: colors.neutral[200],
   tagBackgroundActive: colors.blue[900],
@@ -376,7 +413,7 @@ const dark: IColors & {
   tabsTextActive: tintColorDark,
   tabsTextInactive: colors.neutral[600],
 
-  menuListItemBackground: colors.neutral[900],
+  menuListItemBackground: groupedColors.dark.row,
   healthIconBorder: colors.neutral[700],
   menuListItemText: colors.neutral[50],
   menuListItemIcon: colors.neutral[200],
@@ -388,7 +425,9 @@ const dark: IColors & {
 
   calendarBackground: "#000",
   calendarItemBackgroundFuture: "#000",
-  calendarWeekNameColor: colors.neutral[500],
+  // AA on black: 300 is 14:1, 400 is 8.4:1. Weekends read quieter.
+  calendarWeekNameColor: colors.neutral[300],
+  calendarWeekendNameColor: colors.neutral[400],
   calendarMonthNameColor: colors.neutral[500],
 
   linkButtonTextPrimary: tintColorDark,
@@ -428,11 +467,11 @@ const dark: IColors & {
   dangerButtonText: dangerDark,
   dangerButtonBorder: colors.neutral[800],
 
-  textInputBackground: colors.neutral[800],
-  textInputText: colors.neutral[200],
-  textInputPlaceholder: colors.neutral[500],
-  textInputBorder: colors.neutral[900],
-  textInputLabel: colors.neutral[500],
+  textInputBackground: fieldColors.dark.background,
+  textInputGroupedBackground: groupedFieldBackground.dark,
+  textInputText: fieldColors.dark.text,
+  textInputPlaceholder: fieldColors.dark.placeholder,
+  avatarBackground: fieldColors.dark.background,
 
   checkboxBackground: colors.neutral[800],
   checkboxBorder: colors.neutral[700],
@@ -465,10 +504,15 @@ const dark: IColors & {
 
   yearPixelsEmptyDot: colors.neutral[800],
 
-  widgetBackground: colors.neutral[900],
+  // Widgets sit on the night sky: this color shows until the sky image exists.
+  widgetBackground: "#0a1124",
   widgetText: colors.white,
-  widgetTextSecondary: colors.neutral[400],
-  widgetFutureDay: colors.neutral[700],
+  widgetTextSecondary: colors.neutral[300],
+  widgetEmptyDay: "#FFFFFF47",
+  widgetFutureDay: "#FFFFFF26",
+  widgetCellEdge: "#FFFFFF24",
+  widgetToday: "#FFFFFF99",
+  widgetTodayEmpty: "#FFFFFF8C",
   yearPixelsLegendText: colors.neutral[500],
 
   onboardingTitle: colors.white,

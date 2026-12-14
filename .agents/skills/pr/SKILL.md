@@ -21,15 +21,28 @@ Use this template for writing the PR body:
 - **Before:** <screenshot/output/failing test run>
   **After:** <screenshot/output/passing test run>
 
-## Merge Danger
+## Data Schema Changes
 
-**Door:** <one-way or two-way>
+<only when stored data, backup format, or analytics events change; see AGENTS.md>
 
-<optional: description>
+## Merge Risk
 
-**Blast Radius:** <one-word description>
+**Merge risk: <low|medium|high>**
 
-<optional: potential ramifications of merge>
+**Alignment:** <poor ⚠️ | decent 👀 | good ✅>
+<gaps that raise risk, bullets>
+
+**Impact:** <large ⚠️ | medium 👀 | small ✅>
+<gaps that raise risk, bullets>
+
+**Verification:** <poor ⚠️ | decent 👀 | good ✅>
+<gaps that raise risk, bullets>
+
+**Rollback cost:** <high ⚠️ | medium 👀 | low ✅>
+<gaps that raise risk, bullets>
+
+**Error detection:** <poor ⚠️ | decent 👀 | good ✅ | N/A ✅>
+<gaps that raise risk, bullets>
 ```
 
 ## Sections
@@ -163,8 +176,44 @@ Screenshots are S-tier. Visual change: screenshot required, video too when motio
 
 Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
 
-### Merge Danger
+### Data Schema Changes
 
-Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
+Required when the PR changes stored data, the backup export or import format, or analytics events. Start with `⚠️ Needs human review`. Per change: a `diff` of the type or schema, then what old data and older app versions do with it. Omit the section when nothing changes. A human approves it before merge.
 
-The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
+### Merge Risk
+
+Rate each category, then give one overall risk: low, medium, or high. Under each verdict list only the gaps that raise risk. Bullets, short, link relevant files. Add no bullets under a ✅ verdict that has no gaps.
+
+Categories, with what "low risk" means:
+
+- **Alignment (poor ⚠️ / decent 👀 / good ✅):** Code matches the description and the source issue, when present. Behavior assumptions and drive-bys are documented.
+- **Impact (large ⚠️ / medium 👀 / small ✅):** Scope is contained and away from sensitive code paths.
+  - Consider blast radius: the potential impact or scope of the changes. Consider all possibilities. Examples: layout shift, breakages for consumers, mobile responsiveness.
+  - Sensitive areas carry outsized risk regardless of diff size: auth, permissions, payments, PII, secrets, data migrations, dependency bumps, infra and config changes. Flag any that are touched. Call out anything that widens access, weakens validation, or logs sensitive data.
+- **Verification (poor ⚠️ / decent 👀 / good ✅):** Behavior is verified, where applicable.
+  - Changes to the user experience **need** end-to-end proof as screenshots or recordings. See [Evidence](#evidence).
+  - Changes that could meaningfully affect performance **need** profiling.
+  - Prefer before-and-after evidence to standalone proof. Missing coverage is a failure.
+  - Edge cases are tested, or documented when they are not. When only documentation exists, review the code closely and link the user to it.
+- **Rollback cost (high ⚠️ / medium 👀 / low ✅):** The change is reversible once merged. Think one-way vs. two-way doors. You can walk back through two-way doors, not one-way doors. Destructive actions and hard-to-reverse decisions are one-way doors.
+- **Error detection (poor ⚠️ / decent 👀 / good ✅ / N/A ✅):** Critical flows are monitored. If this breaks in production, someone finds out before users report it. Look for swallowed errors or fallbacks that hide breakage.
+
+#### Overall risk
+
+Score each verdict: ⚠️ = 3, 👀 = 2, ✅ = 1. Weights:
+
+| Category | Weight |
+| --- | --- |
+| Impact | 2 |
+| Verification | 2 |
+| Rollback cost | 1.5 |
+| Error detection | 1 |
+| Alignment | 1 |
+
+Score = Σ(score × weight) / Σ(weights).
+
+- low: below 1.5
+- medium: 1.5 to below 2.25
+- high: 2.25 or above
+
+Keep the numerical score and its calculation out of the PR body.

@@ -1,6 +1,7 @@
 import { Linking } from "react-native";
 import { ButtonText } from "@/components/button-content";
 import LinkButton from "@/components/link-button";
+import { getTextStyle } from "@/components/typography";
 import { PhotosPromptCard } from "@/features/photos";
 import type { useDraftPhotos } from "@/features/photos";
 import { t } from "@/lib/translation";
@@ -9,8 +10,8 @@ import { t } from "@/lib/translation";
  * Below the photos step grid on iOS: why photos of the entry's day are
  * missing, and the way to get them. Not asked: a card with a preview row,
  * "Allow Photo Access" and "Not Now". After "Not Now": a button. Access
- * off: a card with "Open Settings". Access on, no photos that day: a card
- * that points to the library. Renders nothing while photos of the day show.
+ * off: a card with "Open Settings". Access on, no photos that day: nothing
+ * here; the step shows one muted line next to Library. Renders nothing while photos of the day show.
  */
 export const PhotosDayState = ({
   draft,
@@ -55,7 +56,7 @@ export const PhotosDayState = ({
         <ButtonText
           weight="400"
           numberOfLines={0}
-          style={{ fontSize: 15, textAlign: "auto" }}
+          style={{ ...getTextStyle("copy", 14), textAlign: "auto" }}
         >
           {t("photos_day_access_button", { day: dayTitle })}
         </ButtonText>
@@ -72,15 +73,6 @@ export const PhotosDayState = ({
         onAction={() => {
           void Linking.openSettings();
         }}
-      />
-    );
-  }
-  if (draft.permission === "granted" && draft.dayPhotoCount === 0) {
-    return (
-      <PhotosPromptCard
-        testID="photos-day-empty"
-        title={t("photos_day_empty_title", { day: dayTitle })}
-        body={t("photos_day_empty_body")}
       />
     );
   }

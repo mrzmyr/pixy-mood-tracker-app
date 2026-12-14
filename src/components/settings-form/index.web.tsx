@@ -1,13 +1,14 @@
-import type { ReactNode } from "react";
-import { ScrollView, Text, View } from "react-native";
+import type { ReactElement, ReactNode } from "react";
+import { ScrollView, View } from "react-native";
 import ChevronRight from "lucide-react-native/icons/chevron-right";
-import FlagHighlight from "@/components/flag-highlight";
 import MenuList from "@/components/menu-list";
 import MenuListHeadline from "@/components/menu-list-headline";
 import MenuListItem from "@/components/menu-list-item";
 import TextInfo from "@/components/text-info";
 import Toggle from "@/components/toggle";
+import { Label } from "@/components/typography";
 import useColors from "@/hooks/use-colors";
+import { SPACE } from "@/constants/space";
 import type {
   SettingsRowProps,
   SettingsSectionProps,
@@ -25,13 +26,22 @@ export type {
  * importing it throws at load, which blanks the whole web app. Keeps the
  * React Native `MenuList` rows.
  */
-export const SettingsForm = ({ children }: { children: ReactNode }) => {
+export const SettingsForm = ({
+  header,
+  children,
+}: {
+  header?: ReactElement;
+  children: ReactNode;
+}) => {
   const colors = useColors();
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
-      <ScrollView style={{ padding: 20 }}>
-        <View style={{ gap: 24, paddingBottom: 40 }}>{children}</View>
+      <ScrollView style={{ padding: SPACE.xl }}>
+        <View style={{ gap: SPACE.xxl, paddingBottom: 40 }}>
+          {header}
+          {children}
+        </View>
       </ScrollView>
     </View>
   );
@@ -41,19 +51,22 @@ export const SettingsForm = ({ children }: { children: ReactNode }) => {
 export const SettingsSection = ({
   title,
   footer,
-  flag,
   children,
-}: SettingsSectionProps) => {
-  const section = (
-    <View>
-      {title ? <MenuListHeadline>{title}</MenuListHeadline> : null}
-      <MenuList>{children}</MenuList>
-      {footer ? <TextInfo>{footer}</TextInfo> : null}
-    </View>
-  );
-
-  return flag ? <FlagHighlight flag={flag}>{section}</FlagHighlight> : section;
-};
+}: SettingsSectionProps) => (
+  <View>
+    {title ? (
+      <MenuListHeadline
+        style={{ marginTop: SPACE.xxxl, marginBottom: SPACE.sm }}
+      >
+        {title}
+      </MenuListHeadline>
+    ) : null}
+    <MenuList>{children}</MenuList>
+    {footer ? (
+      <TextInfo style={{ marginTop: SPACE.sm }}>{footer}</TextInfo>
+    ) : null}
+  </View>
+);
 
 /** On/off row: system switch, `label` as its screen reader name. */
 export const SettingsSwitch = ({
@@ -94,7 +107,9 @@ export const SettingsRow = ({
   const hasChevron = onPress !== undefined && kind === "navigation";
   const status =
     value === undefined ? null : (
-      <Text style={{ fontSize: 17, color: colors.textSecondary }}>{value}</Text>
+      <Label size={16} style={{ color: colors.textSecondary }}>
+        {value}
+      </Label>
     );
 
   return (
@@ -103,10 +118,17 @@ export const SettingsRow = ({
       iconLeft={icon ?? null}
       onPress={onPress ?? null}
       testID={testID}
+      tone={kind === "destructive" ? "destructive" : "default"}
       iconRight={
         accessory ??
         (hasChevron ? (
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              gap: SPACE.sm,
+            }}
+          >
             {status}
             <ChevronRight width={18} color={colors.menuListItemIcon} />
           </View>

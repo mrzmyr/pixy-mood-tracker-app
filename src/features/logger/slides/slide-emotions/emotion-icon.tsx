@@ -1,61 +1,48 @@
-import type { IconSvgObject } from "@hugeicons/core-free-icons/types";
-import Svg, { Circle, Ellipse, Path, Rect } from "react-native-svg";
+import { DuotoneIcon, TINT_OPACITY } from "@/components/duotone-icon";
+import useColors from "@/hooks/use-colors";
+import type { Emotion } from "@/types";
+
+import { EMOTION_ICONS } from "../../emotion-icons";
+import { EMOTION_TINTS } from "../../emotion-tints";
 
 /**
- * SVG element for a Hugeicons shape type: every type the free set uses.
- * Unknown types return `null` and the shape is skipped.
- */
-const elementFor = (type: string) => {
-  if (type === "path") {
-    return Path;
-  }
-  if (type === "circle") {
-    return Circle;
-  }
-  if (type === "ellipse") {
-    return Ellipse;
-  }
-  if (type === "rect") {
-    return Rect;
-  }
-  return null;
-};
-
-/** Opacity of the tint that fills each shape under its stroke. */
-const TINT_OPACITY = 0.35;
-
-/**
- * Two-tone stroke icon: every shape is filled with `tint` at low opacity and
- * drawn with a `stroke` outline. Hugeicons free ships stroke icons only, so
- * the fill layer is added here.
+ * Two-tone icon for an emotion: a tint layer at low opacity under an outline.
+ * Neutral theme colors by default. Pass `stroke` and `tint` to color it.
+ *
+ * Outline from Hugeicons free Stroke Rounded (MIT). Hugeicons free has no
+ * two-tone style, so the tint layer is Pixy's own (`EMOTION_TINTS`).
+ * Nothing for a key without an icon, for example from a newer app version.
  */
 export const EmotionIcon = ({
-  icon,
+  emotionKey,
   stroke,
   tint,
   size = 20,
+  tintOpacity = TINT_OPACITY,
 }: {
-  icon: IconSvgObject;
-  stroke: string;
-  tint: string;
+  emotionKey: Emotion["key"];
+  /** Outline color. Default: theme text color. */
+  stroke?: string;
+  /** Tint layer color, drawn at low opacity. Default: theme secondary text color. */
+  tint?: string;
   size?: number;
-}) => (
-  <Svg width={size} height={size} viewBox="0 0 24 24">
-    {icon.map(([type, { key, ...attributes }]) => {
-      const Element = elementFor(type);
-      if (!Element) {
-        return null;
-      }
+  /** Tint opacity; higher on dark surfaces, like a selected chip. */
+  tintOpacity?: number;
+}) => {
+  const colors = useColors();
+  const icon = EMOTION_ICONS[emotionKey];
+  if (!icon) {
+    return null;
+  }
 
-      return (
-        <Element
-          key={key}
-          {...attributes}
-          stroke={stroke}
-          fill={tint}
-          fillOpacity={TINT_OPACITY}
-        />
-      );
-    })}
-  </Svg>
-);
+  return (
+    <DuotoneIcon
+      icon={icon}
+      tintLayer={EMOTION_TINTS[emotionKey]}
+      stroke={stroke ?? colors.text}
+      tint={tint ?? colors.textSecondary}
+      size={size}
+      tintOpacity={tintOpacity}
+    />
+  );
+};

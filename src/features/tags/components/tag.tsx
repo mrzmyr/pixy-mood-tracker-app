@@ -1,5 +1,5 @@
 import { Pressable, Text, View, useColorScheme } from "react-native";
-import type { ViewStyle } from "react-native";
+import type { PressableProps } from "react-native";
 
 import useColors from "@/hooks/use-colors";
 import useHaptics from "@/hooks/use-haptics";
@@ -7,6 +7,8 @@ import type { TAG_COLOR_NAMES } from "@/constants/config";
 import { t } from "@/lib/translation";
 import { RADIUS } from "@/constants/radius";
 import { COMPACT_CHIP } from "@/constants/chip";
+import type { ChipStyle } from "@/constants/chip";
+import { Chip } from "@/components/chip";
 
 const DEFAULT_STYLE = {};
 
@@ -18,42 +20,72 @@ const Tag = ({
   onLongPress,
   compact = false,
   style = DEFAULT_STYLE,
-}: {
+  accessibilityActions,
+  onAccessibilityAction,
+  testID,
+}: Pick<
+  PressableProps,
+  "accessibilityActions" | "onAccessibilityAction" | "testID"
+> & {
   title: string;
   selected?: boolean;
   colorName: (typeof TAG_COLOR_NAMES)[number];
   onPress?: () => void;
-  /** Opens the tag editor; also offered as the "edit" accessibility action. */
+  /**
+   * Opens the tag editor; also offered as the "edit" accessibility action.
+   * `accessibilityActions` replace that action, for chips whose hold drags.
+   */
   onLongPress?: () => void;
   /** Small read-only pill for dense rows, like timeline cards. */
   compact?: boolean;
-  style?: ViewStyle;
+  style?: ChipStyle;
 }) => {
   const colors = useColors();
   const haptics = useHaptics();
+
   const colorScheme = useColorScheme();
   const unselectedBorderColor =
     colorScheme === "light" ? "rgba(0,0,0,0.1)" : "rgba(255,255,255,0.1)";
 
+  if (!compact) {
+    return (
+      <Chip
+        label={title}
+        selected={selected}
+        onPress={onPress}
+        onLongPress={onLongPress}
+        accessibilityActions={accessibilityActions}
+        onAccessibilityAction={onAccessibilityAction}
+        testID={testID}
+        lead={
+          <View
+            style={{
+              width: 8,
+              height: 8,
+              borderRadius: RADIUS.full,
+              backgroundColor: colors.tags[colorName]?.dot,
+            }}
+          />
+        }
+        style={style}
+      />
+    );
+  }
   return (
     <Pressable
       style={({ pressed }) => ({
         justifyContent: "center",
         alignItems: "center",
         flexDirection: "row",
-        gap: compact ? COMPACT_CHIP.gap : 10,
+        gap: COMPACT_CHIP.gap,
         borderRadius: RADIUS.full,
         backgroundColor: selected
           ? colors.tagBackgroundActive
           : colors.tagBackground,
         borderColor: selected ? colors.tint : unselectedBorderColor,
         borderWidth: 1,
-        ...(compact
-          ? {
-              height: COMPACT_CHIP.height,
-              paddingHorizontal: COMPACT_CHIP.paddingHorizontal,
-            }
-          : { paddingHorizontal: 16, paddingVertical: 8 }),
+        height: COMPACT_CHIP.height,
+        paddingHorizontal: COMPACT_CHIP.paddingHorizontal,
         opacity: pressed && onPress ? 0.8 : 1,
         ...style,
       })}
@@ -85,8 +117,8 @@ const Tag = ({
     >
       <View
         style={{
-          width: compact ? 7 : 8,
-          height: compact ? 7 : 8,
+          width: 7,
+          height: 7,
           borderRadius: RADIUS.sm,
           backgroundColor: colors.tags[colorName]?.dot,
         }}
@@ -94,7 +126,7 @@ const Tag = ({
       <Text
         style={{
           color: selected ? colors.tagTextActive : colors.tagText,
-          fontSize: compact ? COMPACT_CHIP.fontSize : 17,
+          fontSize: COMPACT_CHIP.fontSize,
         }}
       >
         {title}

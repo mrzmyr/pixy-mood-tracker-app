@@ -1,7 +1,6 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { Stack, useRouter } from "expo-router";
-import Circle from "lucide-react-native/icons/circle";
-import CircleCheck from "lucide-react-native/icons/circle-check";
+import { useState } from "react";
 import CircleX from "lucide-react-native/icons/circle-x";
 import {
   ActivityIndicator,
@@ -10,14 +9,16 @@ import {
   ScrollView,
   SectionList,
   Text,
-  TextInput,
   View,
 } from "react-native";
+import { SearchInput } from "@/components/search-input";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import LinkButton from "@/components/link-button";
 import RouteModalHeader from "@/components/route-modal-header";
+import { SelectionMark } from "@/components/selection-mark";
 import { SFIcon } from "@/components/sf-icon";
 import TextInfo from "@/components/text-info";
+import { Copy, Label } from "@/components/typography";
 import { MAX_PEOPLE } from "@/constants/config";
 import { RADIUS } from "@/constants/radius";
 import useColors from "@/hooks/use-colors";
@@ -35,27 +36,7 @@ const AVATAR_SIZE = 40;
 const SELECTED_AVATAR_SIZE = 56;
 /** Screen edge to row content. iOS rows sit in an inset group card. */
 const INSET = 16;
-
-/** Selection mark: empty circle, or filled check in the tint color. */
-const SelectionMark = ({ isSelected }: { isSelected: boolean }) => {
-  const colors = useColors();
-  const color = isSelected ? colors.tint : colors.textSecondary;
-  return isSelected ? (
-    <SFIcon
-      name="checkmark.circle.fill"
-      color={color}
-      size={24}
-      fallback={<CircleCheck size={24} color={color} />}
-    />
-  ) : (
-    <SFIcon
-      name="circle"
-      color={color}
-      size={24}
-      fallback={<Circle size={24} color={color} />}
-    />
-  );
-};
+const MAINTAIN_VISIBLE_POSITION = { minIndexForVisible: 0 };
 
 /**
  * One contact with a selection circle; contacts that are already people are
@@ -123,16 +104,17 @@ const ContactRow = ({
           size={AVATAR_SIZE}
           previewUri={thumbnailUri}
         />
-        <Text
+        <Label
+          size={16}
           numberOfLines={1}
-          style={{ flex: 1, fontSize: 17, color: colors.text }}
+          style={{ flex: 1, color: colors.text }}
         >
           {row.name}
-        </Text>
+        </Label>
         {row.isAdded ? (
-          <Text style={{ fontSize: 15, color: colors.textSecondary }}>
+          <Label size={14} style={{ color: colors.textSecondary }}>
             {t("people_import_added")}
-          </Text>
+          </Label>
         ) : (
           <SelectionMark isSelected={isSelected} />
         )}
@@ -191,7 +173,7 @@ const SelectedContact = ({
             position: "absolute",
             top: -4,
             right: -4,
-            borderRadius: 12,
+            borderRadius: RADIUS.md,
             backgroundColor: colors.menuListItemBackground,
           }}
         >
@@ -203,12 +185,13 @@ const SelectedContact = ({
           />
         </View>
       </View>
-      <Text
+      <Label
+        size={13}
         numberOfLines={1}
-        style={{ fontSize: 13, color: colors.text, textAlign: "center" }}
+        style={{ color: colors.text, textAlign: "center" }}
       >
         {row.name.split(" ")[0]}
-      </Text>
+      </Label>
     </Pressable>
   );
 };
@@ -253,28 +236,25 @@ const ContactImportError = ({ onRetry }: { onRetry: () => void }) => {
       testID="contact-import-error"
       style={{ alignItems: "center", paddingHorizontal: 32, paddingTop: 48 }}
     >
-      <Text
+      <Label
+        size={16}
+        strong
         accessibilityRole="header"
-        style={{
-          fontSize: 17,
-          fontWeight: "600",
-          textAlign: "center",
-          color: colors.text,
-        }}
+        style={{ textAlign: "center", color: colors.text }}
       >
         {t("people_import_error_title")}
-      </Text>
-      <Text
+      </Label>
+      <Copy
+        size={14}
         style={{
           marginTop: 8,
           marginBottom: 12,
-          fontSize: 15,
           textAlign: "center",
           color: colors.textSecondary,
         }}
       >
         {t("people_import_error_message")}
-      </Text>
+      </Copy>
       <LinkButton
         onPress={onRetry}
         type="primary"
@@ -310,19 +290,22 @@ export const ContactImport = () => {
   const count = contactImport.selectedIds.length;
   const selected = new Set(contactImport.selectedIds);
   const sections = groupContactRows(contactImport.rows);
+  const [isAtTop, setIsAtTop] = useState(true);
 
   const notices = (
     <>
       {contactImport.isLimited && (
         <View>
-          <TextInfo>{t("people_import_limited")}</TextInfo>
+          <TextInfo style={{ marginTop: 8 }}>
+            {t("people_import_limited")}
+          </TextInfo>
           <LinkButton onPress={handleShareMore} type="primary">
             {t("people_import_share_more")}
           </LinkButton>
         </View>
       )}
       {contactImport.isAtLimit && (
-        <TextInfo>
+        <TextInfo style={{ marginTop: 8 }}>
           {t("people_reached_max", { max_count: MAX_PEOPLE })}
         </TextInfo>
       )}
@@ -367,22 +350,11 @@ export const ContactImport = () => {
         <View
           style={{ paddingHorizontal: INSET, paddingTop: 8, paddingBottom: 12 }}
         >
-          <TextInput
-            accessibilityLabel={t("people_import_search")}
+          <SearchInput
             testID="contact-import-search"
-            autoCorrect={false}
-            style={{
-              fontSize: 17,
-              color: colors.textInputText,
-              backgroundColor: colors.textInputBackground,
-              padding: 12,
-              borderRadius: RADIUS.sm,
-              borderCurve: "continuous",
-            }}
             placeholder={t("people_import_search")}
-            placeholderTextColor={colors.textInputPlaceholder}
             value={contactImport.query}
-            onChangeText={handleQueryChange}
+            onChange={handleQueryChange}
           />
         </View>
       )}
@@ -398,6 +370,18 @@ export const ContactImport = () => {
             sections={sections}
             keyExtractor={(row) => row.contactId}
             contentInsetAdjustmentBehavior="automatic"
+            // The picked strip in the list header appears on the first pick
+            // and goes away on the last unpick. Scrolled down, the strip is
+            // off screen: keep the visible rows in place. At the top, let the
+            // rows move so the strip shows.
+            maintainVisibleContentPosition={
+              isAtTop ? undefined : MAINTAIN_VISIBLE_POSITION
+            }
+            scrollEventThrottle={100}
+            onScroll={(event) => {
+              const { contentOffset, contentInset } = event.nativeEvent;
+              setIsAtTop(contentOffset.y + contentInset.top < ROW_HEIGHT);
+            }}
             keyboardShouldPersistTaps="handled"
             keyboardDismissMode="on-drag"
             stickySectionHeadersEnabled={false}

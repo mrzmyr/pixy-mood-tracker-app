@@ -1,11 +1,14 @@
-import { Text, TextInput, View } from "react-native";
+import { Text, View } from "react-native";
+import type { TextInput } from "react-native";
 import { InlineAlert } from "@/components/inline-alert";
 import TextArea from "@/components/text-area";
-import { RADIUS } from "@/constants/radius";
+import { TextField } from "@/components/text-field";
+import { Copy } from "@/components/typography";
 import useColors from "@/hooks/use-colors";
 import { t } from "@/lib/translation";
 import type { TranslationKey } from "@/lib/translation";
 import type { FeedackType } from "../feedback";
+import { SPACE } from "@/constants/space";
 
 const PLACEHOLDER_KEYS: Partial<Record<FeedackType, TranslationKey>> = {
   idea: "feedback_modal_message_placeholder_idea",
@@ -37,21 +40,22 @@ export const FeedbackFields = ({
 
   return (
     <View style={{ padding: 16 }}>
-      <Text
+      <Copy
+        size={14}
         style={{
           marginTop: 4,
           marginBottom: 24,
           color: colors.textSecondary,
-          fontSize: 15,
           lineHeight: 20,
-          textAlign: "center",
+          paddingHorizontal: SPACE.lg,
         }}
       >
         {t("feedback_modal_description")}
-      </Text>
+      </Copy>
       <TextArea
         ref={messageRef}
         testID="feedback-modal-message"
+        isOnGroupedPage
         style={{ height: 200 }}
         value={message}
         onChange={onMessageChange}
@@ -59,30 +63,23 @@ export const FeedbackFields = ({
           PLACEHOLDER_KEYS[type] ?? "feedback_modal_message_placeholder"
         )}
       />
-      <TextInput
-        accessibilityLabel={t("feedback_modal_email_placeholder")}
-        testID="feedback-modal-email"
-        style={{
-          marginTop: 8,
-          backgroundColor: colors.textInputBackground,
-          borderRadius: RADIUS.sm,
-          borderCurve: "continuous",
-          padding: 16,
-          color: colors.text,
-          fontSize: 17,
-        }}
-        autoComplete="email"
-        keyboardType="email-address"
-        placeholderTextColor={colors.textInputPlaceholder}
-        value={email}
-        onChangeText={onEmailChange}
-        placeholder={t("feedback_modal_email_placeholder")}
-      />
+      <View style={{ marginTop: 8 }}>
+        <TextField
+          testID="feedback-modal-email"
+          isOnGroupedPage
+          autoComplete="email"
+          keyboardType="email-address"
+          autoCapitalize="none"
+          value={email}
+          onChangeText={onEmailChange}
+          placeholder={t("feedback_modal_email_placeholder")}
+        />
+      </View>
       <Text
         style={{
           fontSize: 14,
           color: colors.textSecondary,
-          padding: 8,
+          padding: SPACE.lg,
           paddingTop: 0,
           marginTop: 8,
         }}

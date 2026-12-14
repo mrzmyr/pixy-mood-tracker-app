@@ -83,20 +83,26 @@ const getGoogleSignInPlugins = (
 export const WIDGETS = [
   {
     name: "PixyWeek",
-    displayName: "4 weeks",
-    description: "Your pixels for the last four weeks.",
+    displayName: "Week",
+    description: "Your pixels for this week, with Cloud Pixy.",
+    // The sky fills the widget edge to edge; widgets pad their content.
+    contentMarginsDisabled: true,
     ios: { supportedFamilies: ["systemSmall", "systemMedium"] },
   },
   {
     name: "PixyMonth",
     displayName: "Month",
     description: "Your pixels for this month.",
+    // The sky fills the widget edge to edge; widgets pad their content.
+    contentMarginsDisabled: true,
     ios: { supportedFamilies: ["systemSmall", "systemMedium", "systemLarge"] },
   },
   {
     name: "PixyYear",
     displayName: "Year",
     description: "Your pixels for this year.",
+    // The sky fills the widget edge to edge; widgets pad their content.
+    contentMarginsDisabled: true,
     ios: { supportedFamilies: ["systemMedium", "systemLarge"] },
   },
 ];
@@ -328,6 +334,21 @@ const appConfig = ({ config }: ConfigContext): ExpoConfig => {
         ...(config.plugins ?? []),
         // Widget extension and app group follow the variant's bundle id, so
         // every variant installs side by side with its own widgets.
+        // Uploads source maps, dSYMs, and Android native symbols at build
+        // time, so Sentry shows file and line for crashes. Needs
+        // SENTRY_AUTH_TOKEN (EAS secret for preview and production).
+        [
+          "@sentry/react-native/expo",
+          {
+            organization: "pixy-9r",
+            project: `pixy-mood-tracker-${getAppVariant()}`,
+            experimental_android: {
+              enableAndroidGradlePlugin: true,
+              uploadNativeSymbols: true,
+              includeNativeSources: true,
+            },
+          },
+        ],
         [
           "expo-widgets",
           {

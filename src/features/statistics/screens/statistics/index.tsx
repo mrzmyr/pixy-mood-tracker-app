@@ -5,7 +5,7 @@ import MenuListItem from "@/components/menu-list-item";
 import { t } from "@/lib/translation";
 import dayjs from "dayjs";
 import { Platform, ScrollView, View } from "react-native";
-import Moon from "lucide-react-native/icons/moon";
+import CalendarDays from "lucide-react-native/icons/calendar-days";
 import Star from "lucide-react-native/icons/star";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import useColors from "@/hooks/use-colors";
@@ -14,6 +14,7 @@ import { EmptyPlaceholder } from "./empty-placeholder";
 import { HighlightsSection } from "./highlights-section";
 
 import { DATE_FORMAT } from "@/constants/config";
+import { SPACE } from "@/constants/space";
 
 /**
  * Statistics screen, opened from the calendar header.
@@ -36,7 +37,7 @@ export const StatisticsScreen = () => {
     >
       <View
         style={{
-          paddingHorizontal: 20,
+          paddingHorizontal: SPACE.lg,
           paddingTop: 20,
           // iOS adds the bottom safe area through
           // `contentInsetAdjustmentBehavior`.
@@ -49,7 +50,9 @@ export const StatisticsScreen = () => {
 
         {report.unlocked && (
           <>
-            <MenuListHeadline>{t("more_statistics")}</MenuListHeadline>
+            <MenuListHeadline style={{ marginTop: 32, marginBottom: 8 }}>
+              {t("more_statistics")}
+            </MenuListHeadline>
             <MenuList style={{}}>
               <MenuListItem
                 title={t("month_report")}
@@ -62,9 +65,10 @@ export const StatisticsScreen = () => {
                   })
                 }
                 iconLeft={
-                  <Moon
+                  <CalendarDays
                     width={18}
-                    fill={colors.palette.indigo[500]}
+                    // Stroke icon: a fill in the stroke color hides its grid.
+                    fill="none"
                     color={colors.palette.indigo[500]}
                   />
                 }

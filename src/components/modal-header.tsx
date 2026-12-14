@@ -1,10 +1,16 @@
-import { Text, View } from "react-native";
+import { View } from "react-native";
 import type { ViewStyle } from "react-native";
 
+import { Label } from "@/components/typography";
 import useColors from "@/hooks/use-colors";
+import { SPACE } from "@/constants/space";
 
 const DEFAULT_STYLE = {};
 
+/**
+ * Header of a `SheetModal`: `left` and `right` take `HeaderButton`. No divider
+ * and no background: the bar shows the sheet surface.
+ */
 const ModalHeader = ({
   title = "",
   right = null,
@@ -28,10 +34,10 @@ const ModalHeader = ({
           flexDirection: "row",
           justifyContent: "space-between",
           alignItems: "center",
-          paddingTop: 8,
-          paddingLeft: 8,
-          paddingRight: 8,
-          paddingBottom: 8,
+          paddingTop: SPACE.sm,
+          paddingLeft: SPACE.sm,
+          paddingRight: SPACE.sm,
+          paddingBottom: SPACE.sm,
         },
         style,
       ]}
@@ -53,19 +59,19 @@ const ModalHeader = ({
         }}
       >
         {titleView ?? (
-          <Text
+          <Label
+            size={16}
+            strong
             numberOfLines={1}
             ellipsizeMode="middle"
             style={{
-              fontSize: 17,
               color: colors.text,
-              fontWeight: "600",
               width: "100%",
               textAlign: "center",
             }}
           >
             {title}
-          </Text>
+          </Label>
         )}
       </View>
       <View

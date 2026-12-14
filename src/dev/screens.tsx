@@ -1,11 +1,12 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import * as Linking from "expo-linking";
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Alert, ScrollView, Text, View } from "react-native";
+import { ActivityIndicator, Alert, ScrollView, View } from "react-native";
 import MenuList from "@/components/menu-list";
 import MenuListHeadline from "@/components/menu-list-headline";
 import MenuListItem from "@/components/menu-list-item";
 import TextInfo from "@/components/text-info";
+import { Copy } from "@/components/typography";
 import { APP_VARIANT } from "@/constants/app-variant";
 import useColors from "@/hooks/use-colors";
 import pkg from "../../package.json";
@@ -29,17 +30,17 @@ import { fakeBackupCloud } from "@/dev/fake-backup-cloud";
 import { setBackupCloudOverride } from "@/features/backup";
 import { setPeopleSourcesOverride } from "@/features/people";
 import { setHealthSourceOverride } from "@/features/health";
+import { setSpeechModuleOverride } from "@/features/voice";
+import { createFakeSpeech, isFakeSpeechScript } from "@/dev/fake-speech";
 import { fakeHealthSource } from "@/dev/fake-health-source";
-import { isOverride, setOverride } from "@/state/feature-flags/overrides";
+import { isOverride, setOverrides } from "@/state/feature-flags/overrides";
 import { FEATURE_FLAGS, isFeatureFlag } from "@/state/feature-flags/keys";
 import { useSettings, useSettingsLoad } from "@/state/settings";
 import { fakePhotoSource } from "@/dev/fake-photo-source";
 import { useLoadFixture, writeStorageFixture } from "@/dev/use-load-fixture";
 
-export {
-  DevPlaygroundScreen,
-  DevRecapPlaygroundScreen,
-} from "@/dev/playground";
+export { DevPlaygroundScreen } from "@/dev/playground";
+export { DevDesignSystemScreen } from "@/dev/design-system";
 
 // Drops every screen behind the new state, like a fresh app start.
 const openApp = (router: ReturnType<typeof useRouter>, fixture: Fixture) => {
@@ -73,9 +74,12 @@ export const DevFixturesScreen = () => {
 
   return (
     <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: colors.background, flex: 1, padding: 16 }}
     >
-      <MenuListHeadline>Fixtures</MenuListHeadline>
+      <MenuListHeadline style={{ marginTop: 32, marginBottom: 8 }}>
+        Fixtures
+      </MenuListHeadline>
       <MenuList>
         {FIXTURES.map((fixture) => (
           <MenuListItem
@@ -87,16 +91,16 @@ export const DevFixturesScreen = () => {
         ))}
       </MenuList>
       {FIXTURES.map((fixture) => (
-        <TextInfo key={fixture.id}>
+        <TextInfo key={fixture.id} style={{ marginTop: 8 }}>
           {`${fixture.title} (${fixture.id}): ${fixture.description}`}
         </TextInfo>
       ))}
       {STORAGE_FIXTURES.map((fixture) => (
-        <TextInfo key={fixture.id}>
+        <TextInfo key={fixture.id} style={{ marginTop: 8 }}>
           {`${fixture.id} (link only, restart after): ${fixture.description}`}
         </TextInfo>
       ))}
-      <TextInfo>
+      <TextInfo style={{ marginTop: 8 }}>
         {`Tests load a fixture with ${Linking.createURL("dev/fixture")}?id=<id>. Variant ${APP_VARIANT}, version ${pkg.version}.`}
       </TextInfo>
       <View style={{ height: 100 }} />
@@ -125,22 +129,29 @@ export const DevFixtureLinkScreen = () => {
     }
     isLoaded.current = true;
     if (storageFixture) {
+      let isCancelled = false;
       const write = async () => {
+        let result: string;
         try {
           await writeStorageFixture(storageFixture);
-          setMessage("Storage written. Restart Pixy to load it.");
+          result = "Storage written. Restart Pixy to load it.";
         } catch (error) {
-          setMessage(
-            [
-              "fixture_storage_failed: Could not write storage fixture",
-              `why: ${error instanceof Error ? error.message : String(error)}`,
-              "fix: Restart Pixy, then open the link again.",
-            ].join("\n")
-          );
+          result = [
+            "fixture_storage_failed: Could not write storage fixture",
+            `why: ${error instanceof Error ? error.message : String(error)}`,
+            "fix: Restart Pixy, then open the link again.",
+          ].join("\n");
+        }
+        if (!isCancelled) {
+          setMessage(result);
         }
       };
-      write();
-      return;
+      void write();
+      return () => {
+        // Rerun writes again; the write is idempotent.
+        isCancelled = true;
+        isLoaded.current = false;
+      };
     }
     if (fixture) {
       load(fixture);
@@ -169,7 +180,9 @@ export const DevFixtureLinkScreen = () => {
       testID="dev-fixture-link"
     >
       {text ? (
-        <Text style={{ color: colors.text, fontSize: 15 }}>{text}</Text>
+        <Copy size={14} style={{ color: colors.text }}>
+          {text}
+        </Copy>
       ) : (
         <ActivityIndicator />
       )}
@@ -187,7 +200,10 @@ export const DevFixtureLinkScreen = () => {
  */
 export const DevFakeFilesLinkScreen = () => {
   const router = useRouter();
-  const { contacts } = useLocalSearchParams<{ contacts?: string }>();
+  const { contacts, voice } = useLocalSearchParams<{
+    contacts?: string;
+    voice?: string;
+  }>();
   useEffect(() => {
     setFileTransferOverride(fakeFileTransfer);
     setPeopleSourcesOverride(
@@ -197,9 +213,12 @@ export const DevFakeFilesLinkScreen = () => {
     );
     setPhotoSourceOverride(fakePhotoSource);
     setHealthSourceOverride(fakeHealthSource);
+    setSpeechModuleOverride(
+      createFakeSpeech(isFakeSpeechScript(voice) ? voice : undefined)
+    );
     router.dismissAll();
     router.replace("/calendar");
-  }, [router, contacts]);
+  }, [router, contacts, voice]);
 
   return <ActivityIndicator testID="dev-fake-files-link" />;
 };
@@ -286,7 +305,9 @@ export const DevFakeContactsLinkScreen = () => {
       testID="dev-fake-contacts-link"
     >
       {text ? (
-        <Text style={{ color: colors.text, fontSize: 15 }}>{text}</Text>
+        <Copy size={14} style={{ color: colors.text }}>
+          {text}
+        </Copy>
       ) : (
         <ActivityIndicator />
       )}
@@ -296,7 +317,8 @@ export const DevFakeContactsLinkScreen = () => {
 
 /**
  * Target of `<scheme>://dev/feature-flag?key=<key>&value=on|off|remote`.
- * Sets the override until the app restarts, then opens the app.
+ * `key` also takes a comma-separated list. Sets the overrides until the app
+ * restarts, then opens the app.
  */
 export const DevFeatureFlagLinkScreen = () => {
   const router = useRouter();
@@ -307,15 +329,17 @@ export const DevFeatureFlagLinkScreen = () => {
     key: string;
     value: string;
   }>();
-  const isValid = isFeatureFlag(key) && isOverride(value);
+  const keys = (key ?? "").split(",");
+  const isValid = keys.every(isFeatureFlag) && isOverride(value);
   const isOnboarded = hasActionDone("onboarding");
 
   // Waits for settings: a cold start through the link has not read them yet.
   useEffect(() => {
-    if (!isFeatureFlag(key) || !isOverride(value) || !isSettingsReady) {
+    const flags = (key ?? "").split(",");
+    if (!flags.every(isFeatureFlag) || !isOverride(value) || !isSettingsReady) {
       return;
     }
-    setOverride({ key, value });
+    setOverrides({ keys: flags, value });
     router.dismissAll();
     router.replace(isOnboarded ? "/calendar" : "/onboarding");
   }, [key, value, isSettingsReady, isOnboarded, router]);
@@ -335,13 +359,13 @@ export const DevFeatureFlagLinkScreen = () => {
       }}
       testID="dev-feature-flag-link"
     >
-      <Text style={{ color: colors.text, fontSize: 15 }}>
+      <Copy size={14} style={{ color: colors.text }}>
         {[
           `feature_flag_override_invalid: Cannot override "${key}" with "${value}"`,
           `why: Keys are ${FEATURE_FLAGS.join(", ")}. Values are on, off, remote.`,
           "fix: Open the link with a listed key and value.",
         ].join("\n")}
-      </Text>
+      </Copy>
     </View>
   );
 };

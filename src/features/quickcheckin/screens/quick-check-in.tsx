@@ -1,65 +1,61 @@
 import dayjs from "dayjs";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useHeaderHeight } from "expo-router/react-navigation";
-import { useMemo, useState } from "react";
-import { Platform, ScrollView, Text, View } from "react-native";
+import { useMemo, useRef, useState } from "react";
+import {
+  Keyboard,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  View,
+  useWindowDimensions,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { v4 as uuidv4 } from "uuid";
 import { HeaderButton } from "@/components/header-button";
 import ModalHeader from "@/components/modal-header";
-import TextArea from "@/components/text-area";
-import { MAX_MESSAGE_LENGTH } from "@/constants/config";
-import { RATING_KEYS } from "@/constants/ratings";
-import { EMOTIONS } from "@/features/logger";
+import { SPACE } from "@/constants/space";
+import { hasNegativeEmotion, TagPicker } from "@/features/logger";
 import { useLogState, useLogUpdater } from "@/features/logs";
 import type { LogItem } from "@/features/logs";
-import { PersonChip, usePeopleState } from "@/features/people";
-import { TagComponent, useTagsState } from "@/features/tags";
+import {
+  getShortNames,
+  PeopleListSheet,
+  usePeopleAdded,
+  usePeopleState,
+} from "@/features/people";
+import { useStoreReviewPrompt } from "@/features/review";
+import type { Tag } from "@/features/tags";
+import { VoiceNoteButton } from "@/features/voice";
 import useColors from "@/hooks/use-colors";
 import { useDiscardGuard } from "@/hooks/use-discard-guard";
 import { t } from "@/lib/translation";
 import { useAnalytics } from "@/state/analytics";
-import { useFeatureFlag } from "@/state/feature-flags";
 import { createQuickEntry } from "../check-in-state";
 import { applyVoicePrefill, hasDraftChanges, toDraft } from "../draft";
 import { useVoicePrefill } from "../use-voice-prefill";
 import { getSheetSections } from "../sheet-sections";
-import { EmotionChip, MoodPixel } from "./quick-check-in-chips";
+import { QuickCheckInEmotions } from "./quick-check-in-emotions";
+import { QuickCheckInMoodSlide } from "./quick-check-in-mood-slide";
+import { FocusView, Note, useNoteVoice } from "./quick-check-in-note";
+import { PeopleRow } from "./quick-check-in-pickers";
 import {
   QuickCheckInPhotos,
   useQuickCheckInPhotos,
 } from "./quick-check-in-photos";
-import { QuickCheckInSearchBar } from "./quick-check-in-search-bar";
+import { QuickCheckInSection } from "./quick-check-in-section";
 import type { InfluenceOption } from "../ranking";
 
-const NO_PEOPLE: never[] = [];
+/** Swiping between slides closes the keyboard. */
+const handleSlideDrag = () => Keyboard.dismiss();
 
-/** Space between chips, same as emotion chips. */
-const CHIP_GAP = 8;
+/** Emotion grid and people row pad themselves to the screen edges. */
+const SELF_PADDED = { paddingHorizontal: 0 };
 
-/** Note field height, about four lines. */
-const NOTE_HEIGHT = 120;
-
-const SectionTitle = ({ children }: { children: string }) => {
-  const colors = useColors();
-  return (
-    <Text
-      accessibilityRole="header"
-      style={{
-        color: colors.textSecondary,
-        fontSize: 13,
-        fontWeight: "600",
-        marginTop: 24,
-        marginBottom: 8,
-        textTransform: "uppercase",
-      }}
-    >
-      {children}
-    </Text>
-  );
-};
-
-/** Close and Save: iOS sheet bar items, Android Material top app bar. */
+/**
+ * Close and Save: iOS sheet bar items, Android Material top app bar. No
+ * title.
+ */
 const QuickCheckInHeader = ({
   canSave,
   onClose,
@@ -71,7 +67,8 @@ const QuickCheckInHeader = ({
 }) =>
   Platform.OS === "ios" ? (
     <>
-      <Stack.Screen options={{ title: t("quick_check_in_title") }} />
+      {/* Empty title: without it iOS shows the route name. */}
+      <Stack.Screen options={{ title: "" }} />
       {/* Title doubles as label: expo-router drops `accessibilityLabel`
           on iOS bar items. With an icon, iOS shows only the icon. */}
       <Stack.Toolbar placement="left">
@@ -97,7 +94,6 @@ const QuickCheckInHeader = ({
     </>
   ) : (
     <ModalHeader
-      title={t("quick_check_in_title")}
       left={
         <HeaderButton
           kind="cancel"
@@ -119,13 +115,21 @@ const QuickCheckInHeader = ({
   );
 
 /**
- * Quick check-in on one scrolling page: search and voice on top, then mood,
- * note, photos, emotions, Suggested, People A to Z, and Tags A to Z. Opens
- * from Settings and from More in the Android notification.
+ * Quick check-in on two slides, like the logger. First the mood buttons of
+ * the logger; a tap slides on. Second one scrolling page: a one-line note,
+ * then sections for emotions as in the logger, a row of people, tags as in
+ * the logger (stored order, categories, drag to reorder, menu, "Edit
+ * tags"), and photos. Swiping forward needs a mood; swiping back returns to it.
+ * Swiping pauses while the emotion pages, which swipe themselves, show. Each section folds under a hairline divider; the folded state stays
+ * on the device. The full list of people opens in a sheet, with "Add
+ * Person" on top. Flag `voice-mode`: a mic in the note starts voice input
+ * (`useNoteVoice`). Opens from the calendar, from voice mode (with
+ * `prefill`), and from More in the Android notification.
  *
  * - `id` names an entry saved in the notification: the screen edits it.
  * - `id` `new` or unknown: Save creates an entry. Save needs a mood.
- * - `prefill`: set by voice mode on return, added to the draft once.
+ * - `prefill`: set by voice mode, added to the draft once. With a spoken
+ *   mood the screen opens on the second slide.
  */
 export const QuickCheckIn = () => {
   const { id, prefill } = useLocalSearchParams<{
@@ -139,10 +143,8 @@ export const QuickCheckIn = () => {
   const analytics = useAnalytics();
   const { items } = useLogState();
   const logUpdater = useLogUpdater();
-  const hasPeople = useFeatureFlag("people");
-  const hasPhotos = useFeatureFlag("photos");
+  const requestStoreReviewPrompt = useStoreReviewPrompt();
   const { people } = usePeopleState();
-  const { tags } = useTagsState();
 
   const entry = items.find((item) => item.id === id);
   const [draft, setDraft] = useState(() => toDraft(entry));
@@ -151,9 +153,14 @@ export const QuickCheckIn = () => {
   if (entry && draft.source === "empty") {
     setDraft(toDraft(entry));
   }
-  useVoicePrefill(prefill, (parsed) =>
-    setDraft((current) => applyVoicePrefill(current, parsed))
-  );
+  // A spoken mood answers the first slide: open on the second.
+  const [skipsMood, setSkipsMood] = useState(false);
+  useVoicePrefill(prefill, (parsed) => {
+    setDraft((current) => applyVoicePrefill(current, parsed));
+    if (parsed.rating !== undefined) {
+      setSkipsMood(true);
+    }
+  });
   const { rating, emotions, picked, message, photos } = draft;
   const setRating = (value: LogItem["rating"]) =>
     setDraft((current) => ({ ...current, rating: value, source: "user" }));
@@ -173,26 +180,36 @@ export const QuickCheckIn = () => {
     onChange: (value) =>
       setDraft((current) => ({ ...current, photos: value, source: "user" })),
   });
-  const [query, setQuery] = useState("");
+  const { isListening, pageRef, handlePageLayout, noteProps, voiceButton } =
+    useNoteVoice({ message, onMessage: setMessage });
+  const [isPeopleOpen, setIsPeopleOpen] = useState(false);
+  const { width: windowWidth } = useWindowDimensions();
+  const slidesRef = useRef<ScrollView>(null);
+  const [isEmotionPaging, setIsEmotionPaging] = useState(false);
+  // A tag chip drag must not scroll the page or the slides.
+  const [isDraggingTag, setIsDraggingTag] = useState(false);
+  const isScrollLocked = isDraggingTag || isListening;
+  const rate = (value: LogItem["rating"]) => {
+    setRating(value);
+    slidesRef.current?.scrollTo({ x: windowWidth, animated: true });
+  };
   // Ranking time is fixed when the screen opens.
   const now = useMemo(() => dayjs(), []);
 
-  const visiblePeople = hasPeople ? people : NO_PEOPLE;
+  const shortNames = useMemo(() => getShortNames(people), [people]);
   const sections = useMemo(
     () =>
       getSheetSections({
-        query,
         rating,
         items,
-        people: visiblePeople,
-        tags,
-        emotions: EMOTIONS,
+        people,
+        picked,
         now,
       }),
-    [query, rating, items, visiblePeople, tags, now]
+    [rating, items, people, picked, now]
   );
 
-  const toggle = (option: InfluenceOption) => {
+  const toggle = (option: Pick<InfluenceOption, "kind" | "id">) => {
     const key = `${option.kind}:${option.id}`;
     setPicked((current) =>
       current.includes(key)
@@ -233,12 +250,22 @@ export const QuickCheckIn = () => {
       message,
       photos,
     };
-    if (items.some((item) => item.id === id)) {
-      logUpdater.editLog({ id, ...changes });
-    } else {
+    // An existing id is the entry the notification saved: this screen
+    // completes it, so it still counts as a new check-in.
+    const isNew = !items.some((item) => item.id === id);
+    if (isNew) {
       logUpdater.addLog(createQuickEntry(uuidv4(), dayjs(), changes));
       analytics.track("quick_check_in:entry_saved", { source: "app" });
+    } else {
+      logUpdater.editLog({ id, ...changes });
     }
+    requestStoreReviewPrompt({
+      kind: "entry_saved",
+      // `items` predates this save, so count a new entry.
+      entriesCount: items.length + (isNew ? 1 : 0),
+      rating,
+      hasNegativeEmotion: hasNegativeEmotion(emotions),
+    });
     analytics.track("quick_check_in:completed", {
       source: "app",
       has_emotion: emotions.length > 0,
@@ -250,48 +277,33 @@ export const QuickCheckIn = () => {
     close();
   };
 
-  const pickedKeys = new Set(picked);
   const emotionKeys = new Set(emotions);
-  const tagById = new Map(tags.map((tag) => [tag.id, tag]));
-  const personById = new Map(people.map((person) => [person.id, person]));
-
-  const renderOption = (option: InfluenceOption) => {
-    const selected = pickedKeys.has(`${option.kind}:${option.id}`);
-    const person =
-      option.kind === "person" ? personById.get(option.id) : undefined;
-    if (person) {
-      return (
-        <PersonChip
-          key={`person:${option.id}`}
-          person={person}
-          selected={selected}
-          onPress={() => toggle(option)}
-        />
-      );
-    }
-    const tag = tagById.get(option.id);
-    if (!tag) {
-      return null;
-    }
-    return (
-      <TagComponent
-        key={`tag:${option.id}`}
-        title={tag.title}
-        colorName={tag.color}
-        selected={selected}
-        onPress={() => toggle(option)}
-      />
-    );
-  };
-
-  const chipRow = (options: InfluenceOption[]) => (
-    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: CHIP_GAP }}>
-      {options.map(renderOption)}
-    </View>
+  const pickedPeople = new Set(
+    references("person").map((reference) => reference.id)
   );
 
-  const openVoice = () =>
-    router.push({ pathname: "/logs/voice", params: { returnTo: id } });
+  const toggleEmotion = (key: string) =>
+    setEmotions(
+      emotionKeys.has(key)
+        ? emotions.filter((value) => value !== key)
+        : [...emotions, key]
+    );
+  const togglePerson = (personId: string) =>
+    toggle({ kind: "person", id: personId });
+  // "Add Person" opens the person form on top: select whoever it adds.
+  usePeopleAdded(people, (added) =>
+    setPicked((current) => [
+      ...current,
+      ...added.map((person) => `person:${person.id}`),
+    ])
+  );
+  const pickedTags = new Set(
+    references("tag").map((reference) => reference.id)
+  );
+  const toggleTag = (tag: Tag) => toggle({ kind: "tag", id: tag.id });
+  const deselectTag = (tagId: Tag["id"]) =>
+    setPicked((current) => current.filter((key) => key !== `tag:${tagId}`));
+  const personById = new Map(people.map((person) => [person.id, person]));
 
   const isIOS = Platform.OS === "ios";
 
@@ -299,106 +311,115 @@ export const QuickCheckIn = () => {
     <View
       style={{
         flex: 1,
-        backgroundColor: colors.background,
+        // Same surface as the logger: both are check-ins.
+        backgroundColor: colors.logBackground,
         // A cold deep link opens the screen as the root, not as a sheet.
         marginTop:
           !isIOS && (Platform.OS === "android" || !isSheet) ? insets.top : 0,
       }}
     >
       <QuickCheckInHeader
-        canSave={rating !== null}
+        canSave={rating !== null && !isListening}
         onClose={close}
         onSave={save}
       />
-      <ScrollView
-        keyboardShouldPersistTaps="handled"
-        automaticallyAdjustKeyboardInsets
-        // iOS: the sheet bar is transparent (app layout) and the automatic
-        // inset does not reach a ScrollView in a sheet. Offset by its height.
-        contentInsetAdjustmentBehavior="never"
-        scrollIndicatorInsets={{ top: isIOS ? headerHeight : 0 }}
-        contentContainerStyle={{
-          paddingTop: isIOS ? headerHeight : 0,
-          paddingHorizontal: 16,
-          paddingBottom: insets.bottom + 32,
-        }}
-      >
-        <QuickCheckInSearchBar
-          query={query}
-          onChange={setQuery}
-          onVoice={openVoice}
-        />
-        {query.trim() === "" && (
-          <>
-            <SectionTitle>{t("logger_step_rating")}</SectionTitle>
-            <View style={{ flexDirection: "row", gap: 6 }}>
-              {[...RATING_KEYS].reverse().map((key) => (
-                <MoodPixel
-                  key={key}
-                  rating={key}
-                  selected={rating === key}
-                  onPress={() => setRating(key)}
-                />
-              ))}
-            </View>
-            <SectionTitle>{t("logger_step_message")}</SectionTitle>
-            <TextArea
-              testID="quick-check-in-note"
-              accessibilityLabel={t("logger_step_message")}
-              placeholder={t("log_note_question")}
-              value={message}
-              onChange={setMessage}
-              maxLength={MAX_MESSAGE_LENGTH}
-              style={{ height: NOTE_HEIGHT }}
-            />
-            {hasPhotos && (
-              <>
-                <SectionTitle>{t("logger_step_photos")}</SectionTitle>
-                <QuickCheckInPhotos draft={draftPhotos} />
-              </>
-            )}
-          </>
-        )}
-        {sections.emotions.length > 0 && (
-          <>
-            <SectionTitle>{t("emotions")}</SectionTitle>
-            <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
-              {sections.emotions.map((emotion) => (
-                <EmotionChip
-                  key={emotion.key}
-                  emotion={emotion}
-                  selected={emotionKeys.has(emotion.key)}
-                  onPress={() =>
-                    setEmotions(
-                      emotionKeys.has(emotion.key)
-                        ? emotions.filter((key) => key !== emotion.key)
-                        : [...emotions, emotion.key]
-                    )
-                  }
-                />
-              ))}
-            </View>
-          </>
-        )}
-        {sections.suggested.length > 0 && (
-          <>
-            <SectionTitle>{t("quick_check_in_suggested")}</SectionTitle>
-            {chipRow(sections.suggested)}
-          </>
-        )}
-        {sections.people.length > 0 && (
-          <>
-            <SectionTitle>{t("people")}</SectionTitle>
-            {chipRow(sections.people)}
-          </>
-        )}
-        {sections.tags.length > 0 && (
-          <>
-            <SectionTitle>{t("tags")}</SectionTitle>
-            {chipRow(sections.tags)}
-          </>
-        )}
-      </ScrollView>
+      <View style={{ flex: 1, paddingTop: isIOS ? headerHeight : 0 }}>
+        <ScrollView
+          ref={slidesRef}
+          testID="quick-check-in-slides"
+          horizontal
+          pagingEnabled
+          bounces={false}
+          showsHorizontalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          scrollEnabled={rating !== null && !isEmotionPaging && !isScrollLocked}
+          contentOffset={skipsMood ? { x: windowWidth, y: 0 } : undefined}
+          onScrollBeginDrag={handleSlideDrag}
+        >
+          <View style={{ width: windowWidth }}>
+            <QuickCheckInMoodSlide rating={rating} onRate={rate} />
+          </View>
+          <View style={{ width: windowWidth }}>
+            <ScrollView
+              ref={pageRef}
+              onLayout={handlePageLayout}
+              testID="quick-check-in-scroll"
+              keyboardShouldPersistTaps="handled"
+              keyboardDismissMode="on-drag"
+              scrollEnabled={!isScrollLocked}
+              contentContainerStyle={{
+                paddingBottom: insets.bottom + SPACE.xxxl,
+              }}
+            >
+              <Note message={message} onChange={setMessage} {...noteProps} />
+              {/* Hairlines above and below each section. */}
+              <FocusView
+                pointerEvents={isListening ? "none" : "auto"}
+                style={{
+                  borderTopWidth: StyleSheet.hairlineWidth,
+                  borderColor: colors.logCardBorder,
+                  opacity: isListening ? 0 : 1,
+                }}
+              >
+                {sections.people.length > 0 && (
+                  <QuickCheckInSection
+                    section="people"
+                    title={t("people")}
+                    contentStyle={SELF_PADDED}
+                  >
+                    <PeopleRow
+                      people={sections.people.flatMap((option) => {
+                        const person = personById.get(option.id);
+                        return person ? [person] : [];
+                      })}
+                      shortNames={shortNames}
+                      picked={pickedPeople}
+                      onToggle={togglePerson}
+                      onShowAll={() => setIsPeopleOpen(true)}
+                    />
+                  </QuickCheckInSection>
+                )}
+                <QuickCheckInSection section="tags" title={t("tags")}>
+                  <TagPicker
+                    selectedIds={pickedTags}
+                    onToggle={toggleTag}
+                    onDeselect={deselectTag}
+                    onDragChange={setIsDraggingTag}
+                  />
+                </QuickCheckInSection>
+                <QuickCheckInSection
+                  section="photos"
+                  title={t("logger_step_photos")}
+                >
+                  <QuickCheckInPhotos draft={draftPhotos} />
+                </QuickCheckInSection>
+                <QuickCheckInSection
+                  section="emotions"
+                  title={t("emotions")}
+                  contentStyle={SELF_PADDED}
+                >
+                  <QuickCheckInEmotions
+                    picked={emotions}
+                    rating={rating}
+                    items={items}
+                    onToggle={toggleEmotion}
+                    onPagingChange={setIsEmotionPaging}
+                  />
+                </QuickCheckInSection>
+              </FocusView>
+            </ScrollView>
+          </View>
+        </ScrollView>
+      </View>
+      <PeopleListSheet
+        isOpen={isPeopleOpen}
+        people={people}
+        picked={pickedPeople}
+        onToggle={togglePerson}
+        onClose={() => setIsPeopleOpen(false)}
+        testID="quick-check-in-picker"
+      />
+      {voiceButton && <VoiceNoteButton {...voiceButton} />}
     </View>
   );
 };

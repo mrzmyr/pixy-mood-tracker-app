@@ -13,14 +13,10 @@ export const FEATURE_FLAGS = [
   "calendar-timeline",
   "development",
   "feature-flag-overrides",
-  "interventions",
-  "location",
   "menstruation",
   "more-tags",
-  "needs",
-  "people",
-  "photos",
-  "profile",
+  "orbit",
+  "photo-peek",
   "quick-check-in",
   "recaps",
   "support-pixy",
@@ -48,7 +44,7 @@ export const FEATURE_FLAG_DETAILS: Record<
   },
   "app-lock-bypass": {
     description:
-      "Opens a locked app for a targeted person. PostHog only, local overrides never apply",
+      "Opens a locked app for a targeted person. Remote config only, overrides never apply",
     location: "Lock screen",
   },
   "apple-health": {
@@ -79,14 +75,6 @@ export const FEATURE_FLAG_DETAILS: Record<
     description: "Flag overrides in production builds",
     location: "Settings > Development > Feature flags",
   },
-  interventions: {
-    description: "Exercises for matching emotions",
-    location: "Check-in confirmation, Calendar footer",
-  },
-  location: {
-    description: "Place of the check-in",
-    location: "Settings > Check-in",
-  },
   menstruation: {
     description: "Daily menstruation flow check-in",
     location: "Check-in, Settings > Check-in",
@@ -95,23 +83,15 @@ export const FEATURE_FLAG_DETAILS: Record<
     description: "Tag limit 500 instead of 50",
     location: "Tags, Settings > Tags",
   },
-  needs: {
-    description: "Rate six needs, then get matching emotions",
-    location: "Check-in > Emotions step",
-  },
-  people: {
-    description: "People step and people on entries",
-    location:
-      "Check-in, Settings > Check-in, Day view, Calendar filters, Statistics",
-  },
-  photos: {
-    description: "Photos step and photos on entries",
-    location: "Check-in, Settings > Check-in, Day view",
-  },
-  profile: {
+  orbit: {
     description:
-      "Name and photo of the user; avatar replaces the Settings icon",
-    location: "Calendar header, Settings > Profile",
+      "People of a time range in orbit, and a list by connected days",
+    location: "Settings > Orbit",
+  },
+  "photo-peek": {
+    description:
+      "Long press an empty calendar spot to show day photos on pixels",
+    location: "Calendar",
   },
   "quick-check-in": {
     description:

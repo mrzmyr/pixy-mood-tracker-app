@@ -20,6 +20,7 @@ import Trash from "lucide-react-native/icons/trash";
 import { getWordCount } from "@/lib/utils";
 import { usePostHog } from "posthog-react-native";
 import { RADIUS } from "@/constants/radius";
+import { Label } from "@/components/typography";
 
 const Card = ({
   title,
@@ -97,6 +98,7 @@ export const DevelopmentTools = () => {
       style={{
         flex: 1,
       }}
+      testID="development-tools"
     >
       <ScrollView
         style={{ backgroundColor: colors.background }}
@@ -140,19 +142,21 @@ export const DevelopmentTools = () => {
             {logState.items.filter((d) => d.tags.length > 0).length}
           </Card>
         </View>
-        <MenuListHeadline>Device Information</MenuListHeadline>
+        <MenuListHeadline style={{ marginTop: 32, marginBottom: 8 }}>
+          Device Information
+        </MenuListHeadline>
         <MenuList>
           <MenuListItem>
             <View>
-              <Text
+              <Label
+                size={16}
                 style={{
                   color: colors.text,
-                  fontSize: 17,
                   marginTop: 4,
                 }}
               >
                 Device ID
-              </Text>
+              </Label>
               <Text
                 selectable
                 style={{
@@ -167,15 +171,15 @@ export const DevelopmentTools = () => {
           </MenuListItem>
           <MenuListItem>
             <View>
-              <Text
+              <Label
+                size={16}
                 style={{
                   color: colors.text,
-                  fontSize: 17,
                   marginTop: 4,
                 }}
               >
                 PostHog Distinct ID
-              </Text>
+              </Label>
               <Text
                 selectable
                 style={{
@@ -191,19 +195,21 @@ export const DevelopmentTools = () => {
         </MenuList>
         {IS_WIDGET_SUPPORTED && (
           <>
-            <MenuListHeadline>Widgets</MenuListHeadline>
+            <MenuListHeadline style={{ marginTop: 32, marginBottom: 8 }}>
+              Widgets
+            </MenuListHeadline>
             <MenuList>
               <MenuListItem>
                 <View>
-                  <Text
+                  <Label
+                    size={16}
                     style={{
                       color: colors.text,
-                      fontSize: 17,
                       marginTop: 4,
                     }}
                   >
                     Last sync
-                  </Text>
+                  </Label>
                   <Text
                     testID="widget-sync-status"
                     style={{
@@ -219,7 +225,9 @@ export const DevelopmentTools = () => {
             </MenuList>
           </>
         )}
-        <MenuListHeadline>Actions Done</MenuListHeadline>
+        <MenuListHeadline style={{ marginTop: 32, marginBottom: 8 }}>
+          Actions Done
+        </MenuListHeadline>
         <MenuList style={{}}>
           {settings.actionsDone.map((action) => (
             <MenuListItem
@@ -239,15 +247,15 @@ export const DevelopmentTools = () => {
                     maxWidth: "85%",
                   }}
                 >
-                  <Text
+                  <Label
+                    size={16}
                     style={{
                       color: colors.text,
-                      fontSize: 17,
                       marginTop: 4,
                     }}
                   >
                     {action.title}
-                  </Text>
+                  </Label>
                   <Text
                     style={{
                       color: colors.textSecondary,
@@ -299,7 +307,7 @@ export const DevelopmentTools = () => {
         >
           {t("development_statistics_reset_actions")}
         </Button>
-        <TextInfo>
+        <TextInfo style={{ marginTop: 8 }}>
           {t("development_statistics_reset_questions_description")}
         </TextInfo>
         <View

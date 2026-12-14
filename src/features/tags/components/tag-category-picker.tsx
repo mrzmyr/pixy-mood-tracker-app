@@ -1,18 +1,22 @@
-import { Platform, Text, View } from "react-native";
+import { Platform, View } from "react-native";
 import MenuList from "@/components/menu-list";
 import MenuListItem from "@/components/menu-list-item";
 import RadioMark from "@/components/radio-mark";
 import useColors from "@/hooks/use-colors";
 import useHaptics from "@/hooks/use-haptics";
 import { t } from "@/lib/translation";
+import { hasTagCategories } from "../tag-categories";
 import { useTagsState } from "../tags-provider";
 import type { TagCategory } from "../tags-provider";
+import { Label } from "@/components/typography";
+import { SPACE } from "@/constants/space";
 
 const IS_ANDROID = Platform.OS === "android";
 
 /**
  * Category choice in the tag forms: one radio row per category, in category
- * order, with the platform radio mark from {@link RadioMark}.
+ * order, with the platform radio mark from {@link RadioMark}. Renders
+ * nothing while General is the only category.
  */
 const TagCategoryPicker = ({
   value,
@@ -25,19 +29,24 @@ const TagCategoryPicker = ({
   const haptics = useHaptics();
   const { categories } = useTagsState();
 
+  if (!hasTagCategories(categories)) {
+    return null;
+  }
+
   return (
-    <View style={{ marginTop: 24 }}>
-      <Text
+    <View>
+      <Label
+        size={13}
+        strong
         nativeID="tag-category-label"
         style={{
-          fontSize: 13,
-          fontWeight: "600",
           color: colors.textSecondary,
           paddingBottom: 8,
+          paddingLeft: IS_ANDROID ? 0 : SPACE.lg,
         }}
       >
         {t("tag_category")}
-      </Text>
+      </Label>
       <View
         accessibilityRole="radiogroup"
         accessibilityLabelledBy="tag-category-label"

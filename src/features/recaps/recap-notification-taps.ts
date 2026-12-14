@@ -23,7 +23,7 @@ export interface RecapTap {
 
 const RecapDataSchema = z.object({
   type: z.literal(RECAP_NOTIFICATION_TYPE),
-  kind: z.enum(["week", "month", "year"]),
+  kind: z.enum(["month", "year"]),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
 });
 
@@ -77,13 +77,7 @@ export const useRecapNotificationTaps = (
       }
     }
     const last = taps.at(-1);
-    if (last?.kind === "month") {
-      // The month story; it falls back to the month's cards without one.
-      router.navigate({
-        pathname: "/recaps/story/[date]",
-        params: { date: last.date, source: "notification" },
-      });
-    } else if (last) {
+    if (last) {
       router.navigate(`/recaps/${last.kind}/${last.date}`);
     }
   });

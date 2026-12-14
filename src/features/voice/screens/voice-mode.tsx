@@ -1,18 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import { useEffect, useMemo, useRef } from "react";
+import { Platform, View } from "react-native";
 import { useKeepAwake } from "expo-keep-awake";
 import * as Linking from "expo-linking";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { Stack, useRouter } from "expo-router";
+import { useHeaderHeight } from "expo-router/react-navigation";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Check from "lucide-react-native/icons/check";
-import CircleQuestionMark from "lucide-react-native/icons/circle-question-mark";
-import Mic from "lucide-react-native/icons/mic";
-import Pause from "lucide-react-native/icons/pause";
-import dayjs from "dayjs";
 import Button from "@/components/button";
 import RouteModalHeader from "@/components/route-modal-header";
-import { Body, Headline, Secondary } from "@/components/type";
-import { RADIUS } from "@/constants/radius";
+import { Body, Headline } from "@/components/type";
+import { askToCancel } from "@/lib/prompts";
+import { SPACE } from "@/constants/space";
 import { encodeLoggerPrefill } from "@/features/logger";
 import type { LoggerPrefill } from "@/features/logger";
 import { useDiscardGuard } from "@/hooks/use-discard-guard";
@@ -20,25 +17,37 @@ import useColors from "@/hooks/use-colors";
 import useHaptics from "@/hooks/use-haptics";
 import { t } from "@/lib/translation";
 import { useAnalytics } from "@/state/analytics";
-import { VoiceBackground } from "../components/voice-background";
-import { VoiceHelpSheet } from "../components/voice-help-sheet";
-import { VoiceMatchCard, VoiceMoodCard } from "../components/voice-match-card";
-import { VoiceTrySaying } from "../components/voice-try-saying";
-import { VoiceWaveform } from "../components/voice-waveform";
+import { VoiceGlow } from "../components/voice-glow";
+import { VoiceInputPill } from "../components/voice-input-pill";
+import { VoiceTranscript } from "../components/voice-transcript";
 import { matchTranscript } from "../match-transcript";
 import { getMoodTriggers, matchMood } from "../mood-triggers";
 import { useVoiceTerms } from "../use-voice-terms";
-import { buildVoiceExample } from "../voice-example";
 import { useVoiceTranscription } from "../use-voice-transcription";
-import type { VoiceErrorStatus, VoiceStatus } from "../use-voice-transcription";
+import type { VoiceStatus } from "../use-voice-transcription";
+import { blockedCopy } from "../blocked-copy";
 
-const CONTROL_SIZE = 56;
+/**
+ * iOS sheet bar: no fill, so the transcript fades out under the close
+ * button.
+ */
+const TRANSPARENT_BAR_OPTIONS = {
+  headerTransparent: true,
+  headerStyle: { backgroundColor: "transparent" },
+};
 
-const STATUS_LABEL: Partial<Record<VoiceStatus, () => string>> = {
+// Shown in place of the transcript until the first word. Later the glow
+// and the controls show the state.
+const PLACEHOLDER: Partial<Record<VoiceStatus, () => string>> = {
+  requesting: () => t("voice_preparing"),
   preparing: () => t("voice_preparing"),
   listening: () => t("voice_listening"),
-  paused: () => t("voice_paused"),
 };
+
+/** Height of `VoiceInputPill`. */
+const PILL_HEIGHT = 64;
+/** Gap between the newest line and the controls: a new line rises from it. */
+const LINE_GAP = SPACE.xxxl + SPACE.md;
 
 // Prefill list each match kind goes to.
 const PREFILL_LIST = {
@@ -47,49 +56,21 @@ const PREFILL_LIST = {
   emotion: (prefill: LoggerPrefill) => prefill.emotions,
 };
 
-const blockedCopy = (
-  status: VoiceStatus,
-  errorStatus: VoiceErrorStatus | undefined
-) => {
-  if (status === "denied") {
-    return {
-      title: t("voice_permission_title"),
-      body: t("voice_permission_body"),
-    };
-  }
-  if (errorStatus === "voice_siri_disabled") {
-    return { title: t("voice_failed_title"), body: t("voice_failed_siri") };
-  }
-  const isLanguageMissing =
-    errorStatus === "voice_on_device_unavailable" ||
-    errorStatus === "voice_recognizer_unavailable";
-  return {
-    title: t("voice_failed_title"),
-    body: isLanguageMissing
-      ? t("voice_failed_language")
-      : t("voice_failed_body"),
-  };
-};
-
 /**
- * Voice mode: listen, show detected people, tags, emotions, and the first
- * spoken mood live, then open the logger prefilled. Nothing is saved here.
- *
- * - `returnTo` names a quick check-in (entry id or `new`): Check goes back to
- *   it with the prefill instead of opening the logger.
+ * Voice mode: listen, show the live transcript with detected people, tags,
+ * emotions, and the first spoken mood highlighted, then open the quick
+ * check-in prefilled. Nothing is saved here.
  */
 export const VoiceMode = () => {
-  const { returnTo } = useLocalSearchParams<{ returnTo?: string }>();
   const colors = useColors();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const headerHeight = useHeaderHeight();
   const analytics = useAnalytics();
   const haptics = useHaptics();
   const terms = useVoiceTerms();
-  const moodTriggers = getMoodTriggers();
-  const [isHelpOpen, setIsHelpOpen] = useState(false);
+  const moodTriggers = useMemo(() => getMoodTriggers(), []);
   const hasStarted = useRef(false);
-  const cardsRef = useRef<ScrollView>(null);
   // Set when listening starts, in the start effect.
   const startedAt = useRef(0);
   // Screen lock would cut the recording mid-sentence.
@@ -101,23 +82,20 @@ export const VoiceMode = () => {
     onFailed: (error) =>
       analytics.track("voice:failed", { status: error.status }),
   });
-  const matches = useMemo(
-    () => matchTranscript(voice.text, terms),
-    [voice.text, terms]
-  );
-  const mood = matchMood(voice.text, moodTriggers);
   const hasText = voice.text.trim() !== "";
-  const example = buildVoiceExample(terms, moodTriggers);
 
+  const cancel = () => {
+    voice.pause();
+    analytics.track("voice:flow_cancelled", {
+      duration_ms: Date.now() - startedAt.current,
+      transcript_length: voice.text.length,
+    });
+  };
+  // iOS: only the close button asks. A guard would also ask when the user
+  // pulls the sheet down, although the sheet cannot close that way.
   const { allowLeave } = useDiscardGuard({
-    isDirty: hasText,
-    onDiscard: () => {
-      voice.pause();
-      analytics.track("voice:flow_cancelled", {
-        duration_ms: Date.now() - startedAt.current,
-        transcript_length: voice.text.length,
-      });
-    },
+    isDirty: hasText && Platform.OS !== "ios",
+    onDiscard: cancel,
   });
 
   const { start } = voice;
@@ -132,15 +110,19 @@ export const VoiceMode = () => {
     start();
   }, [analytics, start]);
 
-  const close = () => {
-    if (!hasText) {
-      voice.pause();
-      analytics.track("voice:flow_cancelled", {
-        duration_ms: Date.now() - startedAt.current,
-        transcript_length: 0,
-      });
+  const close = async () => {
+    if (hasText && Platform.OS === "ios") {
+      try {
+        await askToCancel();
+      } catch {
+        // Keep talking when the user dismisses the prompt.
+        return;
+      }
     }
-    // With text, the discard guard asks first.
+    if (!hasText || Platform.OS === "ios") {
+      cancel();
+    }
+    // Android with text: the discard guard asks first.
     router.back();
   };
 
@@ -171,61 +153,56 @@ export const VoiceMode = () => {
     });
     haptics.selection();
     allowLeave();
-    if (returnTo) {
-      router.dismissTo({
-        pathname: "/check-in/[id]",
-        params: { id: returnTo, prefill: encodeLoggerPrefill(prefill) },
-      });
-      return;
-    }
     router.replace({
-      pathname: "/logs/create/[dateTime]",
-      params: {
-        dateTime: dayjs().toISOString(),
-        prefill: encodeLoggerPrefill(prefill),
-      },
+      pathname: "/check-in/[id]",
+      params: { id: "new", prefill: encodeLoggerPrefill(prefill) },
     });
   };
 
+  const { pause: handlePause, resume: handleResume } = voice;
   const isListening = voice.status === "listening";
   // Pause also cancels setup, so it counts as running.
   const isRunning = isListening || voice.status === "preparing";
   const isBlocked = voice.status === "denied" || voice.status === "failed";
   const blocked = blockedCopy(voice.status, voice.error?.status);
+  const controlsBottom = insets.bottom + SPACE.sm;
+
+  // White like a sheet, not the grouped page gray.
+  const background = colors.menuListItemBackground;
 
   return (
-    <View
-      style={{
-        flex: 1,
-        backgroundColor: colors.background,
-      }}
-      testID="voice-mode"
-    >
-      <VoiceBackground level={voice.level} />
+    <View style={{ flex: 1, backgroundColor: background }} testID="voice-mode">
       <RouteModalHeader title="" onClose={close} closeTestID="voice-close" />
+      {Platform.OS === "ios" && (
+        <Stack.Screen options={TRANSPARENT_BAR_OPTIONS} />
+      )}
 
-      <ScrollView
-        ref={cardsRef}
-        // Newest card last: keep it in view while the list grows.
-        onContentSizeChange={() => cardsRef.current?.scrollToEnd()}
-        style={{ flex: 1 }}
-        contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}
-      >
-        {!mood && matches.length === 0 && !isBlocked && (
-          <VoiceTrySaying example={example} />
-        )}
-        {mood && <VoiceMoodCard mood={mood} />}
-        {matches.map((match) => (
-          <VoiceMatchCard key={`${match.kind}:${match.id}`} match={match} />
-        ))}
-      </ScrollView>
+      <VoiceTranscript
+        text={voice.text}
+        terms={terms}
+        triggers={moodTriggers}
+        background={background}
+        placeholder={PLACEHOLDER[voice.status]?.()}
+        // iOS: the transparent bar overlaps the screen top.
+        topInset={Platform.OS === "ios" ? headerHeight : 0}
+        bottomInset={isBlocked ? SPACE.lg : LINE_GAP}
+        footerHeight={isBlocked ? 0 : controlsBottom + PILL_HEIGHT}
+      />
+      {/* Over the transcript: scrolled text fades out before the glow. */}
+      {!isBlocked && (
+        <VoiceGlow
+          level={voice.level}
+          isPaused={voice.status === "paused"}
+          isPreparing={voice.status === "preparing"}
+        />
+      )}
 
       {isBlocked ? (
         <View
           style={{
-            paddingHorizontal: 20,
-            paddingBottom: insets.bottom + 20,
-            gap: 12,
+            paddingHorizontal: SPACE.xl,
+            paddingBottom: insets.bottom + SPACE.xl,
+            gap: SPACE.md,
           }}
           accessibilityLiveRegion="polite"
         >
@@ -249,111 +226,23 @@ export const VoiceMode = () => {
       ) : (
         <View
           style={{
-            paddingHorizontal: 20,
-            paddingBottom: insets.bottom + 20,
-            gap: 20,
+            position: "absolute",
+            left: SPACE.lg,
+            right: SPACE.lg,
+            bottom: controlsBottom,
           }}
         >
-          <View style={{ gap: 4 }}>
-            {(isRunning || voice.status === "paused") && (
-              <Headline accessibilityRole="header" testID="voice-status">
-                {STATUS_LABEL[voice.status]?.()}
-              </Headline>
-            )}
-            <View
-              style={{ flexDirection: "row", alignItems: "center", gap: 12 }}
-            >
-              <View style={{ flex: 1 }}>
-                <Secondary>{t("voice_detects")}</Secondary>
-              </View>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t("voice_help_title")}
-                testID="voice-help-open"
-                hitSlop={16}
-                onPress={() => setIsHelpOpen(true)}
-                style={({ pressed }) => ({
-                  padding: 0,
-                  opacity: pressed ? 0.5 : 1,
-                })}
-              >
-                <CircleQuestionMark
-                  width={18}
-                  height={18}
-                  color={colors.textSecondary}
-                />
-              </Pressable>
-            </View>
-          </View>
-          <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={
-                isRunning ? t("voice_pause") : t("voice_resume")
-              }
-              testID="voice-pause"
-              disabled={!isRunning && voice.status !== "paused"}
-              onPress={isRunning ? voice.pause : voice.resume}
-              style={({ pressed }) => ({
-                width: CONTROL_SIZE,
-                height: CONTROL_SIZE,
-                borderRadius: RADIUS.full,
-                alignItems: "center",
-                justifyContent: "center",
-                backgroundColor: colors.tertiaryButtonBackground,
-                opacity: pressed ? 0.7 : 1,
-              })}
-            >
-              {isRunning ? (
-                <Pause
-                  width={22}
-                  height={22}
-                  color={colors.tertiaryButtonText}
-                />
-              ) : (
-                <Mic width={22} height={22} color={colors.tertiaryButtonText} />
-              )}
-            </Pressable>
-            <VoiceWaveform
-              getLevel={voice.getLevel}
-              isActive={isListening}
-              color={colors.primaryButtonBackground}
-            />
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t("voice_done")}
-              accessibilityState={{ disabled: !hasText }}
-              testID="voice-done"
-              disabled={!hasText}
-              onPress={finish}
-              style={({ pressed }) => ({
-                width: CONTROL_SIZE,
-                height: CONTROL_SIZE,
-                borderRadius: RADIUS.full,
-                alignItems: "center",
-                justifyContent: "center",
-                backgroundColor: hasText
-                  ? colors.primaryButtonBackground
-                  : colors.primaryButtonBackgroundDisabled,
-                opacity: pressed ? 0.8 : 1,
-              })}
-            >
-              <Check width={26} height={26} color={colors.primaryButtonText} />
-            </Pressable>
-          </View>
+          <VoiceInputPill
+            isRunning={isRunning}
+            canResume={voice.status === "paused"}
+            isListening={isListening}
+            hasText={hasText}
+            onPause={handlePause}
+            onResume={handleResume}
+            onDone={finish}
+          />
         </View>
       )}
-      <VoiceHelpSheet
-        isOpen={isHelpOpen}
-        onClose={() => setIsHelpOpen(false)}
-        triggers={moodTriggers}
-      />
     </View>
   );
 };

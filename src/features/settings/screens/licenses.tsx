@@ -7,6 +7,7 @@ import useColors from "@/hooks/use-colors";
 import { useScrollBottomPadding } from "@/hooks/use-scroll-bottom-padding";
 import { t } from "@/lib/translation";
 import { loadLicensesText } from "../licenses-text";
+import { Copy } from "@/components/typography";
 
 interface Item {
   key: string;
@@ -38,7 +39,7 @@ const LicensesContent = ({ onRetry }: { onRetry: () => void }) => {
               status: "licenses_load_failed",
               message: "Licenses could not be loaded",
               why: `Reading the license notices asset failed: ${error instanceof Error ? error.message : String(error)}`,
-              fix: "Tap Try again, or restart Pixy",
+              fix: "Tap Try Again, or restart Pixy",
             });
         console.error(failure);
         reportError(failure);
@@ -71,10 +72,10 @@ const LicensesContent = ({ onRetry }: { onRetry: () => void }) => {
           />
         ) : (
           <>
-            <Text
+            <Copy
+              size={16}
               style={{
                 color: colors.text,
-                fontSize: 17,
                 lineHeight: 24,
                 textAlign: "center",
                 marginBottom: 24,
@@ -82,7 +83,7 @@ const LicensesContent = ({ onRetry }: { onRetry: () => void }) => {
               testID="licenses-error"
             >
               {t("licenses_load_failed")}
-            </Text>
+            </Copy>
             <Button type="secondary" onPress={onRetry} testID="licenses-retry">
               {t("licenses_retry")}
             </Button>
@@ -104,6 +105,7 @@ const LicensesContent = ({ onRetry }: { onRetry: () => void }) => {
         contentContainerStyle={{ padding: 16, paddingBottom }}
         data={state.slices}
         initialNumToRender={4}
+        testID="licenses-list"
         renderItem={({ item }: { item: Item }) => (
           <Text
             key={item.key}

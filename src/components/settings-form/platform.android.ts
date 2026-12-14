@@ -2,6 +2,7 @@ import { useMaterialColors } from "@expo/ui/jetpack-compose";
 import { semantics } from "@expo/ui/jetpack-compose/modifiers";
 import type { ModifierConfig } from "@expo/ui/jetpack-compose/modifiers";
 import type { UniversalTextStyle } from "@expo/ui";
+import { useColorScheme } from "react-native";
 import type {
   SecondaryText,
   SettingsRowProps,
@@ -15,6 +16,9 @@ import type {
 
 /** The `style.backgroundColor` already paints the list. */
 export const formModifiers: ModifierConfig[] = [];
+
+/** Fixed Material 3 palette for switches and surfaces. */
+export { MATERIAL_SEED_COLOR as hostSeedColor } from "@/constants/colors";
 
 /**
  * Compose shows the title as its own text, so the switch gets the title as
@@ -32,6 +36,9 @@ export const pressableRowModifiers = (
   _kind: NonNullable<SettingsRowProps["kind"]>
 ): ModifierConfig[] => [];
 
+/** Destructive rows: start-aligned title after the icon, like other rows. */
+export const DESTRUCTIVE_ROW_CENTERED = false;
+
 /** Status text: Material on-surface-variant color. */
 export const useSecondaryText = (): SecondaryText => {
   const colors = useMaterialColors();
@@ -43,3 +50,9 @@ export const useFooterTextStyle = (): UniversalTextStyle | undefined => {
   const colors = useMaterialColors();
   return { color: colors.onSurfaceVariant, fontSize: 14 };
 };
+
+/**
+ * Host theme: the app color scheme. Without it Compose keeps the scheme it
+ * started with, so default text stays light or dark after a theme change.
+ */
+export const useHostColorScheme = () => useColorScheme() ?? undefined;

@@ -1,4 +1,3 @@
-import { SegmentedControl } from "@expo/ui/community/segmented-control";
 import dayjs from "dayjs";
 import noop from "lodash/noop";
 import {
@@ -14,19 +13,17 @@ import {
   useRef,
   useState,
 } from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import { ScrollView, View } from "react-native";
 import type { LayoutChangeEvent } from "react-native";
-import ChevronLeft from "lucide-react-native/icons/chevron-left";
-import ChevronRight from "lucide-react-native/icons/chevron-right";
-import { Secondary, Section } from "@/components/type";
+import { Secondary } from "@/components/type";
 import { useFeedback } from "@/features/feedback";
+import { useLogState } from "@/features/logs";
 import { usePeopleState } from "@/features/people";
+import { useStoreReviewPrompt } from "@/features/review";
 import { useTagsState } from "@/features/tags";
 import useColors from "@/hooks/use-colors";
 import { useScrollBottomPadding } from "@/hooks/use-scroll-bottom-padding";
-import { useWeekLocale } from "@/hooks/use-week-locale";
-import { getLocale, t } from "@/lib/translation";
-import type { TranslationKey } from "@/lib/translation";
+import { t } from "@/lib/translation";
 import { useAnalytics } from "@/state/analytics";
 import { useFeatureFlag } from "@/state/feature-flags";
 import { getCardProperties } from "../analytics";
@@ -34,57 +31,21 @@ import { buildCards } from "../build-cards";
 import { FeedbackFooter } from "../components/feedback-footer";
 import type { CardFeedback } from "../components/feedback-footer";
 import { FeedbackSheet } from "../components/feedback-sheet";
+import { PeriodStepper } from "../components/period-stepper";
 import type { FeedbackReason } from "../feedback-reasons";
-import { MomentCard } from "../components/moment-card";
-import { ChangeCard } from "../components/change-card";
-import { NudgeCard } from "../components/nudge-card";
 import { PatternCard } from "../components/pattern-card";
 import { SummaryCard } from "../components/summary-card";
-import {
-  getCardId,
-  isChangeCard,
-  isNudgeCard,
-  isPatternCard,
-  isSummaryCard,
-} from "../card-types";
+import { getCardId, isSummaryCard } from "../card-types";
 import { getPeriod, shiftPeriod } from "../period";
-import type { Period, PeriodKind, RecapCard } from "../types";
-import { useNudgeActions } from "../use-nudge-actions";
+import type { Period, RecapCard } from "../types";
 import { useRecapInput } from "../use-recap-input";
-import { buildMonthStory, buildWeekStory } from "../story/deck";
-import type { StorySlide } from "../story/types";
-import { StoryBanner } from "../story/story-banner";
 import { isMostlyVisible } from "../visibility";
 import type { Span } from "../visibility";
-
-const KINDS: { kind: PeriodKind; label: TranslationKey }[] = [
-  { kind: "week", label: "recaps_period_week" },
-  { kind: "month", label: "recaps_period_month" },
-  { kind: "year", label: "recaps_period_year" },
-];
-
-const isPeriodKind = (value: unknown): value is PeriodKind =>
-  KINDS.some(({ kind }) => kind === value);
 
 const isDateKey = (value: unknown): value is string =>
   typeof value === "string" &&
   /^\d{4}-\d{2}-\d{2}$/u.test(value) &&
   dayjs(value).isValid();
-
-/** Day and month in the phone locale; the end of a range adds the year. */
-const formatRangeDay = (date: string, withYear: boolean) =>
-  new Intl.DateTimeFormat(getLocale(), {
-    day: "numeric",
-    month: "short",
-    year: withYear ? "numeric" : undefined,
-  }).format(dayjs(date).toDate());
-
-const PERIOD_LABELS: Record<PeriodKind, (period: Period) => string> = {
-  week: ({ start, end }) =>
-    `${formatRangeDay(start, false)} – ${formatRangeDay(end, true)}`,
-  month: ({ start }) => dayjs(start).format("MMMM YYYY"),
-  year: ({ start }) => dayjs(start).format("YYYY"),
-};
 
 /** Empty period. Text color: secondary gray is under 4.5:1 on the screen. */
 const EmptyRecaps = () => {
@@ -103,23 +64,20 @@ const cardKey = (card: RecapCard, period: Period) =>
   `${period.kind}:${period.start}:${getCardId(card)}`;
 
 /**
- * Recap cards of one week, month, or year. Period kind and date
- * live in route params. Each card counts as shown once per screen visit,
- * when half of it is on screen.
+ * Recap cards of one year. The date lives in route params; every kind
+ * segment of the route opens the year. Each card counts as shown once per
+ * screen visit, when half of it is on screen.
  */
 const Recaps = () => {
   const colors = useColors();
   const paddingBottom = useScrollBottomPadding(16);
   const router = useRouter();
   const analytics = useAnalytics();
-  const weekLocale = useWeekLocale();
-  const params = useLocalSearchParams<{ kind?: string; date?: string }>();
+  const params = useLocalSearchParams<{ date?: string }>();
   const today = dayjs().format("YYYY-MM-DD");
-  const kind = isPeriodKind(params.kind) ? params.kind : "week";
   const period = getPeriod(
-    kind,
-    isDateKey(params.date) ? params.date : today,
-    weekLocale
+    "year",
+    isDateKey(params.date) ? params.date : today
   );
   const isCurrent = period.end >= today;
 
@@ -127,19 +85,10 @@ const Recaps = () => {
   const { history } = input;
   const { tags, categories } = useTagsState();
   const { people } = usePeopleState();
-  const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set());
-  const cards = buildCards(input).filter(
-    (card) => !hidden.has(cardKey(card, period))
-  );
-  let story: StorySlide[] | null = null;
-  if (period.kind === "month") {
-    story = buildMonthStory(input);
-  } else if (period.kind === "week") {
-    story = buildWeekStory(input);
-  }
-
-  const nudge = useNudgeActions(period);
+  const cards = buildCards(input);
   const feedbackChannel = useFeedback();
+  const logState = useLogState();
+  const requestStoreReviewPrompt = useStoreReviewPrompt();
   const [feedback, setFeedback] = useState<ReadonlyMap<string, CardFeedback>>(
     new Map()
   );
@@ -152,7 +101,7 @@ const Recaps = () => {
     note: string
   ) => {
     analytics.track("recaps:card_feedback_sent", {
-      ...getCardProperties(card, period),
+      ...getCardProperties(card),
       helpful,
       reasons,
       has_note: note.length > 0,
@@ -172,6 +121,13 @@ const Recaps = () => {
       (current) =>
         new Map([...current, [key, helpful ? "helpful" : "not_helpful"]])
     );
+    if (helpful) {
+      requestStoreReviewPrompt({
+        kind: "recap_helpful",
+        entriesCount: logState.items.length,
+        hasNotHelpful: [...feedback.values()].includes("not_helpful"),
+      });
+    }
   };
 
   const footerFor = (card: RecapCard, key: string) => (
@@ -201,7 +157,7 @@ const Recaps = () => {
         )
       ) {
         shown.current.add(key);
-        analytics.track("recaps:card_shown", getCardProperties(card, period));
+        analytics.track("recaps:card_shown", getCardProperties(card));
       }
     }
   };
@@ -231,21 +187,6 @@ const Recaps = () => {
 
   const renderCard = (card: RecapCard) => {
     const key = cardKey(card, period);
-    if (isNudgeCard(card)) {
-      return (
-        <NudgeCard
-          key={key}
-          card={card}
-          reminderTime={nudge.reminderTime}
-          onLayout={onCardLayout(key)}
-          onTurnOn={() => nudge.turnOn(card)}
-          onNotNow={() => {
-            nudge.notNow(card);
-            setHidden((current) => new Set([...current, key]));
-          }}
-        />
-      );
-    }
     if (isSummaryCard(card)) {
       return (
         <SummaryCard
@@ -261,47 +202,22 @@ const Recaps = () => {
         />
       );
     }
-    if (isChangeCard(card)) {
-      return (
-        <ChangeCard
-          key={key}
-          card={card}
-          people={people}
-          tags={tags}
-          onLayout={onCardLayout(key)}
-          footer={footerFor(card, key)}
-        />
-      );
-    }
-    if (isPatternCard(card)) {
-      return (
-        <PatternCard
-          key={key}
-          card={card}
-          people={people}
-          tags={tags}
-          categories={categories}
-          onLayout={onCardLayout(key)}
-          footer={footerFor(card, key)}
-        />
-      );
-    }
     return (
-      <MomentCard
+      <PatternCard
         key={key}
         card={card}
         people={people}
         tags={tags}
+        categories={categories}
         onLayout={onCardLayout(key)}
         footer={footerFor(card, key)}
       />
     );
   };
 
-  const setPeriod = (next: Pick<Period, "kind" | "start">) =>
-    router.setParams({ kind: next.kind, date: next.start });
+  const setPeriod = (next: Period) => router.setParams({ date: next.start });
 
-  return (
+  const page = (
     <ScrollView
       style={{ flex: 1, backgroundColor: colors.background }}
       contentInsetAdjustmentBehavior="automatic"
@@ -322,53 +238,6 @@ const Recaps = () => {
         trackShown();
       }}
     >
-      <SegmentedControl
-        values={KINDS.map(({ label }) => t(label))}
-        selectedIndex={KINDS.findIndex((option) => option.kind === kind)}
-        onChange={(event) => {
-          const next = KINDS[event.nativeEvent.selectedSegmentIndex];
-          if (next) {
-            setPeriod({ kind: next.kind, start: today });
-          }
-        }}
-        testID="recaps-period-kind"
-      />
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-      >
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t("recaps_period_previous")}
-          hitSlop={12}
-          onPress={() => setPeriod(shiftPeriod(period, -1, weekLocale))}
-          testID="recaps-period-previous"
-        >
-          <ChevronLeft width={24} height={24} color={colors.text} />
-        </Pressable>
-        <Section
-          accessibilityRole="header"
-          testID="recaps-period-label"
-          style={{ fontWeight: "700", fontVariant: ["tabular-nums"] }}
-        >
-          {PERIOD_LABELS[period.kind](period)}
-        </Section>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t("recaps_period_next")}
-          accessibilityState={{ disabled: isCurrent }}
-          disabled={isCurrent}
-          hitSlop={12}
-          onPress={() => setPeriod(shiftPeriod(period, 1, weekLocale))}
-          testID="recaps-period-next"
-          style={{ opacity: isCurrent ? 0.3 : 1 }}
-        >
-          <ChevronRight width={24} height={24} color={colors.text} />
-        </Pressable>
-      </View>
       <View
         style={{ gap: 24 }}
         onLayout={(event) => {
@@ -376,8 +245,7 @@ const Recaps = () => {
           trackShown();
         }}
       >
-        {story && <StoryBanner period={period} source="recaps" />}
-        {cards.length === 0 && !story && <EmptyRecaps />}
+        {cards.length === 0 && <EmptyRecaps />}
         {cards.map(renderCard)}
       </View>
       <FeedbackSheet
@@ -391,6 +259,18 @@ const Recaps = () => {
         }}
       />
     </ScrollView>
+  );
+
+  return (
+    <>
+      {page}
+      <PeriodStepper
+        label={dayjs(period.start).format("YYYY")}
+        isCurrent={isCurrent}
+        onPrevious={() => setPeriod(shiftPeriod(period, -1))}
+        onNext={() => setPeriod(shiftPeriod(period, 1))}
+      />
+    </>
   );
 };
 

@@ -10,7 +10,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import type { SharedValue } from "react-native-reanimated";
-import { CLOUD_PIXY_SIZE, CloudPixy } from "@/components/cloud-pixy";
+import { CLOUDY_SIZE, Cloudy } from "@/components/cloudy";
 
 /** Free sky in window coordinates, or in the coordinates of Pixy's layer. */
 export interface FlightZone {
@@ -20,8 +20,8 @@ export interface FlightZone {
   height: number;
 }
 
-/** Box size of `CloudPixy`. */
-const SIZE = CLOUD_PIXY_SIZE;
+/** Box size of `Cloudy`. */
+const SIZE = CLOUDY_SIZE;
 /** Up and down bob, in points. Pixy keeps this far from the zone edges. */
 const BOB = 3;
 /** Pixy shrinks to fit small zones, down to this scale. Smaller hides it. */
@@ -41,16 +41,17 @@ const MAX_EXCITEMENT = 6;
 /** A tap excites Pixy at once, then it calms down over this time. */
 const EXCITE_IN_MS = 180;
 const CALM_DOWN_MS = 2600;
+/** Happy eyes after a tap. */
+const EXCITED_HAPPY_MS = EXCITE_IN_MS + CALM_DOWN_MS;
 
 /**
- * Cloud Pixy flies a slow, looping path inside `zone`, the free sky the
+ * Cloudy flies a slow, looping path inside `zone`, the free sky the
  * current screen marks (onboarding: `SkyFlightZone`), and leans into its turns. It
  * never crosses text: on a new zone it fades out, moves, and fades back in.
  * Pixy shrinks to fit a small zone. No zone, or one too small, hides it. `boost` (0 to 1) speeds the flight
  * up while the clouds rush to the next step. A tap excites Pixy: it zips
  * around its zone with a happy hop and "^^" eyes, then calms down. Now and
- * then it smiles on its own. Render only when
- * motion is allowed.
+ * then it smiles on its own. Render only when motion is allowed.
  */
 export const SkyPixy = ({
   boost,
@@ -105,7 +106,7 @@ export const SkyPixy = ({
   }, []);
 
   const excite = () => {
-    smile(EXCITE_IN_MS + CALM_DOWN_MS);
+    smile(EXCITED_HAPPY_MS);
     excitement.set(
       withSequence(
         withTiming(1, { duration: EXCITE_IN_MS }),
@@ -176,25 +177,16 @@ export const SkyPixy = ({
     const bob = Math.sin(t * 2.2) * BOB;
     // Happy hop and a little squash while excited. The hop stays inside
     // the bob room.
-    const hop = -Math.abs(Math.sin(t * 3)) * excitement.get() * BOB;
     const squash = 1 + Math.sin(t * 6) * 0.06 * excitement.get();
+    const centerX = zoneX.get() + zoneWidth.get() / 2 + pathX * rangeX;
+    const centerY = zoneY.get() + zoneHeight.get() / 2 + pathY * rangeY;
+    const hop = -Math.abs(Math.sin(t * 3)) * excitement.get() * BOB;
     return {
       opacity: opacity.get(),
       transform: [
         // Scale works around the center, so the offsets place the center.
-        {
-          translateX:
-            zoneX.get() + zoneWidth.get() / 2 + pathX * rangeX - SIZE / 2,
-        },
-        {
-          translateY:
-            zoneY.get() +
-            zoneHeight.get() / 2 +
-            pathY * rangeY +
-            bob +
-            hop -
-            SIZE / 2,
-        },
+        { translateX: centerX - SIZE / 2 },
+        { translateY: centerY + bob + hop - SIZE / 2 },
         { rotate: `${dx * 40}deg` },
         { scale: scale.get() },
         { scaleX: squash },
@@ -209,12 +201,12 @@ export const SkyPixy = ({
     >
       {/* A toy with no function: screen readers skip it. */}
       <Pressable
-        onPress={excite}
+        onPress={() => excite()}
         accessible={false}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >
-        <CloudPixy isBlinking={isBlinking} isHappy={isHappy} />
+        <Cloudy isBlinking={isBlinking} isHappy={isHappy} />
       </Pressable>
     </Animated.View>
   );

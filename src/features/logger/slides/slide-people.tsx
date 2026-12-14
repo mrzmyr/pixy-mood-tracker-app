@@ -2,10 +2,11 @@ import { useRouter } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
 import noop from "lodash/noop";
 import Plus from "lucide-react-native/icons/plus";
-import { useEffect, useRef } from "react";
-import { Pressable, Text, View, useWindowDimensions } from "react-native";
+import { useState } from "react";
+import { Pressable, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Button from "@/components/button";
+import { Copy, Label } from "@/components/typography";
 import { RADIUS } from "@/constants/radius";
 import LinkButton from "@/components/link-button";
 import useColors from "@/hooks/use-colors";
@@ -18,6 +19,8 @@ import {
   getPeopleLimit,
   getPersonMenuActions,
   movePerson,
+  PeopleListSheet,
+  usePeopleAdded,
   usePeopleState,
   usePeopleUpdater,
   usePersonMenu,
@@ -38,7 +41,8 @@ const ROW_GAP = 20;
 /**
  * Last grid cell: opens the person form, hidden at `MAX_PEOPLE`. Dashed
  * circle, icon, and label use the tint color, so the cell reads as an action
- * and not as a disabled slot.
+ * and not as a disabled slot. Same size as the person cells; the whole cell
+ * is the target. Copy it for add actions in other picker grids.
  */
 const AddPersonTile = ({ size }: { size: number }) => {
   const router = useRouter();
@@ -83,27 +87,29 @@ const AddPersonTile = ({ size }: { size: number }) => {
           />
         </View>
       </View>
-      <Text
+      <Label
+        size={14}
         numberOfLines={1}
         style={{
           marginTop: 6,
           maxWidth: outer,
-          fontSize: 15,
           fontWeight: "500",
           color: colors.tint,
         }}
       >
         {t("people_add")}
-      </Text>
+      </Label>
     </Pressable>
   );
 };
 
 /**
  * People picker slide: "Who played a part?". Archived people are hidden
- * unless the draft already has them. Chips follow the stored order, in a
- * grid of avatars that ends with an add tile. Without people it offers one
- * way out: add some.
+ * unless the draft already has them; then they follow the active people and
+ * stay archived when picked. "Open List" shows every person A to Z with
+ * search, archived people last, so any of them can be picked. Chips follow
+ * the stored order, in a grid of avatars that ends with an add tile.
+ * Without people it offers one way out: add some.
  *
  * Tiles reorder by drag and have a menu: Edit, Archive, Delete. iOS: hold
  * shows the system context menu, moving the finger drags. Elsewhere: hold
@@ -133,10 +139,14 @@ export const SlidePeople = ({
     Math.floor(columnWidth - 2 * (TILE_RING_GAP + TILE_RING_WIDTH))
   );
 
+  const [isListOpen, setIsListOpen] = useState(false);
   const selectedIds = new Set(draft.people.map((person) => person.id));
-  const visible = people.filter(
-    (person) => !person.isArchived || selectedIds.has(person.id)
-  );
+  const visible = [
+    ...people.filter((person) => !person.isArchived),
+    ...people.filter(
+      (person) => person.isArchived && selectedIds.has(person.id)
+    ),
+  ];
   const marginTop = useSlideMarginTop();
 
   const reorder = (
@@ -171,23 +181,10 @@ export const SlidePeople = ({
     );
   };
 
-  // The add-person form opens on top of this slide, which stays mounted.
-  // Anyone who shows up in the list after mount is new: select them.
-  const knownIds = useRef<Set<string> | null>(null);
-  if (knownIds.current === null) {
-    knownIds.current = new Set(people.map((person) => person.id));
-  }
-  useEffect(() => {
-    const known = knownIds.current;
-    const added = people.filter((person) => !known?.has(person.id));
-    if (added.length === 0) {
-      return;
-    }
-    for (const person of added) {
-      known?.add(person.id);
-    }
-    setPeople([...draft.people, ...added.map((person) => ({ id: person.id }))]);
-  }, [people, draft.people, setPeople]);
+  // The add-person form opens on top of this slide: select whoever it adds.
+  usePeopleAdded(people, (added) =>
+    setPeople([...draft.people, ...added.map((person) => ({ id: person.id }))])
+  );
 
   return (
     <View
@@ -232,16 +229,16 @@ export const SlidePeople = ({
               paddingHorizontal: 16,
             }}
           >
-            <Text
+            <Copy
+              size={16}
               style={{
                 color: colors.textSecondary,
-                fontSize: 17,
                 textAlign: "center",
                 marginBottom: 24,
               }}
             >
               {t("people_slide_empty")}
-            </Text>
+            </Copy>
             <Button
               onPress={() => router.push("/people/create")}
               testID="log-people-add"
@@ -292,7 +289,7 @@ export const SlidePeople = ({
           />
         )}
       </View>
-      <Footer>
+      <Footer style={{ justifyContent: "space-between" }}>
         {showDisable && (
           <LinkButton
             type="secondary"
@@ -302,7 +299,26 @@ export const SlidePeople = ({
             {t("log_people_disable")}
           </LinkButton>
         )}
+        {people.length > 0 && (
+          <LinkButton
+            type="secondary"
+            onPress={() => setIsListOpen(true)}
+            style={{ fontWeight: "400" }}
+            testID="log-people-open-list"
+          >
+            {t("log_people_open_list")}
+          </LinkButton>
+        )}
       </Footer>
+      <PeopleListSheet
+        isOpen={isListOpen}
+        people={people}
+        picked={selectedIds}
+        onToggle={toggle}
+        onClose={() => setIsListOpen(false)}
+        includeArchived
+        testID="log-people-list"
+      />
     </View>
   );
 };

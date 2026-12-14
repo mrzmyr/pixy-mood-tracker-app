@@ -47,27 +47,22 @@ Pixy sends anonymous usage events to PostHog. This file lists what is sent, what
 - Data exports: `data:export_started`, `data:export_completed`, `data:export_failed` send `format: "json" | "csv"`.
 - Store review prompt: `logger:store_review_requested` ([`src/features/review`](src/features/review))
   - Fires when a good moment requests the system prompt. Max 3 per 365 days, 120 days apart, 1 per app version
+  - Moments: good new entry from logger or quick check-in screen
   - `trigger`: `first` (first prompt, from 7 entries), `later` (later prompt, from 30 entries). Never the mood behind it
+  - `moment`: `entry_saved` (good new entry), `recap_helpful` (recap card marked Helpful, no Not Helpful answer on same visit), `voice_great` (voice check-in rated great, after the sheet closes), `content_shared` (statistics card shared)
   - `entries_count`: all saved entries. Never ratings or averages
   - OS decides whether prompt shows
-- Quick check-in ([`src/features/quickcheckin`](src/features/quickcheckin)), flag `quick-check-in`: `quick_check_in:entry_saved` (`source`), `quick_check_in:completed` (`source`, `has_emotion`, `influences_count`), `quick_check_in:setting_changed` (`enabled`), `quick_check_in:schedule_changed` (`every_hours`, `from`, `until` as picked `HH:mm`, `times_count`), `quick_check_in:notification_tapped` (`cold_start`). `source`: `notification` (Android), `app`. Never people or tag names
+- Quick check-in ([`src/features/quickcheckin`](src/features/quickcheckin)), flag `quick-check-in`: `quick_check_in:entry_saved` (`source`), `quick_check_in:completed` (`source`, `has_emotion`, `influences_count`). `source`: `notification` (Android), `app`. Never people or tag names
 - Confirmation after a new entry: `logger:confirmation_viewed` ([`src/features/logger/confirmation`](src/features/logger/confirmation))
   - Shown only after create, not edit
   - Entry metadata: `has_rating`, `has_sleep`, counts, `message_word_count`, `entries_count`
-- Interventions: `interventions:*` ([`src/features/interventions`](src/features/interventions)), flag `interventions`
-  - Card on confirmation and calendar: `card_shown`, then `option_selected` with a new `intervention_session_id`
-  - Flow: `intro_viewed`, `flow_started`, `step_viewed`, `step_back`, `flow_paused`, `flow_resumed`, then `flow_completed` or `flow_abandoned` (`how`: `close`, `end_early`)
-  - End check: `feedback_answered` or `feedback_skipped`. Never the answer
-  - Never the emotion cluster or matched emotions
-  - No dismiss control and no cooldown: cards show for every matching entry of today
 - Reminder taps: `reminders:notification_opened` ([`src/features/notifications/reminder-taps.ts`](src/features/notifications/reminder-taps.ts))
   - One event per tap on reminder body. Dismisses and other actions not sent
   - Properties: `cold_start`, `minutes_since_delivered`
   - Cold start taps wait for stored settings, so a stored opt-out wins
   - Reminders scheduled before this event match by repeating trigger. New reminders carry `data.kind: "reminder"`
 - Tag categories: `tags:category_updated` (`title_length`), `tags:category_deleted` (`tags_count` without archived tags, `categories_count`), `tags:categories_reordered` (`categories_count`, `method`), `tags:tags_arranged` (`tags_count`, `categories_count`, `category_changed`, `method`). `method` is `drag` or `accessibility_action`. Never category or tag names
-- Recaps (flag `recaps`): `recaps:card_shown` once per card per screen visit, when half of the card is on screen. `recaps:card_feedback_sent` adds `helpful`, `reasons` (fixed keys), `has_note`; the note itself goes to the feedback service like other feedback, never to analytics. `recaps:nudge_tapped` adds `action` (`turn_on`, `not_now`); Turn On also sends the event of the setting it changes (`settings:step_toggled`, `reminders:reminder_toggled`). All send `card_type`, `family`, `modules`, `signal`, `period`, `source`. Never tag, person, or place names, emotion keys, or ratings from the card. `reminders:recaps_toggled` (`enabled`; `permission_granted` only when turning on) from the Recaps toggle in Settings > Reminder. `recaps:notification_tapped` (`period`: `week`, `month`, `year`) once per tap on a recap notification body
-- Recap stories (flag `recaps`): `recaps:story_opened` (`period`: `week` or `month`, `source`: `recaps`, `calendar`, `notification`; `slides_count`), `recaps:story_slide_shown` (`slide_type`, `position`, `slides_count`) once per slide change, `recaps:story_feedback_sent` (`slide_type`, `position`, `helpful`, `reasons` fixed keys, `has_note`; the note goes to the feedback service, never here), `recaps:story_closed` (`position`, `slides_count`, `completed`). `recaps:story_shared` (`has_photos`, `shuffles`, `slide_type`: every slide has Share) after the share sheet finished, never the photos or lines. Slide types only, never tag, person, or place names, counts shown on a slide, or ratings
+- Recaps (flag `recaps`): `recaps:card_shown` once per card per screen visit, when half of the card is on screen. `recaps:card_feedback_sent` adds `helpful`, `reasons` (fixed keys), `has_note`; the note itself goes to the feedback service like other feedback, never to analytics. Both send `card_type`, `family`, `modules`, `signal`, `period`, `source`. Never tag, person, or place names, emotion keys, or ratings from the card. `reminders:recaps_toggled` (`enabled`; `permission_granted` only when turning on) from the Recaps toggle in Settings > Reminder. `recaps:notification_tapped` (`period`: `month`, `year`) once per tap on a recap notification body
 
 ## Photos
 
@@ -89,7 +84,7 @@ Pixy sends anonymous usage events to PostHog. This file lists what is sent, what
 | `photos:photo_removed` | Remove button on a tile or in the viewer | `source`, `count`, `mode` |
 | `photos:limit_reached` | Unchecked photo or More… tapped at 6 attached | `mode` |
 | `photos:import_failed` | Import error | `source`, `status` |
-| `photos:viewer_closed` | Viewer closes | `context` (`logger`, `day`), `photos_count`, `viewed_count` |
+| `photos:viewer_closed` | Viewer closes | `context` (`logger`, `day`, `recap`), `photos_count`, `viewed_count` |
 | `logger:log_saved` | Save | `photos_count`, `photos_day_count`, `photos_library_count` |
 | `settings:step_toggled` | Check-in toggle | `step: "photos"` |
 | `logger:step_disabled` | "I Don’t Add Photos" | `step: "photos"` |
@@ -118,6 +113,11 @@ Use this section to join old and new events in PostHog, for example with an Acti
   - `log_created` = `logger:log_saved` with `mode: "create"`
   - `log_changed` = `logger:log_saved` with `mode: "edit"`
   - `log_saved_without_rating` = `logger:log_saved` with `has_rating: false`
+
+**Removed properties**
+
+- `recaps:story_shared` lost `has_photos` and `shuffles`: the share card shows pixels only, no photos, no Shuffle (PIX-58)
+- Usage summary lost `photos_enabled`: photos no longer need the `photos` feature flag, so the value was always `true`
 
 **Added events**
 
@@ -151,6 +151,12 @@ Use this section to join old and new events in PostHog, for example with an Acti
 - `recaps:*` `card_type`: `places-trips` renamed to `places`. The card now also lists home areas and nearby towns and runs in week recaps
 - `recaps:*` `card_type`: `intro-categories` no longer sent. The "Group your tags" nudge card was removed with category creation
 - `recaps:story_*` `slide_type`: `lifted` renamed to `positive-tags`. New `negative-tags`. No longer sent: `best-day`, `week-mood`, `top-emotions`, `close-by`, `far-out`, `weekday-habit`, `made-of`, `people`, `hard-pattern`, `first-city`, `vs-last`, `moments`, `came-back`, `quiz`. Stories keep intro, cover, positive and negative tags, orbit, coming up, share
+- `recaps:*` `period`, `recaps:notification_tapped` `period`, `recaps:story_opened` `period`: `week` no longer sent. Recaps lost the week period and the week story. Only `month` and `year` remain
+- `recaps:*` `card_type`: `nudge-reminder`, `emotion-absent`, `sleep-turnaround`, `sleep-rough`, `connected`, `stood-out` no longer sent. They were week-only cards
+- `recaps:story_*` `slide_type`: `intro` no longer sent. It opened only the week story
+- `logger:store_review_requested` `moment`: `recap_completed` no longer sent after `v1.120.0`. It came from the removed month recap story
+- `recaps:card_shown`, `recaps:card_feedback_sent` after `v1.120.0`: recaps keep 4 year cards. `card_type` sends only `year-pixels`, `best-month`, `what-moves`, `people-mood`. `family` sends only `summary`, `pattern`. `period` sends only `year`
+- `recaps:notification_tapped` after `v1.120.0`: no new month recap notifications. `period: "month"` comes only from month notifications delivered before the update
 
 **Removed events**
 
@@ -159,7 +165,11 @@ Use this section to join old and new events in PostHog, for example with an Acti
 - `logger:confirmation_answered`, `logger:confirmation_skipped`: the "How are you feeling now?" question left the confirmation. `logger:confirmation_viewed` stays
 - `widget:guide_opened`, `widget:guide_step_viewed`, `widget:guide_dismissed`, `widget:guide_completed`: widget guide and Settings > Widgets removed. No replacement
 - `tags:category_created`: users can no longer create tag categories. Existing categories stay; rename, delete, and reorder still send their events. No replacement
-- `recaps:story_quiz_answered`: quiz slide removed from recap stories. No replacement
+- `recaps:story_quiz_answered`: quiz slide removed from recap stories. Back after `v1.104.0` for the people quiz with `is_correct` only; `quiz` and `module` are no longer sent
+- `recaps:story_opened`, `recaps:story_slide_shown`, `recaps:story_feedback_sent`, `recaps:story_quiz_answered`, `recaps:story_shared`, `recaps:story_closed`, `recaps:rough_nights_opened`, `recaps:rough_nights_answered`: month recap story removed after `v1.120.0`, with flag `recap-sleep`. Recap cards stay. No replacement
+- `interventions:*`: interventions removed after `v1.112.0` with flag `interventions`. No replacement
+- `recaps:nudge_tapped` after `v1.120.0`: nudge cards removed. No replacement
+- `quick_check_in:setting_changed`, `quick_check_in:schedule_changed`, `quick_check_in:notification_tapped`: quick check-in notifications and their schedule in Settings > Reminders removed after `v1.115.0` (flag `quick-check-in`). The quick check-in screen opens from the calendar. No replacement
 
 **Changed properties** (first release after `v1.104.0`)
 

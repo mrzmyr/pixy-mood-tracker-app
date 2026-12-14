@@ -4,6 +4,7 @@ import { ButtonChildren, ButtonProvider } from "@/components/button-content";
 import useColors from "@/hooks/use-colors";
 import { PressableScale } from "@/components/pressable-scale";
 import { RADIUS } from "@/constants/radius";
+import { SPACE } from "@/constants/space";
 
 const DEFAULT_STYLE = {};
 const TEXT_STYLE = { fontWeight: "600" } as const;
@@ -19,7 +20,9 @@ interface Palette {
 
 /**
  * Filled button. Children: a label string, or `ButtonIcon` and `ButtonText`
- * from `@/components/button-content`, which take the button's color.
+ * from `@/components/button-content`, which take the button's color,
+ * including the disabled color. `pixy-standards/button-label-children` blocks
+ * a raw `Text` child.
  */
 const Button = ({
   type = "primary",
@@ -30,8 +33,12 @@ const Button = ({
   children,
   style = DEFAULT_STYLE,
 }: {
-  /** `contrast`: black in light mode, white in dark mode. */
-  type?: "primary" | "secondary" | "contrast" | "danger" | "tertiary";
+  /**
+   * `contrast`: black in light mode, white in dark mode. `glass`: secondary
+   * button on the sky or a photo, see-through. iOS 26 liquid glass turns
+   * opaque white on the light sky, so it is a plain see-through fill.
+   */
+  type?: "primary" | "secondary" | "contrast" | "danger" | "tertiary" | "glass";
   testID?: string;
   /** Name for icon-only buttons. */
   accessibilityLabel?: string;
@@ -78,6 +85,11 @@ const Button = ({
       text: colors.dangerButtonText,
       border: colors.dangerButtonBorder,
     },
+    glass: {
+      background: colors.onboardingControlBackground,
+      text: colors.tertiaryButtonText,
+      border: "transparent",
+    },
   }[type];
 
   const textColor = disabled
@@ -90,13 +102,13 @@ const Button = ({
     >
       <PressableScale
         style={{
-          padding: 16,
-          paddingRight: 16,
-          paddingLeft: 16,
+          padding: SPACE.lg,
+          paddingRight: SPACE.lg,
+          paddingLeft: SPACE.lg,
           alignItems: "center",
           justifyContent: "center",
           flexDirection: "row",
-          gap: 8,
+          gap: SPACE.sm,
           borderRadius: RADIUS.full,
           opacity: disabled ? 0.5 : 1,
           backgroundColor: disabled

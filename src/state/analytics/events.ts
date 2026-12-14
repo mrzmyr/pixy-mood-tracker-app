@@ -11,9 +11,6 @@ interface LoggerRecoveryProperties {
   photos_count: number;
 }
 
-/** Where a month story was opened. */
-export type StorySource = "recaps" | "calendar" | "notification";
-
 /**
  * Every analytics event the app sends, keyed by name, with its properties.
  *
@@ -93,6 +90,9 @@ export interface AnalyticsEvents {
     /** A mood trigger word was spoken, so the logger opens with a rating. */
     has_rating: boolean;
   };
+  /** Mic button on the logger note step. Never the transcript. */
+  "voice:note_started": undefined;
+  "voice:note_finished": { duration_ms: number; transcript_length: number };
   "voice:permission_denied": { kind: "microphone" | "speech" };
   "voice:failed": { status: string };
   /** Feedback sheet after saving a voice check-in. `prompt_index` 1 to 3. */
@@ -111,6 +111,8 @@ export interface AnalyticsEvents {
   "logger:store_review_requested": {
     /** `first`: first prompt, `later`: a later one. Never the mood behind it. */
     trigger: "first" | "later";
+    /** Moment that asked. Fixed kind, never the mood behind it. */
+    moment: "entry_saved" | "recap_helpful" | "voice_great" | "content_shared";
     entries_count: number;
   };
 
@@ -127,15 +129,6 @@ export interface AnalyticsEvents {
     /** App screen only. The notification has no photos. */
     photos_count?: number;
   };
-  "quick_check_in:setting_changed": { enabled: boolean };
-  /** Fixed values only: times are `HH:mm` picks, not free text. */
-  "quick_check_in:schedule_changed": {
-    every_hours: number;
-    from: string;
-    until: string;
-    times_count: number;
-  };
-  "quick_check_in:notification_tapped": { cold_start: boolean };
 
   "day:add_tapped": undefined;
   "day:edit_tapped": undefined;
@@ -186,7 +179,7 @@ export interface AnalyticsEvents {
   "photos:import_failed": { source: PhotoSourceKind; status: string };
   /** `viewed_count`: distinct photos shown before close. */
   "photos:viewer_closed": {
-    context: "logger" | "day";
+    context: "logger" | "day" | "recap";
     photos_count: number;
     viewed_count: number;
   };
@@ -261,10 +254,6 @@ export interface AnalyticsEvents {
 
   /** At least half of the card was on screen. Once per card per screen visit. */
   "recaps:card_shown": RecapCardProperties;
-  /** Nudge card button. `turn_on` also fires the event of the setting. */
-  "recaps:nudge_tapped": RecapCardProperties & {
-    action: "turn_on" | "not_now";
-  };
   /**
    * Helpful or Not Helpful below a card. `reasons` are fixed keys. Notes go
    * to the feedback service, never here: `has_note` only.
@@ -282,40 +271,7 @@ export interface AnalyticsEvents {
     has_note: boolean;
   };
   /** Tap on a recap notification body. Ignored while flag `recaps` is off. */
-  "recaps:notification_tapped": { period: "week" | "month" | "year" };
-  /** Month story opened. Only with a story: 10+ check-in days. */
-  "recaps:story_opened": {
-    period: "week" | "month";
-    source: StorySource;
-    slides_count: number;
-  };
-  /** Slide on screen, once per visit of the slide. Slide type only, never values. */
-  "recaps:story_slide_shown": {
-    slide_type: string;
-    position: number;
-    slides_count: number;
-  };
-  /** Helpful or Not Helpful on a story slide. Same reasons as cards; notes never here. */
-  "recaps:story_feedback_sent": {
-    slide_type: string;
-    position: number;
-    helpful: boolean;
-    reasons: AnalyticsEvents["recaps:card_feedback_sent"]["reasons"];
-    has_note: boolean;
-  };
-  /** Share card sent from the share sheet. Never the photos or lines. */
-  /** `slide_type`: the shared slide; `share` is the share card. */
-  "recaps:story_shared": {
-    has_photos: boolean;
-    shuffles: number;
-    slide_type: string;
-  };
-  /** Story closed by the user or after the last slide. */
-  "recaps:story_closed": {
-    position: number;
-    slides_count: number;
-    completed: boolean;
-  };
+  "recaps:notification_tapped": { period: "month" | "year" };
   "tags:categories_reordered": {
     categories_count: number;
     method: "drag" | "accessibility_action";
@@ -414,55 +370,6 @@ export interface AnalyticsEvents {
   "feedback:submit_failed": { http_status: number | null };
   "feedback:modal_closed": undefined;
   "feedback:question_answered": { question_id: string; answer_ids: string[] };
-
-  "interventions:card_shown": {
-    surface: InterventionSurface;
-    options_shown: string[];
-    completed_today_count: number;
-  };
-  "interventions:option_selected": InterventionSessionProperties & {
-    length: InterventionLength;
-    surface: InterventionSurface;
-    option_position: number;
-    /** Already completed today. */
-    repeat_today: boolean;
-  };
-  "interventions:intro_viewed": InterventionSessionProperties;
-  "interventions:flow_started": InterventionSessionProperties & {
-    intro_ms: number;
-    step_count: number;
-  };
-  "interventions:step_viewed": InterventionSessionProperties & {
-    step_index: number;
-    step_count: number;
-    step_type: InterventionStepType;
-  };
-  "interventions:step_back": InterventionSessionProperties & {
-    from_step: number;
-  };
-  "interventions:flow_paused": InterventionSessionProperties & {
-    step_index: number;
-  };
-  "interventions:flow_resumed": InterventionSessionProperties & {
-    step_index: number;
-  };
-  "interventions:flow_abandoned": InterventionSessionProperties & {
-    how: "close" | "end_early";
-    /** Step index, or `intro` when closed before starting. */
-    last_step: number | "intro";
-    total_ms: number;
-    pauses: number;
-  };
-  "interventions:flow_completed": InterventionSessionProperties & {
-    length: InterventionLength;
-    surface: InterventionSurface;
-    total_ms: number;
-    expected_ms: number;
-    pauses: number;
-  };
-  /** Never the answer itself: it tells how the user feels. */
-  "interventions:feedback_answered": InterventionSessionProperties;
-  "interventions:feedback_skipped": InterventionSessionProperties;
 }
 
 /** Name of any event in {@link AnalyticsEvents}. */
@@ -508,8 +415,6 @@ export type UsageSummary = {
   steps: SettingsState["steps"];
   onboarding_done: boolean;
   questions_answered_count: number;
-  /** Value of the `photos` feature flag on this install. */
-  photos_enabled: boolean;
   /** Share of entries in the last 30 days with at least 1 photo, 0 to 100. */
   photos_pct_30d: number | null;
   /** Photos on all entries. */
@@ -530,27 +435,6 @@ export type UsageSummary = {
 export type UsageSummaryOnce = {
   first_app_version: string;
 };
-
-/** Where an intervention card shows. */
-export type InterventionSurface = "confirmation" | "calendar";
-
-/** Emotion group that picks the suggested interventions. */
-export type InterventionCluster = "anxiety";
-
-/** Quick: 1-2 min, medium: 3-5 min, long: 6-10 min. */
-export type InterventionLength = "quick" | "medium" | "long";
-
-/** Step screen kind: breathing circle, thinking prompt, or timed text. */
-export type InterventionStepType = "breath" | "prompt" | "timed";
-
-/** Joins all events of one intervention run. */
-export interface InterventionSessionProperties {
-  intervention_session_id: string;
-  intervention_id: string;
-}
-
-/** Answer to "How do you feel compared to before?" after a flow. */
-export type InterventionFeedback = "worse" | "same" | "better";
 
 /**
  * Saved entry metadata sent with the confirmation events. Holds no free
@@ -580,10 +464,10 @@ export type HighlightsProperties =
  */
 export interface RecapCardProperties {
   card_type: string;
-  family: "moment" | "summary" | "pattern" | "change" | "nudge";
+  family: "summary" | "pattern";
   modules: string[];
   signal: "strong" | "medium";
-  period: "week" | "month" | "year";
+  period: "year";
   /** Screen that showed the card. */
   source: "settings";
 }

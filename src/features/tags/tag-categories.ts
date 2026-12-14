@@ -4,14 +4,22 @@ import type { Tag, TagCategory } from "./tags-provider";
 
 /**
  * Id of the built-in category. Every tag without a known category belongs
- * here, so it can be renamed but never deleted.
+ * here, so it can be neither renamed nor deleted.
  */
 export const GENERAL_CATEGORY_ID = "general";
 
-/** Current General title: the user's name for it, else the default one. */
+/** General title as listed. Always the default name, never a custom one. */
 export const getGeneralCategoryTitle = (categories: TagCategory[]): string =>
   categories.find((category) => category.id === GENERAL_CATEGORY_ID)?.title ??
   t("tag_category_general");
+
+/**
+ * True when there is a category besides General. Category UI (list headers,
+ * the Categories link, the form picker) shows only then: General alone
+ * groups nothing.
+ */
+export const hasTagCategories = (categories: TagCategory[]): boolean =>
+  categories.length > 1;
 
 /** Most categories a user can have, General included. */
 export const MAX_TAG_CATEGORIES = 10;
@@ -37,8 +45,9 @@ export interface TagArrangement {
 /**
  * Makes stored tag data consistent. Pure.
  *
- * Keeps General as a category (first, when it was missing) and moves tags
- * without a known category into it. Data from before tag categories has no
+ * Keeps General as a category (first, when it was missing) with
+ * `generalTitle`, and moves tags without a known category into it. Older
+ * versions allowed renaming General; that name is dropped. Data from before tag categories has no
  * categories, so all its tags land in General.
  */
 export const normalizeTagCategories = (
@@ -50,11 +59,14 @@ export const normalizeTagCategories = (
     (category, index, all) =>
       all.findIndex((other) => other.id === category.id) === index
   );
+  const general = { id: GENERAL_CATEGORY_ID, title: generalTitle };
   const withGeneral = known.some(
     (category) => category.id === GENERAL_CATEGORY_ID
   )
-    ? known
-    : [{ id: GENERAL_CATEGORY_ID, title: generalTitle }, ...known];
+    ? known.map((category) =>
+        category.id === GENERAL_CATEGORY_ID ? general : category
+      )
+    : [general, ...known];
   const ids = new Set(withGeneral.map((category) => category.id));
 
   return {
@@ -145,6 +157,27 @@ export const reorderCategories = (
       (rank.get(a.id) ?? orderedIds.length) -
       (rank.get(b.id) ?? orderedIds.length)
   );
+};
+
+/**
+ * Arrangement for one category after a reorder of the tags a list shows.
+ * Shown tags take the slots shown tags had, in `orderedIds` order. Hidden
+ * tags, like archived ones or search misses, keep their slots. Pure.
+ */
+export const arrangeShownTags = (
+  tags: Tag[],
+  categoryId: TagCategory["id"],
+  orderedIds: Tag["id"][]
+): TagArrangement => {
+  const shown = new Set(orderedIds);
+  const queue = [...orderedIds];
+  const tagIds = tags.flatMap((tag) => {
+    if ((tag.categoryId ?? GENERAL_CATEGORY_ID) !== categoryId) {
+      return [];
+    }
+    return [shown.has(tag.id) ? (queue.shift() ?? tag.id) : tag.id];
+  });
+  return { categoryId, tagIds };
 };
 
 /** One row of the grouped, sortable tag list. */
@@ -255,7 +288,8 @@ export const moveTag = (
   const target = index + offset;
 
   if (target >= 0 && target < tagIds.length) {
-    [tagIds[index], tagIds[target]] = [tagIds[target], tagIds[index]];
+    tagIds.splice(index, 1);
+    tagIds.splice(target, 0, tagId);
     return next;
   }
 

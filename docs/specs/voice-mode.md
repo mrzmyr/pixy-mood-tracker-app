@@ -2,7 +2,7 @@
 
 Status: spec, 2026-10-15. Branch `feat/voice-mode`.
 
-Speak about your day. Pixy transcribes on device, finds known people, tags, and emotions, then opens the logger prefilled for review.
+Speak about your day. Pixy transcribes on device, finds known people, tags, and emotions, then opens the quick check-in prefilled for review.
 
 ## Decisions
 
@@ -15,15 +15,14 @@ Speak about your day. Pixy transcribes on device, finds known people, tags, and 
 - iOS < 26: `SFSpeechRecognizer` on-device mode. Needs Siri on (`kLSRErrorDomain 201` "Siri and Dictation are disabled", found on device 2026-10-15). Siri off: state "voice mode needs Siri"
 - Matching: on-device keyword match (option a). Swappable matcher for Apple Foundation Models later (option c, out of scope)
 - Match only existing, non-archived tags, people, and enabled emotions. Unknown names are ignored. Nothing is auto-created
-- People match only when flag `people` is on
 - Rating is never inferred from tone. Only a spoken mood trigger word sets it ([Mood triggers](#mood-triggers)). User reviews it on the rating slide
 - Transcript goes into the entry note, editable
-- Check button opens the normal logger at the rating slide, prefilled. Never saves directly
-- Quick check-in: mic button right of search opens voice mode with `returnTo`. Check goes back to quick check-in and adds the values ([`applyVoicePrefill`](../../src/features/quickcheckin/draft.ts)). Transcript goes into the quick check-in note. No feedback sheet
-- Empty transcript: check button disabled. No matches: logger opens with note only
+- Check button opens the quick check-in, prefilled ([`applyVoicePrefill`](../../src/features/quickcheckin/draft.ts)). Transcript goes into its note. Never saves directly. No feedback sheet
+- Quick check-in has no mic button: voice mode opens only from the calendar
+- Empty transcript: check button disabled. No matches: quick check-in opens with note only
 - Permission denied: explanation plus "Open Settings" button
 - Pause stops listening. Resume appends new text to the transcript
-- Waveform shows real input levels from the same mic tap. One mic owner, no `expo-audio`. The library needs a patch anyway (on-device, locale), so the patch also emits levels
+- Glow shows real input levels from the same mic tap. One mic owner, no `expo-audio`. The library needs a patch anyway (on-device, locale), so the patch also emits levels
 - Analytics: counts and duration only. Never transcript text, names, or emotion keys
 
 ## UI
@@ -33,16 +32,27 @@ Reference: screen recording 2026-10-15 (task app voice capture). Same layout, Pi
 - Home: round mic button left of the "+" bubble. Same size, tertiary style. Shows only when "+" is in add state and flag `voice-mode` is on
 - Voice screen: modal, route `/logs/voice`
   - Top right: [`CloseButton`](../../src/components/CloseButton.tsx). Video shows top left; [design rule](../design.md#close-button) wins
-  - Top: detected items as cards, in order of first mention. Card shows person avatar, tag color dot, or emotion dot plus label and kind
-  - Cards pop in from small, then drift: slow bob and slight tilt, own direction and delay per card. Reduced motion: fade in, still
-  - No cards yet: "Try saying" plus an example from the user's own words: "good" trigger, first tag, first person ([`buildVoiceExample`](../../src/features/voice/voice-example.ts)). Saying it fills every card in every language
-  - Spoken mood: first card, dot in the user's scale color, trigger word, kind "Mood" ([`VoiceMoodCard`](../../src/features/voice/components/voice-match-card.tsx))
-  - Background: onboarding sky ([`Sky`](../../src/components/sky.tsx)). Clouds drift 8 pt/s, up to 40 pt/s at full voice level. Fade behind the bottom controls keeps text readable. Dark mode: night sky with stars. Reduced motion: still
-  - Bottom: "Listening…" title plus hint "Pixy picks up people, tags, emotions, and your mood." Paused: "Paused"
-  - Help button next to the hint opens a sheet ([`VoiceHelpSheet`](../../src/features/voice/components/voice-help-sheet.tsx)): name rules for people, tags, emotions, first mood wins, all 7 mood trigger words with scale color dots, review before save
-  - Bottom row: pause/resume button, live waveform, check button (primary)
+  - White background (`menuListItemBackground`), like a sheet
+  - Live transcript fills the screen ([`VoiceTranscript`](../../src/features/voice/components/voice-transcript.tsx)). Newest line at the bottom, older lines push up and fade out in the top 96 pt. No scroll: check-in shows the full text
+  - Highlights inline: medium weight (500), text color and background unchanged. Every mention of a known person, tag, or emotion, plus the first mood trigger ([`findHighlights`](../../src/features/voice/highlights.ts)). Later mood triggers stay plain: only the first sets the rating
+  - Words animate in as recognized: same keyframes as onboarding headlines ([`getTextRevealKeyframes`](../../src/components/text-reveal-parts.ts)), 500 ms per word, 90 ms stagger inside one recognizer burst, burst done within 600 ms. Reduced motion: no animation
+  - People get their avatar before the name ([`PersonAvatar`](../../src/features/people/components/person-avatar.tsx), 22 pt, inline)
+  - Reference: prototype 2026-11-08 (options O5 highlights, O8 input pill). Mobbin: Grok, Manus, ChatGPT voice input
+  - Bottom: no hint, no help. Title only for "Getting Ready…"; listening and paused have none. Highlights show what Pixy picks up
+  - Bottom: one capsule, Liquid Glass on iOS 26 ([`VoiceInputPill`](../../src/features/voice/components/voice-input-pill.tsx)): pause/resume button, listening time, black check button
+  - Behind the capsule: [`VoiceGlow`](../../src/features/voice/components/voice-glow.tsx), soft blobs that grow and brighten with the voice level
 - Close with transcript asks to discard ([`useDiscardGuard`](../../src/hooks/useDiscardGuard.ts))
 - Native module missing (web, Jest, old dev client): screen shows the failed state, never throws on import ([`speech-module.ts`](../../src/features/voice/speech-module.ts))
+
+## Note step
+
+- Mic button above the logger save button, same surface as the calendar mic. Only icon, label "Dictate Note". Same flag and platforms as voice mode
+- Tap: keyboard closes, listening starts. Voice input pill and glow (same as voice mode) come up from the bottom, mic and save button hide. Words go to the end of the note live
+- Pill: pause/resume left, listening time, black check right. Check ends it, pill slides back down and glow fades, save button returns. Check disabled while the note is empty
+- Typing is blocked while the pill shows
+- No matching: people, tags, emotions, and mood stay as picked
+- Errors show as toast. Denied permission has "Open Settings"
+- Analytics: `voice:note_started`, `voice:note_finished` `{ duration_ms, transcript_length }`
 
 ## Feedback
 
@@ -60,9 +70,9 @@ Calendar mic button
   -> /logs/voice (VoiceMode screen)
      useVoiceTranscription(): start/pause/resume/stop, transcript, level, status
      matchTranscript(transcript, vocabulary) -> { tags, people, emotions }
-  -> check: router.replace /logs/create/[dateTime]?prefill=<json>
-     LogCreate parses prefill (zod), LoggerCreate builds initial draft
-     LogDraftProvider starts dirty: close asks to discard
+  -> check: router.replace /check-in/new?prefill=<json>
+     useVoicePrefill parses prefill (zod), applyVoicePrefill fills the draft
+     Draft is dirty: close asks to discard
 ```
 
 - `prefill` param: `{ message: string; tags: string[]; people: string[]; emotions: string[]; rating?: Rating }` as JSON. Invalid JSON or schema: ignored, empty logger
@@ -72,7 +82,7 @@ Calendar mic button
 
 File: `src/features/voice/match-transcript.ts`. Pure function, unit tested.
 
-- Normalize both sides: lowercase, strip diacritics, collapse punctuation to spaces
+- Normalize both sides: lowercase, strip diacritics, collapse punctuation to spaces. Per character, so each match maps back to its place in the transcript for highlights
 - Whole word match, multi word terms allowed ("left out"). Scripts without spaces (zh, ja, th): substring match
 - Longest term wins on overlap
 - People also match by first or last word of the name ("Anna" or "Schmidt" for Anna Schmidt). Card shows full name
@@ -149,7 +159,7 @@ Clip 1: "Today was a long day at work. In the morning I did some sport. Then I c
 
 - [x] Mic button shows left of "+", hidden with flag off
 - [x] First tap asks speech recognition, then microphone permission. Purpose strings show
-- [x] Waveform moves with clip audio, flat in silence
+- [x] Level moves with clip audio, flat in silence
 - [x] Cards appear live in order of mention: Work, Sport, Sam, Stressed, Grateful, Tired
 - [x] Unknown name (Lisa) and archived person (Mia): no card
 - [x] Pause keeps cards. Resume plus clip 2 appends Family, Calm

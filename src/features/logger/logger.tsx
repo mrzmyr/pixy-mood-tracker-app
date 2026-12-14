@@ -21,8 +21,15 @@ import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { Stack, useRouter } from "expo-router";
 import type { ReactElement, RefObject } from "react";
 
-import { Keyboard, Text, useWindowDimensions, View } from "react-native";
+import {
+  AppState,
+  Keyboard,
+  Text,
+  useWindowDimensions,
+  View,
+} from "react-native";
 import type { TextInput } from "react-native";
+import { useSharedValue } from "react-native-reanimated";
 
 import { Carousel } from "react-native-reanimated-carousel";
 import type { CarouselRef } from "react-native-reanimated-carousel";
@@ -33,10 +40,10 @@ import { SlideAction } from "./components/slide-action";
 import { LoggerHeader } from "./components/logger-header";
 import type { LoggerStep } from "@/constants/logger-steps";
 import { SlideEmotions } from "./slides/slide-emotions";
+import { getEmotionPageIndex } from "./slides/slide-emotions/basic-emotions";
 import { SlideFeedback } from "./slides/slide-feedback";
 import { SlideMessage } from "./slides/slide-message";
 import { SlideMood } from "./slides/slide-mood";
-import FlagHighlight from "@/components/flag-highlight";
 import { SlidePhotos } from "./slides/slide-photos";
 import { SlideReminder } from "./slides/slide-reminder";
 import { SlidePeople } from "./slides/slide-people";
@@ -76,21 +83,37 @@ const SLIDE_ORDER: LoggerStep[] = [
   "feedback",
 ];
 
-const EMOTIONS_INDEX_MAPPING = {
-  extremely_bad: 0,
-  very_bad: 1,
-  bad: 1,
-  neutral: 2,
-  good: 3,
-  very_good: 3,
-  extremely_good: 4,
-};
-
 interface SlideContent {
   key: string;
   slide: ReactElement;
   action?: ReactElement;
+  /** Fades the default next/save button away, for the voice input pill. */
+  isActionHidden?: boolean;
 }
+
+/** Next/save button of the shown slide: its own `action`, else the default. */
+const CurrentSlideAction = ({
+  slide,
+  isLast,
+  onNext,
+}: {
+  slide: SlideContent | undefined;
+  isLast: boolean;
+  onNext: () => void;
+}) => {
+  if (!slide) {
+    return null;
+  }
+  return (
+    slide.action ?? (
+      <SlideAction
+        type={isLast ? "save" : "next"}
+        isHidden={slide.isActionHidden}
+        onPress={onNext}
+      />
+    )
+  );
+};
 
 /** Slides of the steps the user can turn off from the logger, in order. */
 const useStepSlides = ({
@@ -110,6 +133,8 @@ const useStepSlides = ({
     step: "tags" | "people" | "message" | "photos"
   ) => Promise<void>;
 }) => {
+  // Voice input pill shows on the note slide, in place of the save button.
+  const [isDictating, setIsDictating] = useState(false);
   const slides: SlideContent[] = [];
 
   if (slideKeys.includes("tags")) {
@@ -128,12 +153,10 @@ const useStepSlides = ({
     slides.push({
       key: "people",
       slide: (
-        <FlagHighlight flag="people" pillOnly style={{ flex: 1 }}>
-          <SlidePeople
-            onDisableStep={() => disableStep("people")}
-            showDisable={showDisable}
-          />
-        </FlagHighlight>
+        <SlidePeople
+          onDisableStep={() => disableStep("people")}
+          showDisable={showDisable}
+        />
       ),
     });
   }
@@ -142,14 +165,12 @@ const useStepSlides = ({
     slides.push({
       key: "photos",
       slide: (
-        <FlagHighlight flag="photos" pillOnly style={{ flex: 1 }}>
-          <SlidePhotos
-            mode={mode}
-            isActive={isPhotosSlideActive}
-            onDisableStep={() => disableStep("photos")}
-            showDisable={showDisable}
-          />
-        </FlagHighlight>
+        <SlidePhotos
+          mode={mode}
+          isActive={isPhotosSlideActive}
+          onDisableStep={() => disableStep("photos")}
+          showDisable={showDisable}
+        />
       ),
     });
   }
@@ -160,10 +181,12 @@ const useStepSlides = ({
       slide: (
         <SlideMessage
           onDisableStep={() => disableStep("message")}
+          onDictatingChange={setIsDictating}
           ref={texAreaRef}
           showDisable={showDisable}
         />
       ),
+      isActionHidden: isDictating,
     });
   }
 
@@ -274,6 +297,125 @@ const useSlideFocus = ({
   return isMounted;
 };
 
+// Android draws again a short time after the app is active.
+const REDRAW_DELAY_MS = 300;
+
+/**
+ * Redraws the slides and the stepper when the app returns to the foreground.
+ * Android pauses the app while another app shows, for example the system
+ * photo picker. Animation frames that run in that time do not reach the
+ * screen, so a slide change that was still moving left two slides drawn on
+ * top of each other. A one point move of the carousel makes every slide draw
+ * again, then it rests on the nearest slide. `redrawCount` changes on each
+ * redraw; as a key it draws the stepper again. Returns the carousel ref and
+ * scroll offset to pass to the carousel.
+ */
+const useResumeRedraw = (slideWidth: number) => {
+  const carouselRef = useRef<CarouselRef>(null);
+  const offset = useSharedValue(0);
+  const [resumeCount, setResumeCount] = useState(0);
+  const [redrawCount, setRedrawCount] = useState(0);
+  const getSlideWidth = useEffectEvent(() => slideWidth);
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener("change", (state) => {
+      if (state === "active") {
+        setResumeCount((count) => count + 1);
+      }
+    });
+    return () => subscription.remove();
+  }, []);
+
+  useEffect(() => {
+    if (resumeCount === 0) {
+      return;
+    }
+    const timeout = setTimeout(() => {
+      const width = getSlideWidth();
+      const resting = Math.round(offset.get() / width) * width;
+      offset.set(resting + 1);
+      requestAnimationFrame(() => offset.set(resting));
+      setRedrawCount((count) => count + 1);
+    }, REDRAW_DELAY_MS);
+    return () => clearTimeout(timeout);
+  }, [resumeCount, offset]);
+
+  return { carouselRef, offset, redrawCount };
+};
+
+/**
+ * Slide whose note input takes focus: on a new entry the note slide; when
+ * editing, only when the logger opened at the note, for example from a tap
+ * on the note in day view. `null` for no focus.
+ */
+const getNoteFocusIndex = ({
+  mode,
+  initialStep,
+  content,
+}: {
+  mode: LoggerMode;
+  initialStep?: LoggerStep;
+  content: { key: string }[];
+}) => {
+  const index = content.findIndex((item) => item.key === "message");
+  return index !== -1 && (mode === "create" || initialStep === "message")
+    ? index
+    : null;
+};
+
+/** Waits between jumps to the start slide, until it shows. */
+const START_SLIDE_TRIES_MS = [0, 100, 150, 250];
+
+/**
+ * The carousel drops `defaultIndex` when it measures itself after mount, so
+ * a step link (a day view pill, a tap on the note) opened the first slide.
+ * Once the carousel has its height, jumps to the start slide without
+ * animation, and tries again a few times until `slideIndex` shows it: an
+ * early jump can land before the carousel takes its size.
+ */
+const useStartSlide = ({
+  carouselHeight,
+  initialIndex,
+  slideIndex,
+  ref,
+}: {
+  carouselHeight: number | undefined;
+  initialIndex: number;
+  slideIndex: number;
+  /** The carousel. */
+  ref: RefObject<CarouselRef | null>;
+}) => {
+  const isDone = useRef(initialIndex === 0);
+  // `slideIndex` starts at `initialIndex` before the carousel reports, so
+  // only a return to it after another slide counts as done.
+  const hasLeft = useRef(false);
+  useEffect(() => {
+    if (slideIndex !== initialIndex) {
+      hasLeft.current = true;
+    } else if (hasLeft.current) {
+      isDone.current = true;
+    }
+  }, [slideIndex, initialIndex]);
+  useEffect(() => {
+    if (isDone.current || carouselHeight === undefined) {
+      return;
+    }
+    let attempt = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const tryJump = () => {
+      if (!isDone.current) {
+        ref.current?.scrollTo({ index: initialIndex, animated: false });
+      }
+      attempt += 1;
+      if (attempt < START_SLIDE_TRIES_MS.length) {
+        timer = setTimeout(tryJump, START_SLIDE_TRIES_MS[attempt]);
+      }
+    };
+    timer = setTimeout(tryJump, START_SLIDE_TRIES_MS[0]);
+    return () => clearTimeout(timer);
+  }, [carouselHeight, initialIndex, ref]);
+};
+
 const LoggerSlides = ({
   initialStep,
   avaliableSteps,
@@ -314,7 +456,7 @@ const LoggerSlides = ({
   const { save, cancel } = useLoggerActions({ mode, onCreated });
   const { isLocationVisible, isLocating } = usePassiveLocation({ mode });
 
-  const _carousel = useRef<CarouselRef>(null);
+  const { carouselRef: _carousel, ...redraw } = useResumeRedraw(windowWidth);
   // iOS lays the modal out at full window height first, then shrinks it to
   // the sheet. Without an explicit height the carousel keeps the first,
   // taller slide height, and slide bottoms end up under the home indicator.
@@ -373,9 +515,9 @@ const LoggerSlides = ({
     slideCount: slideKeys.length,
     slideIndex,
     isTouched: furthestIndex > 0,
+    hasRating: !!draft.rating,
     mode,
   });
-
   const content: SlideContent[] = [];
 
   content.push({
@@ -414,13 +556,11 @@ const LoggerSlides = ({
     content.push({
       key: "menstruation",
       slide: (
-        <FlagHighlight flag="menstruation" pillOnly style={{ flex: 1 }}>
-          <SlideMenstruation
-            onSelect={() => advance(slideKeys.indexOf("menstruation") + 1)}
-            onDisableStep={() => disableStep("menstruation")}
-            showDisable={showDisable}
-          />
-        </FlagHighlight>
+        <SlideMenstruation
+          onSelect={() => advance(slideKeys.indexOf("menstruation") + 1)}
+          onDisableStep={() => disableStep("menstruation")}
+          showDisable={showDisable}
+        />
       ),
     });
   }
@@ -436,7 +576,7 @@ const LoggerSlides = ({
           }}
         >
           <SlideEmotions
-            defaultIndex={EMOTIONS_INDEX_MAPPING[draft.rating ?? "neutral"]}
+            defaultIndex={getEmotionPageIndex(draft.rating)}
             onDisableStep={() => disableStep("emotions")}
             initialMode={emotionsMode}
             onModeChange={setEmotionsMode}
@@ -501,12 +641,11 @@ const LoggerSlides = ({
     // The refs are stable; listed because the lint rule cannot tell.
   }, [reachedIndex, _carousel, pendingIndex]);
 
-  const messageSlideIndex = content.findIndex((item) => item.key === "message");
+  useStartSlide({ carouselHeight, initialIndex, slideIndex, ref: _carousel });
 
   const isMounted = useSlideFocus({
     slideIndex,
-    focusSlideIndex:
-      mode === "create" && messageSlideIndex !== -1 ? messageSlideIndex : null,
+    focusSlideIndex: getNoteFocusIndex({ mode, initialStep, content }),
     texAreaRef,
   });
 
@@ -523,10 +662,11 @@ const LoggerSlides = ({
     >
       <View style={{ flex: 1 }}>
         <LoggerHeader
+          key={redraw.redrawCount}
           carouselRef={_carousel}
           slideCount={content.length}
           slideIndex={slideIndex}
-          onCancel={cancel}
+          actions={{ cancel, save }}
         />
         <View
           onLayout={(event) =>
@@ -542,6 +682,7 @@ const LoggerSlides = ({
             itemSize={windowWidth}
             style={carouselHeight ? { height: carouselHeight } : undefined}
             ref={_carousel}
+            scrollOffsetValue={redraw.offset}
             data={reachedContent}
             defaultIndex={Math.min(initialIndex, content.length - 1)}
             onProgressChange={(progress) => {
@@ -562,13 +703,11 @@ const LoggerSlides = ({
           />
         </View>
       </View>
-      {content[slideIndex] &&
-        (content[slideIndex].action || (
-          <SlideAction
-            type={slideIndex === content.length - 1 ? "save" : "next"}
-            onPress={next}
-          />
-        ))}
+      <CurrentSlideAction
+        slide={content[slideIndex]}
+        isLast={slideIndex === content.length - 1}
+        onNext={next}
+      />
     </View>
   );
 };
@@ -604,8 +743,6 @@ export const LoggerEdit = ({
 }) => {
   const logState = useLogState();
   const { hasStep } = useSettings();
-  const hasPeople = useFeatureFlag("people");
-  const isPhotosEnabled = useFeatureFlag("photos");
   const isMenstruationEnabled = useFeatureFlag("menstruation");
   const storedItem = logState?.items.find((item) => item.id === id);
 
@@ -625,8 +762,6 @@ export const LoggerEdit = ({
     item: initialItem,
     hasStep,
     hasSleepOnDay: hasSleepOnDate(logState.items, getItemDate(initialItem)),
-    hasPeople,
-    isPhotosEnabled,
     isMenstruationEnabled,
   });
 
@@ -690,8 +825,6 @@ export const LoggerCreate = ({
   );
   const questioner = useQuestioner();
   const { hasStep, settings } = useSettings();
-  const hasPeople = useFeatureFlag("people");
-  const isPhotosEnabled = useFeatureFlag("photos");
   const isMenstruationEnabled = useFeatureFlag("menstruation");
   const { isEnabled: isSleepAutoFilled } = useHealthSleepSetting();
   const logState = useLogState();
@@ -719,12 +852,10 @@ export const LoggerCreate = ({
     getAvailableStepsForCreate({
       question: questioner.question,
       hasStep,
-      hasPeople,
       reminderEnabled: settings.reminderEnabled,
       itemsCount: logState.items.length,
       hasSleepOnDay: hasSleepOnDate(logState.items, initialItem.date),
       isSleepAutoFilled,
-      isPhotosEnabled,
       isMenstruationEnabled,
       hasMenstruationOnDay: hasMenstruationOnDate(
         logState.items,

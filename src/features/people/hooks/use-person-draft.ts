@@ -167,21 +167,21 @@ export const usePersonDraft = ({
     setIsSaving(true);
     let avatar = draft.removeAvatar ? null : draft.person.avatar;
     let avatarChanged = draft.removeAvatar && draft.person.avatar !== null;
-    if (draft.pendingImageUri !== null) {
-      try {
+    try {
+      if (draft.pendingImageUri !== null) {
         avatar = await saveAvatar({
           id: draft.person.id,
           sourceUri: draft.pendingImageUri,
         });
         avatarChanged = true;
-      } catch (error) {
-        console.warn(error);
-        showPhotoFailed();
-        setIsSaving(false);
-        return;
+      } else if (draft.removeAvatar && draft.person.avatar) {
+        await deleteAvatar(draft.person.avatar);
       }
-    } else if (draft.removeAvatar && draft.person.avatar) {
-      await deleteAvatar(draft.person.avatar);
+    } catch (error) {
+      setIsSaving(false);
+      console.warn(error);
+      showPhotoFailed();
+      return;
     }
 
     const person: Person = {
@@ -208,6 +208,10 @@ export const usePersonDraft = ({
         is_archived: Boolean(person.isArchived),
       });
       peopleUpdater.updatePerson(person);
+    }
+    // The new photo has its own file name; drop the replaced file.
+    if (draft.pendingImageUri !== null && draft.person.avatar) {
+      void deleteAvatar(draft.person.avatar);
     }
     allowLeave();
     router.back();

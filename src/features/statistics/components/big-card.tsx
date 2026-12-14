@@ -9,11 +9,15 @@ import Share from "lucide-react-native/icons/share";
 import { captureRef } from "react-native-view-shot";
 import { reportError } from "@/lib/report-error";
 import { ButtonIcon } from "@/components/button-content";
+import { Copy, Label } from "@/components/typography";
 import LinkButton from "@/components/link-button";
 import { RADIUS } from "@/constants/radius";
 import { t } from "@/lib/translation";
 import { createStructuredError } from "@/lib/errors";
 import type { StructuredError } from "@/lib/errors";
+import { SPACE } from "@/constants/space";
+import { useLogState } from "@/features/logs";
+import { useStoreReviewPrompt } from "@/features/review";
 
 /**
  * Logo in the captured share copy. Stays a React Native `Image`, not
@@ -43,16 +47,16 @@ const SubTitle = ({ children }: { children: string }) => {
   const colors = useColors();
 
   return (
-    <Text
+    <Copy
+      size={16}
       style={{
-        fontSize: 17,
         color: colors.textSecondary,
         marginTop: 4,
         marginBottom: 16,
       }}
     >
       {children}
-    </Text>
+    </Copy>
   );
 };
 
@@ -72,7 +76,7 @@ const Container = ({
         backgroundColor: colors.cardBackground,
         borderRadius: RADIUS.md,
         borderCurve: "continuous",
-        paddingHorizontal: 20,
+        paddingHorizontal: SPACE.lg,
         paddingVertical: 16,
         marginTop: 16,
         ...style,
@@ -195,6 +199,8 @@ export const BigCard = ({
   // Set on the first layout of the share copy; later layouts must not capture again.
   const captureStartedRef = useRef(false);
   const analytics = useAnalytics();
+  const logState = useLogState();
+  const requestStoreReviewPrompt = useStoreReviewPrompt();
   const [isCapturing, setIsCapturing] = useState(false);
 
   const share = () => {
@@ -220,6 +226,10 @@ export const BigCard = ({
         },
         onShared: () => {
           analytics.track("statistics:card_shared", { card: analyticsId });
+          requestStoreReviewPrompt({
+            kind: "content_shared",
+            entriesCount: logState.items.length,
+          });
         },
       });
     });
@@ -313,15 +323,15 @@ export const BigCard = ({
                 }}
               />
             </View>
-            <Text
+            <Label
+              size={16}
               style={{
-                fontSize: 17,
                 fontWeight: "bold",
                 color: colors.sharingLogoText,
               }}
             >
               Pixy Mood Tracker
-            </Text>
+            </Label>
           </View>
         </View>
       )}

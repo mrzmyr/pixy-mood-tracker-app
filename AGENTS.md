@@ -9,6 +9,7 @@
 - the project is called `pixy-mood-tracker`, use that slug always when creating folders, exeutables etc (not `pixy`, `pixy-app` etc)
 - remove worktree when branch merged
 - Start code changes with `bun worktree new <slug>`. Never edit the main checkout. Never use `--no-verify`.
+- Package manager: bun only. Never run npm, yarn, or pnpm installs. `.npmrc` blocks them with `EBADENGINE`. Broken checkout (`Cannot find module '@expo/cli/...'`): tell the user, never work around silently
 - Do not document anything that an agent can easily find with code search
 - **Minimal diff:** Use the fewest files that solve it. Keep existing signatures and reuse SDK props. Add no new abstractions unless asked. You are free to suggest them, but must find consensus with the user.
 
@@ -23,6 +24,7 @@
 - User MUST agree to the privacy policy to be able to test features using feature flags
 - Setup, consent gate, and dev overrides: [docs/development.md](docs/development.md#feature-flags)
 - New key in `keys.ts`: create PostHog flag in same task, never ask. Never replace existing release conditions. Rules: [docs/development.md](docs/development.md#feature-flags)
+- Flagged features change data backward compatibly. Not possible: get the user's explicit consent before the change. Rules: [docs/development.md](docs/development.md#feature-flags)
 
 ## PRs
 
@@ -30,7 +32,11 @@
 - When multiple things have beend worked on in one go you want to create PR, suggest the user to create multiple PRs by topics for easier reviews; If you are sure, just go ahead and create multiple PRs even when the user said "create PR"
 - Visual change: screenshot required, video too when motion
 - Screenshots and videos: upload to PR body with [pr-proof skill](.agents/skills/pr-proof/SKILL.md). Proof files stay outside git
+- **Data schema change → `## Data Schema Changes` section in PR body, always.** Covers stored data (AsyncStorage stores, files), backup export and import (`src/features/datagate/`), and analytics events (`events.ts`). Show each change as a `diff` of the type or schema. State what old data and older app versions do with it. Start the section with `⚠️ Needs human review`. A human must approve it before merge; an agent never merges such a PR.
 - Prefer small unstacked PRs. If you stack, point the child at `main` once the parent merges.
+- **Done = green CI.** Never report a PR done, ready, or mergeable while a check in `gh pr checks <n>` fails or is pending. Never merge a red PR.
+  - Before push: run `bun run test:ci` (full suite), not only the changed feature.
+  - Pending: wait for the result. Failing: fix it, also when `main` fails the same way.
 
 ## Public repository security
 
@@ -80,6 +86,10 @@
 - Call EAS Observe only through [`src/lib/observe.ts`](src/lib/observe.ts): `configureObserve` for config, `logObserveEvent` for events. Each `Observe.configure` call replaces the whole native config, so a call with one field resets the others. Same free-text ban as PostHog.
 - Report caught errors only through `reportError` ([`src/lib/report-error.ts`](src/lib/report-error.ts)). It takes a `StructuredError`, sends it to Sentry, and sends Observe only `status` and `message`. `pixy-standards/no-direct-error-reporting` blocks direct SDK calls.
 
+### Translations
+
+- Change to `en.json`: translate the key into all 30 other locales in the same change. Task is not done until `bun run check:locales` passes ([i18n](docs/i18n.md#add-strings))
+
 ### Testing
 
 - Never add tests that only check translated labels or copy strings are unique
@@ -105,5 +115,6 @@
 - MUST read [CODING_STANDARDS.md](CODING_STANDARDS.md)
 - MUST read [MISTAKES.md](MISTAKES.md) and [LEARNINGS.md](LEARNINGS.md) before code changes
 - MUST read [docs/documentation.md](docs/documentation.md)
-- MUST read [DESIGN.md](DESIGN.md) for UI, copy, layout, forms, interaction, and marketing asset guidelines
+- MUST read [DESIGN.md](DESIGN.md) for UI, copy, layout, forms, and interaction guidelines
+- MUST read [docs/marketing-design.md](docs/marketing-design.md) for marketing assets
 - Use domain terms from [GLOSSARY.md](GLOSSARY.md) in code, copy, and docs

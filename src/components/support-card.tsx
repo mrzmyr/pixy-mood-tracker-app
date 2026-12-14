@@ -1,12 +1,14 @@
 import { useRef, useState } from "react";
 import { ActivityIndicator, Alert, Text, View } from "react-native";
-import Heart from "lucide-react-native/icons/heart";
+import HandHeart from "lucide-react-native/icons/hand-heart";
 import { t } from "@/lib/translation";
 import useColors from "@/hooks/use-colors";
 import { useSupport } from "@/support";
 import { PressableScale } from "@/components/pressable-scale";
+import { Copy, Label } from "@/components/typography";
 import type { SupportFlowError } from "@/support";
 import { RADIUS } from "@/constants/radius";
+import { SPACE } from "@/constants/space";
 
 const isSupportFlowError = (error: unknown): error is SupportFlowError => {
   if (typeof error !== "object" || error === null) {
@@ -102,15 +104,15 @@ export const SupportCard = () => {
     <View
       testID="support-pixy-card"
       style={{
-        marginTop: 24,
-        marginBottom: 20,
-        padding: 20,
+        marginTop: SPACE.xxl,
+        marginBottom: SPACE.xl,
+        padding: SPACE.xl,
         borderRadius: RADIUS.lg,
         borderCurve: "continuous",
         backgroundColor: cardColor,
       }}
     >
-      <Heart
+      <HandHeart
         width={28}
         height={28}
         color={contentColor}
@@ -130,16 +132,16 @@ export const SupportCard = () => {
       >
         {t("support_pixy_heading")}
       </Text>
-      <Text
+      <Copy
+        size={16}
         style={{
-          marginTop: 12,
+          marginTop: SPACE.md,
           color: contentColor,
-          fontSize: 17,
           lineHeight: 24,
         }}
       >
         {t("support_pixy_body")}
-      </Text>
+      </Copy>
       <PressableScale
         accessibilityRole="button"
         accessibilityLabel={t("support_pixy_button")}
@@ -150,8 +152,8 @@ export const SupportCard = () => {
         }}
         style={{
           minHeight: 52,
-          marginTop: 24,
-          paddingHorizontal: 16,
+          marginTop: SPACE.xxl,
+          paddingHorizontal: SPACE.lg,
           paddingVertical: 14,
           borderRadius: RADIUS.md,
           borderCurve: "continuous",
@@ -163,16 +165,16 @@ export const SupportCard = () => {
         {isOpening ? (
           <ActivityIndicator color={cardColor} size="small" />
         ) : (
-          <Text
+          <Label
+            size={16}
             style={{
               color: cardColor,
-              fontSize: 17,
               lineHeight: 22,
               fontWeight: "700",
             }}
           >
             {t("support_pixy_button")}
-          </Text>
+          </Label>
         )}
       </PressableScale>
     </View>

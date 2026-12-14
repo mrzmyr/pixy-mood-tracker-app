@@ -34,14 +34,17 @@ const lastOffsets = new Map<string, number>();
  * Sky with drifting clouds: full screen behind onboarding and voice mode,
  * or inside a card with a smaller `height`.
  * `speed` is the drift in points per second; the owner animates it. Reduced
- * motion keeps the sky still. Dark mode shows a night sky: faint clouds and
- * subtle twinkling stars.
+ * motion keeps the sky still. Light mode: day sky with a drifting cloud photo.
+ * Dark mode: deep navy night sky, faint clouds, subtle twinkling stars. Never
+ * a dimmed day sky. Shows behind onboarding, voice mode, and the entry
+ * summary hero without photos or place.
  */
 export const Sky = ({
   speed,
   isVisible = true,
   height: skyHeight,
   resumeKey,
+  blurRadius,
 }: {
   speed: SharedValue<number>;
   /** False fades the sky out. */
@@ -53,6 +56,8 @@ export const Sky = ({
    * screens in a row show one sky instead of a jump.
    */
   resumeKey?: string;
+  /** Blurs the cloud photo, for a soft layer under text. */
+  blurRadius?: number;
 }) => {
   const { height: windowHeight } = useWindowDimensions();
   const height = skyHeight ?? windowHeight;
@@ -137,9 +142,21 @@ export const Sky = ({
           panStyle,
         ]}
       >
-        <Image source={SKY} style={{ width: copyWidth, height }} />
-        <Image source={SKY_FLIPPED} style={{ width: copyWidth, height }} />
-        <Image source={SKY} style={{ width: copyWidth, height }} />
+        <Image
+          source={SKY}
+          blurRadius={blurRadius}
+          style={{ width: copyWidth, height }}
+        />
+        <Image
+          source={SKY_FLIPPED}
+          blurRadius={blurRadius}
+          style={{ width: copyWidth, height }}
+        />
+        <Image
+          source={SKY}
+          blurRadius={blurRadius}
+          style={{ width: copyWidth, height }}
+        />
       </Animated.View>
       {isNight ? <NightStars clock={clock} offset={starOffset} /> : null}
     </Animated.View>

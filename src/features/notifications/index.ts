@@ -2,6 +2,7 @@ export { default as Clock } from "./components/clock";
 export { useReminder } from "./use-reminder";
 export type { ReminderResult } from "./use-reminder";
 export { useReminderSync } from "./reminder-sync";
+export { useDismissAnsweredNotifications } from "./answered-notifications";
 export {
   defaultNotificationResponseSource,
   getDeliveryKey,
@@ -16,7 +17,6 @@ export {
   RECAP_NOTIFICATION_TYPE,
 } from "./reminder-scheduler";
 export type {
-  QuickCheckInNotificationRequest,
   QuickCheckInNotificationScheduler,
   RecapNotificationRequest,
   RecapNotificationScheduler,
@@ -27,8 +27,5 @@ export {
   reminderTimeToDate,
   toReminderTime,
 } from "./reminder-time";
-export {
-  QUICK_CHECK_IN_NOTIFICATION_SLOTS,
-  RECAP_NOTIFICATION_SLOTS,
-} from "./reminder-dates";
+export { RECAP_NOTIFICATION_SLOTS } from "./reminder-dates";
 export { default as NotificationPreview } from "./components/notification-preview";

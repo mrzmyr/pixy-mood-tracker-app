@@ -6,7 +6,7 @@ import { useEffect, useEffectEvent } from "react";
 import type { ReactElement } from "react";
 
 import { useContentStableValue } from "@/hooks/use-content-stable-value";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 import Activity from "lucide-react-native/icons/activity";
 import { useAnalytics } from "@/state/analytics";
 import type { HighlightsProperties } from "@/state/analytics/events";
@@ -23,12 +23,12 @@ import { Subtitle } from "./subtitle";
 import { TagPeaksCard } from "./tag-peaks-cards";
 import { TagsDistributionCard } from "./tags-distribution-card";
 import { Title } from "./title";
-import { useFeatureFlag } from "@/state/feature-flags";
 import { PeopleHighlights } from "./people-highlights";
 import {
   getPeopleHighlightProperties,
   getPeopleHighlightsState,
 } from "./people-highlights-state";
+import { Copy } from "@/components/typography";
 
 const EmptryState = () => {
   const colors = useColors();
@@ -47,15 +47,15 @@ const EmptryState = () => {
         borderStyle: "dashed",
       }}
     >
-      <Text
+      <Copy
+        size={16}
         style={{
           color: colors.textSecondary,
-          fontSize: 17,
           textAlign: "center",
         }}
       >
         {t("statistics_no_highlights")}
-      </Text>
+      </Copy>
     </View>
   );
 };
@@ -77,9 +77,7 @@ export const HighlightsSection = ({ report }: { report: HighlightsReport }) => {
   const showEmotionsDistribution = cards.emotions_distribution.available;
   const showMoodChart = cards.mood_chart.available;
   const showSleepQualityChart = cards.sleep_quality_distribution.available;
-  const hasPeople = useFeatureFlag("people");
   const peopleHighlights = getPeopleHighlightsState({
-    hasPeople,
     highlightedOnly: true,
     cards,
   });
@@ -116,7 +114,6 @@ export const HighlightsSection = ({ report }: { report: HighlightsReport }) => {
     Object.assign(
       highlights,
       getPeopleHighlightProperties({
-        hasPeople,
         state: peopleHighlights,
         distribution: data.peopleDistributionData,
         peaks: data.peoplePeaksData,

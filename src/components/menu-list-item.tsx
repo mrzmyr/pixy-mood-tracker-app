@@ -1,11 +1,12 @@
 import React, { isValidElement, useCallback } from "react";
 import { Platform, Pressable, Text, View } from "react-native";
-import type { AccessibilityValue, TextStyle, ViewStyle } from "react-native";
+import type { AccessibilityValue, ViewStyle } from "react-native";
 
 import ChevronRight from "lucide-react-native/icons/chevron-right";
 import { SFIcon } from "@/components/sf-icon";
 import useColors from "@/hooks/use-colors";
 import usePressRipple from "@/hooks/use-press-ripple";
+import { SPACE } from "@/constants/space";
 
 const DEFAULT_STYLE = {};
 
@@ -22,8 +23,8 @@ interface Metrics {
 
 const ANDROID: Metrics = {
   frame: {},
-  row: { minHeight: 56, paddingHorizontal: 16 },
-  tallRow: { minHeight: 72, paddingHorizontal: 16 },
+  row: { minHeight: 56, paddingHorizontal: SPACE.lg },
+  tallRow: { minHeight: 72, paddingHorizontal: SPACE.lg },
   icon: {
     width: 24,
     height: 24,
@@ -38,8 +39,8 @@ const ANDROID: Metrics = {
 const IOS: Metrics = {
   frame: {
     borderTopWidth: 1,
-    marginRight: 16,
-    marginLeft: 16,
+    marginRight: SPACE.lg,
+    marginLeft: SPACE.lg,
   },
   row: { minHeight: 50 },
   tallRow: { minHeight: 50 },
@@ -126,7 +127,7 @@ const MenuListItemValue = ({
     <Text
       style={{
         flexShrink: 0,
-        marginLeft: 12,
+        marginLeft: SPACE.md,
         fontSize,
         color: colors.textSecondary,
       }}
@@ -184,6 +185,12 @@ const getFrameStyle = ({
   alignItems: "center",
 });
 
+/**
+ * Row of a menu list. Title: short Title Case noun, ending in `…` when the
+ * row opens a follow-up step. Status: `children`, in the
+ * value slot. Role: `tone`. Text never wraps or shrinks: shorten it instead.
+ * Warnings about the list go below it as `TextInfo`.
+ */
 const MenuListItem = ({
   title,
   value,
@@ -210,7 +217,8 @@ const MenuListItem = ({
   isLink?: boolean | null;
   tone?: MenuListItemTone;
   deactivated?: boolean;
-  style?: ViewStyle & TextStyle;
+  /** Row layout only. `tone` sets the text color. */
+  style?: ViewStyle;
   testID?: string;
   /** Current value, read after the title, for example a selected option. */
   accessibilityValue?: AccessibilityValue;
@@ -263,8 +271,8 @@ const MenuListItem = ({
           {
             flexDirection: "row",
             alignItems: "center",
-            paddingTop: 8,
-            paddingBottom: 8,
+            paddingTop: SPACE.sm,
+            paddingBottom: SPACE.sm,
             ...rowStyle,
             width: "100%",
             opacity: getPressedOpacity({
@@ -325,7 +333,7 @@ const MenuListItem = ({
           <View
             style={{
               flexShrink: 0,
-              marginLeft: 12,
+              marginLeft: SPACE.md,
               justifyContent: "center",
               alignItems: "flex-end",
             }}

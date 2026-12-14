@@ -31,6 +31,6 @@ export const movePerson = (
   if (index === -1 || target < 0 || target >= ids.length) {
     return null;
   }
-  [ids[index], ids[target]] = [ids[target], ids[index]];
+  ids.splice(target, 0, ...ids.splice(index, 1));
   return ids;
 };

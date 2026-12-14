@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { Platform, Text, View } from "react-native";
+import { Platform, View } from "react-native";
 import Animated, { useAnimatedRef } from "react-native-reanimated";
 import Sortable from "react-native-sortables";
 import type {
@@ -13,7 +13,9 @@ import useColors from "@/hooks/use-colors";
 import { t } from "@/lib/translation";
 import { useAnalytics } from "@/state/analytics";
 import {
+  GENERAL_CATEGORY_ID,
   groupTagsByCategory,
+  hasTagCategories,
   moveTag,
   searchTagSections,
   toTagArrangement,
@@ -25,8 +27,17 @@ import type { Tag } from "../tags-provider";
 import { cardCorners } from "@/components/sortable/card-corners";
 import { ReorderHandle } from "@/components/sortable/reorder-handle";
 import { TagRow } from "./tag-row";
+import { Copy } from "@/components/typography";
+import { SPACE } from "@/constants/space";
 
 const IS_IOS = Platform.OS === "ios";
+
+/** Rows of one native list section above the tags. iOS only. */
+export interface TagListSection {
+  key: string;
+  children: React.ReactNode;
+  footer?: React.ReactNode;
+}
 
 const isCategoryChanged = (tags: Tag[], arrangement: TagArrangement[]) => {
   const categoryById = new Map(tags.map((tag) => [tag.id, tag.categoryId]));
@@ -52,6 +63,11 @@ export const TagCategoryList = ({
 }: {
   /** Rendered above the first category, inside the scroll view. */
   header?: React.ReactElement;
+  /**
+   * iOS: native sections in place of `header`
+   * ([tag-category-list.ios.tsx](./tag-category-list.ios.tsx)). Ignored here.
+   */
+  sections?: TagListSection[];
   /** Search text from the header search bar. */
   query?: string;
   /** Leave room for a bottom bar, for example `CreateTagAction`. */
@@ -67,8 +83,16 @@ export const TagCategoryList = ({
 
   const activeTags = tags.filter((tag) => !tag.isArchived);
   const sections = groupTagsByCategory(activeTags, categories);
-  const rows = toTagCategoryRows(sections);
+  const allRows = toTagCategoryRows(sections);
   const isSearching = query.trim() !== "";
+  const showsCategories = hasTagCategories(categories);
+  // General alone: no header row. A drag still needs it to read the result.
+  const hiddenHeaders = showsCategories
+    ? []
+    : allRows.filter((row) => row.type === "category");
+  const rows = showsCategories
+    ? allRows
+    : allRows.filter((row) => row.type !== "category");
 
   const arrange = (
     arrangement: TagArrangement[],
@@ -89,12 +113,12 @@ export const TagCategoryList = ({
     toIndex,
   }: SortableGridDragEndParams<TagCategoryRow>) => {
     if (fromIndex !== toIndex) {
-      arrange(toTagArrangement(data), "drag");
+      arrange(toTagArrangement([...hiddenHeaders, ...data]), "drag");
     }
   };
 
   const onMove = (tagId: Tag["id"], offset: -1 | 1) => {
-    const arrangement = moveTag(toTagArrangement(rows), tagId, offset);
+    const arrangement = moveTag(toTagArrangement(allRows), tagId, offset);
     if (arrangement) {
       arrange(arrangement, "accessibility_action");
     }
@@ -116,21 +140,26 @@ export const TagCategoryList = ({
           >
             {item.category.title}
           </MenuListHeadline>
-          <LinkButton
-            testID={`tag-category-edit-${item.category.id}`}
-            accessibilityLabel={t("tag_category_edit_named", {
-              title: item.category.title,
-            })}
-            onPress={() =>
-              router.push({
-                pathname: "/tags/categories/[id]",
-                params: { id: item.category.id },
-              })
-            }
-            style={{ fontSize: 15, marginRight: IS_IOS ? 0 : 8 }}
-          >
-            {t("edit")}
-          </LinkButton>
+          {/* General can be neither renamed nor deleted. */}
+          {item.category.id !== GENERAL_CATEGORY_ID && (
+            <LinkButton
+              testID={`tag-category-edit-${item.category.id}`}
+              accessibilityLabel={t("tag_category_edit_named", {
+                title: item.category.title,
+              })}
+              onPress={() =>
+                router.push({
+                  pathname: "/tags/categories/[id]",
+                  params: { id: item.category.id },
+                })
+              }
+              style={{
+                marginRight: IS_IOS ? 0 : 8,
+              }}
+            >
+              {t("edit")}
+            </LinkButton>
+          )}
         </View>
       );
       // Nothing may land above the first header, so it keeps its slot.
@@ -153,9 +182,9 @@ export const TagCategoryList = ({
             ...cardCorners(true, true),
           }}
         >
-          <Text style={{ fontSize: 15, color: colors.textSecondary }}>
-            {t("tag_category_empty")}
-          </Text>
+          <Copy size={14} style={{ color: colors.textSecondary }}>
+            {showsCategories ? t("tag_category_empty") : t("tags_empty")}
+          </Copy>
         </View>
       );
     }
@@ -198,7 +227,9 @@ export const TagCategoryList = ({
     renderRow(item);
 
   const searchRows = isSearching
-    ? toTagCategoryRows(searchTagSections(sections, query))
+    ? toTagCategoryRows(searchTagSections(sections, query)).filter(
+        (row) => showsCategories || row.type !== "category"
+      )
     : [];
 
   return (
@@ -218,24 +249,29 @@ export const TagCategoryList = ({
     >
       {!isSearching && header}
       {/* Android lists run full width (Material); iOS groups are inset. */}
-      <View style={{ paddingHorizontal: IS_IOS ? 16 : 0 }}>
+      <View
+        style={{
+          paddingHorizontal: IS_IOS ? 16 : 0,
+          paddingTop: showsCategories ? 0 : SPACE.xxl,
+        }}
+      >
         {isSearching ? (
           <View testID="tag-search-results">
             {searchRows.map((row) => (
               <View key={row.key}>{renderRow(row)}</View>
             ))}
             {searchRows.length === 0 && (
-              <Text
+              <Copy
+                size={14}
                 testID="tag-search-empty"
                 style={{
                   padding: 32,
                   textAlign: "center",
-                  fontSize: 15,
                   color: colors.textSecondary,
                 }}
               >
                 {t("tags_search_empty")}
-              </Text>
+              </Copy>
             )}
           </View>
         ) : (

@@ -1,13 +1,15 @@
 import { useEffect } from "react";
-import { AccessibilityInfo, Platform, Text, View } from "react-native";
+import { AccessibilityInfo, Platform, View } from "react-native";
 import type { ViewStyle } from "react-native";
 import AlertCircle from "lucide-react-native/icons/circle-alert";
 import CheckCircle from "lucide-react-native/icons/circle-check";
 import Info from "lucide-react-native/icons/info";
 import AlertTriangle from "lucide-react-native/icons/triangle-alert";
 import LinkButton from "@/components/link-button";
+import { Copy, Label } from "@/components/typography";
 import { RADIUS } from "@/constants/radius";
 import useColors from "@/hooks/use-colors";
+import { SPACE } from "@/constants/space";
 
 /** Tone of an {@link InlineAlert}: sets icon and accent color. */
 export type InlineAlertVariant = "error" | "warning" | "info" | "success";
@@ -25,6 +27,7 @@ const GAP = 10;
 /**
  * Inline message inside a screen or sheet, next to the content it is about.
  * Stays until the state changes; use `showToast` for short confirmations.
+ * Use it instead of plain colored text.
  *
  * Screen readers announce it when it appears: VoiceOver through
  * `announceForAccessibility`, TalkBack through the live region.
@@ -65,7 +68,7 @@ export const InlineAlert = ({
       testID={testID}
       style={[
         {
-          paddingVertical: 12,
+          paddingVertical: SPACE.md,
           paddingHorizontal: 14,
           borderRadius: RADIUS.md,
           borderCurve: "continuous",
@@ -89,20 +92,17 @@ export const InlineAlert = ({
         />
         <View style={{ flex: 1, gap: 2 }}>
           {title && (
-            <Text
-              style={{
-                fontSize: 15,
-                lineHeight: 20,
-                fontWeight: "600",
-                color: colors.text,
-              }}
+            <Label
+              size={14}
+              strong
+              style={{ lineHeight: 20, color: colors.text }}
             >
               {title}
-            </Text>
+            </Label>
           )}
-          <Text style={{ fontSize: 15, lineHeight: 20, color: colors.text }}>
+          <Copy size={14} style={{ lineHeight: 20, color: colors.text }}>
             {message}
-          </Text>
+          </Copy>
         </View>
       </View>
       {action && (
@@ -113,7 +113,7 @@ export const InlineAlert = ({
           style={{
             alignSelf: "flex-start",
             marginLeft: ICON_SIZE + GAP,
-            marginTop: 4,
+            marginTop: SPACE.xs,
             paddingHorizontal: 0,
             paddingBottom: 0,
             fontWeight: "600",

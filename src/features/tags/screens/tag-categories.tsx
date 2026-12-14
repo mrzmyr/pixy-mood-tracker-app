@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { Platform, Text, View } from "react-native";
+import { Platform, View } from "react-native";
 import Animated, { useAnimatedRef } from "react-native-reanimated";
 import Sortable from "react-native-sortables";
 import type {
@@ -15,16 +15,20 @@ import { t } from "@/lib/translation";
 import { useAnalytics } from "@/state/analytics";
 import { cardCorners } from "@/components/sortable/card-corners";
 import { ReorderHandle } from "@/components/sortable/reorder-handle";
-import { getGeneralCategoryTitle } from "../tag-categories";
+import {
+  GENERAL_CATEGORY_ID,
+  getGeneralCategoryTitle,
+} from "../tag-categories";
 import { useTagsState, useTagsUpdater } from "../tags-provider";
 import type { TagCategory } from "../tags-provider";
+import { Label } from "@/components/typography";
 
 const IS_IOS = Platform.OS === "ios";
 
 /**
- * Manage tag categories: drag to reorder, tap to rename or delete. Users
- * can't add categories. The order is the order of the check-in and the tag
- * settings.
+ * Manage tag categories: drag to reorder, tap to rename or delete (not
+ * General). Users can't add categories. The order is the order of the
+ * check-in and the tag settings.
  *
  * - `modal` (default): sheet from the check-in, own close header
  * - `page`: pushed from Settings > Tags. iOS shows back in the bar
@@ -74,7 +78,7 @@ export const TagCategories = ({
       return;
     }
     const ids = categories.map((category) => category.id);
-    [ids[index], ids[target]] = [ids[target], ids[index]];
+    ids.splice(target, 0, ...ids.splice(index, 1));
     reorder(ids, "accessibility_action");
   };
 
@@ -100,23 +104,27 @@ export const TagCategories = ({
           <MenuListItem
             testID={`tag-category-row-${item.id}`}
             title={item.title}
-            onPress={() =>
-              router.push({
-                pathname: "/tags/categories/[id]",
-                params: { id: item.id },
-              })
+            // General can be neither renamed nor deleted, so it has no form.
+            onPress={
+              item.id === GENERAL_CATEGORY_ID
+                ? null
+                : () =>
+                    router.push({
+                      pathname: "/tags/categories/[id]",
+                      params: { id: item.id },
+                    })
             }
             iconRight={
-              <Text
+              <Label
+                size={16}
                 style={{
-                  fontSize: 17,
                   color: colors.textSecondary,
                   fontVariant: ["tabular-nums"],
                   marginRight: 36,
                 }}
               >
                 {count}
-              </Text>
+              </Label>
             }
           />
           <View style={{ position: "absolute", top: 0, right: 0, bottom: 0 }}>
@@ -158,7 +166,7 @@ export const TagCategories = ({
           scrollableRef={scrollRef}
         />
       </View>
-      <TextInfo style={{ marginHorizontal: 16 }}>
+      <TextInfo style={{ marginHorizontal: 16, marginTop: 8 }}>
         {t("tag_categories_info", { general })}
       </TextInfo>
     </Animated.ScrollView>
