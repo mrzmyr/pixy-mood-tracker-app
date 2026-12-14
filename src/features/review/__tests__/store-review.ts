@@ -36,15 +36,6 @@ const goodSave = (
   ...overrides,
 });
 
-const completed = (
-  entriesCount: number,
-  hasNotHelpful = false
-): StoreReviewMoment => ({
-  kind: "recap_completed",
-  entriesCount,
-  hasNotHelpful,
-});
-
 const helpful = (hasNotHelpful: boolean): StoreReviewMoment => ({
   kind: "recap_helpful",
   entriesCount: 7,
@@ -110,26 +101,6 @@ describe("decideStoreReview()", () => {
       expect(
         decideStoreReview(goodSave(40, { rating: "neutral" }), PROMPTED_ONCE)
       ).toBeNull();
-    });
-  });
-
-  describe("recap story completed", () => {
-    test("should prompt first time with 7 entries", () => {
-      expect(decideStoreReview(completed(7), GATE)).toBe("entries_7");
-    });
-
-    test("should prompt later with 30 entries", () => {
-      expect(decideStoreReview(completed(30), PROMPTED_ONCE)).toBe(
-        "good_entry_30"
-      );
-    });
-
-    test("should not prompt below 7 entries", () => {
-      expect(decideStoreReview(completed(6), GATE)).toBeNull();
-    });
-
-    test("should not prompt after a Not Helpful answer in the story", () => {
-      expect(decideStoreReview(completed(40, true), GATE)).toBeNull();
     });
   });
 

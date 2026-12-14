@@ -15,10 +15,8 @@ export const FEATURE_FLAGS = [
   "orbit",
   "photo-peek",
   "quick-check-in",
-  "recap-sleep",
   "recaps",
   "support-pixy",
-  "tag-icons",
   "voice-mode",
 ] as const;
 
@@ -72,7 +70,7 @@ export const FEATURE_FLAG_DETAILS: Record<
   },
   orbit: {
     description:
-      "People of the last 4 weeks in orbit, as in the month recap story, and a list by connected days",
+      "People of a time range in orbit, and a list by connected days",
     location: "Settings > Orbit",
   },
   "photo-peek": {
@@ -85,11 +83,6 @@ export const FEATURE_FLAG_DETAILS: Record<
       "Quick check-in screen (iOS) or an ongoing notification (Android)",
     location: "Calendar, Settings > Check-in, notification shade",
   },
-  "recap-sleep": {
-    description:
-      "Sleep slide in the month recap story, with an optional look at rough nights",
-    location: "Month recap story, after the tag slides",
-  },
   recaps: {
     description: "Recap cards for week, month, and year",
     location: "Settings > Recaps",
@@ -97,11 +90,6 @@ export const FEATURE_FLAG_DETAILS: Record<
   "support-pixy": {
     description: "Support Pixy card",
     location: "Settings, below Development",
-  },
-  "tag-icons": {
-    description:
-      "Tag icons in the tag list, check-in tag chips, and the name field; icon and color picker sheet, suggested icons",
-    location: "Tags > Create Tag, Edit Tag, tag list; Check-in > Tags",
   },
   "voice-mode": {
     description: "Talk about your day; Pixy prefills a check-in",

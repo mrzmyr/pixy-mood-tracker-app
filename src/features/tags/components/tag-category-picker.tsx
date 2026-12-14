@@ -5,6 +5,7 @@ import RadioMark from "@/components/radio-mark";
 import useColors from "@/hooks/use-colors";
 import useHaptics from "@/hooks/use-haptics";
 import { t } from "@/lib/translation";
+import { hasTagCategories } from "../tag-categories";
 import { useTagsState } from "../tags-provider";
 import type { TagCategory } from "../tags-provider";
 import { Label } from "@/components/typography";
@@ -14,7 +15,8 @@ const IS_ANDROID = Platform.OS === "android";
 
 /**
  * Category choice in the tag forms: one radio row per category, in category
- * order, with the platform radio mark from {@link RadioMark}.
+ * order, with the platform radio mark from {@link RadioMark}. Renders
+ * nothing while General is the only category.
  */
 const TagCategoryPicker = ({
   value,
@@ -26,6 +28,10 @@ const TagCategoryPicker = ({
   const colors = useColors();
   const haptics = useHaptics();
   const { categories } = useTagsState();
+
+  if (!hasTagCategories(categories)) {
+    return null;
+  }
 
   return (
     <View>

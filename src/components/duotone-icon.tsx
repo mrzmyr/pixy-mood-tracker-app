@@ -55,7 +55,7 @@ export interface DuotoneTint {
 /**
  * Pixy two-tone icon: a tint layer at low opacity under a Hugeicons free
  * Stroke Rounded outline (MIT). Hugeicons free has no two-tone style, so the
- * tint layer is Pixy's own. Used by emotion and tag icons.
+ * tint layer is Pixy's own. Used by emotion icons.
  */
 export const DuotoneIcon = ({
   icon,

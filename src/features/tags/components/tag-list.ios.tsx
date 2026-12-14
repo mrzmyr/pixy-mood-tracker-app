@@ -12,6 +12,7 @@ export const TagList = (
   return (
     <ScrollView
       style={{ flex: 1 }}
+      contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={{ paddingBottom: insets.bottom + 56 }}
     >
       <TagListContent {...props} ItemComponent={TagRow} />

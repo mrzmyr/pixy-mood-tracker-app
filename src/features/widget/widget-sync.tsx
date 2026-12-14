@@ -114,6 +114,7 @@ export const WidgetSync = () => {
     ) {
       return;
     }
+    let isCancelled = false;
     const capture = async () => {
       const next: WidgetArt = {
         skyLight: "",
@@ -172,10 +173,16 @@ export const WidgetSync = () => {
         console.error(structuredError);
         reportError(structuredError);
       }
+      if (isCancelled) {
+        return;
+      }
       setArt(next);
       setIsSkyDone(true);
     };
     void capture();
+    return () => {
+      isCancelled = true;
+    };
   }, [isSkyDone, skyLoaded]);
 
   const grid = useMemo(

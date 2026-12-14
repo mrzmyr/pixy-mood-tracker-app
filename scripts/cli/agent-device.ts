@@ -64,7 +64,8 @@ const getAgentDeviceEnv = () => {
       derived.ANDROID_SDK_ROOT = sdk;
     }
     if (teams.length === 1) {
-      [derived.AGENT_DEVICE_IOS_TEAM_ID] = teams;
+      const [teamId] = teams;
+      derived.AGENT_DEVICE_IOS_TEAM_ID = teamId;
       derived.AGENT_DEVICE_IOS_BUNDLE_ID = RUNNER_BUNDLE_ID;
     }
     agentDeviceEnv = { ...derived, ...process.env };

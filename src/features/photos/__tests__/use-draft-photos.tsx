@@ -533,7 +533,10 @@ describe("useDraftPhotos()", () => {
 
     test(`stops at ${MAX_PHOTOS_PER_ENTRY}: a check shows the notice, picker never opens`, async () => {
       const hook = await renderWithDayPhotos({
-        initialPhotos: [1, 2, 3, 4].map((index) => createStoredPhoto(index)),
+        initialPhotos: Array.from(
+          { length: MAX_PHOTOS_PER_ENTRY - 2 },
+          (_, index) => createStoredPhoto(index + 1)
+        ),
       });
 
       await checkDayPhoto(hook, "library-a");
@@ -615,10 +618,17 @@ describe("useDraftPhotos()", () => {
 
       await act(() => hook.result.current.draft.addFromLibrary());
 
-      expect(source.pickFromLibrary).toHaveBeenCalledWith({ limit: 4 });
+      expect(source.pickFromLibrary).toHaveBeenCalledWith({
+        limit: MAX_PHOTOS_PER_ENTRY - 2,
+      });
       expect(getTrackedEvents()).toEqual(
         expect.arrayContaining([
-          ["photos:picker_opened", expect.objectContaining({ remaining: 4 })],
+          [
+            "photos:picker_opened",
+            expect.objectContaining({
+              remaining: MAX_PHOTOS_PER_ENTRY - 2,
+            }),
+          ],
           [
             "photos:picker_closed",
             expect.objectContaining({

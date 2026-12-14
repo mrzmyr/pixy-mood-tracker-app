@@ -23,14 +23,15 @@ export interface SettingsSwitchProps {
 
 /**
  * Text row. `kind`: `navigation` opens another page (iOS chevron), `button`
- * runs an action, `link` leaves the app.
+ * runs an action, `link` leaves the app, `destructive` deletes or resets:
+ * danger color, centered without icon on iOS, icon kept on Android.
  */
 export interface SettingsRowProps {
   title: string;
   /** Status text at the trailing edge, such as "On". */
   value?: string;
   onPress?: () => void;
-  kind?: "navigation" | "button" | "link";
+  kind?: "navigation" | "button" | "link" | "destructive";
   testID?: string;
   /** React Native icon, 20 px, before the title. */
   icon?: ReactElement;
@@ -51,4 +52,15 @@ export interface SwitchPlatformProps {
 export interface SecondaryText {
   textStyle?: UniversalTextStyle;
   modifiers?: Modifiers;
+}
+
+/** One choice of a single-choice list. */
+export interface SettingsOptionRowProps {
+  /** Screen reader name of the choice. */
+  label: string;
+  isSelected: boolean;
+  onPress: () => void;
+  testID?: string;
+  /** React Native content of the row, such as a color preview. */
+  children: ReactElement;
 }

@@ -217,7 +217,7 @@ describe("Feedback in Settings", () => {
       openSupport: () => Promise.resolve(),
     });
 
-    expect(screen.getByText("Rate Pixy in the App Store")).toBeOnTheScreen();
+    expect(screen.getByText("Rate Pixy")).toBeOnTheScreen();
     expect(screen.queryByText("Rate this app")).toBeNull();
   });
 

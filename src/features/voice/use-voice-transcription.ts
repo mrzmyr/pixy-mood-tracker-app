@@ -114,7 +114,7 @@ const reportFailure = (failure: StructuredError<VoiceErrorStatus>) => {
  *
  * Restarts the recognizer after each final result while listening, so long
  * notes and Android silence timeouts keep going. `level` is the live input
- * level, 0 to 1, for the waveform.
+ * level, 0 to 1, for the glow.
  */
 export const useVoiceTranscription = ({
   onPermissionDenied,

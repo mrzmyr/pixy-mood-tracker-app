@@ -76,3 +76,19 @@ export const FIELD_COLORS = {
 /** Web follows iOS. */
 export const fieldColors =
   Platform.OS === "android" ? FIELD_COLORS.android : FIELD_COLORS.ios;
+
+/**
+ * Fill of a field placed straight on the grouped page, with no row around
+ * it. iOS: the row fill, like a field row of a native form. Android: the
+ * field fill of a Material filled text field.
+ */
+export const groupedFieldBackground =
+  Platform.OS === "android"
+    ? {
+        light: FIELD_COLORS.android.light.background,
+        dark: FIELD_COLORS.android.dark.background,
+      }
+    : {
+        light: GROUPED_COLORS.ios.light.row,
+        dark: GROUPED_COLORS.ios.dark.row,
+      };
