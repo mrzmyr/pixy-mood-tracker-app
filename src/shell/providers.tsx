@@ -2,6 +2,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TRACKING_ENABLED } from "@/constants/config";
 import { ConsentPostHogProvider } from "@/shell/consent-posthog-provider";
 import { AnalyticsProvider } from "@/state/analytics";
+import { BackupProvider } from "@/features/backup";
 import { FeatureFlagsProvider } from "@/state/feature-flags";
 import { AppLockProvider } from "@/features/applock";
 import { CalendarFiltersProvider } from "@/features/calendar";
@@ -32,7 +33,9 @@ const Providers = ({
       <LogsProvider>
         <TagsProvider>
           <PeopleProvider>
-            <CalendarFiltersProvider>{children}</CalendarFiltersProvider>
+            <BackupProvider>
+              <CalendarFiltersProvider>{children}</CalendarFiltersProvider>
+            </BackupProvider>
           </PeopleProvider>
         </TagsProvider>
       </LogsProvider>
@@ -42,7 +45,9 @@ const Providers = ({
       <LogsProvider>
         <TagsProvider>
           <PeopleProvider>
-            <CalendarFiltersProvider>{children}</CalendarFiltersProvider>
+            <BackupProvider>
+              <CalendarFiltersProvider>{children}</CalendarFiltersProvider>
+            </BackupProvider>
           </PeopleProvider>
         </TagsProvider>
       </LogsProvider>

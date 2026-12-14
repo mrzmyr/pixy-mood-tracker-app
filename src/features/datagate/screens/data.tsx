@@ -1,3 +1,5 @@
+import { useRouter } from "expo-router";
+import Cloud from "lucide-react-native/icons/cloud";
 import Download from "lucide-react-native/icons/download";
 import Trash from "lucide-react-native/icons/trash";
 import Upload from "lucide-react-native/icons/upload";
@@ -8,6 +10,7 @@ import {
 } from "@/components/settings-form";
 import { t } from "@/lib/translation";
 import useColors from "@/hooks/use-colors";
+import { useBackupProviders } from "@/features/backup";
 import { useDatagate } from "../data-gate";
 
 /**
@@ -17,10 +20,23 @@ import { useDatagate } from "../data-gate";
 export const DataScreen = () => {
   const colors = useColors();
   const iconProps = { width: 20, height: 20, color: colors.menuListItemIcon };
+  const router = useRouter();
   const datagate = useDatagate();
+  const [backupProvider] = useBackupProviders();
 
   return (
     <SettingsForm>
+      {backupProvider !== undefined && (
+        <SettingsSection>
+          <SettingsRow
+            testID="backup"
+            title={t("backup")}
+            kind="navigation"
+            onPress={() => router.push("/settings/data/backup")}
+            icon={<Cloud {...iconProps} />}
+          />
+        </SettingsSection>
+      )}
       <SettingsSection>
         <SettingsRow
           title={t("import")}

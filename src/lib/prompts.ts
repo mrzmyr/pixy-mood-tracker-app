@@ -4,7 +4,13 @@ import { showToast } from "@/lib/toast";
 import { t } from "@/lib/translation";
 import noop from "lodash/noop";
 
-const askToConfirm = ({
+/**
+ * Ask to confirm a destructive action.
+ *
+ * @returns Resolves when the user confirms; rejects with a `prompt_cancelled`
+ *   error when the user cancels or dismisses the prompt.
+ */
+export const askToConfirm = ({
   title,
   message,
   confirmText,

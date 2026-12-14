@@ -26,6 +26,8 @@ import {
   fakePeopleSources,
 } from "@/dev/fake-people-sources";
 import { addFakeContacts, removeFakeContacts } from "@/dev/fake-contacts";
+import { fakeBackupCloud } from "@/dev/fake-backup-cloud";
+import { setBackupCloudOverride } from "@/features/backup";
 import { setPeopleSourcesOverride } from "@/features/people";
 import { setHealthSourceOverride } from "@/features/health";
 import { setSpeechModuleOverride } from "@/features/voice";
@@ -219,6 +221,24 @@ export const DevFakeFilesLinkScreen = () => {
   }, [router, contacts, voice]);
 
   return <ActivityIndicator testID="dev-fake-files-link" />;
+};
+
+/**
+ * Target of `<scheme>://dev/fake-cloud`. Swaps iCloud and Google Drive for
+ * `fakeBackupCloud` until the app restarts, turns backup off so
+ * the next switch-on uses the fake, then opens the app.
+ */
+export const DevFakeCloudLinkScreen = () => {
+  const router = useRouter();
+  const { setSettings } = useSettings();
+  useEffect(() => {
+    setBackupCloudOverride(fakeBackupCloud);
+    setSettings((current) => ({ ...current, backupProvider: null }));
+    router.dismissAll();
+    router.replace("/calendar");
+  }, [router, setSettings]);
+
+  return <ActivityIndicator testID="dev-fake-cloud-link" />;
 };
 
 /** Largest `count` the fake contacts link accepts. */

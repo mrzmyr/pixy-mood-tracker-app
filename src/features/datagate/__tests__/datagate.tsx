@@ -209,7 +209,8 @@ describe("useLogs()", () => {
     });
     expect(hook.result.current.settingsState.settings).toEqual({
       ...testSettings,
-      // Imports keep the feedback id of this device.
+      // Imports keep this phone's identity and feedback id.
+      deviceId: expect.any(String),
       feedbackId: expect.any(String),
     });
     // Success confirms with a toast; only the confirmation prompt is an alert.
@@ -316,6 +317,8 @@ describe("useLogs()", () => {
         ..._.omit(testSettings, [
           "deviceId",
           "feedbackId",
+          "backupProvider",
+          "backupWrittenAt",
           "analyticsEnabled",
           "analyticsConsentAt",
           "storeReviewPromptDates",
@@ -550,7 +553,8 @@ describe("useLogs()", () => {
 
     expect(hook.result.current.settingsState.settings).toEqual({
       ...testSettings,
-      // Imports keep the feedback id of this device.
+      // Imports keep this phone's identity and feedback id.
+      deviceId: expect.any(String),
       feedbackId: expect.any(String),
     });
   });

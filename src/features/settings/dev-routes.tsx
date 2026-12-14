@@ -31,6 +31,12 @@ export const DevFakeFilesLinkScreen = () => {
   return Screen ? <Screen /> : <Redirect href="/calendar" />;
 };
 
+/** Fake cloud deep link is reachable only in development and preview builds. */
+export const DevFakeCloudLinkScreen = () => {
+  const Screen = DEV_TOOLS?.DevFakeCloudLinkScreen;
+  return Screen ? <Screen /> : <Redirect href="/calendar" />;
+};
+
 /** Playground list is reachable only in development and preview builds. */
 export const DevPlaygroundScreen = () => {
   const Screen = DEV_TOOLS?.DevPlaygroundScreen;

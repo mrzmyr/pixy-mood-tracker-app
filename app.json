@@ -232,6 +232,7 @@
           "granularPermissions": []
         }
       ],
+      "react-native-cloud-storage",
       [
         "expo-location",
         {

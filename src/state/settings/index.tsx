@@ -42,6 +42,10 @@ export type CalendarLayout = "calendar" | "timeline";
 const isCalendarLayout = (value: unknown): value is CalendarLayout =>
   value === "calendar" || value === "timeline";
 
+const BackupProviderSettingSchema = z.enum(["icloud", "googledrive"]);
+/** Cloud that keeps the backup file. iCloud exists on iOS only. */
+export type BackupProviderSetting = z.infer<typeof BackupProviderSettingSchema>;
+
 /**
  * Persisted user settings.
  *
@@ -67,6 +71,17 @@ export interface SettingsState {
    * the first choice on this install.
    */
   analyticsConsentAt: string | null;
+  /**
+   * Cloud that keeps the backup file, or `null` while backup is off.
+   * Device setting.
+   */
+  backupProvider: BackupProviderSetting | null;
+  /**
+   * `createdAt` of the last backup this phone wrote, or `null` before the
+   * first write. A backup from another phone that is newer than this pauses
+   * writes. Device setting.
+   */
+  backupWrittenAt: string | null;
   actionsDone: IAction[];
   steps: ConfigurableLoggerStep[];
   /**
@@ -131,13 +146,15 @@ export interface SettingsState {
  * excluded so an import never clones another device's identity. Store
  * review prompt state belongs to the device and store account, and photo
  * library access, theme, location, calendar layout, app lock, recap
- * notifications, the profile, quick check-ins, and Apple Health to the
- * device, so imports keep the current values.
+ * notifications, the profile, quick check-ins, Apple Health, and the backup
+ * choice to the device, so imports keep the current values.
  */
 export type ExportSettings = Omit<
   SettingsState,
   | "deviceId"
   | "feedbackId"
+  | "backupProvider"
+  | "backupWrittenAt"
   | "analyticsEnabled"
   | "analyticsConsentAt"
   | "storeReviewPromptDates"
@@ -205,14 +222,17 @@ const reducer = (
     }
     // Analytics consent, the feedback id, store review prompt state, photo library access,
     // theme, location, calendar layout, app lock, recap notifications, the
-    // profile, quick check-in sections, and Apple Health belong to this device, so imports keep the
-    // current values.
+    // profile, quick check-in sections, Apple Health, and the backup choice
+    // belong to this device, so imports keep the current values.
     case "import": {
       return {
         ...INITIAL_STATE,
         ...action.payload,
         steps: sanitizeSteps(action.payload.steps),
+        deviceId: state.deviceId,
         feedbackId: state.feedbackId,
+        backupProvider: state.backupProvider,
+        backupWrittenAt: state.backupWrittenAt,
         analyticsEnabled: state.analyticsEnabled,
         analyticsConsentAt: state.analyticsConsentAt,
         storeReviewPromptDates: state.storeReviewPromptDates,
@@ -272,6 +292,9 @@ const hydrateStored = ({
   recapNotificationsEnabled: stored.recapNotificationsEnabled === true,
   profileName: z.string().safeParse(stored.profileName).data ?? "",
   profileAvatar: z.string().safeParse(stored.profileAvatar).data ?? null,
+  backupProvider:
+    BackupProviderSettingSchema.safeParse(stored.backupProvider).data ?? null,
+  backupWrittenAt: z.string().safeParse(stored.backupWrittenAt).data ?? null,
   quickCheckInCollapsed:
     z.record(z.string(), z.boolean()).safeParse(stored.quickCheckInCollapsed)
       .data ?? {},

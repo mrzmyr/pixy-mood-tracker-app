@@ -19,6 +19,9 @@ export const INITIAL_STATE: SettingsState = {
   reminderTime: DEFAULT_REMINDER_TIME,
   analyticsEnabled: DEFAULT_ANALYTICS_ENABLED,
   analyticsConsentAt: null,
+  // Off until the user picks a cloud: backup uploads every entry there.
+  backupProvider: null,
+  backupWrittenAt: null,
   actionsDone: [],
   // `photos` and `sleep` are on for new installs only. Stored settings keep
   // their own step list, so existing users turn them on in Settings > Steps.

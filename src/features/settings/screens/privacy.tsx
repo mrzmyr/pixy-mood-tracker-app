@@ -5,20 +5,24 @@ import Markdown from "react-native-markdown-display";
 import LinkButton from "@/components/link-button";
 import useColors from "@/hooks/use-colors";
 import { useScrollBottomPadding } from "@/hooks/use-scroll-bottom-padding";
+import { useBackupProviders } from "@/features/backup";
 import { useAnalytics } from "@/state/analytics";
 import { t } from "@/lib/translation";
 import MenuList from "@/components/menu-list";
 import MenuListItem from "@/components/menu-list-item";
 import { PrivacyCard } from "@/components/privacy-card";
+import TextInfo from "@/components/text-info";
 
 /**
  * Settings > Privacy: personal note, privacy summary with the analytics
- * opt-in switch under its section, and a link to the full policy.
+ * opt-in switch under its section, and a link to the full policy. The backup
+ * section shows only while a backup flag of this platform is on.
  */
 export const PrivacyScreen = () => {
   const colors = useColors();
   const analytics = useAnalytics();
   const paddingBottom = useScrollBottomPadding(16);
+  const hasBackup = useBackupProviders().length > 0;
   const markdownStyle = {
     body: { color: colors.text, fontSize: 16, lineHeight: 24 },
     heading3: {
@@ -94,9 +98,12 @@ export const PrivacyScreen = () => {
               }
             />
           </MenuList>
+          {hasBackup && (
+            <TextInfo>{t("backup_needs_behavioral_data")}</TextInfo>
+          )}
 
           <Markdown style={markdownStyle}>
-            {`${t("privacy_people_content")}\n\n---------\n\n${t("privacy_contact")}`}
+            {`${t("privacy_people_content")}\n\n${hasBackup ? `${t("privacy_backup_content")}\n\n` : ""}---------\n\n${t("privacy_contact")}`}
           </Markdown>
 
           <LinkButton
