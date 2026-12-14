@@ -13,6 +13,14 @@ export const getGeneralCategoryTitle = (categories: TagCategory[]): string =>
   categories.find((category) => category.id === GENERAL_CATEGORY_ID)?.title ??
   t("tag_category_general");
 
+/**
+ * True when there is a category besides General. Category UI (list headers,
+ * the Categories link, the form picker) shows only then: General alone
+ * groups nothing.
+ */
+export const hasTagCategories = (categories: TagCategory[]): boolean =>
+  categories.length > 1;
+
 /** Most categories a user can have, General included. */
 export const MAX_TAG_CATEGORIES = 10;
 
@@ -280,7 +288,8 @@ export const moveTag = (
   const target = index + offset;
 
   if (target >= 0 && target < tagIds.length) {
-    [tagIds[index], tagIds[target]] = [tagIds[target], tagIds[index]];
+    tagIds.splice(index, 1);
+    tagIds.splice(target, 0, tagId);
     return next;
   }
 

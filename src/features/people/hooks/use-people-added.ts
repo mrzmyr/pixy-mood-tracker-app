@@ -11,17 +11,18 @@ export const usePeopleAdded = (
   onAdded: (added: Person[]) => void
 ) => {
   const knownIds = useRef<Set<string> | null>(null);
-  if (knownIds.current === null) {
-    knownIds.current = new Set(people.map((person) => person.id));
-  }
   useEffect(() => {
     const known = knownIds.current;
-    const added = people.filter((person) => !known?.has(person.id));
+    if (known === null) {
+      knownIds.current = new Set(people.map((person) => person.id));
+      return;
+    }
+    const added = people.filter((person) => !known.has(person.id));
     if (added.length === 0) {
       return;
     }
     for (const person of added) {
-      known?.add(person.id);
+      known.add(person.id);
     }
     onAdded(added);
   }, [people, onAdded]);

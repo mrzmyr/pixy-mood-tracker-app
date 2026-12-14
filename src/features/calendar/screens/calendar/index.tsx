@@ -26,7 +26,6 @@ import { HAS_FLOATING_HEADER } from "@/constants/floating-header";
 import { useCalendarLayout } from "../../calendar-layout";
 import useColors from "@/hooks/use-colors";
 import { useToday } from "@/hooks/use-today";
-import { CalendarStoryCard } from "@/features/recaps";
 import { useWhatsNewLaunch } from "@/features/whats-new";
 import { useLogLoad, useLogState } from "@/features/logs";
 import { useSettingsLoad } from "@/state/settings";
@@ -37,7 +36,7 @@ import { Body } from "./calendar-bottom-sheet/body";
 import { PromoCards } from "./promo-cards";
 import CalendarHeader from "./calendar-header";
 import { CalendarFloatButton } from "./calendar-float-button";
-import { CalendarSecondaryButtons } from "./calendar-secondary-button";
+import { CalendarSpeedDial, useSpeedDial } from "./calendar-speed-dial";
 import { useFootNote } from "./foot-note";
 import { Timeline } from "./timeline";
 import { useRouter } from "expo-router";
@@ -101,6 +100,18 @@ const CalendarScreenComponent = () => {
   const hasTodayEntry = logState.items.some(
     (item) => getItemDate(item) === today
   );
+  // Newest entries sit at the timeline top: it always shows add.
+  const isAtBottom = !isCalendar || !isAwayFromToday;
+  const dial = useSpeedDial(showFloatButton && isAtBottom);
+  const addEntry = () => {
+    analytics.track("calendar:add_today_tapped", {
+      has_entries: hasTodayEntry,
+    });
+    router.push({
+      pathname: "/logs/create/[dateTime]",
+      params: { dateTime: dayjs().toISOString() },
+    });
+  };
   const onScroll = useCallback(
     (event: NativeSyntheticEvent<NativeScrollEvent>) => {
       const { contentOffset, contentSize, layoutMeasurement } =
@@ -140,7 +151,6 @@ const CalendarScreenComponent = () => {
               footerHeight.current = event.nativeEvent.layout.height;
             }}
           >
-            <CalendarStoryCard />
             <View style={{ paddingBottom: 32 }}>
               <PromoCards />
             </View>
@@ -199,28 +209,25 @@ const CalendarScreenComponent = () => {
         pointerEvents="box-none"
         style={[StyleSheet.absoluteFill, introStyle]}
       >
+        {dial.isShown && (
+          <CalendarSpeedDial
+            isOpen={dial.isOpen}
+            hasTodayEntry={hasTodayEntry}
+            onClose={dial.handleClose}
+            onAddEntry={addEntry}
+          />
+        )}
         {showFloatButton && (
           <CalendarFloatButton
-            // Newest entries sit at the timeline top: it always shows add.
-            isAtBottom={!isCalendar || !isAwayFromToday}
+            isAtBottom={isAtBottom}
             hasTodayEntry={hasTodayEntry}
             onScrollToBottom={() => {
               analytics.track("calendar:today_tapped");
               scrollRef.current?.scrollToEnd({ animated: true });
             }}
-            onAdd={() => {
-              analytics.track("calendar:add_today_tapped", {
-                has_entries: hasTodayEntry,
-              });
-              router.push({
-                pathname: "/logs/create/[dateTime]",
-                params: { dateTime: dayjs().toISOString() },
-              });
-            }}
+            onAdd={dial.isEnabled ? dial.handleToggle : addEntry}
+            isDialOpen={dial.isEnabled ? dial.isOpen : undefined}
           />
-        )}
-        {showFloatButton && (!isCalendar || !isAwayFromToday) && (
-          <CalendarSecondaryButtons hasTodayEntry={hasTodayEntry} />
         )}
       </Animated.View>
       {Platform.OS !== "web" && <CalendarBottomSheet />}

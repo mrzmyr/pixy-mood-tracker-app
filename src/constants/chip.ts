@@ -57,7 +57,9 @@ export const CHIP = {
   fontSize: CHIP_LABEL.fontSize,
   lineHeight: CHIP_LABEL.lineHeight,
   letterSpacing: -0.2,
-  /** One duration for press scale and every color change. */
+  /** Select: press scale and every color change. */
   duration: 160,
+  /** Deselect: shorter, so letting go reads as immediate. */
+  durationDeselect: 90,
   pressedScale: 0.96,
 } as const;

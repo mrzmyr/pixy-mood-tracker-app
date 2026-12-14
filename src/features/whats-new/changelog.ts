@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ANNOUNCEMENTS_URL } from "@/constants/api";
 
 /** Posts older than this never open What's New. */
 export const WHATS_NEW_MAX_AGE_DAYS = 30;
@@ -201,4 +202,17 @@ export const isReviewStepDue = ({
   }
   const age = now.getTime() - Date.parse(ratedAt);
   return Number.isNaN(age) || age >= REVIEW_COOLDOWN_DAYS * DAY_MS;
+};
+
+/** Published changelog posts, or `null` when offline or the request fails. */
+export const getChangelogPosts = async (signal: AbortSignal) => {
+  try {
+    const response = await fetch(ANNOUNCEMENTS_URL, { signal });
+    if (!response.ok) {
+      return null;
+    }
+    return ChangelogPostsSchema.parse(await response.json());
+  } catch {
+    return null;
+  }
 };

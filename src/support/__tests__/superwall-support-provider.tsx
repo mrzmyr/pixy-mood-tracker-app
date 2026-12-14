@@ -1,4 +1,5 @@
 import { act, render, waitFor } from "@testing-library/react-native";
+import { useEffect } from "react";
 import { Platform } from "react-native";
 import { SuperwallExpoModule } from "expo-superwall";
 import {
@@ -63,7 +64,10 @@ jest.mock(
 );
 
 const Probe = ({ onClient }: { onClient: (client: SupportClient) => void }) => {
-  onClient(useSupport());
+  const client = useSupport();
+  useEffect(() => {
+    onClient(client);
+  }, [client, onClient]);
   return null;
 };
 

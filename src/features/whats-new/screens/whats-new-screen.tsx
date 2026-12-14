@@ -12,7 +12,6 @@ import LinkButton from "@/components/link-button";
 import { SFIcon } from "@/components/sf-icon";
 import { SteppedSky } from "@/components/stepped-sky";
 import { Copy, Heading, Label } from "@/components/typography";
-import { ANNOUNCEMENTS_URL } from "@/constants/api";
 import { DURATION, getEasing } from "@/constants/motion";
 import { RADIUS } from "@/constants/radius";
 import { SPACE } from "@/constants/space";
@@ -23,7 +22,7 @@ import { t } from "@/lib/translation";
 import { useAnalytics } from "@/state/analytics";
 import { useSettings } from "@/state/settings";
 import pkg from "../../../../package.json";
-import { ChangelogPostsSchema, REVIEW_RATED_ACTION } from "../changelog";
+import { REVIEW_RATED_ACTION, getChangelogPosts } from "../changelog";
 import type { ChangelogPost } from "../changelog";
 import { REVIEW_STAR_COLOR, ReviewMarquee } from "../components/review-marquee";
 import { getPendingWhatsNew } from "../use-whats-new-launch";
@@ -242,27 +241,26 @@ export const WhatsNewScreen = () => {
     if (!isPreview) {
       return;
     }
+    let isCancelled = false;
     const controller = new AbortController();
+
     void (async () => {
-      try {
-        const response = await fetch(ANNOUNCEMENTS_URL, {
-          signal: controller.signal,
-        });
-        const [newest] = ChangelogPostsSchema.parse(await response.json()).sort(
-          (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)
-        );
-        if (newest) {
-          setPreviewPost(newest);
-        } else {
-          setStep("review");
-        }
-      } catch {
-        if (!controller.signal.aborted) {
-          setStep("review");
-        }
+      const posts = await getChangelogPosts(controller.signal);
+      if (isCancelled) {
+        return;
+      }
+      const [newest] = (posts ?? []).sort(
+        (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)
+      );
+      if (newest) {
+        setPreviewPost(newest);
+      } else {
+        setStep("review");
       }
     })();
+
     return () => {
+      isCancelled = true;
       controller.abort();
     };
   }, [isPreview]);

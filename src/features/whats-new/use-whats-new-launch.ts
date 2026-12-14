@@ -1,13 +1,12 @@
 import { useNavigation, useRouter } from "expo-router";
 import { useEffect, useEffectEvent } from "react";
-import { ANNOUNCEMENTS_URL } from "@/constants/api";
 import { useAppLock } from "@/features/applock";
 import { useLogLoad, useLogState } from "@/features/logs";
 import { getItemDate } from "@/lib/log-dates";
 import { useFeatureFlag } from "@/state/feature-flags";
 import { useSettings, useSettingsLoad } from "@/state/settings";
 import {
-  ChangelogPostsSchema,
+  getChangelogPosts,
   REVIEW_RATED_ACTION,
   getWhatsNewAction,
   isReviewStepDue,
@@ -93,16 +92,13 @@ export const useWhatsNewLaunch = () => {
     const controller = new AbortController();
 
     void (async () => {
-      try {
-        const response = await fetch(ANNOUNCEMENTS_URL, {
-          signal: controller.signal,
-        });
-        const posts = ChangelogPostsSchema.parse(await response.json());
-        hasChecked = true;
-        open(posts);
-      } catch {
-        // What's New is optional; offline, the calendar opens as usual.
+      // What's New is optional; offline, the calendar opens as usual.
+      const posts = await getChangelogPosts(controller.signal);
+      if (posts === null || controller.signal.aborted) {
+        return;
       }
+      hasChecked = true;
+      open(posts);
     })();
 
     return () => {

@@ -123,7 +123,6 @@ export const TagPicker = ({
         }}
         title={tag.title}
         colorName={tag.color}
-        icon={tag.icon}
         selected={selectedIds.has(tag.id)}
         testID={`log-tag-${tag.id}`}
       />

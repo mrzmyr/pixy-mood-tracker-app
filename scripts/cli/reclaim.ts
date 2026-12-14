@@ -137,10 +137,7 @@ export const selectDerivedData = (
   });
 
 /** `ios/build/Build` of checkouts without a running build. Never `ios/build` itself. */
-export const selectIdleBuildFolders = (
-  checkouts: string[],
-  state: BusyState
-) =>
+export const selectIdleBuildFolders = (checkouts: string[], state: BusyState) =>
   state.hasUnknown
     ? []
     : checkouts.flatMap((checkout) =>

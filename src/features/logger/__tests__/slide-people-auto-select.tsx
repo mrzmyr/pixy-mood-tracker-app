@@ -199,7 +199,7 @@ describe("SlidePeople auto-select", () => {
     );
   });
 
-  test("Show archived lets you pick an archived person", async () => {
+  test("Open List lets you pick an archived person", async () => {
     await AsyncStorage.setItem(
       PEOPLE_KEY,
       JSON.stringify({
@@ -224,12 +224,14 @@ describe("SlidePeople auto-select", () => {
     await result.findByTestId("log-person-person-ada");
     expect(result.queryByTestId("log-person-person-bo")).toBeNull();
 
-    await userEvent.press(result.getByTestId("log-people-archived-toggle"));
-    await userEvent.press(await result.findByTestId("log-person-person-bo"));
-    // Hiding archived people again keeps the picked one on the entry.
-    await userEvent.press(result.getByTestId("log-people-archived-toggle"));
+    await userEvent.press(result.getByTestId("log-people-open-list"));
+    await userEvent.press(
+      await result.findByTestId("log-people-list-person-bo")
+    );
+    await userEvent.press(result.getByTestId("log-people-list-done"));
 
-    expect(result.getByTestId("log-person-person-bo")).toBeSelected();
+    // The picked archived person joins the grid, selected.
+    expect(await result.findByTestId("log-person-person-bo")).toBeSelected();
   });
 
   test("selects nobody when the slide opens", async () => {

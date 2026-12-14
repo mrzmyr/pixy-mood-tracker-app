@@ -11,9 +11,6 @@ import { withTimeline } from "@/dev/fixtures/timeline";
 import { FIXTURE_AVATAR_BASE64 } from "@/dev/fixtures/avatar";
 import { withChaos } from "@/dev/fixtures/chaos";
 import { withPersona } from "@/dev/fixtures/personas";
-import { withRecapMoments } from "@/dev/fixtures/recap-moments";
-import { withRecapNudges } from "@/dev/fixtures/recap-nudges";
-import { withRecapStory } from "@/dev/fixtures/recap-story";
 
 type FixtureFile = typeof fresh | typeof empty | typeof seed | typeof year;
 
@@ -198,7 +195,7 @@ export const FIXTURES: Fixture[] = [
     id: "chaos",
     title: "Chaos",
     description:
-      "Stress test ending today: every limit at max (50 tags, 50 people, 6 photos, 10,000-character note, all emotions), many scripts and emoji, years with gaps, 24 entries on the newest day, and past days with up to 100 entries.",
+      "Stress test ending today: every limit at max (50 tags, 50 people, 10 photos, 10,000-character note, all emotions), many scripts and emoji, years with gaps, 24 entries on the newest day, and past days with up to 100 entries.",
     endsToday: true,
     data: withChaos(asExport(empty)),
   },
@@ -257,29 +254,6 @@ export const FIXTURES: Fixture[] = [
       "4 weeks ending today, every step filled heavily: 8+ emotions and tags, 3+ people, 4+ photos, long notes.",
     endsToday: true,
     data: withPersona("nina")(asExport(empty)),
-  },
-  {
-    id: "recap-nudges",
-    title: "Recap nudges",
-    description:
-      "3 check-in days ending today, reminder off, Emotions, People, and Photos steps off, 34 tags in General. Shows every nudge in the month recap.",
-    endsToday: true,
-    data: withRecapNudges(asExport(empty)),
-  },
-  {
-    id: "recap-moments",
-    title: "Recap moments",
-    description:
-      "91 days ending today with every month moment: person back, new person, 25 days connected with Lena, emotion again, tag back, first city (location on).",
-    endsToday: true,
-    data: withRecapMoments(asExport(empty)),
-  },
-  {
-    id: "recap-story",
-    title: "Recap story",
-    description:
-      "Last month as a full month story: every Saturday swimming, Handover on 2 of 3 harder days, first days at the sea, 10 photo days, Ada and Chuky. Plus 12 check-ins the month before.",
-    data: withRecapStory(asExport(empty)),
   },
 ];
 

@@ -21,8 +21,8 @@ import { connectedPeople } from "../cards/summaries";
 import { RingedAvatar } from "../components/ringed-avatar";
 import { daysBetween } from "../days";
 import { formatAgo, lastConnected } from "../last-connected";
-import { OrbitSystem } from "../story/orbit";
-import type { SlideContext } from "../story/slides";
+import { OrbitSystem } from "../orbit/orbit-system";
+import type { OrbitContext } from "../orbit/orbit-system";
 import { THRESHOLDS } from "../thresholds";
 import { useRecapInput } from "../use-recap-input";
 import type { DateKey, Period } from "../types";
@@ -102,8 +102,7 @@ const PersonRow = ({
   onPress: () => void;
 }) => {
   const colors = useColors();
-  const value =
-    mode === "days" ? t("recaps_story_people_days", { count: days }) : ago;
+  const value = mode === "days" ? t("orbit_people_days", { count: days }) : ago;
   return (
     <MenuListItem
       title={person.name}
@@ -127,8 +126,7 @@ const PersonRow = ({
 };
 
 /**
- * Settings > Orbit: the people of a time range around the user, as in the
- * month recap story. A tap on a person shows their days. Below: everyone
+ * Settings > Orbit: the people of a time range around the user. A tap on a person shows their days. Below: everyone
  * connected in that range. Rows show the last connected day, latest first,
  * or the connected days, most first; a tap on any row switches. Planet size
  * is always connected days; the orbit follows the mode. The header menu
@@ -145,12 +143,10 @@ export const OrbitScreen = () => {
   const colorScheme = useColorScheme();
   const { width: screen } = useWindowDimensions();
   const paddingBottom = useScrollBottomPadding(24);
-  const ctx: SlideContext = {
+  const ctx: OrbitContext = {
     period,
     days: input.days,
-    history: input.history,
     today: input.today,
-    tags: new Map(input.tags.map((tag) => [tag.id, tag])),
     people: new Map(people.map((person) => [person.id, person])),
     isDark: colorScheme === "dark",
   };
@@ -200,7 +196,7 @@ export const OrbitScreen = () => {
             <OrbitSystem
               // New range or mode: people swing in again.
               key={`${range}-${mode}`}
-              people={rows.slice(0, THRESHOLDS.storyOrbitMaxPeople)}
+              people={rows.slice(0, THRESHOLDS.orbitMaxPeople)}
               ctx={ctx}
               width={screen - 2 * SPACE.lg}
               delay={0}

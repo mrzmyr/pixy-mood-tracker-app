@@ -112,13 +112,9 @@ const startupFeatureImport = {
     "Startup code imports features through index.ts only. Screens load per route from routes.ts.",
 };
 
-// Dev tools may also import a feature's `playground` entry, which only dev tools reach.
+// Dev tools may also import a feature's `routes` entry.
 const devFeatureDeepImport = {
-  group: [
-    "@/features/*/**",
-    "!@/features/*/routes",
-    "!@/features/*/playground",
-  ],
+  group: ["@/features/*/**", "!@/features/*/routes"],
   message: "Import features through their entry file.",
 };
 
@@ -160,6 +156,10 @@ export default defineConfig({
     ],
     // React Native has no CSS classes; inline style objects are standard.
     "react-doctor/no-inline-exhaustive-style": "off",
+    // SSR rule: the app has no server render, so module-scope values are per app run.
+    "react-doctor/no-impure-call-at-module-scope": "off",
+    // Targets CSS `var(--x)` colors. React Native has none; chroma-js only reads hex constants.
+    "react-doctor/no-unguarded-throwing-parse-call": "off",
     // Alphabetical order hides ordinal data such as rating scales.
     "sort-keys": "off",
     // React Native loads assets with require(); Metro, Babel, and scripts are CommonJS.

@@ -132,6 +132,42 @@ const formHeaderOptions = <T extends object>(
   headerShadowVisible: false,
 });
 
+/**
+ * Settings pages on iOS: native bar without divider line. iOS 26+: transparent
+ * bar with the soft scroll edge effect, like the calendar. The screen's scroll
+ * view must start under the bar: `contentInsetAdjustmentBehavior="automatic"`,
+ * or `ScrollEdge` around an `@expo/ui` `Host`. Android and web keep `options`.
+ */
+const settingsHeaderOptions = <T extends object>(
+  options: T,
+  backgroundColor: string
+) =>
+  Platform.OS === "ios"
+    ? {
+        ...options,
+        headerShadowVisible: false,
+        ...(HAS_FLOATING_HEADER
+          ? {
+              headerTransparent: true,
+              headerStyle: undefined,
+              scrollEdgeEffects: { top: "soft" as const },
+            }
+          : { headerStyle: { backgroundColor } }),
+      }
+    : options;
+
+/** Stack options of settings pages: plain (`page`) and native list (`form`). */
+const getSettingsOptions = <T extends object>(
+  pageOptions: T,
+  backgroundColor: string
+) => ({
+  page: settingsHeaderOptions(pageOptions, backgroundColor),
+  form: settingsHeaderOptions(
+    formHeaderOptions(pageOptions, backgroundColor),
+    backgroundColor
+  ),
+});
+
 /** Native back button without title, bar in the screen background. */
 const getDefaultOptions = (textColor: string, backgroundColor: string) => ({
   headerTintColor: textColor,
@@ -174,6 +210,21 @@ const whatsNewOptions = {
   headerShown: false,
 };
 
+/**
+ * Modal route whose form scrolls under the bar. iOS 26+: transparent bar with
+ * the soft scroll edge effect, like the day view. The screen's scroll view
+ * needs `contentInsetAdjustmentBehavior="automatic"`. Elsewhere `options`.
+ */
+const scrollEdgeModalOptions = <T extends object>(options: T) =>
+  HAS_FLOATING_HEADER
+    ? {
+        ...options,
+        headerTransparent: true,
+        headerStyle: undefined,
+        scrollEdgeEffects: { top: "soft" as const },
+      }
+    : options;
+
 /** Root app stack keeps prior modal presentation and header titles. */
 const AppLayout = () => {
   const colors = useColors();
@@ -182,25 +233,20 @@ const AppLayout = () => {
   const feedbackOptions = getFeedbackOptions({
     defaultOptions,
     textColor: colors.text,
-    backgroundColor: colors.feedbackBackground,
-  });
-  const requestOptions = getFeedbackOptions({
-    defaultOptions,
-    textColor: colors.text,
     backgroundColor: colors.background,
   });
   const modalRouteOptions = getModalRouteOptions({
     textColor: colors.text,
     backgroundColor: colors.background,
   });
+  const tagFormOptions = scrollEdgeModalOptions(modalRouteOptions);
   // Editing an entry: swipe down closes it. With unsaved changes, the
   // logger's discard guard stops the swipe and asks first.
   const logModalOptions = getModalRouteOptions({
     textColor: colors.text,
     backgroundColor: colors.logBackground,
   });
-  // New entries: no swipe down, so a half-done flow only
-  // closes through the close button.
+  // New entries: no swipe down, only the close button ends the flow.
   const flowModalOptions = { ...logModalOptions, gestureEnabled: false };
   // iOS and Android render the native back button. Web has none.
   const pageOptions =
@@ -208,8 +254,8 @@ const AppLayout = () => {
       ? { ...defaultOptions, headerLeft: renderHeaderLeft }
       : defaultOptions;
 
-  const settingsFormOptions = formHeaderOptions(pageOptions, colors.background);
-  const orbitOptions = { ...settingsFormOptions, title: t("orbit") };
+  const settings = getSettingsOptions(pageOptions, colors.background);
+  const orbitOptions = { ...settings.form, title: t("orbit") };
 
   return (
     <StorageLoadGate>
@@ -234,7 +280,7 @@ const AppLayout = () => {
           />
           <Stack.Screen
             name="settings/index"
-            options={{ ...settingsFormOptions, title: t("settings") }}
+            options={{ ...settings.form, title: t("settings") }}
           />
           <Stack.Screen name="onboarding" options={onboardingOptions} />
           <Stack.Screen
@@ -264,7 +310,7 @@ const AppLayout = () => {
           />
           <Stack.Screen name="feedback" options={feedbackOptions} />
           <Stack.Screen name="whats-new" options={whatsNewOptions} />
-          <Stack.Screen name="request" options={requestOptions} />
+          <Stack.Screen name="request" options={feedbackOptions} />
           <Stack.Screen
             name="check-in/[id]"
             // Same surface as the logger: both are check-ins.
@@ -282,22 +328,8 @@ const AppLayout = () => {
             }}
           />
           <Stack.Screen name="tags/index" options={modalRouteOptions} />
-          <Stack.Screen name="tags/create" options={modalRouteOptions} />
-          <Stack.Screen name="tags/[id]" options={modalRouteOptions} />
-          <Stack.Screen
-            name="tags/icon"
-            // Native sheet: half height, drag up for full height. A picker
-            // draws its own header, like `SheetModal` + `ModalHeader`.
-            // oxlint-disable-next-line pixy-standards/modal-route-shows-header -- picker sheet with detents, header in content
-            options={{
-              presentation: "formSheet",
-              headerShown: false,
-              sheetAllowedDetents: [0.5, 1],
-              sheetGrabberVisible: true,
-              sheetCornerRadius: 22,
-              contentStyle: { backgroundColor: colors.logBackground },
-            }}
-          />
+          <Stack.Screen name="tags/create" options={tagFormOptions} />
+          <Stack.Screen name="tags/[id]" options={tagFormOptions} />
           <Stack.Screen
             name="tags/categories/index"
             options={modalRouteOptions}
@@ -335,104 +367,83 @@ const AppLayout = () => {
             options={{ ...pageOptions, title: t("not_found_title") }}
           />
           <Stack.Screen
-            name="recaps/story/[date]"
-            // oxlint-disable-next-line pixy-standards/modal-route-shows-header -- media overlay: stories draw their own close.
-            options={{
-              // Transparent: the screen below stays visible while the story
-              // grows out of its card and shrinks back. The story animates
-              // itself (`useStoryTransition`).
-              presentation: "transparentModal",
-              headerShown: false,
-              animation: "none",
-              gestureEnabled: false,
-            }}
-          />
-          <Stack.Screen
             name="recaps/[kind]/[date]"
             options={getRecapsOptions(pageOptions, colors.background)}
           />
           <Stack.Screen name="settings/orbit" options={orbitOptions} />
           <Stack.Screen
             name="settings/colors"
-            options={{ ...pageOptions, title: t("colors") }}
+            options={{ ...settings.form, title: t("colors") }}
           />
           <Stack.Screen
             name="settings/app-lock"
-            options={{ ...settingsFormOptions, title: t("app_lock") }}
+            options={{ ...settings.form, title: t("app_lock") }}
           />
           <Stack.Screen
             name="settings/app-icon"
-            options={{ ...pageOptions, title: t("app_icon") }}
+            options={{ ...settings.page, title: t("app_icon") }}
           />
           <Stack.Screen
             name="settings/licenses"
-            options={{ ...pageOptions, title: t("licenses") }}
+            options={{ ...settings.page, title: t("licenses") }}
           />
           <Stack.Screen
             name="settings/steps/index"
-            options={{ ...settingsFormOptions, title: t("steps") }}
+            options={{ ...settings.form, title: t("steps") }}
           />
           <Stack.Screen
             name="settings/data"
-            options={{ ...pageOptions, title: t("data") }}
+            options={{ ...settings.form, title: t("data") }}
           />
           <Stack.Screen
             name="settings/reminder"
-            options={{ ...settingsFormOptions, title: t("reminders") }}
+            options={{ ...settings.form, title: t("reminders") }}
           />
           <Stack.Screen
             name="settings/privacy"
-            options={{ ...pageOptions, title: t("privacy") }}
+            options={{ ...settings.page, title: t("privacy") }}
           />
           <Stack.Screen
             name="settings/development-tools"
             options={{
-              ...pageOptions,
+              ...settings.page,
               title: t("settings_development_statistics"),
             }}
           />
           <Stack.Screen
             name="settings/steps/tags/index"
-            options={{
-              ...settingsFormOptions,
-              title: t("tags"),
-              ...largeTitleOptions(colors.background),
-            }}
+            options={{ ...settings.form, title: t("tags") }}
           />
           <Stack.Screen
             name="settings/steps/tags/categories"
-            options={{ ...settingsFormOptions, title: t("tag_categories") }}
+            options={{ ...settings.form, title: t("tag_categories") }}
           />
           <Stack.Screen
             name="settings/steps/tags/archive"
-            options={{ ...pageOptions, title: t("archive_tag") }}
+            options={{ ...settings.page, title: t("archive_tag") }}
           />
           <Stack.Screen
             name="settings/steps/people/index"
-            options={{
-              ...settingsFormOptions,
-              title: t("people"),
-              ...largeTitleOptions(colors.background),
-            }}
+            options={{ ...settings.form, title: t("people") }}
           />
           <Stack.Screen
             name="settings/steps/sleep/index"
-            options={{ ...pageOptions, title: t("logger_step_sleep") }}
+            options={{ ...settings.page, title: t("logger_step_sleep") }}
           />
           <Stack.Screen
             name="settings/steps/people/archive"
-            options={{ ...pageOptions, title: t("people_archive") }}
+            options={{ ...settings.page, title: t("people_archive") }}
           />
           <Stack.Protected guard={canOverrideFeatureFlags}>
             <Stack.Screen
               name="settings/feature-flags"
-              options={{ ...pageOptions, title: "Feature flags" }}
+              options={{ ...settings.page, title: "Feature flags" }}
             />
           </Stack.Protected>
           <Stack.Protected guard={HAS_DEV_TOOLS}>
             <Stack.Screen
               name="dev/fixtures"
-              options={{ ...pageOptions, title: "Test data" }}
+              options={{ ...settings.page, title: "Test data" }}
             />
             <Stack.Screen
               name="dev/fixture"
@@ -452,15 +463,11 @@ const AppLayout = () => {
             />
             <Stack.Screen
               name="dev/playground/index"
-              options={{ ...pageOptions, title: "Playground" }}
+              options={{ ...settings.page, title: "Playground" }}
             />
             <Stack.Screen
               name="dev/playground/design-system"
-              options={{ ...pageOptions, title: "Design System" }}
-            />
-            <Stack.Screen
-              name="dev/playground/recap-story"
-              options={{ headerShown: false, animation: "fade" }}
+              options={{ ...settings.page, title: "Design System" }}
             />
           </Stack.Protected>
         </Stack>
