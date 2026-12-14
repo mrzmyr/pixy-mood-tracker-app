@@ -6,7 +6,7 @@ const TextSchema = z.looseObject({ en: z.string() }).catchall(z.string());
 
 /**
  * Card under the calendar from `ANNOUNCEMENTS_URL`. The website builds the
- * list from FeatureOS posts with label "In-app" plus a manual list.
+ * list from its changelog posts with `inApp` plus a manual list.
  */
 const AnnouncementSchema = z.object({
   /** Dismiss key, stored as a done action. */

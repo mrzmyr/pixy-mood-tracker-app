@@ -26,6 +26,7 @@ import { HAS_FLOATING_HEADER } from "@/constants/floating-header";
 import { useCalendarLayout } from "../../calendar-layout";
 import useColors from "@/hooks/use-colors";
 import { useToday } from "@/hooks/use-today";
+import { useWhatsNewLaunch } from "@/features/whats-new";
 import { useLogLoad, useLogState } from "@/features/logs";
 import { useSettingsLoad } from "@/state/settings";
 import { useAnalytics } from "@/state/analytics";
@@ -74,6 +75,7 @@ const CalendarScreenComponent = () => {
   // Timeline: no weekday row, no scroll to today.
   const isCalendar = layout === "calendar";
   const { text: footNote, onOverscroll: onFootNoteOverscroll } = useFootNote();
+  useWhatsNewLaunch();
   const [isAwayFromToday, setIsAwayFromToday] = useState(false);
   // Footer (news card, foot note) sits below today, so the chevron waits
   // for one screen plus the footer.
