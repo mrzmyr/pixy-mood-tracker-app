@@ -54,7 +54,7 @@ const formatDayLabel = ({
  * Photos step, "pick in place": one grid of photos that check and uncheck
  * in place, like the system photo picker. The badge number is the photo's
  * position in the entry. A long press on a checked photo opens the viewer
- * with "Remove". "0 of 6" always shows, so the limit is clear up front; at
+ * with "Remove". "0 of 10" always shows, so the limit is clear up front; at
  * the limit a check shows a notice that explains the swap.
  *
  * iOS: library photos of the entry's day fill the grid, library picks join

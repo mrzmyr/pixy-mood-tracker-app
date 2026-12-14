@@ -20,6 +20,7 @@ import { useLogState, useLogUpdater } from "@/features/logs";
 import type { LogItem } from "@/features/logs";
 import {
   getShortNames,
+  PeopleListSheet,
   usePeopleAdded,
   usePeopleState,
 } from "@/features/people";
@@ -37,7 +38,7 @@ import { getSheetSections } from "../sheet-sections";
 import { QuickCheckInEmotions } from "./quick-check-in-emotions";
 import { QuickCheckInMoodSlide } from "./quick-check-in-mood-slide";
 import { FocusView, Note, useNoteVoice } from "./quick-check-in-note";
-import { PeopleRow, QuickCheckInListSheets } from "./quick-check-in-pickers";
+import { PeopleRow } from "./quick-check-in-pickers";
 import {
   QuickCheckInPhotos,
   useQuickCheckInPhotos,
@@ -410,12 +411,13 @@ export const QuickCheckIn = () => {
           </View>
         </ScrollView>
       </View>
-      <QuickCheckInListSheets
+      <PeopleListSheet
         isOpen={isPeopleOpen}
         people={people}
         picked={pickedPeople}
         onToggle={togglePerson}
         onClose={() => setIsPeopleOpen(false)}
+        testID="quick-check-in-picker"
       />
       {voiceButton && <VoiceNoteButton {...voiceButton} />}
     </View>
