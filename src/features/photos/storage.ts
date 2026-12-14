@@ -7,8 +7,7 @@ import { Platform } from "react-native";
 import { createStructuredError } from "@/lib/errors";
 import type { LogPhoto, PhotoSourceKind } from "@/types";
 
-/** Most photos one entry holds. Pickers get the remaining count as limit. */
-export const MAX_PHOTOS_PER_ENTRY = 10;
+export { MAX_PHOTOS_PER_ENTRY } from "@/constants/config";
 
 /**
  * Longest edge in pixels of an imported photo. Larger photos are scaled

@@ -12,6 +12,9 @@ export const MAX_MESSAGE_LENGTH = 10 * 1000;
 
 /** People limit; the people screens hide the add action once it is reached. */
 export const MAX_PEOPLE = 50;
+
+/** Most photos one entry holds. Pickers get the remaining count as limit. */
+export const MAX_PHOTOS_PER_ENTRY = 10;
 /**
  * Entries required to unlock statistics. The Statistics tab counts only the
  * last 14 days; the calendar report promos count all entries.
