@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.121.1](https://github.com/mrzmyr/pixy-mood-tracker-app/compare/v1.121.0...v1.121.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **cli:** keep dev fixtures free of React Native imports ([#1270](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1270)) ([803968d](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/803968da456691dd836c30c95e7e26152e33a437))
+* **i18n:** correct Ukrainian emotion labels in check-in ([#1272](https://github.com/mrzmyr/pixy-mood-tracker-app/issues/1272)) ([75687c9](https://github.com/mrzmyr/pixy-mood-tracker-app/commit/75687c9325af626a6844e3287d962e97535674db))
+
 ## [1.121.0](https://github.com/mrzmyr/pixy-mood-tracker-app/compare/v1.120.0...v1.121.0) (2026-12-11)
 
 
