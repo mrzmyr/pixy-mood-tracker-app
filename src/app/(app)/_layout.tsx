@@ -364,6 +364,11 @@ const AppLayout = () => {
             name="recaps/[kind]/[date]"
             options={getRecapsOptions(pageOptions, colors.background)}
           />
+          <Stack.Screen
+            name="periods/index"
+            options={{ ...settings.page, title: t("periods_title") }}
+          />
+          <Stack.Screen name="periods/edit" options={modalRouteOptions} />
           <Stack.Screen name="settings/orbit" options={orbitOptions} />
           <Stack.Screen
             name="settings/colors"

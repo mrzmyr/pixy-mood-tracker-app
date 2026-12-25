@@ -277,6 +277,8 @@ export interface AnalyticsEvents {
     method: "drag" | "accessibility_action";
   };
 
+  "periods:days_saved": undefined;
+
   "people:person_added": {
     source: "manual";
     has_avatar: boolean;

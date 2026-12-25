@@ -63,6 +63,7 @@ Pixy sends anonymous usage events to PostHog. This file lists what is sent, what
   - Reminders scheduled before this event match by repeating trigger. New reminders carry `data.kind: "reminder"`
 - Tag categories: `tags:category_updated` (`title_length`), `tags:category_deleted` (`tags_count` without archived tags, `categories_count`), `tags:categories_reordered` (`categories_count`, `method`), `tags:tags_arranged` (`tags_count`, `categories_count`, `category_changed`, `method`). `method` is `drag` or `accessibility_action`. Never category or tag names
 - Recaps (flag `recaps`): `recaps:card_shown` once per card per screen visit, when half of the card is on screen. `recaps:card_feedback_sent` adds `helpful`, `reasons` (fixed keys), `has_note`; the note itself goes to the feedback service like other feedback, never to analytics. Both send `card_type`, `family`, `modules`, `signal`, `period`, `source`. Never tag, person, or place names, emotion keys, or ratings from the card. `reminders:recaps_toggled` (`enabled`; `permission_granted` only when turning on) from the Recaps toggle in Settings > Reminder. `recaps:notification_tapped` (`period`: `month`, `year`) once per tap on a recap notification body
+- Periods (flag `period-report`): `periods:days_saved` when the period calendar is saved. No properties: never dates, number of period days, birth control answer, or the result. Screen views `Periods` and `PeriodsEdit`
 
 ## Photos
 

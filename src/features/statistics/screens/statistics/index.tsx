@@ -15,6 +15,7 @@ import { HighlightsSection } from "./highlights-section";
 
 import { DATE_FORMAT } from "@/constants/config";
 import { SPACE } from "@/constants/space";
+import { PeriodCard } from "@/features/periods";
 
 /**
  * Statistics screen, opened from the calendar header.
@@ -44,6 +45,8 @@ export const StatisticsScreen = () => {
           paddingBottom: (Platform.OS === "ios" ? 0 : insets.bottom) + 20,
         }}
       >
+        <PeriodCard />
+
         {!report.unlocked && <EmptyPlaceholder count={report.missingEntries} />}
 
         {report.unlocked && <HighlightsSection report={report} />}

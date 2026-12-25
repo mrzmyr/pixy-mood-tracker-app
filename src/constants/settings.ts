@@ -43,4 +43,6 @@ export const INITIAL_STATE: SettingsState = {
   profileName: "",
   profileAvatar: null,
   quickCheckInCollapsed: {},
+  periodDays: {},
+  birthControl: null,
 };

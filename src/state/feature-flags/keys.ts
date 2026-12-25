@@ -13,6 +13,7 @@ export const FEATURE_FLAGS = [
   "menstruation",
   "more-tags",
   "orbit",
+  "period-report",
   "photo-peek",
   "quick-check-in",
   "recaps",
@@ -72,6 +73,10 @@ export const FEATURE_FLAG_DETAILS: Record<
     description:
       "People of a time range in orbit, and a list by connected days",
     location: "Settings > Orbit",
+  },
+  "period-report": {
+    description: "Mood before and after the period, with a period calendar",
+    location: "Settings > Recaps, Statistics",
   },
   "photo-peek": {
     description:

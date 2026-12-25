@@ -109,6 +109,8 @@ describe("useCalendarLayout", () => {
         reminderTime: settings.reminderTime,
         actionsDone: settings.actionsDone,
         steps: settings.steps,
+        periodDays: settings.periodDays,
+        birthControl: settings.birthControl,
       })
     );
 

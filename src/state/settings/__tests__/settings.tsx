@@ -8,6 +8,7 @@ import {
   useSettings,
   useSettingsLoad,
 } from "@/state/settings";
+import { toExportSettings } from "@/state/settings/export-settings";
 
 const wrapper = ({ children }) => (
   <SettingsProvider>{children}</SettingsProvider>
@@ -110,6 +111,46 @@ describe("useSettings()", () => {
     });
 
     expect(hook.result.current.state.settings.reminderTime).toBe("12:00");
+  });
+
+  test("should restore period days and birth control from a backup", async () => {
+    const hook = await _renderHook();
+    await waitForLoaded(hook);
+    const backup = toExportSettings({
+      ...INITIAL_STATE,
+      periodDays: { "2026-09-01": true, "2026-09-02": false },
+      birthControl: "bleeding",
+    });
+
+    await act(() => {
+      hook.result.current.state.importSettings(backup);
+    });
+
+    expect(hook.result.current.state.settings).toMatchObject({
+      periodDays: { "2026-09-01": true, "2026-09-02": false },
+      birthControl: "bleeding",
+    });
+  });
+
+  test("should drop malformed period data and keep the other settings", async () => {
+    await AsyncStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        ...INITIAL_STATE,
+        reminderTime: "12:00",
+        periodDays: { yesterday: "yes" },
+        birthControl: "maybe",
+      })
+    );
+
+    const hook = await _renderHook();
+    await waitForLoaded(hook);
+
+    expect(hook.result.current.state.settings).toMatchObject({
+      reminderTime: "12:00",
+      periodDays: {},
+      birthControl: null,
+    });
   });
 
   test("should keep the sleep step from imported settings", async () => {

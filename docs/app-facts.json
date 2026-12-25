@@ -236,6 +236,18 @@
       "evidence": ["src/features/statistics/streaks.ts"]
     },
     {
+      "id": "period-report",
+      "label": "Mood around the period",
+      "status": "flagged",
+      "group": "statistics",
+      "description": "Compares mood before and after each period, adds tiredness and poor sleep when they follow the same pattern, and lets you add past periods in a calendar. A record, not a diagnosis. Behind the period-report feature flag.",
+      "evidence": [
+        "src/features/periods/",
+        "src/state/settings/periods.ts",
+        "src/state/feature-flags/keys.ts"
+      ]
+    },
+    {
       "id": "factor-associations",
       "label": "Correlations between tags and mood",
       "status": "unavailable",

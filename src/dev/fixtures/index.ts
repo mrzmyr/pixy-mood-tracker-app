@@ -7,6 +7,7 @@ import legacy181 from "@/dev/fixtures/legacy-1.81.1.json";
 import seed from "@/dev/fixtures/seed.json";
 import year from "@/dev/fixtures/year.json";
 import { withMenstruation } from "@/dev/fixtures/menstruation";
+import { withPeriods } from "@/dev/fixtures/periods";
 import { withTimeline } from "@/dev/fixtures/timeline";
 import { FIXTURE_AVATAR_BASE64 } from "@/dev/fixtures/avatar";
 import { withChaos } from "@/dev/fixtures/chaos";
@@ -150,6 +151,14 @@ export const FIXTURES: Fixture[] = [
     description: "Every daily flow and one day without a value. Step off.",
     endsToday: true,
     data: withMenstruation(asExport(empty)),
+  },
+  {
+    id: "periods",
+    title: "Periods",
+    description:
+      "200 days with 6 periods and a mood drop before each. One period is not logged.",
+    endsToday: true,
+    data: withPeriods(asExport(empty)),
   },
   {
     id: "year",

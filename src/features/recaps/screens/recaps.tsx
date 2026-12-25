@@ -19,6 +19,7 @@ import { Secondary } from "@/components/type";
 import { useFeedback } from "@/features/feedback";
 import { useLogState } from "@/features/logs";
 import { usePeopleState } from "@/features/people";
+import { PeriodCard } from "@/features/periods";
 import { useStoreReviewPrompt } from "@/features/review";
 import { useTagsState } from "@/features/tags";
 import useColors from "@/hooks/use-colors";
@@ -245,6 +246,7 @@ const Recaps = () => {
           trackShown();
         }}
       >
+        {isCurrent && <PeriodCard />}
         {cards.length === 0 && <EmptyRecaps />}
         {cards.map(renderCard)}
       </View>
