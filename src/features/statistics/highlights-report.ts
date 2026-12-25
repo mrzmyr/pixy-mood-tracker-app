@@ -3,7 +3,7 @@ import type { LogItem } from "@/features/logs";
 import type { Person } from "@/features/people";
 import type { Tag } from "@/features/tags";
 import { DATE_FORMAT, STATISTIC_MIN_LOGS } from "@/constants/config";
-import { getItemTime } from "@/lib/log-dates";
+import { getItemShownTime } from "@/lib/log-dates";
 import { getEmotionsDistributionData } from "./emotions-distribution";
 import type { EmotionsDistributionData } from "./emotions-distribution";
 import { getMoodAvgData } from "./mood-avg";
@@ -186,7 +186,7 @@ export const buildHighlightsReport = ({
   };
 
   const windowItems = items.filter((item) => {
-    const time = getItemTime(item);
+    const time = getItemShownTime(item);
     return time >= startTime && time <= endTime;
   });
 
