@@ -15,6 +15,8 @@ import type { Tag } from "@/features/tags";
 import { createStructuredError } from "@/lib/errors";
 import { INITIAL_STATE } from "@/constants/settings";
 import { applyColorScheme, ColorSchemeSettingSchema } from "./color-scheme";
+import { BirthControlSchema, PeriodDaysSchema } from "./periods";
+import type { BirthControl } from "./periods";
 import { toStoreReviewPromptDates } from "./store-review-prompt-dates";
 import type { ColorSchemeSetting } from "./color-scheme";
 
@@ -118,6 +120,14 @@ export interface SettingsState {
    * device, so imports keep it.
    */
   quickCheckInCollapsed: Record<string, boolean>;
+  /**
+   * Bleeding days the user corrected in the period calendar, by date. `true`
+   * adds a day, `false` removes a day logged in a check-in. Days without a
+   * key follow the check-ins.
+   */
+  periodDays: Record<string, boolean>;
+  /** `null` until asked. */
+  birthControl: BirthControl | null;
 
   // removed in previous version
   // replaced with analyticsEnabled
@@ -212,6 +222,8 @@ const reducer = (
         ...INITIAL_STATE,
         ...action.payload,
         steps: sanitizeSteps(action.payload.steps),
+        periodDays: PeriodDaysSchema.parse(action.payload.periodDays),
+        birthControl: BirthControlSchema.parse(action.payload.birthControl),
         feedbackId: state.feedbackId,
         analyticsEnabled: state.analyticsEnabled,
         analyticsConsentAt: state.analyticsConsentAt,
@@ -275,6 +287,8 @@ const hydrateStored = ({
   quickCheckInCollapsed:
     z.record(z.string(), z.boolean()).safeParse(stored.quickCheckInCollapsed)
       .data ?? {},
+  periodDays: PeriodDaysSchema.parse(stored.periodDays),
+  birthControl: BirthControlSchema.parse(stored.birthControl),
 });
 
 const hydrate = (stored: StoredSettings | null): SettingsState =>

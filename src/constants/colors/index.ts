@@ -307,6 +307,8 @@ const light = {
   sleepQualityFull: colors.indigo[500],
   menstruationEmpty: colors.rose[100],
   menstruationFull: colors.rose[500],
+  periodSymptom: colors.violet[500],
+  periodDaySelected: colors.rose[700],
 
   // Recap chart and marker accents.
   moduleMood: colors.emerald[700],
@@ -555,6 +557,8 @@ const dark: IColors & {
   sleepQualityFull: colors.indigo[400],
   menstruationEmpty: colors.rose[900],
   menstruationFull: colors.rose[400],
+  periodSymptom: colors.violet[400],
+  periodDaySelected: colors.rose[700],
 
   moduleMood: colors.emerald[400],
   moduleEmotions: colors.rose[400],

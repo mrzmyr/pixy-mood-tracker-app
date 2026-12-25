@@ -13,4 +13,6 @@ export const toExportSettings = (settings: SettingsState): ExportSettings => ({
   trackBehaviour: settings.trackBehaviour,
   actionsDone: settings.actionsDone,
   steps: settings.steps,
+  periodDays: settings.periodDays,
+  birthControl: settings.birthControl,
 });

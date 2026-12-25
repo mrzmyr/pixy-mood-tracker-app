@@ -19,6 +19,13 @@ export const useStepEnabled = (step: ConfigurableLoggerStep) => {
       steps: next
         ? [...currentSettings.steps.filter((current) => current !== step), step]
         : currentSettings.steps.filter((current) => current !== step),
+      // Turning the step on again takes back "I don't get a period".
+      birthControl:
+        step === "menstruation" &&
+        next &&
+        currentSettings.birthControl === "no_bleeding"
+          ? null
+          : currentSettings.birthControl,
     }));
   };
 
