@@ -32,11 +32,6 @@ const BirthControlQuestion = ({
   const colors = useColors();
   return (
     <>
-      <RouteModalHeader
-        title={t("periods_birth_control")}
-        onClose={() => onAnswer("skipped")}
-        closeTestID="periods-birth-control-close"
-      />
       <View style={{ gap: SPACE.sm }}>
         <Heading size={24}>{t("periods_birth_control_question")}</Heading>
         <Copy size={16} style={{ color: colors.textSecondary }}>
@@ -125,7 +120,13 @@ const PeriodsEdit = () => {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
-      {!isAsking && (
+      {isAsking ? (
+        <RouteModalHeader
+          title={t("periods_birth_control")}
+          onClose={() => saveAnswer("skipped")}
+          closeTestID="periods-birth-control-close"
+        />
+      ) : (
         <RouteModalHeader
           title={t("periods_edit_title")}
           onClose={() => router.back()}
