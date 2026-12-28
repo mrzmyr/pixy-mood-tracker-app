@@ -7,6 +7,9 @@ export const FEATURE_FLAGS = [
   "app-lock",
   "app-lock-bypass",
   "apple-health",
+  "backup-android-google-drive",
+  "backup-ios-google-drive",
+  "backup-ios-icloud",
   "calendar-timeline",
   "development",
   "feature-flag-overrides",
@@ -47,6 +50,18 @@ export const FEATURE_FLAG_DETAILS: Record<
   "apple-health": {
     description: "Sleep quality filled from Apple Health",
     location: "Settings > Check-in > Sleep, new entries, Edit entry > Sleep",
+  },
+  "backup-android-google-drive": {
+    description: "Automatic Google Drive backup on Android",
+    location: "Settings > Data > Backup",
+  },
+  "backup-ios-google-drive": {
+    description: "Automatic Google Drive backup on iOS",
+    location: "Settings > Data > Backup",
+  },
+  "backup-ios-icloud": {
+    description: "Automatic iCloud backup on iOS",
+    location: "Settings > Data > Backup",
   },
   "calendar-timeline": {
     description: "Timeline layout for the calendar",

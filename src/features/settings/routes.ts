@@ -17,6 +17,7 @@ export {
   DevFixtureLinkScreen,
   DevFakeContactsLinkScreen,
   DevFakeFilesLinkScreen,
+  DevFakeCloudLinkScreen,
   DevFeatureFlagLinkScreen,
   DevDesignSystemScreen,
   DevPlaygroundScreen,
