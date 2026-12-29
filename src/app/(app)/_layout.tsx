@@ -197,6 +197,19 @@ const getCalendarOptions = (textColor: string, backgroundColor: string) => ({
     : { headerStyle: { backgroundColor } }),
 });
 
+/** Full page over the app: the sky fills the screen edge to edge. */
+const onboardingOptions = {
+  headerShown: false,
+  animation: "fade" as const,
+  gestureEnabled: false,
+};
+
+/** What's New: dark canvas like a recap story, with its own close. */
+const whatsNewOptions = {
+  presentation: "modal" as const,
+  headerShown: false,
+};
+
 /**
  * Modal route whose form scrolls under the bar. iOS 26+: transparent bar with
  * the soft scroll edge effect, like the day view. The screen's scroll view
@@ -269,15 +282,7 @@ const AppLayout = () => {
             name="settings/index"
             options={{ ...settings.form, title: t("settings") }}
           />
-          <Stack.Screen
-            name="onboarding"
-            // Full page over the app: the sky fills the screen edge to edge.
-            options={{
-              headerShown: false,
-              animation: "fade",
-              gestureEnabled: false,
-            }}
-          />
+          <Stack.Screen name="onboarding" options={onboardingOptions} />
           <Stack.Screen
             name="logs/create/[dateTime]"
             options={flowModalOptions}
@@ -304,6 +309,7 @@ const AppLayout = () => {
             }}
           />
           <Stack.Screen name="feedback" options={feedbackOptions} />
+          <Stack.Screen name="whats-new" options={whatsNewOptions} />
           <Stack.Screen name="request" options={feedbackOptions} />
           <Stack.Screen
             name="check-in/[id]"
