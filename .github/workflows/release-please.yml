@@ -87,7 +87,7 @@ jobs:
 
       - name: Set up Expo and EAS
         if: github.event_name != 'workflow_dispatch' || github.event.inputs.platform == 'both' || github.event.inputs.platform == matrix.platform
-        uses: expo/expo-github-action@5273c2136bd09c2a341fe3340d3e767ce5a13015 # 9.0.2
+        uses: expo/expo-github-action@fff17c9d151baaa36bea7a3c408ba2345fd38b7e # 9.0.3
         with:
           eas-version: 25.1.1
           token: ${{ secrets.EXPO_TOKEN }}
